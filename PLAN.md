@@ -4,7 +4,7 @@
 
 ## 0. 仓库形态
 
-本目录是**大仓库（大工作区）**，下辖三个子项目，各自可独立成仓库 / 子工作区：
+本目录是**大仓库**，下辖三个子项目。三者均为**独立 GitHub 仓库**，以 **git submodule** 绑定到本仓库：
 
 ```
 MoFo-Remote/                     # 大仓库
@@ -27,6 +27,7 @@ MoFo-Remote/                     # 大仓库
     │       └── desktop/         #     Windows 壳：JVM 入口、加载引擎 dll
     ├── engine/                  #   Rust 原生引擎（UniFFI → Kotlin 绑定 / JNI）
     │   ├── ffi/                 #     对 KMP 暴露的统一接口（唯一跨界层）
+    │   ├── tunnel/              #     Tailscale 隧道：tsnet 进程内嵌入（双角色共用）
     │   ├── client/              #     控制端管线：Moonlight 二改（解码、渲染、输入回传）
     │   │   ├── windows/
     │   │   └── android/
@@ -53,7 +54,7 @@ MoFo-Remote/                     # 大仓库
 | Moonlight (moonlight-embedded / moonlight-common-c) | 客户端流媒体、解码、输入回传 | Oreach/client | fork 后二改，保留 GPLv3 声明 |
 | Sunshine | 被控端采集、编码、主机服务 | Oreach/host | fork 后二改，保留 GPLv3 声明 |
 | miuix | 全部 UI（Compose Multiplatform 组件库） | Oreach/app | 依赖引入，保留声明 |
-| Tailscale | 内网穿透路径 1 | Oreach（接入引导） | 用户自登录，我们只做接入 |
+| Tailscale | 内网穿透路径 1：进程内 TS 隧道 | Oreach/engine/tunnel | tsnet 方式进程内嵌入（Rust 侧首选官方 tailscale-rs，回退 libtailscale FFI），BSD-3 声明保留 |
 
 ## 2. 里程碑
 
@@ -61,6 +62,7 @@ MoFo-Remote/                     # 大仓库
 - [x] 立意、README、PLAN
 - [x] 上游源码就位（.temp/，不入库）
 - [x] 三个子项目文件夹建立（Oreach / Onexus / Ornova）
+- [x] 三个子仓库创建并绑定（GitHub 仓库 + git submodule）
 - [ ] Oreach/app Compose Multiplatform 工程初始化（common / android / desktop 三 target，接入 miuix）
 - [ ] Oreach/engine Rust crate + UniFFI 骨架
 - [ ] Ornova、Onexus Cargo workspace 初始化
@@ -69,7 +71,7 @@ MoFo-Remote/                     # 大仓库
 - [ ] 辰转星协议 v0（Ornova/spec）：信令注册、公网坐标交换、报文版本化
 - [ ] STUN 探测 + UDP 打洞（Ornova/impl）：受限 NAT 直接判失败，不提供中继
 - [ ] 端到端加密：密钥分配方案确定（长期限 + 会话级，可控指派）
-- [ ] Tailscale 路径接入（Oreach）：检测登录态 → 隧道直连
+- [ ] Tailscale 隧道（Oreach/engine/tunnel）：tsnet 进程内嵌入，不占系统 VPN 槽；登录（auth key / 交互式）→ 数秒接入，直接拨号对端 Tailnet IP
 - [ ] 公益后端 v0（Onexus/server）：注册 / 打洞协调 / 风控统计，无中继
 
 ### M2 — 画面与控制（Oreach）
@@ -91,6 +93,7 @@ MoFo-Remote/                     # 大仓库
 ## 3. 设计决定（已定）
 
 - **UI 技术栈：Kotlin Multiplatform + Compose Multiplatform**，组件库 miuix（天然同时支持 Android 与 desktop JVM，Windows 壳走 JVM + 打包 JRE）；miuix 的用法、主题、组件直接对齐其 Compose API；
+- **Tailscale 接入用 tsnet 级技术进程内嵌入**：不依赖系统 Tailscale 客户端、不占用 VPN 槽位；Rust 侧首选官方 tailscale-rs（预览版，跟踪其成熟度），回退 libtailscale（C 库 FFI）。隧道模块对双角色共用，经 ffi 暴露；
 - **打洞失败不兜底**：公益后端只服务可打洞的网络；要中继请自建（自建后端默认开中继）。
 - **公益后端永不收费、不承诺 SLA**。
 - **不收捐赠、不接赞助、不接受收购、不接受外部 PR**。
