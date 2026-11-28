@@ -15,6 +15,7 @@
 - AGPL-3.0 许可证全文。
 - Tailscale 接入定案：tsnet 进程内嵌入（Oreach `engine/tunnel`），不装客户端、不占系统 VPN 槽。
 - 公益后端架构定案：控制面 CF Workers + D1/KV（10 万次/天额度）与数据面打洞服务器物理分离。
+- 用户账号体系定案：账号 API 全部跑在 cf-edge（Workers + D1/KV 免费存储），数据面零接触。
 - 平台切分原则与技术栈定案（KMP + Compose Multiplatform + miuix；引擎唯一跨界层 UniFFI）。
 
 ### Notes
