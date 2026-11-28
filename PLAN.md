@@ -15,10 +15,11 @@ MoFo-Remote/                     # 大仓库
 │   ├── spec/                    #   协议文档：报文、握手、密钥分配、版本化
 │   └── impl/                    #   Rust 实现（lib，供 Oreach / Onexus 链接）
 │
-├── Chenova-Onexus/              # 辰·枢纽：后端（控制面与数据面分离）
-│   ├── cf-edge/                 #   控制面：CF Workers + D1/KV（用户账号 API、信令注册、设备寻址、注册表分发）
-│   ├── server/                  #   数据面：Rust 打洞服务器（STUN/打洞协调、(可选)中继、风控）
-│   └── tui/                     #   一键部署 TUI（粘贴命令 → 两项凭证）
+├── Chenova-Onexus/              # 辰·枢纽：后端（两套并行实现，用户二选一）
+│   ├── cf-edge/                 #   套件一·公益/分布式：TypeScript（CF Workers API + D1/KV，账号/信令/寻址）
+│   ├── server/                  #   套件二·一键全家桶：Rust 单二进制（账号+信令+打洞+中继+风控，VPS 单实例）
+│   ├── webui/                   #   可选的管理 Web UI（全家桶内嵌伺服；cf-edge 挂 Pages）
+│   └── tui/                     #   一键部署 TUI（针对全家桶：粘贴命令 → 两项凭证）
 │
 └── Chenova-Oreach/              # 辰夕易达：主应用（KMP + Compose Multiplatform + Rust 引擎）
     ├── app/                     #   UI 与业务壳 —— Compose Multiplatform（miuix）
@@ -73,9 +74,11 @@ MoFo-Remote/                     # 大仓库
 - [ ] STUN 探测 + UDP 打洞（Ornova/impl）：受限 NAT 直接判失败，不提供中继
 - [ ] 端到端加密：密钥分配方案确定（长期限 + 会话级，可控指派）
 - [ ] Tailscale 隧道（Oreach/engine/tunnel）：tsnet 进程内嵌入，不占系统 VPN 槽；登录（auth key / 交互式）→ 数秒接入，直接拨号对端 Tailnet IP
-- [ ] 公益后端 v0（Onexus）：cf-edge（Workers + D1/KV，控制面）与打洞服务器（数据面）分离部署
-- [ ] 账号 API v0（Onexus/cf-edge）：注册 / 登录 / 设备绑定，数据落 D1；数据面零接触
+- [ ] 公益后端 v0（Onexus/cf-edge，TypeScript）：Workers 账号/信令/寻址 API + D1/KV，分布式部署
+- [ ] all-in-one v0（Onexus/server，Rust）：单二进制账号+信令+打洞+中继+风控，VPS 一键部署；与 cf-edge 功能对齐（简单版）
+- [ ] 管理后台 v0（Onexus/webui）：可选 Web UI；all-in-one 内嵌伺服，cf-edge 挂 Pages
 - [ ] Onexus/tui：自建部署支持两段式——CF edge（wrangler 引导）+ 打洞服务器（任意 VPS）
+- [ ] Oreach 内嵌简易后端：engine 内 mini 后端（复用 Ornova），无服务器局域网/直连
 
 ### M2 — 画面与控制（Oreach）
 - [ ] host：Sunshine 采集编码链裁剪、与辰转星会话对接
@@ -98,6 +101,11 @@ MoFo-Remote/                     # 大仓库
 - **UI 技术栈：Kotlin Multiplatform + Compose Multiplatform**，组件库 miuix（天然同时支持 Android 与 desktop JVM，Windows 壳走 JVM + 打包 JRE）；miuix 的用法、主题、组件直接对齐其 Compose API；
 - **Tailscale 接入用 tsnet 级技术进程内嵌入**：不依赖系统 Tailscale 客户端、不占用 VPN 槽位；Rust 侧首选官方 tailscale-rs（预览版，跟踪其成熟度），回退 libtailscale（C 库 FFI）。隧道模块对双角色共用，经 ffi 暴露；
 - **公益后端控制面/数据面分离**：控制面跑 CF Workers + D1/KV（免费额度 10 万次/天，足够信令注册、设备寻址、注册表分发），数据面是独立 Rust 打洞服务器。Workers 无法处理原始 UDP，打洞协调必须在数据面；两层物理分离，CF 挂了打洞服务器还能独立跑；
+- **两套后端并行，用户二选一**：
+  - **套件一·cf-edge（TypeScript）**：分布式铺在 CF 上——Workers API（账号、信令、寻址）+ D1/KV。我们的公益后端即此套，用户也可自部署；
+  - **套件二·all-in-one（Rust 单二进制）**：任意 VPS 一键部署，账号 + 信令 + 打洞 + 中继 + 风控**整套都在用户自己的服务器上**。功能只做简单版（单实例、无分布式）。自部署用户**无需登录公益账号**，密钥自管，数据不过我们手；
+- **客户端内嵌简易后端**：Oreach 引擎内带 mini 后端（复用辰转星协议实现），两台设备不依赖任何服务器也能直连（局域网/直连场景）；
+- **管理 Web UI（可选）**：一套管理面板两处复用——all-in-one 内嵌伺服，cf-edge 挂 CF Pages。装不装随用户；
 - **用户账号体系**：账号 API 完全跑在 cf-edge——Workers 提供 API，D1/KV 免费存储（注册 / 登录 / 设备绑定）；打洞数据面（Rust server）永不接触账号数据；设备直连仍保留 PIN 配对码兜底（Moonlight PIN 模式）；TS 路径复用 tailnet 身份；
 - **密钥分配（暂定）**：会话密钥，服务器只分发公钥材料，后端见不到明文；「可控」指用户可自管/导入密钥；
 - **风控（暂定）**：基础防滥用——打洞请求限频、设备黑名单、配额；E2E 加密下后端看不到内容，风控只在资源与滥用层；

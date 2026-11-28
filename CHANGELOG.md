@@ -14,8 +14,9 @@
 - 三个子项目均为独立仓库，以 git submodule 绑定至本仓库。
 - AGPL-3.0 许可证全文。
 - Tailscale 接入定案：tsnet 进程内嵌入（Oreach `engine/tunnel`），不装客户端、不占系统 VPN 槽。
-- 公益后端架构定案：控制面 CF Workers + D1/KV（10 万次/天额度）与数据面打洞服务器物理分离。
-- 用户账号体系定案：账号 API 全部跑在 cf-edge（Workers + D1/KV 免费存储），数据面零接触。
+- 公益后端架构定案：两套并行——cf-edge（TS，CF Workers + D1/KV）与 all-in-one（Rust 单二进制，VPS 全家桶）；用户二选一。
+- 用户账号体系定案：自部署用户无需登录公益账号，整套数据自持；客户端引擎内嵌 mini 后端（无服务器直连）。
+- 可选管理 Web UI 定案：all-in-one 内嵌伺服 / cf-edge 挂 Pages。
 - 平台切分原则与技术栈定案（KMP + Compose Multiplatform + miuix；引擎唯一跨界层 UniFFI）。
 
 ### Notes
