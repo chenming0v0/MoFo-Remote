@@ -14,6 +14,7 @@
 - 三个子项目均为独立仓库，以 git submodule 绑定至本仓库。
 - AGPL-3.0 许可证全文。
 - Tailscale 接入定案：tsnet 进程内嵌入（Oreach `engine/tunnel`），不装客户端、不占系统 VPN 槽。
+- 公益后端架构定案：控制面 CF Workers + D1/KV（10 万次/天额度）与数据面打洞服务器物理分离。
 - 平台切分原则与技术栈定案（KMP + Compose Multiplatform + miuix；引擎唯一跨界层 UniFFI）。
 
 ### Notes

@@ -15,8 +15,9 @@ MoFo-Remote/                     # 大仓库
 │   ├── spec/                    #   协议文档：报文、握手、密钥分配、版本化
 │   └── impl/                    #   Rust 实现（lib，供 Oreach / Onexus 链接）
 │
-├── Chenova-Onexus/              # 辰·枢纽：后端（纯 Rust，只跑服务器，无平台切分）
-│   ├── server/                  #   信令注册、打洞判定、(可选)中继、风控
+├── Chenova-Onexus/              # 辰·枢纽：后端（控制面与数据面分离）
+│   ├── cf-edge/                 #   控制面：CF Workers + D1/KV（信令注册、设备寻址、注册表分发）
+│   ├── server/                  #   数据面：Rust 打洞服务器（STUN/打洞协调、(可选)中继、风控）
 │   └── tui/                     #   一键部署 TUI（粘贴命令 → 两项凭证）
 │
 └── Chenova-Oreach/              # 辰夕易达：主应用（KMP + Compose Multiplatform + Rust 引擎）
@@ -72,7 +73,8 @@ MoFo-Remote/                     # 大仓库
 - [ ] STUN 探测 + UDP 打洞（Ornova/impl）：受限 NAT 直接判失败，不提供中继
 - [ ] 端到端加密：密钥分配方案确定（长期限 + 会话级，可控指派）
 - [ ] Tailscale 隧道（Oreach/engine/tunnel）：tsnet 进程内嵌入，不占系统 VPN 槽；登录（auth key / 交互式）→ 数秒接入，直接拨号对端 Tailnet IP
-- [ ] 公益后端 v0（Onexus/server）：注册 / 打洞协调 / 风控统计，无中继
+- [ ] 公益后端 v0（Onexus）：cf-edge（Workers + D1/KV，控制面）与打洞服务器（数据面）分离部署
+- [ ] Onexus/tui：自建部署支持两段式——CF edge（wrangler 引导）+ 打洞服务器（任意 VPS）
 
 ### M2 — 画面与控制（Oreach）
 - [ ] host：Sunshine 采集编码链裁剪、与辰转星会话对接
@@ -94,6 +96,10 @@ MoFo-Remote/                     # 大仓库
 
 - **UI 技术栈：Kotlin Multiplatform + Compose Multiplatform**，组件库 miuix（天然同时支持 Android 与 desktop JVM，Windows 壳走 JVM + 打包 JRE）；miuix 的用法、主题、组件直接对齐其 Compose API；
 - **Tailscale 接入用 tsnet 级技术进程内嵌入**：不依赖系统 Tailscale 客户端、不占用 VPN 槽位；Rust 侧首选官方 tailscale-rs（预览版，跟踪其成熟度），回退 libtailscale（C 库 FFI）。隧道模块对双角色共用，经 ffi 暴露；
+- **公益后端控制面/数据面分离**：控制面跑 CF Workers + D1/KV（免费额度 10 万次/天，足够信令注册、设备寻址、注册表分发），数据面是独立 Rust 打洞服务器。Workers 无法处理原始 UDP，打洞协调必须在数据面；两层物理分离，CF 挂了打洞服务器还能独立跑；
+- **设备身份与配对（暂定）**：无账号、配对码模式（Moonlight PIN 模式）；TS 隧道路径可复用 tailnet 身份；
+- **密钥分配（暂定）**：会话密钥，服务器只分发公钥材料，后端见不到明文；「可控」指用户可自管/导入密钥；
+- **风控（暂定）**：基础防滥用——打洞请求限频、设备黑名单、配额；E2E 加密下后端看不到内容，风控只在资源与滥用层；
 - **打洞失败不兜底**：公益后端只服务可打洞的网络；要中继请自建（自建后端默认开中继）。
 - **公益后端永不收费、不承诺 SLA**。
 - **不收捐赠、不接赞助、不接受收购、不接受外部 PR**。
@@ -102,7 +108,7 @@ MoFo-Remote/                     # 大仓库
 
 ## 4. 当前待定
 
-- 辰转星协议的报文格式与版本化（Ornova/spec 的第一份文档）；
-- 密钥分配的具体方案（可控指派的粒度：按设备？按会话？）；
-- Tailscale 免登录失败的判定与公益后端切换的触发条件；
-- 风控的具体规则集。
+- tailscale-rs 对 `aarch64-linux-android` 目标的实际支持（M1 验证；不行则回退 libtailscale）；
+- 日本打洞服务器的资源落实（控制面已定 CF，数据面 VPS 待定）；
+- 是否建 GitHub 组织（暂保持个人账号 chenming0v0）；
+- 辰转星协议的报文格式与版本化（Ornova/spec 的第一份文档）。
