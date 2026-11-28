@@ -1,0 +1,17 @@
+# 更新记录 / Changelog
+
+本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，
+版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [Unreleased]
+
+### Added
+- 项目立项：立意、README、PLAN（内部路线图）、本更新记录。
+- 大仓库结构：三个子项目骨架
+  - **Chenova-Oreach**（辰夕易达）：主应用，Compose Multiplatform UI + Rust 引擎（Moonlight/Sunshine 二改），目录 `app/src/{common,android,desktop}`、`engine/{ffi,client,host}`、`virtual-display`；
+  - **Chenova-Onexus**（辰·枢纽）：Rust 后端 + 部署 TUI，目录 `server`、`tui`；
+  - **Chenova-Ornova**（辰转星）：P2P 协议规范与实现，目录 `spec`、`impl`。
+- 平台切分原则与技术栈定案（KMP + Compose Multiplatform + miuix；引擎唯一跨界层 UniFFI）。
+
+### Notes
+- 上游参考源码（Moonlight / Sunshine / miuix）存放于本地 `.temp/`，不入库。

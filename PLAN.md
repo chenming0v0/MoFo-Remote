@@ -1,0 +1,105 @@
+# MoFo-Remote 工作计划（内部）
+
+> 对外只放 README；本文档是给开发者的路线图与模块拆分。
+
+## 0. 仓库形态
+
+本目录是**大仓库（大工作区）**，下辖三个子项目，各自可独立成仓库 / 子工作区：
+
+```
+MoFo-Remote/                     # 大仓库
+├── 立意.md                      # 不公开
+├── README.md / PLAN.md          # 对外 / 对内
+│
+├── Chenova-Ornova/              # 辰转星：P2P 协议（纯 Rust，跨平台库）
+│   ├── spec/                    #   协议文档：报文、握手、密钥分配、版本化
+│   └── impl/                    #   Rust 实现（lib，供 Oreach / Onexus 链接）
+│
+├── Chenova-Onexus/              # 辰·枢纽：后端（纯 Rust，只跑服务器，无平台切分）
+│   ├── server/                  #   信令注册、打洞判定、(可选)中继、风控
+│   └── tui/                     #   一键部署 TUI（粘贴命令 → 两项凭证）
+│
+└── Chenova-Oreach/              # 辰夕易达：主应用（KMP + Compose Multiplatform + Rust 引擎）
+    ├── app/                     #   UI 与业务壳 —— Compose Multiplatform（miuix）
+    │   └── src/
+    │       ├── common/          #     一份代码：miuix UI、会话状态机、设备管理、协议调用
+    │       ├── android/         #     Android 壳：权限、前台服务、系统输入桥
+    │       └── desktop/         #     Windows 壳：JVM 入口、加载引擎 dll
+    ├── engine/                  #   Rust 原生引擎（UniFFI → Kotlin 绑定 / JNI）
+    │   ├── ffi/                 #     对 KMP 暴露的统一接口（唯一跨界层）
+    │   ├── client/              #     控制端管线：Moonlight 二改（解码、渲染、输入回传）
+    │   │   ├── windows/
+    │   │   └── android/
+    │   └── host/                #     被控端管线：Sunshine 二改（采集、编码、服务）
+    │       ├── windows/
+    │       └── android/
+    └── virtual-display/         #   手机作副屏：虚拟显示器驱动（Windows 侧，M3）
+```
+
+### 平台切分原则
+
+1. **能共享的全部进 `app/src/common`**：UI、状态机、连接流程、协议调用，一份代码；
+2. **平台差异只允许出现在三处**：`app` 的 android/desktop 壳、`engine` 的 windows/android 子目录、（未来）系统驱动层；
+3. **Rust 引擎是唯一碰流媒体与底层网络的地方**，KMP 一律经 `engine/ffi`（UniFFI 接口）调用，不直接接触 FFmpeg / NDK / Win32；
+4. **Ornova / Onexus 纯 Rust**，不进 KMP；Ornova 编译目标覆盖 `x86_64-pc-windows-msvc` 与 `aarch64-linux-android`；
+5. 新增平台（如果哪天有）= 新增一个 `engine/<模块>/<平台>` + 一个 `app/src/<平台>` 壳，common 不动。
+
+依赖方向：`Oreach`（app → ffi → engine）与 `Onexus` 都依赖 `Ornova`；三者互不反向依赖。
+
+## 1. 上游缝合策略
+
+| 上游 | 拿什么 | 去哪个子项目 | 方式 |
+|---|---|---|---|
+| Moonlight (moonlight-embedded / moonlight-common-c) | 客户端流媒体、解码、输入回传 | Oreach/client | fork 后二改，保留 GPLv3 声明 |
+| Sunshine | 被控端采集、编码、主机服务 | Oreach/host | fork 后二改，保留 GPLv3 声明 |
+| miuix | 全部 UI（Compose Multiplatform 组件库） | Oreach/app | 依赖引入，保留声明 |
+| Tailscale | 内网穿透路径 1 | Oreach（接入引导） | 用户自登录，我们只做接入 |
+
+## 2. 里程碑
+
+### M0 — 骨架（当前）
+- [x] 立意、README、PLAN
+- [x] 上游源码就位（.temp/，不入库）
+- [x] 三个子项目文件夹建立（Oreach / Onexus / Ornova）
+- [ ] Oreach/app Compose Multiplatform 工程初始化（common / android / desktop 三 target，接入 miuix）
+- [ ] Oreach/engine Rust crate + UniFFI 骨架
+- [ ] Ornova、Onexus Cargo workspace 初始化
+
+### M1 — 通路（先让两台机器连上）
+- [ ] 辰转星协议 v0（Ornova/spec）：信令注册、公网坐标交换、报文版本化
+- [ ] STUN 探测 + UDP 打洞（Ornova/impl）：受限 NAT 直接判失败，不提供中继
+- [ ] 端到端加密：密钥分配方案确定（长期限 + 会话级，可控指派）
+- [ ] Tailscale 路径接入（Oreach）：检测登录态 → 隧道直连
+- [ ] 公益后端 v0（Onexus/server）：注册 / 打洞协调 / 风控统计，无中继
+
+### M2 — 画面与控制（Oreach）
+- [ ] host：Sunshine 采集编码链裁剪、与辰转星会话对接
+- [ ] client：Moonlight 解码渲染链裁剪、输入注入
+- [ ] 单应用双角色：同一可执行文件按会话切换 控制端/被控端
+- [ ] Windows ↔ Windows 打通
+
+### M3 — 全平台与功能面
+- [ ] Android 控制端 + 被控端（miuix UI）
+- [ ] 手机作副屏（虚拟显示器扩展）
+- [ ] 对齐商业同类产品功能清单，逐项缝合
+
+### M4 — 生态（Onexus）
+- [ ] tui：一键部署自建后端，输出两项凭证，默认开中继
+- [ ] 中继注册表：CF 静态托管分发（明确声明无校验）
+- [ ] 风控全套上线（细节见源码）
+
+## 3. 设计决定（已定）
+
+- **UI 技术栈：Kotlin Multiplatform + Compose Multiplatform**，组件库 miuix（天然同时支持 Android 与 desktop JVM，Windows 壳走 JVM + 打包 JRE）；miuix 的用法、主题、组件直接对齐其 Compose API；
+- **打洞失败不兜底**：公益后端只服务可打洞的网络；要中继请自建（自建后端默认开中继）。
+- **公益后端永不收费、不承诺 SLA**。
+- **不收捐赠、不接赞助、不接受收购、不接受外部 PR**。
+- **平台**：仅 Windows + Android。iOS/macOS 不做。
+- **上游一致性**：GPL 修改部分随 GPLv3；本项目自有部分 AGPL-3.0，README 已声明。
+
+## 4. 当前待定
+
+- 辰转星协议的报文格式与版本化（Ornova/spec 的第一份文档）；
+- 密钥分配的具体方案（可控指派的粒度：按设备？按会话？）；
+- Tailscale 免登录失败的判定与公益后端切换的触发条件；
+- 风控的具体规则集。

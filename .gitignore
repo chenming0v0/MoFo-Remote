@@ -1,0 +1,20 @@
+# 上游源码快照，不入库
+.temp/
+
+# 立意文档，不对外
+立意.md
+
+# Rust
+target/
+Cargo.lock
+
+# Android / Kotlin
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+
+# 系统
+Thumbs.db
+.DS_Store
