@@ -17,6 +17,7 @@
 - 公益后端架构定案：两套并行——cf-edge（TS，CF Workers + D1/KV）与 all-in-one（Rust 单二进制，VPS 全家桶）；用户二选一。
 - 用户账号体系定案：自部署用户无需登录公益账号，整套数据自持；客户端引擎内嵌 mini 后端（无服务器直连）。
 - 可选管理 Web UI 定案：all-in-one 内嵌伺服 / cf-edge 挂 Pages。
+- 强制 HTTPS 定案：客户端拒绝明文；自签名 + 指纹钉扎兜底无域名自建；登录页「高级」添加自有服务器 + 其凭据，多配置档。
 - 平台切分原则与技术栈定案（KMP + Compose Multiplatform + miuix；引擎唯一跨界层 UniFFI）。
 
 ### Notes

@@ -75,7 +75,7 @@ MoFo-Remote/                     # 大仓库
 - [ ] 端到端加密：密钥分配方案确定（长期限 + 会话级，可控指派）
 - [ ] Tailscale 隧道（Oreach/engine/tunnel）：tsnet 进程内嵌入，不占系统 VPN 槽；登录（auth key / 交互式）→ 数秒接入，直接拨号对端 Tailnet IP
 - [ ] 公益后端 v0（Onexus/cf-edge，TypeScript）：Workers 账号/信令/寻址 API + D1/KV，分布式部署
-- [ ] all-in-one v0（Onexus/server，Rust）：单二进制账号+信令+打洞+中继+风控，VPS 一键部署；与 cf-edge 功能对齐（简单版）
+- [ ] all-in-one v0（Onexus/server，Rust）：单二进制账号+信令+打洞+中继+风控，VPS 一键部署；与 cf-edge 功能对齐（简单版）；强制 HTTPS——TUI 自动签发（ACME 或自签名），输出「两项凭证」= URL + 证书指纹
 - [ ] 管理后台 v0（Onexus/webui）：可选 Web UI；all-in-one 内嵌伺服，cf-edge 挂 Pages
 - [ ] Onexus/tui：自建部署支持两段式——CF edge（wrangler 引导）+ 打洞服务器（任意 VPS）
 - [ ] Oreach 内嵌简易后端：engine 内 mini 后端（复用 Ornova），无服务器局域网/直连
@@ -83,6 +83,7 @@ MoFo-Remote/                     # 大仓库
 ### M2 — 画面与控制（Oreach）
 - [ ] host：Sunshine 采集编码链裁剪、与辰转星会话对接
 - [ ] client：Moonlight 解码渲染链裁剪、输入注入
+- [ ] 登录页 + 「高级」服务器配置档：默认公益服务器；可添加自有 HTTPS 服务器 + 其凭据；多配置档切换；凭据入 Keystore/DPAPI
 - [ ] 单应用双角色：同一可执行文件按会话切换 控制端/被控端
 - [ ] Windows ↔ Windows 打通
 
@@ -104,6 +105,8 @@ MoFo-Remote/                     # 大仓库
 - **两套后端并行，用户二选一**：
   - **套件一·cf-edge（TypeScript）**：分布式铺在 CF 上——Workers API（账号、信令、寻址）+ D1/KV。我们的公益后端即此套，用户也可自部署；
   - **套件二·all-in-one（Rust 单二进制）**：任意 VPS 一键部署，账号 + 信令 + 打洞 + 中继 + 风控**整套都在用户自己的服务器上**。功能只做简单版（单实例、无分布式）。自部署用户**无需登录公益账号**，密钥自管，数据不过我们手；
+- **强制 HTTPS**：客户端拒绝一切明文 `http://` 后端连接（公益与自建一视同仁）。证书两条路：有效 CA 证书（Let's Encrypt），或自签名 + **指纹钉扎**（TOFU）——TUI 部署时自动生成自签名证书，输出的「两项凭证」即 **服务器 URL + 证书指纹**，无域名的用户也能安全自建；
+- **多服务器登录（客户端）**：登录页默认公益服务器；点「高级」可添加自有服务器——填 HTTPS URL + **该服务器上**的账号密码。多套服务器配置档并存，切换即换后端；凭据存系统安全存储（Android Keystore / Windows DPAPI），账号按服务器完全隔离；
 - **客户端内嵌简易后端**：Oreach 引擎内带 mini 后端（复用辰转星协议实现），两台设备不依赖任何服务器也能直连（局域网/直连场景）；
 - **管理 Web UI（可选）**：一套管理面板两处复用——all-in-one 内嵌伺服，cf-edge 挂 CF Pages。装不装随用户；
 - **用户账号体系**：账号 API 完全跑在 cf-edge——Workers 提供 API，D1/KV 免费存储（注册 / 登录 / 设备绑定）；打洞数据面（Rust server）永不接触账号数据；设备直连仍保留 PIN 配对码兜底（Moonlight PIN 模式）；TS 路径复用 tailnet 身份；
