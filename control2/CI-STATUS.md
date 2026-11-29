@@ -10,3 +10,7 @@
 ## Onexus a8ac7a2 第二轮
 - CF control2 run46225377563成功：类型检查、OpenAPI编译、14个真实workerd/D1测试、Worker构建及交付包上传通过。下载包后发现upload-artifact默认忽略隐藏文件webui/.gitkeep，原始SHA256SUMS仍包含它，故当前下载包不满足完整性验收，后续云端外层归档修复。证据.local/control2-ci/cf-46225377563。
 - Rust control2 run46225377572失败：Axum serde_core与Ornova固定serde1.0.219的serde_derive版本冲突，尚未开始编译；日志已保存。标准传输迁移后统一三仓serde1.0.229/serde_json1.0.154再生成锁。
+
+## 共享UI与原型首次云端
+- Oreach Shared UI run46229827292在androidApp/build.gradle.kts配置失败：SourceSet不允许Provider实例；已改为前置CI生成目录的实际File。
+- 根Prototype run46230661163在collect-dependencies脚本编译失败：旧LenientConfiguration.files已删除；已用Gradle官方ArtifactView lenient API替换。两次日志保存在.local/control2-ci，修复后继续云端验证。

@@ -22,12 +22,12 @@ tasks.register("collectPreviewDependencies") {
             listOf("pom", "module").forEach { extension ->
                 val metadata = configurations.detachedConfiguration(dependencies.create("$coordinate@$extension"))
                 metadata.isTransitive = false
-                val files = metadata.resolvedConfiguration.lenientConfiguration.files
+                val files = metadata.incoming.artifactView { isLenient = true }.files.files
                 files.forEach { it.copyTo(folder.resolve("$name.$extension"), overwrite = true) }
             }
             val sources = configurations.detachedConfiguration(dependencies.create("$coordinate:sources@jar"))
             sources.isTransitive = false
-            val files = sources.resolvedConfiguration.lenientConfiguration.files
+            val files = sources.incoming.artifactView { isLenient = true }.files.files
             if (files.isEmpty()) missing.add(coordinate)
             files.forEach { it.copyTo(folder.resolve("$name-sources.jar"), overwrite = true) }
         }
