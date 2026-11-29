@@ -154,10 +154,14 @@
               "properties": {
                 ".github/workflows/control2.yml": {
                   "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/prototype-control2.yml": {
+                  "$ref": "#/$defs/workflow"
                 }
               },
               "required": [
-                ".github/workflows/control2.yml"
+                ".github/workflows/control2.yml",
+                ".github/workflows/prototype-control2.yml"
               ],
               "additionalProperties": false
             }
@@ -189,12 +193,28 @@
                 },
                 ".github/workflows/windows-control2.yml": {
                   "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/shared-ui-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/tunnel-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/media-source-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/media-control2.yml": {
+                  "$ref": "#/$defs/workflow"
                 }
               },
               "required": [
                 ".github/workflows/engine-control2.yml",
                 ".github/workflows/android-control2.yml",
-                ".github/workflows/windows-control2.yml"
+                ".github/workflows/windows-control2.yml",
+                ".github/workflows/shared-ui-control2.yml",
+                ".github/workflows/tunnel-control2.yml",
+                ".github/workflows/media-source-control2.yml",
+                ".github/workflows/media-control2.yml"
               ],
               "additionalProperties": false
             },

@@ -306,12 +306,32 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(self.verify(), 0, self.output)
         self.assertIn("验证 18 个产物，0 个失败组件", self.output)
         queried = [c for c in self.fake.calls if c[0] == "api" and "/actions/runs/" in c[1]]
-        self.assertEqual(len(queried), 7)
+        self.assertEqual(len(queried), sum(map(len, policy.WORKFLOWS.values())))
 
     def test_partial_ci_omitted_from_manifest(self):
         self.data["runs"]["oreach", 201]["conclusion"] = "failure"
         self.data["plan"]["repositories"]["oreach"]["workflows"].pop(".github/workflows/engine-control2.yml")
         self.reject("必需 workflow")
+
+    def test_each_required_workflow_cannot_be_omitted(self):
+        for repository, paths in policy.WORKFLOWS.items():
+            for path in paths:
+                with self.subTest(repository=repository, workflow=path):
+                    plan = copy.deepcopy(self.data["plan"])
+                    del plan["repositories"][repository]["workflows"][path]
+                    with self.assertRaisesRegex(policy.DeliveryError, "必需 workflow"):
+                        policy.validate_plan(plan)
+
+    def test_each_new_workflow_must_pass(self):
+        for repository, paths in policy.WORKFLOWS.items():
+            for path in paths:
+                with self.subTest(repository=repository, workflow=path):
+                    repo = self.data["plan"]["repositories"][repository]
+                    expected = repo["workflows"][path]
+                    run = copy.deepcopy(self.data["runs"][repository, expected["run_id"]])
+                    run["conclusion"] = "failure"
+                    with self.assertRaises(policy.DeliveryError):
+                        policy.validate_run(run, repo, path, expected)
 
     def test_required_assets_omitted_from_manifest(self):
         for component, specs in policy.ROLES.items():

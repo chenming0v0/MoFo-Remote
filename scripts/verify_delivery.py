@@ -78,7 +78,7 @@ def verify(root, plan, plan_hash):
             failures.append(f"{component}: {error}")
     for failure in failures:
         print(f"[FAIL] {failure}")
-    print(f"验证 {total} 个产物，{len(failures)} 个失败组件；四仓 7 个必需 workflow 已核对")
+    print(f"验证 {total} 个产物，{len(failures)} 个失败组件；四仓 {sum(len(repo['workflows']) for repo in plan['repositories'].values())} 个必需 workflow 已核对")
     return 1 if failures else 0
 
 
