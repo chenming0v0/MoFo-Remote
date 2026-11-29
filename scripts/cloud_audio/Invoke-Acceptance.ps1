@@ -5,6 +5,7 @@ param()
 Assert-HostedAudioEnvironment
 . "$PSScriptRoot/Environment.ps1"
 . "$PSScriptRoot/Tools.ps1"
+. "$PSScriptRoot/InstalledCable.ps1"
 
 $script:AcceptanceStarted = Get-Date
 $evidence = Join-Path $env:RUNNER_TEMP 'control2-audio-evidence'
@@ -54,11 +55,7 @@ try {
         @($after.reboot.cable_problem_codes | Where-Object { $_.ConfigManagerErrorCode -eq 14 }).Count -gt 0) {
         throw 'reboot-required: new reboot indicators appeared; this hosted job cannot persist across reboot.'
     }
-    $cableDrivers = @($after.signed_drivers | Where-Object { $_.DeviceName -match 'VB-Audio Virtual Cable' })
-    if ($cableDrivers.Count -ne 1 -or -not $cableDrivers[0].IsSigned -or
-        $cableDrivers[0].DriverVersion -ne '3.5.2.0') {
-        throw 'The expected signed VB-CABLE 3.5.2.0 device is not installed.'
-    }
+    Assert-InstalledCable $sources.vb_cable $work $evidence $after
     Set-AcceptanceStage 'real-wasapi-recording'
     $code = Invoke-LoggedProcess 'dotnet' @($probe, 'record', $evidence) (Join-Path $evidence 'recording') 120
     if ($code -ne 0) { throw "Real WASAPI recording failed ($code); inspect endpoint/install/reboot evidence." }

@@ -4,7 +4,7 @@ function Save-AudioEnvironment([string]$Evidence, [string]$Phase) {
         Select-Object Name, State, StartMode, ExitCode, ProcessId)
     $devices = @(Get-CimInstance Win32_PnPEntity -Filter "PNPClass='MEDIA' OR PNPClass='AudioEndpoint'" |
         Select-Object Name, PNPDeviceID, Status, ConfigManagerErrorCode, Service)
-    $drivers = @(Get-CimInstance Win32_PnPSignedDriver -Filter "DeviceClass='MEDIA'" |
+    $drivers = @(Get-CimInstance Win32_PnPSignedDriver | Where-Object { $_.DeviceID -in $devices.PNPDeviceID } |
         Select-Object DeviceName, DeviceID, DriverVersion, DriverProviderName, IsSigned, Signer, InfName)
     $pending = Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager' `
         -Name PendingFileRenameOperations -ErrorAction SilentlyContinue
