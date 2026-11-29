@@ -166,8 +166,11 @@ def main() -> int:
         log = load("capture-log.json")
         selected = load("selected-endpoints.json")
         if (files["nonce"] != challenge["nonce"] or selected["render"]["flow"] != "Render"
-                or selected["capture"]["flow"] != "Capture" or selected["render"]["id"] == selected["capture"]["id"]):
-            raise ValueError("Invalid recording nonce or endpoint direction.")
+                or selected["capture"]["flow"] != "Capture"
+                or selected["render"]["id"] == selected["capture"]["id"]
+                or selected["loopback_endpoint"]["id"] != selected["render"]["id"]
+                or selected["capture_mode"] != "WASAPI render-endpoint loopback (AUDCLNT_STREAMFLAGS_LOOPBACK)"):
+            raise ValueError("Invalid recording nonce or WASAPI render-loopback endpoint.")
         for name in ("stimulus", "recorded"):
             actual = hashlib.sha256((directory / f"{name}.wav").read_bytes()).hexdigest()
             if files[f"{name}_sha256"] != actual:
@@ -175,7 +178,9 @@ def main() -> int:
         if challenge["stimulus_sha256"] != files["stimulus_sha256"]:
             raise ValueError("Challenge stimulus hash mismatch.")
         channels, rate, byte_count = read_capture(directory / "recorded.wav")
-        if (log["total_bytes"] != byte_count or len(log["packets"]) < 10
+        if (log["capture_api"] != "NAudio.WasapiLoopbackCapture"
+                or log["capture_flag"] != "AUDCLNT_STREAMFLAGS_LOOPBACK"
+                or log["total_bytes"] != byte_count or len(log["packets"]) < 10
                 or log["capture_error"] or log["playback_error"] or log["session_error"]
                 or log["playback_end_ms"] is None or log["playback_start_ms"] is None):
             raise ValueError("Missing or inconsistent real WASAPI capture/playback evidence.")

@@ -15,16 +15,14 @@ internal static class Recording
         Evidence.Write(directory, "selected-endpoints.json", new
         {
             identity = Evidence.Identity(), render = selected.Render, capture = selected.Capture,
-            capture_mode = "WASAPI capture endpoint (VB-CABLE Output)",
+            capture_mode = "WASAPI render-endpoint loopback (AUDCLNT_STREAMFLAGS_LOOPBACK)",
+            loopback_endpoint = selected.Render,
             initial_render_volume = render.AudioEndpointVolume.MasterVolumeLevelScalar,
-            initial_capture_volume = capture.AudioEndpointVolume.MasterVolumeLevelScalar,
             initial_render_mute = render.AudioEndpointVolume.Mute,
-            initial_capture_mute = capture.AudioEndpointVolume.Mute
+            capture_endpoint_enumerated = capture.ID
         });
         render.AudioEndpointVolume.Mute = false;
         render.AudioEndpointVolume.MasterVolumeLevelScalar = 1;
-        capture.AudioEndpointVolume.Mute = false;
-        capture.AudioEndpointVolume.MasterVolumeLevelScalar = 1;
         var (nonce, tones) = Challenge.Create();
         string stimulus = Path.Combine(directory, "stimulus.wav");
         string recorded = Path.Combine(directory, "recorded.wav");
@@ -38,7 +36,7 @@ internal static class Recording
             tail_seconds = Challenge.TailSeconds, fade_seconds = Challenge.FadeSeconds,
             stimulus_sha256 = Evidence.Hash(stimulus)
         });
-        CaptureAndPlay(directory, stimulus, recorded, render, capture);
+        CaptureAndPlay(directory, stimulus, recorded, render);
         Evidence.Write(directory, "recording-files.json", new
         {
             identity = Evidence.Identity(), nonce, stimulus_sha256 = Evidence.Hash(stimulus),
@@ -46,9 +44,9 @@ internal static class Recording
         });
     }
 
-    private static void CaptureAndPlay(string directory, string stimulus, string recorded, MMDevice render, MMDevice capture)
+    private static void CaptureAndPlay(string directory, string stimulus, string recorded, MMDevice render)
     {
-        using var recorder = new WasapiCapture(capture, false, 40)
+        using var recorder = new WasapiLoopbackCapture(render)
         {
             WaveFormat = new WaveFormat(Challenge.SampleRate, 16, Challenge.Channels)
         };
@@ -82,11 +80,11 @@ internal static class Recording
             player.Init(reader);
             recorder.StartRecording();
             recordingStarted = true;
-            if (!firstPacket.Wait(TimeSpan.FromSeconds(5)))
-                throw new TimeoutException("No real WASAPI capture packet before playback.");
-            if (captureStopped.IsSet) throw new IOException("Capture stopped before playback.", captureError);
             playbackStart = timer.Elapsed.TotalMilliseconds;
             player.Play();
+            if (!firstPacket.Wait(TimeSpan.FromSeconds(5)))
+                throw new TimeoutException("No real WASAPI render-loopback packet during playback.");
+            if (captureStopped.IsSet) throw new IOException("Capture stopped during playback.", captureError);
             if (!playbackStopped.Wait(TimeSpan.FromSeconds(20)))
                 throw new TimeoutException("WASAPI playback did not finish.");
             playbackEnd = timer.Elapsed.TotalMilliseconds;
@@ -111,7 +109,8 @@ internal static class Recording
             writer.Flush();
             Evidence.Write(directory, "capture-log.json", new
             {
-                identity = Evidence.Identity(), capture_api = "NAudio.WasapiCapture",
+                identity = Evidence.Identity(), capture_api = "NAudio.WasapiLoopbackCapture",
+                capture_flag = "AUDCLNT_STREAMFLAGS_LOOPBACK",
                 playback_api = "NAudio.WasapiOut", format = recorder.WaveFormat.ToString(),
                 total_bytes = totalBytes, elapsed_ms = timer.Elapsed.TotalMilliseconds,
                 playback_start_ms = playbackStart, playback_end_ms = playbackEnd,

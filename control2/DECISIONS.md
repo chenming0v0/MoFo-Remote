@@ -68,5 +68,8 @@
 ## D016：云端临时音频环境评估
 81使用官方VB-CABLE Pack46和固定NAudio进行独立GitHub托管VM临时回录评估，验证官方签名与真实端点/nonce音调。驱动不纳入产品，不修改信任根或安全设置。持续CI使用须落实其许可，初次评估不扩展为无限部署；安装弹框/重启按真实结果失败，不当成功。产品声音仍需Sunshine/Moonlight完整链路验证。
 
-## D017：GitHub托管Windows回录探针的麦克风隐私策略
-记录在 issue #7。run 46280746824 的活跃VB-CABLE采集端点在 `IAudioClient::Initialize` 返回 `E_ACCESSDENIED`，设备、签名、服务及安装均通过。仅在一次性GitHub-hosted Windows VM运行未签名Win32回录探针时，临时将 `LetAppsAccessMicrophone_ForceAllowUnsigned` 设为1；显式 `ForceDenyUnsigned` 保持优先并导致验收失败。探针退出后立即恢复原值并记录策略前后状态。该措施仅用于定位和验收托管VM的真实WASAPI采集，不进入产品、不修改开发设备；必须以真实nonce双声道回录和策略恢复证据通过后才能确认有效。依据：[Microsoft Privacy Policy CSP](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy)。
+## D017：GitHub托管Windows回录探针的麦克风隐私策略（已废弃）
+记录在 issue #7。run 46285424185 证明在 `windows-2022` 上临时设置 `LetAppsAccessMicrophone_ForceAllowUnsigned=1` 后，VB-CABLE Capture 端点的 `IAudioClient::Initialize` 仍返回 `E_ACCESSDENIED`。微软桌面应用隐私策略文档标注适用于 Windows 11 24H2 及更新版本；当前 `windows-2022` runner 为 Windows Server 2022，因此该策略不适合作为此环境的修复。实现已移除此注册表写入，issue #7 关闭并由 D018 取代。依据：[Microsoft 桌面应用隐私策略](https://learn.microsoft.com/en-us/windows/client-management/manage-desktop-app-privacy-access)。
+
+## D018：Windows音频验收复用产品WASAPI输出回环
+记录在 issue #8。Sunshine Windows host 在 `engine/host/windows/src/audio.rs` 以 `AUDCLNT_STREAMFLAGS_LOOPBACK` 初始化默认 Render 端点。云端验收因此在 `CABLE Input` 播放nonce音调，并使用同一Render端点的 `WasapiLoopbackCapture` 回录；它验证与产品一致的系统输出采集API和真实PCM样本，不依赖VB-CABLE Capture端点或麦克风隐私授权。原双声道频率、幅度、纯度、时长、静音间隔和nonce分析门槛保持不变。云端真实回录通过前不宣称音频环境验收成功。

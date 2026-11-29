@@ -57,12 +57,7 @@ try {
     }
     Assert-InstalledCable $sources.vb_cable $work $evidence $after
     Set-AcceptanceStage 'real-wasapi-recording'
-    $microphonePolicy = Enable-HostedMicrophoneAccess $evidence
-    try {
-        $code = Invoke-LoggedProcess 'dotnet' @($probe, 'record', $evidence) (Join-Path $evidence 'recording') 120
-    } finally {
-        Restore-HostedMicrophoneAccess $microphonePolicy
-    }
+    $code = Invoke-LoggedProcess 'dotnet' @($probe, 'record', $evidence) (Join-Path $evidence 'recording') 120
     if ($code -ne 0) { throw "Real WASAPI recording failed ($code); inspect endpoint/install/reboot evidence." }
     Set-AcceptanceStage 'recording-analysis'
     $code = Invoke-LoggedProcess 'python' @('-B', (Join-Path $PSScriptRoot 'analyze.py'), $evidence) `
