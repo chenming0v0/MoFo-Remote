@@ -11,3 +11,5 @@
 - 音频46274273242：CAT、INF、SYS真实/kp验证全部通过，安装器exit0，ROOT\MEDIA\0000与三个音频端点健康且无重启标记；失败是WMI signed_drivers空列表。改用真实PnP绑定属性、精确OEM INF及驱动库三文件hash、运行内核服务镜像路径核对，保留WMI诊断。参考Microsoft Get-PnpDeviceProperty/DEVPKEY及Get-WindowsDriver。
 
 - 音频46275562491：失败发生在安装前基线快照，托管 Windows 初始无PnPDeviceID列表；PowerShell StrictMode下直接展开空集合属性会失败。Environment.ps1现在逐对象检查属性并先显式建ID数组，空列表记录为[]，只有存在真实设备ID才查询驱动。没有放松安装或音频门禁。
+
+- Oreach 46275914051：源码签名全部通过，Windows Sunshine 构建失败于任务83新增 `validate_source_archive`。固定 MSYS2 cppdap 源码包 `mingw-w64-cppdap-1.65.r11.g6464cd7-1.src.tar.zst` SHA256=`17fa56879ba8a3a5d5467020c90f3a369d630793ebbe817aa14a5bc740ac4f4d`，含已打包上游 Git 裸镜像而非 `.git/objects` 或单独源码 tar。验证器现校验 PACK 头/对象数/pack摘要、v2 index摘要与HEAD ref对象并新增正反fixture；纯归档用例通过。修复提交 Oreach `c641a24`，新云端运行待验。
