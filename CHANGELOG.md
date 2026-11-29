@@ -5,6 +5,12 @@
 
 ## [Unreleased]
 
+## [0.3.1-m2] - 2026-11-29
+
+### Fixed
+- Sunshine 凭据/状态文件路径统一（`sunshine_state.json`），修复 Web UI 欢迎页循环与 `/api/pin` 不可用。
+- 云端真机冒烟通过（GitHub Actions Windows runner）：Sunshine 启动 → 配对批准 → Desktop launch → Moonlight 首帧 1280×720 解码成功（24.3s）。
+
 ## [0.3.0-m2] - 2026-11-29
 
 ### Added
