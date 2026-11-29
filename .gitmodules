@@ -1,9 +1,9 @@
 [submodule "Chenova-Oreach"]
 	path = Chenova-Oreach
-	url = ./Chenova-Oreach
+	url = https://github.com/chenming0v0/Chenova-Oreach.git
 [submodule "Chenova-Onexus"]
 	path = Chenova-Onexus
-	url = ./Chenova-Onexus
+	url = https://github.com/chenming0v0/Chenova-Onexus.git
 [submodule "Chenova-Ornova"]
 	path = Chenova-Ornova
-	url = ./Chenova-Ornova
+	url = https://github.com/chenming0v0/Chenova-Ornova.git
