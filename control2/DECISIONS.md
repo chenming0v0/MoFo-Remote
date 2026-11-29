@@ -44,3 +44,6 @@
 
 ## D010：标准传输实施定案
 采纳19报告与35任务：Quinn0.11.12/rustls0.23.46的QUIC v1/TLS1.3，标准X.509设备根与叶、默认验证器完成mTLS，TLS后执行一次业务邀请授权。不保留H1–H4/自有HKDF/AEAD/replay回退。统一serde1.0.229/json1.0.154，协议标识ornova/0.2，邀请v1；先协议+引擎，再后端公开证书字段和共享界面配对存储。独占范围见35-execution-scope.md。
+
+## D011：上游媒体接入与单应用入口
+采用36报告：Windows被控端随应用分发固定Sunshine源码构建的内部子进程，由Rust管理生命周期与私有配置；用户使用一个Oreach入口。双平台控制端复用同一moonlight-common-c，GameStream配对、媒体、输入与加密沿用上游。Android被控端移植Sunshine服务核心至MediaProjection/MediaCodec/Accessibility平台实现。固定SHA、GPL来源、源码提供与依赖许可按36报告执行。先冻结media-v1合同，再并行角色实现和云端构建；四方向真实画面与输入验收完成后才能发布最终版。

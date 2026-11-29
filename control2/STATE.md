@@ -59,3 +59,10 @@ CF16完成关闭，提交294dcd6；云端46223817744通过OpenAPI但TS类型/Clo
 18原型实现已完成已读，35文件+prototype workflow；首次CI先使用已提交Oreach ae0127e（旧UI，32修复），40新UI完成后更新gitlink。共源Wasm工程首次构建/Playwright待验。主代理更新IMPLEMENTATION-CONTRACT移除旧D004路线、README区分目标与实际，FEATURE-ACCEPTANCE逐项记录整体缺口，43协调/44后端任务已备。
 
 22后端审查最终完成已读关闭，44修复代理01a225de-d9ff-7aa1-8b01-fb83b0ca1b3a独占Onexus。18已close；首次prototype构建和Shared UI配置失败已定位并由主代理修配置，源码业务仍归40。主代理可维护preview(18完成)、平台workflow和androidApp/build.gradle，但不得改35/40/42/44运行范围。
+
+## 恢复记录：媒体合同与共享UI集成
+- 36媒体规划与40共享UI代理最终完成、报告已完整读取并关闭。D011采用随包受控Sunshine子进程，Oreach Issue5已记录。
+- 40源码已限定范围提交；shared-ui旧run46231233990失败于desktopMain accessor，已改getByName。
+- 原型run46231238431失败于Kotlin Node下载仓库与FAIL_ON_PROJECT_REPOS冲突。
+- 新运行45合同阶段A Galileo=01a225ec-dac3-77b3-bcab-237cb7825e8f，仅media-api/公共C ABI/contracts；46构建基础 Leibniz=01a225ec-d935-7480-91c2-e874b61e5fb8，仅媒体锁/脚本/独立workflow；47原型 Sagan=01a225ef-0a17-7cb0-900a-23c13ef885cc，仅design-preview和prototype workflow。
+- 35/42/44仍独占原范围，禁止联系运行中代理或混合提交其未完成源码。根出现未跟踪.github/workflows/tunnel-control2.yml，可能42路径写偏，等其最终报告再核对。
