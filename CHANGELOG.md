@@ -5,6 +5,16 @@
 
 ## [Unreleased]
 
+## [0.3.0-m2] - 2026-11-29
+
+### Added
+- **M2 Windows↔Windows 串流管线**：
+  - 宿主：内置 Sunshine 便携版（官方 v2026.914.233613），宿主管家负责凭据、配置、启动/停止与配对码读取/批准。
+  - 客户端：`mofo-pairing`（5 阶段配对 + TLS 钉扎）、`mofo-moonlight`（vendored moonlight-common-c + mbedTLS，GPLv3）、`mofo-video`（OpenH264 解码 → RGBA）、FFI 串流接口与帧回调。
+  - UI：`StreamingScreen`（Canvas 渲染 + 键鼠回传）、连接页串流卡片、被控端 Sunshine 开关与 PIN 批准。
+  - 打包：MSI 108.6MB，内置 Sunshine 与 `mofo_engine.dll`；Kotlin 绑定随桌面构建生成。
+- 说明：音频未接；按用户要求未在本机做真机串流验证，留待云端/用户环境。
+
 ## [0.2.0-m1] - 2026-11-29
 
 ### Added
