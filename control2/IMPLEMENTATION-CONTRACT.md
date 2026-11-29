@@ -44,7 +44,7 @@ Kotlin 生成类 Engine(identityPkcs8: String?)、request(operation,payload)、s
 - disconnect {} → {status:"idle"}，关闭连接/监听资源。
 - export_identity {} → {pkcs8_pem}，仅本地安全存储路径可调用。
 - backend {url,certificate_pem?:...,fingerprint?:...,method,path,body?:object,token?:string} → HTTP响应JSON；HTTPS-only、禁重定向、CA验证或明确pin，仅允许 /v0 路径。若尚未实现返回明确 unsupported，不能伪造。
-错误稳定包含 invalid_input, identity_changed, invitation_expired, timeout, unavailable, unsupported, io。诊断消息上限512字节。
+错误稳定包含 invalid_input, identity_changed, invitation_expired, timeout, unavailable, unsupported, io。协议DATA帧上限512字节，其中诊断kind与nonce占17字节，用户诊断文本上限495 UTF-8字节。
 
 ## Ornova 最小跨仓 Rust API（协议代理 owner）
 crate package ornova，目录 impl，edition2021；根workspace。模块细分 identity,wire,crypto,handshake,stun,transport。公共导出在 lib.rs。

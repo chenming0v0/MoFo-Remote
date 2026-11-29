@@ -31,3 +31,13 @@
 固定Android预览签名已生成并放入本机忽略目录 .local/control2-signing，Oreach GitHub四个CONTROL2_签名secrets已配置（不得读取或输出值）。公开证书指纹见SIGNING.md。主仓草稿PR #4 https://github.com/chenming0v0/MoFo-Remote/pull/4 已关联聊天；当前两项检查通过。OpenAPI计划草案与报告已出现但代理仍运行，等最终报告后关闭槽位再启动16-cf。17-onexus任务书已准备，后续有槽位就启动。不要提前改正在工作的代理文件。
 
 OpenAPI代理已完成并关闭；CF实现代理 01a2254b-98a0-7be1-8261-f158aed1ed8f 已启动。17-onexus仍待有空槽位。
+
+Windows代理15已完成并关闭，报告control2/reports/15-implementation.md。主代理阅后修复windows-control2.yml SDK包名android-37→android-37.0，其他源待集成CI。Onexus Rust实现代理17已启动：01a22563-4513-78a1-8b43-b2d17b2dd04d；CF16继续运行。所有实现完成后第三轮审查任务21-24已备好。
+
+## 实现报告与审查进度
+12-engine、13-ui、14-android、15-windows均完成，代理已关闭；完整报告为12/13/14/15-implementation.md，已读取。11-protocol仍运行；16-CF和17-Rust Onexus运行。
+Oreach应用独立审查23已启动：01a22567-b35e-79b2-83e6-e3dacec5adff，源码只读+临时复现。注意用户规则：不得在审查代理运行期间改其所审源码，等最终报告确认后再修改。
+已发现集成待核验：Windows workflow UniFFI0.33仍--library旧参数；JVM目标17消费miuix Java21；Ornova serde旧版与engine精确新版可能需要统一；Android release要求已提交lock，先跑engine取得lock再正式打包。不要本地编译。协议完成后先提交push Ornova云端测试，再Oreach锁定rev并push。所有报告仅静态结果，尚无子仓CI成功证据。
+
+## 首轮云端真实结果
+Ornova已推125064e，CI46222072148失败（Linux network短accept测试294行WouldBlock；Win/Android Clippy chunks_exact→as_chunks）。Oreach已推6d79e09，Engine46222184893失败serde精确版本冲突；Android46222184880失败setup-android默认tools包已移除。详见CI-STATUS.md与.local/control2-ci日志。审查代理21=01a2256c-8370-7653-b550-671f284f7e7a，23=01a22567-b35e-79b2-83e6-e3dacec5adff，24=01a22569-1d8b-72c0-91f8-822889d6773b；尚在运行，不能改所审源码直到最终报告。11实现代理已关闭。Ornova lock artifact已可下载，统一serde版本后需重生成。
