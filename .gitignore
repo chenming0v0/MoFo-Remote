@@ -4,6 +4,9 @@
 # 立意文档，不对外
 立意.md
 
+# 本地私人目录：artifacts 产出与子代理任务书
+.local/
+
 # Rust
 target/
 Cargo.lock
@@ -18,3 +21,6 @@ local.properties
 # 系统
 Thumbs.db
 .DS_Store
+
+# 对照组交付产物仅在本地和 GitHub Releases 保存
+/artifacts/

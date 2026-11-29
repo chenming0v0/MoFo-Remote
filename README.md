@@ -68,7 +68,7 @@ Rust 编写的协调后端，**自带一键部署 TUI**。负责信令注册、�
 - [Sunshine](https://github.com/LizardByte/Sunshine) — GPLv3
 - [miuix](https://github.com/miuix-kotlin-multiplatform/miuix)
 
-本项目代码以 AGPL-3.0 发布；对上游 GPL 代码的修改，依据 GPLv3 第 13 条以 AGPLv3 对外授权。
+本项目自有代码以 AGPL-3.0 发布；上游 GPLv3 代码及其修改继续保留 GPLv3。依 GPLv3 / AGPLv3 第 13 条组合分发时，组合程序遵守 AGPLv3 的网络源码提供要求，并保留各部分原有许可与版权声明。
 
 ## 参与方式
 

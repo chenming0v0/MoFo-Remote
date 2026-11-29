@@ -1,0 +1,39 @@
+name: Control2 workspace
+on:
+  push:
+    branches: [dev2, main2]
+  pull_request:
+    branches: [main2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  branch-policy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require dev2 as main2 source
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+        run: test "$HEAD_BRANCH" = dev2 && test "$HEAD_REPO" = "$REPO"
+  workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Check patch and tracked artifacts
+        run: |
+          git diff --check
+          test -z "$(git ls-files artifacts)"
+          python3 - <<'PY'
+          import json, pathlib
+          root=pathlib.Path('.')
+          for name in json.loads((root/'control2/BASELINE.json').read_text()):
+              if name != 'MoFo-Remote':
+                  assert (root/name/'README.md').is_file(), name
+          for name in ('TODO.md', 'DECISIONS.md'):
+              assert (root/'control2'/name).is_file(), name
+          PY
