@@ -1,0 +1,890 @@
+{
+  "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46259483299",
+  "run_id": 46259483299,
+  "run_attempt": 1,
+  "head_sha": "63bd6b6b0f4c0f8224223b96115dd239d739119e",
+  "artifact": {
+    "id": 15310018026,
+    "name": "oreach-prototype-failure-1774dfe06973291202d27b9b216242a1240eba12",
+    "size_bytes": 166162490,
+    "sha256": "sha256:bb6a242a5c7a9260dd14e1255e9168442070b12cf34d964a2b30d3ed3b1ea538"
+  },
+  "original_result": {
+    "passed": 21,
+    "failed": 10,
+    "total": 31
+  },
+  "evidence_root": "C:/Users/HEI/.fastctx/world/conversations/codex-66132b3e/scratch/evidence",
+  "source_report": "control2/reports/80-prototype-real-interaction-repair.md",
+  "cases": [
+    {
+      "case": "accounts-android：双身份自动优先级、置顶与注销隔离",
+      "category": "identity-dialog-transition",
+      "root_cause": "选择选项后立即用全页hasText断言，命中OverlayDialog容器与选项两项，未等弹层关闭及首页身份同步。失败截图仍在弹层且选项灰显；尾部DTO只完成自建profile的周期同步，账号busy期间真实点击未被接收。",
+      "repair": "身份列表新增同步/可选无障碍状态；按列表与完整选项名定位，等待可选并重新量取Canvas坐标；最多3次真实指针尝试，最终必须弹层关闭、首页唯一卡片含目标账号和已置顶展示。",
+      "original_status": "failed",
+      "post_repair_runtime_status": "pending_cloud",
+      "artifact_directory": "qa/test-results/accounts-android：双身份自动优先级、置顶与注销隔离",
+      "hashes": {
+        "demo-dto.json": "6e5df4f036409bc7d429888b89e3a47b6908151682c35a09ada89d32313a3e16",
+        "error-context.md": "fe252339aca99324c2733adb7941b951acf59cb965458f8e3a79bfcd35f0cc5a",
+        "failure.aria.yml": "8ae6fdf954d5c3319b9ea07ef035048b7d172b0ae312207c3a97ae8c9c6253c6",
+        "interactions.jsonl": "97680eb528ef150abd131ae80ed7201e86cab1892a6edcb0de9254352792c8b4",
+        "test-failed-1.png": "39163e45ac06c1288f12fe3b52b52d61a2bc58bdd75cc7fabb2ef807f381ba09",
+        "trace.zip": "faab7774296cf8d0371c617171040ac6adc5eb58dcc31478a1a865e9189aa38d"
+      },
+      "trace_snapshots": 100,
+      "last_pointer": {
+        "type": "before",
+        "callId": "call@1494",
+        "startTime": 147481.632,
+        "class": "Page",
+        "method": "mouseClick",
+        "params": {
+          "x": 195,
+          "y": 518.5
+        },
+        "stepId": "pw:api@107",
+        "pageId": "page@f0875940e66819365a2b354257997f54",
+        "beforeSnapshot": "before@call@1494"
+      }
+    },
+    {
+      "case": "accounts-windows：双身份自动优先级、置顶与注销隔离",
+      "category": "identity-dialog-transition",
+      "root_cause": "选择选项后立即用全页hasText断言，命中OverlayDialog容器与选项两项，未等弹层关闭及首页身份同步。",
+      "repair": "身份列表新增同步/可选无障碍状态；按列表与完整选项名定位，等待可选并重新量取Canvas坐标；最多3次真实指针尝试，最终必须弹层关闭、首页唯一卡片含目标账号和已置顶展示。",
+      "original_status": "failed",
+      "post_repair_runtime_status": "pending_cloud",
+      "artifact_directory": "qa/test-results/accounts-windows：双身份自动优先级、置顶与注销隔离",
+      "hashes": {
+        "demo-dto.json": "0c8cbd967b84a86494b4e8cc461b29d11411d0fa67bef076e1051e3f820d5b82",
+        "error-context.md": "6512d13275456045e75bb9c1c667a35b616beb71948472d61cf10858c3ae043c",
+        "failure.aria.yml": "4d58d1c31b31d48d5c832156d79a291b162b1b9831055279ad2587667d1419ed",
+        "interactions.jsonl": "935bcb707dce794c48be1bf130171859ef7b4fb266c70c8a18786db07c9b8191",
+        "test-failed-1.png": "23ef8f7b68b36e184b124be2dbc89c5683ad8c0bc5df43ec4656d31cbe8d1b02",
+        "trace.zip": "e2938020340d2d046ecc2cad49beb1c0dc79584bffe063c153749b9a257f3dab"
+      },
+      "trace_snapshots": 100,
+      "last_pointer": {
+        "type": "before",
+        "callId": "call@452",
+        "startTime": 39135.857,
+        "class": "Page",
+        "method": "mouseClick",
+        "params": {
+          "x": 720,
+          "y": 393.5
+        },
+        "stepId": "pw:api@107",
+        "pageId": "page@c4ee8abeb2f8efbef65b6a90d5f9bbb1",
+        "beforeSnapshot": "before@call@452"
+      }
+    },
+    {
+      "case": "control-plane-windows：route-id选线、审批等待与设备测量绑定",
+      "category": "cross-column-scroll-direction",
+      "root_cause": "目标bbox全零；高级诊断卡只露出42px。旧算法上溯到整页，将右列连接状态当作后继，before与after同时存在，direction=0，尚未发送滚轮即失败。",
+      "repair": "共享UI标注诊断/状态列语义；目标所属列限制邻居与轮点，旧现场按最近可见祖先横向范围得到向下方向，轮点x=547.5。整个列离屏时只参考列外页面区块。",
+      "original_status": "failed",
+      "post_repair_runtime_status": "pending_cloud",
+      "artifact_directory": "qa/test-results/control-plane-windows：route-id选线、审批等待与设备测量绑定",
+      "hashes": {
+        "demo-dto.json": "d22813c4d8fd8cadedbf85ee062c2e601b8aa465309614f8e1e924b2cb574a36",
+        "error-context.md": "fdd31b5b378691017e394328da3e69ca750046cb95cbd8e679defb2dd34ad766",
+        "failure.aria.yml": "d673bb46235e8081d607b3494d49738a697f0e67ce6b9a0ca43ec21c56dbba14",
+        "interactions.jsonl": "1791de5c038d03aaadf354d0b28121d29266a37026485932a0100552cc05ac0b",
+        "test-failed-1.png": "d3377acf8e16fc8f720395f054e1b5bcbefb98cd90837ade20856fffa00c9f45",
+        "trace.zip": "7ffae74fe137a7b192c5846b6a538924679b1d44bb7680555aa2159982698646"
+      },
+      "trace_snapshots": 126,
+      "last_pointer": {
+        "type": "before",
+        "callId": "call@1892",
+        "startTime": 285613.085,
+        "class": "Page",
+        "method": "mouseClick",
+        "params": {
+          "x": 547.5,
+          "y": 832.5
+        },
+        "stepId": "pw:api@119",
+        "pageId": "page@d88fad30ccc6732c26e03b98a5a28941",
+        "beforeSnapshot": "before@call@1892"
+      },
+      "failed_geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "button",
+          "text": "查询 / 刷新真实线路",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "scrollTop": 0,
+          "scrollHeight": 18,
+          "clientHeight": 0,
+          "overflowY": "visible",
+          "pointerEvents": "none"
+        },
+        "clip": {
+          "x": 265,
+          "y": 858,
+          "width": 565,
+          "height": 42
+        },
+        "scroll": {
+          "region": {
+            "tag": "DIV",
+            "role": null,
+            "text": "连接线路自动推荐 · Ornova 直连  ›局域网 / 邀请直连 · 手动邀请完整邀请可直接验证；输入设备 ID 后可查询限时线路到设备 · 加密 RTT · 待测速远程控制伙伴设备476c61dc468c3f6b16c8cfec500d",
+            "box": {
+              "x": 241,
+              "y": 126,
+              "width": 1199,
+              "height": 774
+            },
+            "scrollTop": 0,
+            "scrollHeight": 774,
+            "clientHeight": 774,
+            "overflowY": "visible",
+            "pointerEvents": "none"
+          },
+          "point": {
+            "x": 840.5,
+            "y": 513,
+            "path": [
+              {
+                "tag": "DIV",
+                "id": "",
+                "role": null
+              },
+              {
+                "tag": "CANVAS",
+                "id": "",
+                "role": "generic"
+              }
+            ],
+            "canvasHit": true,
+            "canvasX": 840.5,
+            "canvasY": 513
+          },
+          "direction": 0,
+          "before": [
+            {
+              "tag": "DIV",
+              "role": "button",
+              "text": "收起高级诊断",
+              "box": {
+                "x": 265,
+                "y": 807,
+                "width": 565,
+                "height": 51
+              },
+              "scrollTop": 0,
+              "scrollHeight": 51,
+              "clientHeight": 51,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            },
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "高级 · 诊断连接",
+              "box": {
+                "x": 289,
+                "y": 882,
+                "width": 136,
+                "height": 18
+              },
+              "scrollTop": 0,
+              "scrollHeight": 18,
+              "clientHeight": 18,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            }
+          ],
+          "after": [
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "连接状态 · 等待连接",
+              "box": {
+                "x": 874,
+                "y": 831,
+                "width": 176,
+                "height": 29
+              },
+              "scrollTop": 0,
+              "scrollHeight": 29,
+              "clientHeight": 29,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            },
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "选择伙伴设备并请求远程控制，或开启本机协助窗口等待伙伴。",
+              "box": {
+                "x": 874,
+                "y": 876,
+                "width": 392,
+                "height": 20
+              },
+              "scrollTop": 0,
+              "scrollHeight": 20,
+              "clientHeight": 20,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "control-plane-windows：刷新及过期后显式线路不自动回退",
+      "category": "cross-column-scroll-direction",
+      "root_cause": "目标bbox全零；高级诊断卡只露出42px。旧算法上溯到整页，将右列连接状态当作后继，before与after同时存在，direction=0，尚未发送滚轮即失败。",
+      "repair": "共享UI标注诊断/状态列语义；目标所属列限制邻居与轮点，旧现场按最近可见祖先横向范围得到向下方向，轮点x=547.5。整个列离屏时只参考列外页面区块。",
+      "original_status": "failed",
+      "post_repair_runtime_status": "pending_cloud",
+      "artifact_directory": "qa/test-results/control-plane-windows：刷新及过期后显式线路不自动回退",
+      "hashes": {
+        "demo-dto.json": "36f9df4d9b0ee9e581e1393ac897603247888a216c4b261d0c921256b7afc475",
+        "error-context.md": "ec74e10d193368255e3cca4cf8ead68e2a135adfedb5e4524403609b97ad5f33",
+        "failure.aria.yml": "88f754668175decb53ac24f54cfe043449b6276c6d3d00b72dc779ae22c77fee",
+        "interactions.jsonl": "6fcc59c363e83e14aed0d2955c69eb847eeb6e314ce61968fa3095e9feec0488",
+        "test-failed-1.png": "d3377acf8e16fc8f720395f054e1b5bcbefb98cd90837ade20856fffa00c9f45",
+        "trace.zip": "a2283933a1dd316d32503950fd80257c1f952c04bfb47eaf5655e3f6f095daaa"
+      },
+      "trace_snapshots": 128,
+      "last_pointer": {
+        "type": "before",
+        "callId": "call@138",
+        "startTime": 299260.866,
+        "class": "Page",
+        "method": "mouseClick",
+        "params": {
+          "x": 547.5,
+          "y": 832.5
+        },
+        "stepId": "pw:api@129",
+        "pageId": "page@01268b6599c89fb8c1c9f412ac9cfdf6",
+        "beforeSnapshot": "before@call@138"
+      },
+      "failed_geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "button",
+          "text": "查询 / 刷新真实线路",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "scrollTop": 0,
+          "scrollHeight": 18,
+          "clientHeight": 0,
+          "overflowY": "visible",
+          "pointerEvents": "none"
+        },
+        "clip": {
+          "x": 265,
+          "y": 858,
+          "width": 565,
+          "height": 42
+        },
+        "scroll": {
+          "region": {
+            "tag": "DIV",
+            "role": null,
+            "text": "连接线路自动推荐 · Ornova 直连  ›局域网 / 邀请直连 · 手动邀请完整邀请可直接验证；输入设备 ID 后可查询限时线路到设备 · 加密 RTT · 待测速远程控制伙伴设备476c61dc468c3f6b16c8cfec500d",
+            "box": {
+              "x": 241,
+              "y": 126,
+              "width": 1199,
+              "height": 774
+            },
+            "scrollTop": 0,
+            "scrollHeight": 774,
+            "clientHeight": 774,
+            "overflowY": "visible",
+            "pointerEvents": "none"
+          },
+          "point": {
+            "x": 840.5,
+            "y": 513,
+            "path": [
+              {
+                "tag": "DIV",
+                "id": "",
+                "role": null
+              },
+              {
+                "tag": "CANVAS",
+                "id": "",
+                "role": "generic"
+              }
+            ],
+            "canvasHit": true,
+            "canvasX": 840.5,
+            "canvasY": 513
+          },
+          "direction": 0,
+          "before": [
+            {
+              "tag": "DIV",
+              "role": "button",
+              "text": "收起高级诊断",
+              "box": {
+                "x": 265,
+                "y": 807,
+                "width": 565,
+                "height": 51
+              },
+              "scrollTop": 0,
+              "scrollHeight": 51,
+              "clientHeight": 51,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            },
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "高级 · 诊断连接",
+              "box": {
+                "x": 289,
+                "y": 882,
+                "width": 136,
+                "height": 18
+              },
+              "scrollTop": 0,
+              "scrollHeight": 18,
+              "clientHeight": 18,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            }
+          ],
+          "after": [
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "连接状态 · 等待连接",
+              "box": {
+                "x": 874,
+                "y": 831,
+                "width": 176,
+                "height": 29
+              },
+              "scrollTop": 0,
+              "scrollHeight": 29,
+              "clientHeight": 29,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            },
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "选择伙伴设备并请求远程控制，或开启本机协助窗口等待伙伴。",
+              "box": {
+                "x": 874,
+                "y": 876,
+                "width": 392,
+                "height": 20
+              },
+              "scrollTop": 0,
+              "scrollHeight": 20,
+              "clientHeight": 20,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "preview-windows：超时与取消",
+      "category": "cross-column-scroll-direction",
+      "root_cause": "目标bbox全零；高级诊断卡只露出37px。旧算法上溯到整页，将右列连接状态当作后继，before与after同时存在，direction=0，尚未发送滚轮即失败。",
+      "repair": "共享UI标注诊断/状态列语义；目标所属列限制邻居与轮点，旧现场按最近可见祖先横向范围得到向下方向，轮点x=547.5。整个列离屏时只参考列外页面区块。",
+      "original_status": "failed",
+      "post_repair_runtime_status": "pending_cloud",
+      "artifact_directory": "qa/test-results/preview-windows：超时与取消",
+      "hashes": {
+        "demo-dto.json": "9c3fc9de48567cac76fd4ca77ff154921d7bea21d645563d10831d099a735283",
+        "error-context.md": "09827a29cd481a0400678abad91e5b3f713824681c633feaec3acfca78eaa7b2",
+        "failure.aria.yml": "3f71126741ca32d8dcebb9dee5c03382493273cf4d4a2ca3c74f5dc97c293775",
+        "interactions.jsonl": "1b37798aaaa0124199bb055647df9728d0beeff4a91c955a23eedc01af949908",
+        "test-failed-1.png": "8fbc791d5aa8af159980f70568a660c4c32ad2d3497fda4d63a9551d2623bd34",
+        "trace.zip": "0a95fb39ec2761157809bb31197eff25ea751c325800c6c0f827274a0552e06d"
+      },
+      "trace_snapshots": 84,
+      "last_pointer": {
+        "type": "before",
+        "callId": "call@3297",
+        "startTime": 592098.427,
+        "class": "Page",
+        "method": "mouseClick",
+        "params": {
+          "x": 547.5,
+          "y": 837.5
+        },
+        "stepId": "pw:api@81",
+        "pageId": "page@87d8ef0e25be3448e5e7cf43714e5b9a",
+        "beforeSnapshot": "before@call@3297"
+      },
+      "failed_geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "textbox",
+          "text": "",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "overflowY": "visible",
+          "pointerEvents": "none"
+        },
+        "clip": {
+          "x": 265,
+          "y": 863,
+          "width": 565,
+          "height": 37
+        },
+        "scroll": {
+          "region": {
+            "tag": "DIV",
+            "role": null,
+            "text": "连接线路自动推荐 · Ornova 直连  ›局域网 / 邀请直连 · 手动邀请完整邀请可直接验证；输入设备 ID 后可查询限时线路到设备 · 加密 RTT · 待测速远程控制伙伴设备先选择真实线路，再向伙伴申请画面、声音与输入控制。对方批",
+            "box": {
+              "x": 241,
+              "y": 126,
+              "width": 1199,
+              "height": 774
+            },
+            "scrollTop": 0,
+            "scrollHeight": 774,
+            "clientHeight": 774,
+            "overflowY": "visible",
+            "pointerEvents": "none"
+          },
+          "point": {
+            "x": 840.5,
+            "y": 513,
+            "path": [
+              {
+                "tag": "DIV",
+                "id": "",
+                "role": null
+              },
+              {
+                "tag": "CANVAS",
+                "id": "",
+                "role": "generic"
+              }
+            ],
+            "canvasHit": true,
+            "canvasX": 840.5,
+            "canvasY": 513
+          },
+          "direction": 0,
+          "before": [
+            {
+              "tag": "DIV",
+              "role": "button",
+              "text": "收起高级诊断",
+              "box": {
+                "x": 265,
+                "y": 812,
+                "width": 565,
+                "height": 51
+              },
+              "scrollTop": 0,
+              "scrollHeight": 51,
+              "clientHeight": 51,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            },
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "高级 · 诊断连接",
+              "box": {
+                "x": 289,
+                "y": 887,
+                "width": 136,
+                "height": 13
+              },
+              "scrollTop": 0,
+              "scrollHeight": 18,
+              "clientHeight": 13,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            }
+          ],
+          "after": [
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "连接状态 · 等待连接",
+              "box": {
+                "x": 874,
+                "y": 836,
+                "width": 176,
+                "height": 29
+              },
+              "scrollTop": 0,
+              "scrollHeight": 29,
+              "clientHeight": 29,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            },
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "选择伙伴设备并请求远程控制，或开启本机协助窗口等待伙伴。",
+              "box": {
+                "x": 874,
+                "y": 881,
+                "width": 392,
+                "height": 19
+              },
+              "scrollTop": 0,
+              "scrollHeight": 19,
+              "clientHeight": 19,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "preview-windows：邀请过期、身份错误和账号失败",
+      "category": "cross-column-scroll-direction",
+      "root_cause": "目标bbox全零；高级诊断卡只露出37px。旧算法上溯到整页，将右列连接状态当作后继，before与after同时存在，direction=0，尚未发送滚轮即失败。",
+      "repair": "共享UI标注诊断/状态列语义；目标所属列限制邻居与轮点，旧现场按最近可见祖先横向范围得到向下方向，轮点x=547.5。整个列离屏时只参考列外页面区块。",
+      "original_status": "failed",
+      "post_repair_runtime_status": "pending_cloud",
+      "artifact_directory": "qa/test-results/preview-windows：邀请过期、身份错误和账号失败",
+      "hashes": {
+        "demo-dto.json": "695d1ecdecb3e4d89ecc6d171b12c34b74715fd5cc46b683956f858cdfbe7eee",
+        "error-context.md": "09827a29cd481a0400678abad91e5b3f713824681c633feaec3acfca78eaa7b2",
+        "failure.aria.yml": "3f71126741ca32d8dcebb9dee5c03382493273cf4d4a2ca3c74f5dc97c293775",
+        "interactions.jsonl": "863683b4e8d2301d684900971e5def5e528a820dc69f8ec2d0840ac83b134d60",
+        "test-failed-1.png": "8fbc791d5aa8af159980f70568a660c4c32ad2d3497fda4d63a9551d2623bd34",
+        "trace.zip": "383a5622d91c3731097fb69da30b9908c9a78d35d1271e50685d66b8eb56a19d"
+      },
+      "trace_snapshots": 84,
+      "last_pointer": {
+        "type": "before",
+        "callId": "call@79",
+        "startTime": 601712.419,
+        "class": "Page",
+        "method": "mouseClick",
+        "params": {
+          "x": 547.5,
+          "y": 837.5
+        },
+        "stepId": "pw:api@89",
+        "pageId": "page@4ec78d694e127fe526de875b5eecf3fe",
+        "beforeSnapshot": "before@call@79"
+      },
+      "failed_geometry": {
+        "target": {
+          "tag": "DIV",
+          "role": "textbox",
+          "text": "",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "scrollTop": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "overflowY": "visible",
+          "pointerEvents": "none"
+        },
+        "clip": {
+          "x": 265,
+          "y": 863,
+          "width": 565,
+          "height": 37
+        },
+        "scroll": {
+          "region": {
+            "tag": "DIV",
+            "role": null,
+            "text": "连接线路自动推荐 · Ornova 直连  ›局域网 / 邀请直连 · 手动邀请完整邀请可直接验证；输入设备 ID 后可查询限时线路到设备 · 加密 RTT · 待测速远程控制伙伴设备先选择真实线路，再向伙伴申请画面、声音与输入控制。对方批",
+            "box": {
+              "x": 241,
+              "y": 126,
+              "width": 1199,
+              "height": 774
+            },
+            "scrollTop": 0,
+            "scrollHeight": 774,
+            "clientHeight": 774,
+            "overflowY": "visible",
+            "pointerEvents": "none"
+          },
+          "point": {
+            "x": 840.5,
+            "y": 513,
+            "path": [
+              {
+                "tag": "DIV",
+                "id": "",
+                "role": null
+              },
+              {
+                "tag": "CANVAS",
+                "id": "",
+                "role": "generic"
+              }
+            ],
+            "canvasHit": true,
+            "canvasX": 840.5,
+            "canvasY": 513
+          },
+          "direction": 0,
+          "before": [
+            {
+              "tag": "DIV",
+              "role": "button",
+              "text": "收起高级诊断",
+              "box": {
+                "x": 265,
+                "y": 812,
+                "width": 565,
+                "height": 51
+              },
+              "scrollTop": 0,
+              "scrollHeight": 51,
+              "clientHeight": 51,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            },
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "高级 · 诊断连接",
+              "box": {
+                "x": 289,
+                "y": 887,
+                "width": 136,
+                "height": 13
+              },
+              "scrollTop": 0,
+              "scrollHeight": 18,
+              "clientHeight": 13,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            }
+          ],
+          "after": [
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "连接状态 · 等待连接",
+              "box": {
+                "x": 874,
+                "y": 836,
+                "width": 176,
+                "height": 29
+              },
+              "scrollTop": 0,
+              "scrollHeight": 29,
+              "clientHeight": 29,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            },
+            {
+              "tag": "DIV",
+              "role": null,
+              "text": "选择伙伴设备并请求远程控制，或开启本机协助窗口等待伙伴。",
+              "box": {
+                "x": 874,
+                "y": 881,
+                "width": 392,
+                "height": 19
+              },
+              "scrollTop": 0,
+              "scrollHeight": 19,
+              "clientHeight": 19,
+              "overflowY": "visible",
+              "pointerEvents": "none"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "tailscale-android：TS-peer测速、缺端口拒选及隧道连接",
+      "category": "premature-diagnostics-branch",
+      "root_cause": "TS peer选择真实点击并触发routes后，openDiagnostics一次queryCount读取到0便跳过展开；最终ARIA仍有高级诊断折叠按钮。",
+      "repair": "等待折叠或收起按钮之一出现并等待语义稳定，再按实际状态真实点击；保留缺端口拒选、TCP端口输入、transport_ready及退出断言。",
+      "original_status": "failed",
+      "post_repair_runtime_status": "pending_cloud",
+      "artifact_directory": "qa/test-results/tailscale-android：TS-peer测速、缺端口拒选及隧道连接",
+      "hashes": {
+        "demo-dto.json": "e466d89e0ae2ba6e3350c1559a673602f37421507dc2814009a93846b36d4950",
+        "error-context.md": "5b74ef5787e6f13c419c267a964f0537c52cdd380718fd40e7b3a4088a4a68ae",
+        "failure.aria.yml": "a20f714d177b5623f66e5c2ce113fa371c2c1a64a5f80eeb71dc9fb61925d04b",
+        "interactions.jsonl": "82dea0ce2ab0b011bf42c63d1dfdcff9f76d0caaa0286c19a5a60583935b9dbc",
+        "test-failed-1.png": "97b47726718d8e08eff3d32cf856df3a809d987e14be31bf1cfe1a9c488a5958",
+        "trace.zip": "aa38fcfad7dcc250c419a9c12fa91c720750cb2db38e7c0c5bb56ba399e1d9a8"
+      },
+      "trace_snapshots": 268,
+      "last_pointer": {
+        "type": "before",
+        "callId": "call@318",
+        "startTime": 1033048.465,
+        "class": "Page",
+        "method": "mouseClick",
+        "params": {
+          "x": 195,
+          "y": 713.5
+        },
+        "stepId": "pw:api@240",
+        "pageId": "page@46705e6eb8f46679dfb4997181d85835",
+        "beforeSnapshot": "before@call@318"
+      },
+      "premature_branch": {
+        "type": "before",
+        "callId": "call@323",
+        "startTime": 1033120.491,
+        "class": "Frame",
+        "method": "queryCount",
+        "params": {
+          "selector": "internal:role=button[name=\"高级 · 邀请与通路诊断\"s]"
+        },
+        "stepId": "pw:api@244",
+        "pageId": "page@46705e6eb8f46679dfb4997181d85835",
+        "beforeSnapshot": "before@call@323"
+      }
+    },
+    {
+      "case": "tailscale-android：TS授权URL、三身份优先级与置顶退出回退",
+      "category": "identity-dialog-transition",
+      "root_cause": "选择选项后立即用全页hasText断言，命中OverlayDialog容器与选项两项，未等弹层关闭及首页身份同步。",
+      "repair": "身份列表新增同步/可选无障碍状态；按列表与完整选项名定位，等待可选并重新量取Canvas坐标；最多3次真实指针尝试，最终必须弹层关闭、首页唯一卡片含目标账号和已置顶展示。",
+      "original_status": "failed",
+      "post_repair_runtime_status": "pending_cloud",
+      "artifact_directory": "qa/test-results/tailscale-android：TS授权URL、三身份优先级与置顶退出回退",
+      "hashes": {
+        "demo-dto.json": "642697e4bc63f9699296188cc0c6373e759de6332979a8610a58f64e5b8fb497",
+        "error-context.md": "21b9961e1f1386b83ee8db2e80cb6687040ed52843b6dbfa5f184f2b047dc0dc",
+        "failure.aria.yml": "918a574a5ed023d2a295ee5fde4bed608d7fa5d4cc8dc1da72a3c7a3dded64a4",
+        "interactions.jsonl": "d419b6907712a297ec50f423d9a08d187c14900a4454eb419d5284982a0ebc91",
+        "test-failed-1.png": "205d19064c090900b32b8921a38439cf81333827bbd161b9271be5f9278fd86e",
+        "trace.zip": "fa56ae530e9da59115cbccac9cd4c25fc6f363c04a1a1a33d6e283e46cb6a981"
+      },
+      "trace_snapshots": 368,
+      "last_pointer": {
+        "type": "before",
+        "callId": "call@1036",
+        "startTime": 1008617.854,
+        "class": "Page",
+        "method": "mouseClick",
+        "params": {
+          "x": 195,
+          "y": 724.5
+        },
+        "stepId": "pw:api@324",
+        "pageId": "page@a7490b37d29f578edd6af2d277cbf5a8",
+        "beforeSnapshot": "before@call@1036"
+      }
+    },
+    {
+      "case": "tailscale-windows：TS-peer测速、缺端口拒选及隧道连接",
+      "category": "premature-diagnostics-branch",
+      "root_cause": "TS peer选择真实点击并触发routes后，openDiagnostics一次queryCount读取到0便跳过展开；最终ARIA仍有高级诊断折叠按钮。",
+      "repair": "等待折叠或收起按钮之一出现并等待语义稳定，再按实际状态真实点击；保留缺端口拒选、TCP端口输入、transport_ready及退出断言。",
+      "original_status": "failed",
+      "post_repair_runtime_status": "pending_cloud",
+      "artifact_directory": "qa/test-results/tailscale-windows：TS-peer测速、缺端口拒选及隧道连接",
+      "hashes": {
+        "demo-dto.json": "4fa36871890522638d6935373056cf3c1208437f2942b9d9330571fececf74f7",
+        "error-context.md": "b7f67d1894021badc1dcef742e575e5f2ebc774afc76f4349ae6796f9cc5eeac",
+        "failure.aria.yml": "303d02c50209538bcb422ae810322a40b21a45323d858f1a9baf29cffc5c029e",
+        "interactions.jsonl": "f285a9a85bc4bf5dde9ad1418d99cb211c2cf827a5ba7ad2e52df9536f4799ac",
+        "test-failed-1.png": "3902545f9115678bf55dc1c809fce8e4f77d7c3eb51ca60ae4f8a3c2c6995fa1",
+        "trace.zip": "705bc860e6f4dab25dc2058157e8e0b6f8a75699085a1b82d86dc146d9b40de5"
+      },
+      "trace_snapshots": 254,
+      "last_pointer": {
+        "type": "before",
+        "callId": "call@301",
+        "startTime": 906626.294,
+        "class": "Page",
+        "method": "mouseClick",
+        "params": {
+          "x": 840.5,
+          "y": 826.5
+        },
+        "stepId": "pw:api@229",
+        "pageId": "page@a6d98e21037f469f704c115f294eb2dd",
+        "beforeSnapshot": "before@call@301"
+      },
+      "premature_branch": {
+        "type": "before",
+        "callId": "call@306",
+        "startTime": 906691.758,
+        "class": "Frame",
+        "method": "queryCount",
+        "params": {
+          "selector": "internal:role=button[name=\"高级 · 邀请与通路诊断\"s]"
+        },
+        "stepId": "pw:api@233",
+        "pageId": "page@a6d98e21037f469f704c115f294eb2dd",
+        "beforeSnapshot": "before@call@306"
+      }
+    },
+    {
+      "case": "tailscale-windows：TS授权URL、三身份优先级与置顶退出回退",
+      "category": "identity-dialog-transition",
+      "root_cause": "选择选项后立即用全页hasText断言，命中OverlayDialog容器与选项两项，未等弹层关闭及首页身份同步。",
+      "repair": "身份列表新增同步/可选无障碍状态；按列表与完整选项名定位，等待可选并重新量取Canvas坐标；最多3次真实指针尝试，最终必须弹层关闭、首页唯一卡片含目标账号和已置顶展示。",
+      "original_status": "failed",
+      "post_repair_runtime_status": "pending_cloud",
+      "artifact_directory": "qa/test-results/tailscale-windows：TS授权URL、三身份优先级与置顶退出回退",
+      "hashes": {
+        "demo-dto.json": "abcf0ac87898b9c37e7158d6a7379dc9cd57fc653077bc13d24582d4bc89b3d7",
+        "error-context.md": "bf1fb49f4a32ee8ed601ce79a5990d72c792837e896c6d3494dacff81a495d3e",
+        "failure.aria.yml": "9e35bf57973564cbf0e5925ba0891472e1d90726ecb1976e151ee539af5a027f",
+        "interactions.jsonl": "5d2901640bf87c0dc487573af8b1e97cdc3c8cc969128a196066c0a7ba358a56",
+        "test-failed-1.png": "47ecaf95c6d4eac7187dc44ce069d9efaec9deecb615b33b18cec9843af4e4b7",
+        "trace.zip": "85007b948254a8d7295f91e2fc9d30c73bfb1ba79c73a88b73914f7e81df2c8e"
+      },
+      "trace_snapshots": 344,
+      "last_pointer": {
+        "type": "before",
+        "callId": "call@3429",
+        "startTime": 881850.209,
+        "class": "Page",
+        "method": "mouseClick",
+        "params": {
+          "x": 720,
+          "y": 599.5
+        },
+        "stepId": "pw:api@306",
+        "pageId": "page@e789a395a93226d3be4b0d7878a1359a",
+        "beforeSnapshot": "before@call@3429"
+      }
+    }
+  ],
+  "tested_merge_sha": "1774dfe06973291202d27b9b216242a1240eba12",
+  "tested_merge_source": "artifact build/diagnostics/failure.json commit；pull_request 的 GITHUB_SHA",
+  "lineage_note": "run API head_sha为PR分支提交63bd6b6；artifact名称和failure.json记录PR合并提交1774dfe。两者均保留。"
+}

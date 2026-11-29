@@ -11,6 +11,16 @@ QUIC = {
     'cancellation_breaks_tcp_backpressure_and_does_not_close_media_session',
     'authenticated_sessions_reusing_wire_number_remain_isolated',
     'shutdown_is_final_and_rejects_later_open',
+    'mtu::production_packet_budget_keeps_real_error_boundary',
+    'mtu::production_1400_packets_cross_all_proxy_channels',
+    'mtu::pmtu_wait_is_revocable_and_does_not_take_readers',
+    'mtu::pmtu_unavailable_returns_bounded_error_with_actual_limit',
+}
+PMTU = {
+    'default_1500_ipv4_and_ipv6_carry_full_upstream_packets',
+    'lowered_paths_keep_exact_packets_and_reject_1400_plus_envelope',
+    'asymmetric_path_does_not_cap_receive_by_reverse_send_mtu',
+    'live_path_shrink_returns_real_smaller_limit',
 }
 TAILNET = {
     'tailnet_fin_contract_gate',
@@ -45,17 +55,23 @@ def verify_transport(archive, spec, plan):
     require(result.get('status') == 'selected_transport_tests_passed', '完整传输门禁未通过')
     require(result.get('media_presented') is False and result.get('input_feedback_verified') is False,
             '传输字节测试不得声称真实画面或输入验收')
-    required = QUIC if route == 'quic' else TAILNET
-    summary = result.get(route, {})
-    require(set(summary.get('tests', [])) == required and summary.get('passed') == len(required)
-            and summary.get('ignored') == 0 and summary.get('filtered') == 0, '传输必测用例不完整')
-    log = archive.read(route + '.log').decode('utf-8')
-    actual = set(re.findall(r'^test ([\w:]+) \.\.\. ok$', log, re.M))
-    require(actual == required and re.search(
-        rf'test result: ok\. {len(required)} passed; 0 failed; 0 ignored;.*? 0 filtered out', log),
-        '传输原始测试日志与结果不一致')
+    def check_cases(label, required):
+        summary = result.get(label, {})
+        require(set(summary.get('tests', [])) == required and summary.get('passed') == len(required)
+                and summary.get('ignored') == 0 and summary.get('filtered') == 0,
+                label + '传输必测用例不完整')
+        log = archive.read(label + '.log').decode('utf-8')
+        actual = set(re.findall(r'^test ([\w:]+) \.\.\. ok$', log, re.M))
+        require(actual == required and re.search(
+            rf'test result: ok\. {len(required)} passed; 0 failed; 0 ignored;.*? 0 filtered out', log),
+            label + '传输原始测试日志与结果不一致')
+    check_cases(route, QUIC if route == 'quic' else TAILNET)
+    if route == 'quic':
+        check_cases('pmtu', PMTU)
     checks = result.get('checks', [])
     names = {'resolve', 'compile', 'unit', route}
+    if route == 'quic':
+        names.add('pmtu')
     if route == 'tailnet':
         names |= {'go-download', 'go-bridge', 'tsnet-build', 'abi', 'go-mod-verify'}
         require(result.get('tailnet_fin_gate') == 'passed' and result.get('testcontrol_exit_code') == 0,

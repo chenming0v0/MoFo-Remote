@@ -64,6 +64,8 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx --no-install playwright install --with-deps chromium
+      - name: Regress recorded cloud interaction geometry
+        run: node --test qa/geometry.test.mjs
       - name: Exercise both viewports and capture evidence
         working-directory: design-preview/qa
         run: npm test

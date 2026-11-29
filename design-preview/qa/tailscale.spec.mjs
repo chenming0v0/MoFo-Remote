@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { test, expect } from './evidence.mjs';
+import { chooseIdentity, identityCard } from './identity.mjs';
 import { boot, sizes, clickAction, clickSemantic, clickText, navigate, enterText, capture, dtoCalls, card, reveal, openDiagnostics } from './interactions.mjs';
 
 const tsPeer = 'demo-tailnet-peer';
@@ -37,8 +38,8 @@ for (const size of sizes) {
     await expect(card(page, '官方演示账号')).toBeAttached();
     await clickText(page, '官方演示账号');
     await expect(page.getByRole('button', { name: '家庭演示账号 · 演示家庭服务器', exact: true })).toBeAttached();
-    await clickAction(page, `${tsIdentity} · 内置 Tailscale`);
-    await expect(card(page, tsIdentity)).toContainText('已置顶展示');
+    await chooseIdentity(page, `${tsIdentity} · 内置 Tailscale`, tsIdentity);
+    await expect(identityCard(page)).toContainText('已置顶展示');
     await capture(page, info, `${size.platform}-tailscale-pinned`);
     await navigate(page, '远程协助');
     await expect(card(page, '自动推荐 · Ornova 直连')).toBeAttached();

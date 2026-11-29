@@ -63,13 +63,19 @@ export async function reveal(page, locator) {
   throw new Error(`48 次真实滚轮后仍未显示控件：${await locator.textContent()}`);
 }
 
-export async function clickSemantic(page, locator, scroll = true) {
+export async function clickSemantic(page, locator, scroll = true, ready) {
   let geometry;
   if (scroll) geometry = await reveal(page, locator);
   else {
     await expect(locator).toHaveCount(1);
     await settleSemantics(page);
     geometry = await locator.evaluate(inspectGeometry);
+  }
+  if (ready) {
+    await expect(ready).toHaveCount(1);
+    // 等待可选状态后重新量取，不复用等待前的坐标。
+    geometry = await locator.evaluate(inspectGeometry);
+    expect(geometry.ready, '等待可选状态后控件仍须可见').toBe(true);
   }
   // 导航本身与父容器同高，不要求其边界远离父容器边缘。
   expect(geometry.point?.canvasHit, '真实指针必须命中 Canvas').toBe(true);
@@ -175,6 +181,11 @@ export async function dtoCalls(page) {
 
 export async function openDiagnostics(page) {
   const open = page.getByRole('button', { name: '高级 · 邀请与通路诊断', exact: true });
+  const close = page.getByRole('button', { name: '收起高级诊断', exact: true });
+  // routes 的响应可早于页面语义树；必须等真实折叠状态出现后再作分支。
+  await expect(open.or(close)).toHaveCount(1);
+  await settleSemantics(page);
   if (await open.count()) await clickSemantic(page, open);
+  await expect(close).toBeAttached();
   await expect(page.getByText('高级 · 诊断连接', { exact: true })).toBeAttached();
 }

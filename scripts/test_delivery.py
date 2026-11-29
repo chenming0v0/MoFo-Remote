@@ -160,7 +160,7 @@ def model():
                 info.update(run_id=str(run["run_id"]), cargo_lock_sha256=policy.sha256(lock))
                 links = ["source"]
             elif kind == "transport-record":
-                from transport_delivery import QUIC, TAILNET
+                from transport_delivery import QUIC, TAILNET, PMTU
                 route = spec["target"]
                 required = QUIC if route == "quic" else TAILNET
                 sources = {"Chenova-Oreach": repo["reviewed_sha"], "Chenova-Ornova": revision}
@@ -178,6 +178,11 @@ def model():
                                   tsnet_library_sha256=policy.sha256(native))
                     entries.update({"liboreach_tsnet.so": native, **{n: b"format fixture" for n in
                         ("go.mod", "go.sum", "testcontrol.log", "generated-abi.h", "oreach_tsnet.h")}})
+                if route == "quic":
+                    checks.add("pmtu")
+                    result["pmtu"] = {"passed": len(PMTU), "ignored": 0, "filtered": 0, "tests": sorted(PMTU)}
+                    entries["pmtu.log"] = ("".join(f"test {n} ... ok\n" for n in sorted(PMTU)) +
+                        f"test result: ok. {len(PMTU)} passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n").encode()
                 result["checks"] = [{"name": n, "exit_code": 0} for n in sorted(checks)]
                 entries.update({"source-revisions.json": dump(sources), "results.json": dump(result),
                     route + ".log": ("".join(f"test {n} ... ok\n" for n in sorted(required)) +
@@ -608,6 +613,14 @@ class DeliveryTests(unittest.TestCase):
             entries["results.json"] = dump(result)
         repack(self.data, EXE, "transport-quic", change)
         self.reject("真实画面")
+
+    def test_transport_pmtu_log_required(self):
+        repack(self.data, EXE, "transport-quic", lambda e: e.pop("pmtu.log"))
+        self.reject("pmtu.log")
+
+    def test_transport_pmtu_failure_rejected(self):
+        repack(self.data, EXE, "transport-quic", lambda e: e.update({"pmtu.log": b"path shrink failed"}))
+        self.reject("原始测试日志")
 
     def test_example_is_not_a_release_plan(self):
         example = policy.read_json(Path(__file__).parents[1] / "control2/release-plan.example.json")

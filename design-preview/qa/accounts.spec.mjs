@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { test, expect } from './evidence.mjs';
+import { chooseIdentity, identityCard } from './identity.mjs';
 import { boot, sizes, peer, navigation, navItem, clickAction, card, clickText, clickSemantic, navigate,
   enterText, capture, field, reveal, backendEvents, dtoCalls } from './interactions.mjs';
 
@@ -55,9 +56,8 @@ for (const size of sizes) {
     await clickText(page, '官方演示账号');
     await expect(page.getByText('展示哪个身份', { exact: true })).toBeAttached();
     await capture(page, info, `${size.platform}-identity-dialog`);
-    await clickAction(page, '家庭演示账号 · 演示家庭服务器');
-    await expect(card(page, '家庭演示账号')).toBeAttached();
-    await expect(card(page, '已置顶展示 · 切换身份  ›')).toBeAttached();
+    await chooseIdentity(page, '家庭演示账号 · 演示家庭服务器', '家庭演示账号');
+    await expect(identityCard(page)).toContainText('已置顶展示 · 切换身份');
     await navigate(page, '远程协助');
     await expect(card(page, '自动推荐 · Ornova 直连  ›')).toBeAttached();
     await navigate(page, '服务器');

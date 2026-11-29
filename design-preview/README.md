@@ -75,7 +75,7 @@ python3 -B scripts/package_preview.py finish
 
 所有应用动作都使用任务64的真实Canvas点击/滚轮和键盘输入。Web语义缺少输入标签时按当前正式表单顺序定位，并核对表单、backing field焦点/原生值/共享语义值。每次操作重新读取稳定bbox、检查穿透Shadow DOM后实际命中Canvas，不直接调用语义click或写应用状态。
 
-Compose 1.12.2会将离屏边界裁成零矩形，语义同步最长1000ms。滚动继续依据可见邻居的文档顺序；新增长面板的上限为48次滚轮，连续3次无移动即失败。单组上限360秒，retries=0；workflow上限90分钟。
+Compose 1.12.2会将离屏边界裁成零矩形，语义同步最长1000ms。滚动按目标所属诊断/状态列限定可见邻居和轮点；整列离屏时参考列外页面区块，排除另一列。身份选择按列表与完整选项名定位，等账号可选、弹层关闭和首页置顶结果；TS跳转等待折叠状态出现后再展开。长面板上限48次滚轮，连续3次无移动即失败。单组上限360秒，retries=0；workflow上限90分钟。
 
 `interactions.jsonl`包含定位、实际点击/滚轮坐标、Canvas命中和浏览器isTrusted事件；`demo-dto.json`为脱敏请求/响应副本。截图附ARIA，失败保留trace。打包门禁拒绝失败/跳过/flaky、缺图、缺任一组真实Canvas点击/输入证据或凭据未脱敏。颜色检查拦截空白画布，字体、磨砂渐变及两种布局仍需云端截图人工验收。
 
@@ -83,4 +83,6 @@ Compose 1.12.2会将离屏边界裁成零矩形，语义同步最长1000ms。滚
 
 `dist/`包含站点ZIP、sources.zip、BUILD-INFO.json、visual-qa.zip和SHA256SUMS。BUILD-INFO记录根仓/Oreach提交、run/attempt、合同快照及全部源码/站点/QA摘要。三个ZIP保留隐藏文件并含逐文件SHA256SUMS。
 
-既有run `46247583329` 为旧版UI的3通过/14失败；任务64据此修复了真实输入与命中。本轮适配当前`3594987`共源UI，后续媒体入口布局、请求grant和审批expected_grant已同步；修改后的31组测试及47张/平台截图尚待主集成方提交后在GitHub运行。旧失败索引保留于 `qa/cloud-evidence-46247583329.json`；交付报告为 `control2/reports/70-prototype-current-control-plane.md`。
+最新已取证run `46259483299` 为21通过/10失败。任务80根据完整artifact的10份trace、截图、ARIA及真实动作修复身份弹层同步、跨列滚动方向和TS展开时序；新31组结果与47张/平台截图待主集成方整合后云端验证。原始索引为 `qa/cloud-evidence-46259483299.json`，报告为 `control2/reports/80-prototype-real-interaction-repair.md`。旧run `46247583329` 的14项索引继续保留。
+
+workflow在真实Playwright验收前执行 `node --test qa/geometry.test.mjs`，用run46259483299的四份几何快照检验左右列方向、整列离屏和边缘按钮；该数据回归仅在GitHub运行，不计入31组应用交互通过数。交付门禁同时核对Canvas指针、滚轮和真实键盘事件。

@@ -30,12 +30,12 @@
     "kotlin/io/github/chenming0v0/oreach/EnginePort.kt": "c6f336557f5818c0f04bba18aab6f42c48b5b9b129c8a1d1c3db476ec3b3aa81",
     "kotlin/io/github/chenming0v0/oreach/ui/AccountScreen.kt": "f72630615880981e0f68b86c31e0a7eb3695517d6d97199e3f9a5931e6cda32b",
     "kotlin/io/github/chenming0v0/oreach/ui/Components.kt": "a315f8295b505c0a624037c3a6b727249b71e5e7e0d46e61e01cd3ccab067b72",
-    "kotlin/io/github/chenming0v0/oreach/ui/ConnectionScreens.kt": "1fa903d55bfc58ce748087103142cb77481e87425583851ae429450eb7f5b85e",
+    "kotlin/io/github/chenming0v0/oreach/ui/ConnectionScreens.kt": "7da27c403becb789681a010e4e171f989a1a86a87ec1d233121000d94ddde1be",
     "kotlin/io/github/chenming0v0/oreach/ui/ControlSessionsPanel.kt": "99174f068bbb8c06afb9895f6131b04f657f7e5df8e3d3052c915025e942f1e3",
     "kotlin/io/github/chenming0v0/oreach/ui/DevicesScreen.kt": "2d6d3703426ff65453bc3bf42ddca1f9bb05fe77fc0634dd36ff9a35423bb7f8",
     "kotlin/io/github/chenming0v0/oreach/ui/FeatureCard.kt": "0aef0417ec3ec7d1bf8162e1db1b9dd9fd5c6bee85d29c88b460360c3fa4e416",
     "kotlin/io/github/chenming0v0/oreach/ui/MediaControls.kt": "bf92bdafc9ac6a6ee59fb69d959a96b5ea4ae05f5b6a1ef9b3363e7f5c9813bb",
-    "kotlin/io/github/chenming0v0/oreach/ui/MineScreen.kt": "e653ec3282583b2547aeeed13907fe238ba22e3794cf862431d3d7c0806d3bc9",
+    "kotlin/io/github/chenming0v0/oreach/ui/MineScreen.kt": "66e447df0e8554facf0608d2f2a0dfd9ea2a39861307663b42201bf49722878e",
     "kotlin/io/github/chenming0v0/oreach/ui/Navigation.kt": "af68425cd6a5ae45171d695b752e998980aea896e6a13d4fa91318d63095f447",
     "kotlin/io/github/chenming0v0/oreach/ui/RouteCard.kt": "8161cf8f70950ebef85dfdf8b96f3ce1d7e51f7b1e8e11933a7f999aeed75479",
     "kotlin/io/github/chenming0v0/oreach/ui/SavedDevices.kt": "c973681f02a50688dd35c548db4443e0831e71f172951cce7ba53825db68e710",
@@ -43,5 +43,15 @@
     "kotlin/io/github/chenming0v0/oreach/ui/TailscalePanel.kt": "9394b69172a1c886cbb448452f226b5aedddf31d5dee6748e49ae2daacc5a5ef",
     "kotlin/io/github/chenming0v0/oreach/ui/Theme.kt": "31807642de4c6e1cd0b250e168f22d9a88d3caa9f3a9baf1c3033adc1de4d006"
   },
-  "follow_up": "已核对工作区后续媒体入口：高级诊断展开、设备详情按钮、requested_grant与expected_grant；媒体平台保持未装配。"
+  "follow_up": "已核对工作区后续媒体入口：高级诊断展开、设备详情按钮、requested_grant与expected_grant；媒体平台保持未装配。",
+  "interaction_review": {
+    "task": 80,
+    "run": 46259483299,
+    "oreach_base": "c5c6fb20c95819d09ade7f231068b61bd6214fe1",
+    "files": [
+      "kotlin/io/github/chenming0v0/oreach/ui/ConnectionScreens.kt",
+      "kotlin/io/github/chenming0v0/oreach/ui/MineScreen.kt"
+    ],
+    "reason": "仅增加身份列表同步/可选状态及诊断左右列contentDescription；布局、点击回调、媒体与DTO合同保持原逻辑。"
+  }
 }

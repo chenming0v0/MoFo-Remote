@@ -6,7 +6,7 @@ export function inspectGeometry(element) {
     return { x, y, width, height };
   };
   const positive = box => box.width > 0 && box.height > 0;
-  const describe = node => ({ tag: node.tagName, role: node.getAttribute('role'),
+  const describe = node => ({ tag: node.tagName, role: node.getAttribute('role'), label: node.getAttribute('aria-label'),
     text: node.textContent.slice(0, 120), box: rect(node), scrollTop: node.scrollTop,
     scrollHeight: node.scrollHeight, clientHeight: node.clientHeight,
     overflowY: getComputedStyle(node).overflowY, pointerEvents: getComputedStyle(node).pointerEvents });
@@ -23,12 +23,30 @@ export function inspectGeometry(element) {
   };
   const ancestors = [];
   for (let node = element.parentElement; node && node !== root; node = node.parentElement) ancestors.push(node);
-  // 当前版本没有导出 ARIA scroll 属性；从实际可见祖先选择滚轮区域。
-  // 仅露出一个标题的卡片不足以定位滚动正文，继续向上找有多个可见语义项的祖先。
+  // Compose 的滚动由 Canvas 分派；DOM 的 scrollHeight 不是滚动范围。
+  // 双列优先使用真实区域语义；旧 trace 则以最近可见祖先的横向范围定位所属列。
+  const scope = ancestors.find(node => ['高级诊断区域', '连接状态区域'].includes(node.getAttribute('aria-label')));
+  const anchor = [scope, ...ancestors].find(node => node && positive(rect(node)));
+  if (!anchor) throw new Error('控件没有可见语义祖先');
+  const band = rect(anchor);
+  const inColumn = node => {
+    if (scope && positive(rect(scope)) && !scope.contains(node)) return false;
+    // 整列已离屏时，用列外的前后页面区块定位；仍排除另一列的所有子项。
+    if (scope && !positive(rect(scope))) {
+      for (let owner = node; owner && owner !== root; owner = owner.parentElement) {
+        if (owner !== scope && ['高级诊断区域', '连接状态区域'].includes(owner.getAttribute('aria-label'))) return false;
+      }
+    }
+    const box = rect(node), center = box.x + box.width / 2;
+    return positive(box) && center >= band.x && center <= band.x + band.width;
+  };
   const visibleLeaves = node => [...node.querySelectorAll('div')]
-    .filter(child => !child.querySelector('div') && positive(rect(child)));
-  const region = ancestors.find(node => positive(rect(node)) && visibleLeaves(node).length >= 2);
-  if (!region) throw new Error('控件没有可见语义祖先');
+    .filter(child => !child.querySelector('div') && inColumn(child));
+  // 只有37/42px露出的卡片仍提供列信息，但滚轮应落在更高的可见正文上。
+  const region = ancestors.find(node => rect(node).height >= Math.min(160, viewport.height / 3) && visibleLeaves(node).length)
+    || ancestors.find(node => positive(rect(node)) && visibleLeaves(node).length);
+  if (!region) throw new Error('目标所在区域没有可见语义项');
+  const regionBox = intersect(rect(region), { x: band.x, y: 0, width: band.width, height: viewport.height });
   let clip = intersect(canvasBox, viewport);
   for (const node of ancestors) if (positive(rect(node))) clip = intersect(clip, rect(node));
   // 水印仍显示；点击区域避开实际覆盖文字的横幅和水印。
@@ -65,8 +83,11 @@ export function inspectGeometry(element) {
     else if (box.y + box.height >= clip.y + clip.height - 1) direction = 1;
   }
   const point = pointIn(visible);
+  const interactive = ['button', 'textbox', 'radio'].includes(element.getAttribute('role'));
+  const enoughHeight = visible.height >= (interactive ? 24 : 9);
   return { target: describe(element), ancestors: ancestors.map(describe), canvas: { box: canvasBox, width: canvas.width, height: canvas.height },
-    viewport, clip, visible, point, ready: Boolean(point?.canvasHit),
-    scroll: { region: describe(region), point: pointIn(intersect(rect(region), intersect(canvasBox, viewport))), direction,
+    viewport, clip, visible, point, ready: Boolean(point?.canvasHit && enoughHeight),
+    scroll: { region: describe(region), scope: scope ? describe(scope) : null, band, bounds: regionBox,
+      point: pointIn(intersect(regionBox, intersect(canvasBox, viewport))), direction,
       before: before.slice(-2).map(describe), after: after.slice(0, 2).map(describe) } };
 }

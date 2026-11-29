@@ -20,6 +20,10 @@ def verify_interactions(results: Path):
         events = [e for e in entries if e['action'] == 'browser-event']
         pointers = [e for e in events if e['type'] == 'pointerdown' and e['target']['tag'] == 'CANVAS' and e['trusted']]
         assert len(pointers) >= len(clicks), f'真实Canvas pointerdown不足：{journal}'
+        wheels = [e for e in entries if e['action'] == 'wheel']
+        assert all(e['point']['canvasHit'] for e in wheels), f'滚轮未命中Canvas：{journal}'
+        native_wheels = [e for e in events if e['type'] == 'wheel' and e['target']['tag'] == 'CANVAS' and e['trusted']]
+        assert len(native_wheels) >= len(wheels), f'真实Canvas wheel不足：{journal}'
         inputs = [e for e in entries if e['action'] == 'input-accepted']
         native_inputs = [e for e in events if e['type'] == 'beforeinput' and e['trusted']]
         assert len(native_inputs) >= len(inputs), f'真实键盘输入不足：{journal}'
