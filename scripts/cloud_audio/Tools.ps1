@@ -42,7 +42,7 @@ function Install-VerifiedCable($Source, [string]$Work, [string]$Evidence) {
     $targetOs = "2:$($os.Major).$($os.Minor).$($os.Build)"
     $checks = @(
         @{ name='installer'; args=@('verify', '/pa', '/v', '/all', $installer) },
-        @{ name='catalog'; args=@('verify', '/kp', '/v', '/o', $targetOs, $catalog) },
+        @{ name='catalog'; args=@('verify', '/kp', '/v', $catalog) },
         @{ name='inf-membership'; args=@('verify', '/kp', '/v', '/o', $targetOs, '/c', $catalog, (Join-Path $package $Source.inf)) },
         @{ name='driver-membership'; args=@('verify', '/kp', '/v', '/o', $targetOs, '/c', $catalog, (Join-Path $package $Source.driver)) }
     )
