@@ -5,6 +5,21 @@
 
 ## [Unreleased]
 
+## [0.1.0-m1] - 2026-11-29
+
+### Added
+- **M1 骨架里程碑交付**（tag `v0.1.0-m1`，四个仓库同步发布）：
+  - **Chenova-Ornova**：辰转星协议 v0 七份规格文档 + `ornova` crate（报文编解码、Ed25519 身份、X25519→HKDF→ChaCha20-Poly1305 会话、四步握手状态机含 UDP 重传幂等、0x08/0x09 发现报文、`.ornkey`），32 项单元测试。
+  - **Chenova-Onexus**：`api/openapi.yaml`（OpenAPI 3.1 单一事实源）、cf-edge（Workers + D1/KV + 票据 + 限频）、server（axum + UDP 打洞协调 + STUN + rustls 双路 HTTPS）、tui（自签证书 + 两项凭证）、webui 占位。
+  - **Chenova-Oreach**：三模块 KMP 工程（shared/androidApp/desktopApp）与五页面 miuix UI、会话状态机、EngineBridge 空实现；engine workspace（UniFFI、tunnel、mini-backend、client/host 骨架）；APK/MSI/引擎 dll 三条 CI 产物线。
+- 产物发布：三个子仓库 Release 附二进制/源码包与 SHA256SUMS；本地 `artifacts/` 归档 + 哈希复核脚本。
+
+### Fixed（M1 审查修复）
+- 信令契约收敛到 openapi.yaml（候选格式、session 字段、鉴权、TTL、限频、错误码）。
+- 握手对 UDP 重传幂等（重复 HELLO/ACK/KX 不再报错）。
+- BEACON 字段统一 `fingerprint`；engine 自持 tokio runtime。
+- TUI 证书路径按配置目录解析；Release 流水线 tag 触发与资产命名修复。
+
 ### Added
 - 项目立项：立意、README、PLAN（内部路线图）、本更新记录。
 - 大仓库结构：三个子项目骨架
