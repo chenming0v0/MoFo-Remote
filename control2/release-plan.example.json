@@ -197,6 +197,34 @@
             "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
             "member": "oreach-windows-dist.zip"
           }
+        },
+        "transport-quic": {
+          "name": "oreach-transport-quic.zip",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/media-transport-control2.yml",
+          "target": "quic",
+          "adapter": "oreach-transport-v1",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "oreach-transport-quic.zip"
+          }
+        },
+        "transport-tailnet": {
+          "name": "oreach-transport-tailnet.zip",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/media-transport-control2.yml",
+          "target": "tailnet",
+          "adapter": "oreach-transport-v1",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "oreach-transport-tailnet.zip"
+          }
         }
       },
       "report": "占位示例：审核时填写实际能力、使用入口与未完成里程碑；所有 SHA、run、artifact 身份必须来自真实审核。"

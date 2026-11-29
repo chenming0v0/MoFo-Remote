@@ -30,3 +30,5 @@
 
 ## 完整功能工作流门禁更新
 冻结发布计划现要求13个workflow：根workspace/prototype；Oreach engine/android/windows/shared-ui/tunnel/media-source/media/media-transport；Onexus cf/rust；Ornova protocol。media-control2须在四方向真实媒体验收实现后交付；未存在或未成功时发布计划不得放行。独立虚拟显示或后续新增必需workflow落地时继续更新固定集合。原型和媒体资产角色在各自产物合同稳定后补入，最终不能仅保留运行日志。
+
+六通道传输证据现为两项必需Release角色（QUIC/Tailnet），保留原始测试日志、固定源码、run/attempt、双仓SHA与内部全量哈希；总固定资产20项。54项纯Python回归和两份真实云端证据包核验通过。原型和原生媒体资产仍待纳入。

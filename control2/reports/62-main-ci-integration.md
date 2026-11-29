@@ -23,3 +23,7 @@ run46251475581通过详细重放定位LGHT0103：jpackage临时根加完整JAR�
 - Engine46253245625首次登记平台模块后fmt失败，所有非代理独占目标已按edition2021格式化并随94520f7提交。
 - 第二次云端lock46254091585仅给core增加media-api本地依赖，外部依赖完全不变，SHA256 67bd9666fd21ba12d064b1eaadb79bb07b0b0829400ab301699633408013ffaa。
 - Windows旧backend_https fixture在请求发送阶段返回unavailable，3个负向测试通过，尚无具体TLS错误。补充测试服务端错误诊断，并按TLS发送close_notify、flush后结束；下一轮云端判断具体原因，不先断言修复。
+
+## 传输证据发布资产方案
+
+当前六通道CI已绿，发布策略仍只检查workflow、没有要求该证据文件，可能造成最终下载遗漏。新增QUIC/Tailnet两项固定角色，云端将原始证据目录打为独立发布ZIP；验收要求源SHA、run/attempt、完整内部哈希、真实测试日志及FIN结果一致。仍保持四个顶层组件，传输证据收在Oreach-exe版本目录。原型和原生媒体资产待其稳定合同再逐项补齐。

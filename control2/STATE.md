@@ -50,3 +50,8 @@
 - b23aaa1回填云端46254091585锁（仅core新增media-api path），并为既有Windows HTTPS夹具补TLS关闭通知及错误诊断。
 - 46253245668真实QUIC7/7、Tailnet5/5全绿；两份原始ActionsZIP与内部全hash已核对，.local/control2-ci/transport-46253245668。
 - Windows46253245664旧长路径已消除，实际新失败LGHT0311/1252不支持中文安装器description；等66结束后修desktop Gradle，当前不能碰。
+
+## 11:20 UTC后增量
+- 69完成已全文读取关闭；Onexus b5cf51f新增双方续租，Issue#5/D012已记录，云端待结果。72端侧续租代理Banach=01a22701-6338-74c2-919d-05a4d32668ce运行，独占core/control_plane、coordination、control_plane_media/support、control_plane_e2e.py，禁止主代理改这些范围。
+- Oreach f0f7a0f为六通道加入成功发布ZIP；bb1436f补真实GitHub hosted的OREACH_MEDIA_CLOUD_ACK环境确认。
+- 交付固定角色20个、54回归通过；新transport_delivery.py已对两份真实ZIP成功验收。仍待媒体/原型/TS/副屏其他角色。

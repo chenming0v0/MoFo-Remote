@@ -491,6 +491,46 @@
                       }
                     }
                   ]
+                },
+                "transport-quic": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/media-transport-control2.yml"
+                        },
+                        "target": {
+                          "const": "quic"
+                        },
+                        "adapter": {
+                          "const": "oreach-transport-v1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "transport-tailnet": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/media-transport-control2.yml"
+                        },
+                        "target": {
+                          "const": "tailnet"
+                        },
+                        "adapter": {
+                          "const": "oreach-transport-v1"
+                        }
+                      }
+                    }
+                  ]
                 }
               },
               "required": [
@@ -498,7 +538,9 @@
                 "portable",
                 "source",
                 "native-source",
-                "build-record"
+                "build-record",
+                "transport-quic",
+                "transport-tailnet"
               ],
               "additionalProperties": false
             },

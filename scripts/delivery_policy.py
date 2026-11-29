@@ -37,6 +37,8 @@ ROLES = {
         "source": role("oreach", "windows", "oreach-source"),
         "native-source": role("oreach", "windows", "native-source"),
         "build-record": role("oreach", "windows", "windows-record", "windows-x64", "oreach-windows-v1"),
+        "transport-quic": role("oreach", "media-transport", "transport-record", "quic", "oreach-transport-v1"),
+        "transport-tailnet": role("oreach", "media-transport", "transport-record", "tailnet", "oreach-transport-v1"),
     },
     "Chenova-Onexus": {
         "linux": role("onexus", "rust", "server", LINUX, "onexus-rust-v1"),
@@ -341,6 +343,9 @@ def inspect_asset(path, asset, spec, plan, siblings):
             for name in ("ChenovaOreachControl2.exe", "runtime/bin/server/jvm.dll", engines[0]):
                 pe(archive.read(name))
             require(any(n.startswith("app/") and n.endswith(".jar") for n in archive.members), "portable 缺少应用 JAR")
+        elif kind == "transport-record":
+            from transport_delivery import verify_transport
+            verify_transport(archive, spec, plan)
         elif spec["adapter"] != "none":
             archive.original_sums()
             info = build_info(archive, spec, plan)

@@ -159,9 +159,34 @@ def model():
                 entries.update({"libornova.rlib": b"!<arch>\nfixture", "ornova.lib" if windows else "libornova.a": b"!<arch>\nfixture", "ornova.exe" if windows else "ornova": pe() if windows else elf(183 if spec["target"] == policy.ANDROID else 62)})
                 info.update(run_id=str(run["run_id"]), cargo_lock_sha256=policy.sha256(lock))
                 links = ["source"]
+            elif kind == "transport-record":
+                from transport_delivery import QUIC, TAILNET
+                route = spec["target"]
+                required = QUIC if route == "quic" else TAILNET
+                sources = {"Chenova-Oreach": repo["reviewed_sha"], "Chenova-Ornova": revision}
+                info = {"sources": sources, "route": route, "runner_environment": "github-hosted",
+                        "run_id": run["run_id"], "run_attempt": run["run_attempt"]}
+                checks = {"resolve", "compile", "unit", route}
+                result = {"run_id": run["run_id"], "attempt": run["run_attempt"], "event_sha": repo["reviewed_sha"],
+                          "route": route, "status": "selected_transport_tests_passed",
+                          "media_presented": False, "input_feedback_verified": False,
+                          route: {"passed": len(required), "ignored": 0, "filtered": 0, "tests": sorted(required)}}
+                if route == "tailnet":
+                    checks |= {"go-download", "go-bridge", "tsnet-build", "abi", "go-mod-verify"}
+                    native = elf(62)
+                    result.update(tailnet_fin_gate="passed", testcontrol_exit_code=0,
+                                  tsnet_library_sha256=policy.sha256(native))
+                    entries.update({"liboreach_tsnet.so": native, **{n: b"format fixture" for n in
+                        ("go.mod", "go.sum", "testcontrol.log", "generated-abi.h", "oreach_tsnet.h")}})
+                result["checks"] = [{"name": n, "exit_code": 0} for n in sorted(checks)]
+                entries.update({"source-revisions.json": dump(sources), "results.json": dump(result),
+                    route + ".log": ("".join(f"test {n} ... ok\n" for n in sorted(required)) +
+                        f"test result: ok. {len(required)} passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n").encode(),
+                    **{n: b"format fixture" for n in ("Cargo.seed.lock", "sources.tar.gz", "sources-sha256.json",
+                                                    "compile.log", "unit.log", "media-transport-control2.yml")}})
             for other in links:
                 entries[assets[other]["name"]] = payloads[spec["repo"]][assets[other]["name"]]
-            entries["BUILD-INFO.json" if kind == "cf" else "build-info.json"] = dump(info)
+            entries["BUILD-INFO.json" if kind in ("cf", "transport-record") else "build-info.json"] = dump(info)
             entries["SHA256SUMS"] = sums(entries)
             entries_by_role[component, label] = entries
             blob = packed(entries, asset["name"], asset["content_root"])
@@ -304,7 +329,7 @@ class DeliveryTests(unittest.TestCase):
     def test_valid_format_fixture(self):
         self.ready()
         self.assertEqual(self.verify(), 0, self.output)
-        self.assertIn("验证 18 个产物，0 个失败组件", self.output)
+        self.assertIn("验证 20 个产物，0 个失败组件", self.output)
         queried = [c for c in self.fake.calls if c[0] == "api" and "/actions/runs/" in c[1]]
         self.assertEqual(len(queried), sum(map(len, policy.WORKFLOWS.values())))
 
@@ -559,6 +584,30 @@ class DeliveryTests(unittest.TestCase):
     def test_wrong_artifact_archive_bytes(self):
         self.data["artifact_bytes"]["oreach", 2020] += b"changed"
         self.reject("原始 Actions ZIP")
+
+    def test_transport_result_cannot_replace_missing_log_success(self):
+        repack(self.data, EXE, "transport-quic", lambda e: e.update({"quic.log": b"failed network run"}))
+        self.reject("原始测试日志")
+
+    def test_transport_fin_failure_rejected(self):
+        def change(entries):
+            result = json.loads(entries["results.json"])
+            result["tailnet_fin_gate"] = "failed"
+            entries["results.json"] = dump(result)
+        repack(self.data, EXE, "transport-tailnet", change)
+        self.reject("FIN")
+
+    def test_transport_mismatched_source_rejected(self):
+        repack(self.data, EXE, "transport-quic", lambda e: e.update({"source-revisions.json": dump({})}))
+        self.reject("源提交")
+
+    def test_transport_cannot_claim_real_video(self):
+        def change(entries):
+            result = json.loads(entries["results.json"])
+            result["media_presented"] = True
+            entries["results.json"] = dump(result)
+        repack(self.data, EXE, "transport-quic", change)
+        self.reject("真实画面")
 
     def test_example_is_not_a_release_plan(self):
         example = policy.read_json(Path(__file__).parents[1] / "control2/release-plan.example.json")
