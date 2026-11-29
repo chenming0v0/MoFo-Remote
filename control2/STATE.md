@@ -29,3 +29,5 @@
 
 ## 签名与发布状态补充
 固定Android预览签名已生成并放入本机忽略目录 .local/control2-signing，Oreach GitHub四个CONTROL2_签名secrets已配置（不得读取或输出值）。公开证书指纹见SIGNING.md。主仓草稿PR #4 https://github.com/chenming0v0/MoFo-Remote/pull/4 已关联聊天；当前两项检查通过。OpenAPI计划草案与报告已出现但代理仍运行，等最终报告后关闭槽位再启动16-cf。17-onexus任务书已准备，后续有槽位就启动。不要提前改正在工作的代理文件。
+
+OpenAPI代理已完成并关闭；CF实现代理 01a2254b-98a0-7be1-8261-f158aed1ed8f 已启动。17-onexus仍待有空槽位。

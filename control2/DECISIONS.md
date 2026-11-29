@@ -29,3 +29,6 @@
 - Rust 三仓统一 1.100.1、UniFFI 0.33.0；原生库固定 oreach_engine，Android arm64 和 Windows x64。
 - 官方 tailscale-rs 当前不支持 Android；不将其列为手机首版已实现能力。进程内 tsnet 仍为后续目标，不改用系统 VPN 冒充。
 - 所有实际编译和需编译测试在 GitHub Actions；本机只编排、静态分析、下载和文件校验。
+
+## D006：OpenAPI 首版契约与后端功能一致性
+采用07规划：OpenAPI3.1.0、/v0、snake_case、公钥派生device_id、账号/设备分离Bearer token、注册签名challenge、同账号双设备授权、有限mailbox、session批准后交换候选。首版目标为基础与信令21个操作（27草案操作中先排除改密、管理员、punch授权和relay）。实际发布文件只保留通过测试的操作；两个后端运行同一组正/负用例。将注册密码操作和完整管理/relay留在规划草案，不作已实现宣告。密钥握手以Ornova协议为准，OpenAPI只管协调和公钥。
