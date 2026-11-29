@@ -9,3 +9,5 @@
 - Windows46270198590：JNA GetMonitorInfo返回WinDef.BOOL，Kotlin check需显式booleanValue；Android OreachApplication lazy交叉引用需显式MediaCoordinator/SessionController类型，videoCapabilities需空值处理。准备按真实编译日志修复，后续结果以新SHA为准。
 
 - 音频46274273242：CAT、INF、SYS真实/kp验证全部通过，安装器exit0，ROOT\MEDIA\0000与三个音频端点健康且无重启标记；失败是WMI signed_drivers空列表。改用真实PnP绑定属性、精确OEM INF及驱动库三文件hash、运行内核服务镜像路径核对，保留WMI诊断。参考Microsoft Get-PnpDeviceProperty/DEVPKEY及Get-WindowsDriver。
+
+- 音频46275562491：失败发生在安装前基线快照，托管 Windows 初始无PnPDeviceID列表；PowerShell StrictMode下直接展开空集合属性会失败。Environment.ps1现在逐对象检查属性并先显式建ID数组，空列表记录为[]，只有存在真实设备ID才查询驱动。没有放松安装或音频门禁。
