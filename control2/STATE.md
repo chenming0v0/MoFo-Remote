@@ -21,3 +21,8 @@
 
 ## 下一步
 等探索最终报告；不得发消息打扰运行中的代理。完成后先读报告再关闭槽位，启动 OpenAPI 规划。六探索全部回来后敲定跨模块契约和第二轮实现任务书，第二轮新代理按不相交文件实现；主要代码交给代理。构建只在 GitHub。最后独立审查、云端失败修复、dev2→main2 PR、三仓预发布、下载四组 artifacts、Python 二次验证、交付表格。没有完成不要自行结束。
+
+## 实现轮已启动
+第一轮六代理均完成并关闭；报告已读。OpenAPI代理 01a2252e-f053-7251-ae8c-0c3ad5607f6d 正在规划。
+第二轮：11-protocol 01a22534-9839-7231-a7ef-a84593634b02；12-engine 01a22534-94e1-7761-9a7a-48c680c040b3；13-ui 01a22534-96a1-7501-94cb-9e30148bde38；14-android 01a22534-99db-73b3-9557-d646b099395c；15-windows 01a22534-9345-7fd2-a437-7965a899cdbc。
+共同接口锁定在 IMPLEMENTATION-CONTRACT.md，版本选Android报告稳定组合（miuix0.9.4）而非UI报告RC。协议crate的DirectListener/DirectSession、FFI Engine.request JSON、common EnginePort/SecretStore均已写固定签名。不能打扰运行代理；结果回来后审查再更改。OpenAPI完成后释放槽位启动CF，然后有槽位启动Rust Onexus，后端必须共用OpenAPI。
