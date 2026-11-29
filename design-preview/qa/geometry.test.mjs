@@ -101,13 +101,14 @@ test('整列离屏时用后续页面区块向上定位，不读取另一列顺�
   for (const n of section.querySelectorAll('div')) n.box = { x: 0, y: 0, width: 0, height: 0 };
   const right = root.querySelectorAll('div').find(n => n.text === '连接状态 · 等待连接').parentElement;
   right.label = '连接状态区域';
-  // 正文在当前视口只剩另一区域与后续“快捷访问”；后者证明目标在上方。
+  // 正文只剩另一区域与后续“快捷访问”；含 BR 的卡片同样是语义叶节点。
   for (const n of root.querySelectorAll('div')) {
-    if (!n.children.length && !right.contains(n)) n.box = { x: 0, y: 0, width: 0, height: 0 };
+    if (!n.querySelector('div') && !right.contains(n)) n.box = { x: 0, y: 0, width: 0, height: 0 };
   }
   const following = root.querySelectorAll('div').find(n => n.text === '快捷访问');
   following.box = { x: 289, y: 600, width: 80, height: 29 };
   const geometry = inspectGeometry(target);
-  assert.equal(geometry.scroll.direction, -1);
+  assert.equal(geometry.scroll.direction, -1, JSON.stringify(geometry.scroll));
+  assert.equal(geometry.scroll.before.length, 0);
   assert.ok(geometry.scroll.after.every(n => n.text !== '连接状态 · 等待连接'));
 });

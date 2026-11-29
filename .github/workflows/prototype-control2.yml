@@ -48,6 +48,8 @@ jobs:
           test "$(node --version)" = 'v22.14.0'
           node --version
           npm --version
+      - name: Regress recorded cloud interaction geometry
+        run: node --test qa/geometry.test.mjs
       - uses: gradle/actions/wrapper-validation@v4
       - name: Verify pinned shared source and wrapper
         run: python3 -B scripts/preflight.py --require-clean-source
@@ -64,8 +66,6 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx --no-install playwright install --with-deps chromium
-      - name: Regress recorded cloud interaction geometry
-        run: node --test qa/geometry.test.mjs
       - name: Exercise both viewports and capture evidence
         working-directory: design-preview/qa
         run: npm test

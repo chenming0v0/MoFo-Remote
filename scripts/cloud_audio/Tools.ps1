@@ -38,13 +38,11 @@ function Install-VerifiedCable($Source, [string]$Work, [string]$Evidence) {
         Sort-Object FullName -Descending)
     if ($signTools.Count -eq 0) { throw 'Windows SDK SignTool is required; signature checking cannot be skipped.' }
     $signTool = $signTools[0].FullName
-    $os = [Environment]::OSVersion.Version
-    $targetOs = "2:$($os.Major).$($os.Minor).$($os.Build)"
     $checks = @(
         @{ name='installer'; args=@('verify', '/pa', '/v', '/all', $installer) },
         @{ name='catalog'; args=@('verify', '/kp', '/v', $catalog) },
-        @{ name='inf-membership'; args=@('verify', '/kp', '/v', '/o', $targetOs, '/c', $catalog, (Join-Path $package $Source.inf)) },
-        @{ name='driver-membership'; args=@('verify', '/kp', '/v', '/o', $targetOs, '/c', $catalog, (Join-Path $package $Source.driver)) }
+        @{ name='inf-membership'; args=@('verify', '/kp', '/v', '/c', $catalog, (Join-Path $package $Source.inf)) },
+        @{ name='driver-membership'; args=@('verify', '/kp', '/v', '/c', $catalog, (Join-Path $package $Source.driver)) }
     )
     foreach ($check in $checks) {
         $code = Invoke-LoggedProcess $signTool $check.args (Join-Path $Evidence "signtool-$($check.name)")
