@@ -15,7 +15,7 @@ REPOSITORIES = {key: f"chenming0v0/{name}" for key, name in (
     ("root", "MoFo-Remote"), ("oreach", "Chenova-Oreach"),
     ("onexus", "Chenova-Onexus"), ("ornova", "Chenova-Ornova"))}
 WORKFLOWS = {key: tuple(f".github/workflows/{name}-control2.yml" for name in names)
-             for key, names in {"oreach": ("engine", "android", "windows", "shared-ui", "tunnel", "media-source", "media"),
+             for key, names in {"oreach": ("engine", "android", "windows", "shared-ui", "tunnel", "media-source", "media", "media-transport"),
                                 "onexus": ("cf", "rust"), "ornova": ("protocol",)}.items()}
 WORKFLOWS["root"] = (".github/workflows/control2.yml", ".github/workflows/prototype-control2.yml")
 LINUX = "x86_64-unknown-linux-gnu"

@@ -29,4 +29,4 @@
 - 原始失败构建保留在记录中，最终验收只认发布提交的成功构建；不隐瞒未实现能力。
 
 ## 完整功能工作流门禁更新
-冻结发布计划现要求12个workflow：根workspace/prototype；Oreach engine/android/windows/shared-ui/tunnel/media-source/media；Onexus cf/rust；Ornova protocol。media-control2须在四方向真实媒体验收实现后交付；未存在或未成功时发布计划不得放行。独立虚拟显示或后续新增必需workflow落地时继续更新固定集合。原型和媒体资产角色在各自产物合同稳定后补入，最终不能仅保留运行日志。
+冻结发布计划现要求13个workflow：根workspace/prototype；Oreach engine/android/windows/shared-ui/tunnel/media-source/media/media-transport；Onexus cf/rust；Ornova protocol。media-control2须在四方向真实媒体验收实现后交付；未存在或未成功时发布计划不得放行。独立虚拟显示或后续新增必需workflow落地时继续更新固定集合。原型和媒体资产角色在各自产物合同稳定后补入，最终不能仅保留运行日志。

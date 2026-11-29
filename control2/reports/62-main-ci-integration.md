@@ -6,3 +6,20 @@
 Windows安装器失败是jpackage内部light.exe103，失败后工作目录已被插件删除，重放因缺JAR无法诊断。采用官方插件AbstractJPackageTask.verbose属性让首次实际执行输出完整日志，移除无效重放。先保留实际配置，依据新日志修根因。
 
 根原型保留演示水印，banner改覆盖定位使Canvas原点一致，修滚动定位可见中心和嵌套button选择；不减少既定17组验收。工作区diff --check通过，源LF。所有编译/应用运行在GitHub，不本机执行。
+
+## 云端跟进
+- run46247520464双HTTPS/双Engine真实集成通过（53秒），生命周期单测通过；Clippy仅发现core/tunnel路径比较多余分配。已修为Path引用比较。取回262包lock并核对标准传输版本/registry checksum，提交45d5441。
+- run46247520434开启插件verbose触发getStandardOutput must not be null，jpackage尚未执行；改为官方compose.preserve.working.dir=true保留输入后直接重放jpackage --verbose，继续取得原始WiX错误。
+
+## Windows许可证路径与workspace装配修复方案
+
+run46251475581通过详细重放定位LGHT0103：jpackage临时根加完整JAR名、META-INF模块目录后路径超长，两份许可证无法被WiX读取。scripts/windows-audit.py改为短编号路径，索引保留原JAR相对路径、原entry、文件sha256，字节不变；使用长路径/同名许可ZIP样本核验映射和hash。源码LF、git diff检查后修改。
+
+登记已完成的5个媒体Rust成员；新增独立云端lock-refresh只更新本地workspace图并校验固定传输版本，上传待审核锁，正式编译继续--locked。一般engine CI不具备真实Moonlight DLL，两个原生装载集成测试在media workflow执行，engine CI仍编译全部crate并跑它们的lib单测。
+
+## 新云端结果（10:45 UTC后）
+- 传输run46253245668：QUIC 7/7、Tailnet 5/5全通过，0 skipped/filtered；FIN gate passed，testcontrol正常退出0。两份原始Actions ZIP与内部全文件SHA256逐项核对通过，保存.local/control2-ci/transport-46253245668。此结果验证真实通道，不包含画面。
+- Windows46253245664不再报许可长路径，进一步暴露LGHT0311：默认1252数据库代码页无法容纳中文description。等待66结束后将安装器元数据description设为专业英文（应用中文UI保持）；不在66工作时改desktopApp/build.gradle.kts。
+- Engine46253245625首次登记平台模块后fmt失败，所有非代理独占目标已按edition2021格式化并随94520f7提交。
+- 第二次云端lock46254091585仅给core增加media-api本地依赖，外部依赖完全不变，SHA256 67bd9666fd21ba12d064b1eaadb79bb07b0b0829400ab301699633408013ffaa。
+- Windows旧backend_https fixture在请求发送阶段返回unavailable，3个负向测试通过，尚无具体TLS错误。补充测试服务端错误诊断，并按TLS发送close_notify、flush后结束；下一轮云端判断具体原因，不先断言修复。
