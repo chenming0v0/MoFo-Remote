@@ -51,3 +51,7 @@ CF16完成关闭，提交294dcd6；云端46223817744通过OpenAPI但TS类型/Clo
 23审查完成已读并关闭；32应用修复代理01a22593-dc29-7d10-90a9-7a77563cb497运行。34CF修复完成已读关闭；17Rust实现完成已读关闭，合并CF锁与修复后Onexus推送a8ac7a2触发CF/Rust CI。22后端审查代理01a22595-6bdc-71e1-83eb-4aecd100067a运行，禁止期间修改Onexus源码。33交付修复完成已读，48纯Python回归通过，需各云端workflow补build-info字段和规范外层发布包，详见33报告。
 
 36媒体集成规划代理01a22596-d317-7240-be0f-611fedcab6de运行。用户新增深色miuix磨砂渐变、四导航与线路/账号展示要求已落control2/UI-REQUIREMENTS.md、D009、Oreach Issue4。40-shared-ui-refresh任务待32修复完成后派发；别给运行代理发消息。CF云端14测试+构建成功46225377563，但下载包漏隐藏.gitkeep不满足hash全量验收。Rust46225377572依赖冲突待统一。Onexus PR4草稿已附到聊天。
+
+32应用修复已提交687bc52并push；40共享UI实现代理01a225aa-b74d-7e33-b65d-9611ce90cbe0运行，仅commonMain/commonTest/app gradle。42进程内TS任务书已准备，后续槽位启动，优先成熟官方tsnet而非自制密码协议。
+
+19标准传输规划已完成已读关闭；D010/Issue4采纳，35实现代理01a225b7-a361-7ef1-9915-f451a1435ba4运行，范围见35-execution-scope。42 TS实现代理01a225ad-5e8d-77b2-aa21-aac336e4d2de运行。主代理已补两平台cloud完整归档和Windows run_attempt，纯Python归档样本通过，报告41-oreach-package-integration。协议和UI/TS仍在修改，请只stage你自己完成的文件。
