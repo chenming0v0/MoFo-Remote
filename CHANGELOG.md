@@ -5,6 +5,18 @@
 
 ## [Unreleased]
 
+## [0.2.0-m1] - 2026-11-29
+
+### Added
+- **M1.5 里程碑**（Chenova-Oreach `v0.2.0-m1`）：
+  - **Tailscale 真接入**：engine/tunnel 使用官方 `tailscale` 0.7.1，Device + auth key + tailnet UDP bind + 优雅 shutdown；Windows feature 构建进 dll。
+  - **协议真实落地**：新增 `engine/session` —— 真实 UDP 上的 HELLO/KX/KX_CONFIRM 握手、ChaCha20-Poly1305 加密 DATA、心跳、丢包重传与指纹校验；集成测试含丢包恢复、篡改拒绝、心跳防风暴。
+  - **FFI 全链路**：身份生成/导入、start_host、connect（局域网 beacon 优先、信令寻址兜底）、send/recv/disconnect、start_tailscale/connect_tailnet、自签证书指纹钉扎；信令 API 对齐 `openapi.yaml`。
+  - **UU 式四 Tab 布局**：我的设备 / 远程协助 / 服务器 / 我的；账号显示优先级 官方 > 自建 > Tailscale，未登录态与密码掩码。
+  - **线路选择**：公益 / 自建 / Tailscale / 局域网，磨砂渐变面板 + 延迟徽章；真实 Compose 与高保真原型同步。
+  - **高保真原型**：Android + Windows 双端 16 张预览图（`Chenova-Oreach/design/prototype/`）。
+- 父仓库 Release 聚合全部产物与原型包（v0.2.0-m1）。
+
 ## [0.1.0-m1] - 2026-11-29
 
 ### Added

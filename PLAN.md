@@ -61,6 +61,8 @@ MoFo-Remote/                     # 大仓库
 ## 2. 里程碑
 
 > **M1 交付状态（v0.1.0-m1，2026-11-29）**：协议 v0 规格+实现、密钥方案、cf-edge 公益后端 v0、all-in-one server v0、部署 TUI、mini 后端骨架、engine workspace 均已交付并通过三仓库 Release 发布；STUN 打洞的客户端采集/会话接线与 Tailscale 实际拨号属 M2 联调项。
+>
+> **M1.5 补强（v0.2.0-m1，2026-11-29）**：Tailscale 真接入（官方 crate，Windows）、真实 UDP 会话层（握手/加密/心跳/丢包恢复，集成测试通过）、FFI 全链路（含自签指纹钉扎）、UU 式四 Tab 布局与线路选择、双端高保真原型。流媒体（Moonlight/Sunshine）缝合仍属 M2。
 
 ### M0 — 骨架（当前）
 - [x] 立意、README、PLAN
