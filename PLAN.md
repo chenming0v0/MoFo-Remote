@@ -85,11 +85,13 @@ MoFo-Remote/                     # 大仓库
 - [ ] Oreach 内嵌简易后端：engine 内 mini 后端（复用 Ornova），无服务器局域网/直连
 
 ### M2 — 画面与控制（Oreach）
-- [ ] host：Sunshine 采集编码链裁剪、与辰转星会话对接
-- [ ] client：Moonlight 解码渲染链裁剪、输入注入
-- [ ] 登录页 + 「高级」服务器配置档：默认公益服务器；可添加自有 HTTPS 服务器 + 其凭据；多配置档切换；凭据入 Keystore/DPAPI
-- [ ] 单应用双角色：同一可执行文件按会话切换 控制端/被控端
-- [ ] Windows ↔ Windows 打通
+> **M2 交付状态（v0.3.0-m2，2026-11-29）**：Sunshine 宿主管家（便携打包、凭据、PIN）、Moonlight 客户端（common-c + 配对 + 解码 + 输入）、Compose 串流窗口与双角色 UI 均已落地并通过 CI 构建；按用户要求未在本机做真机串流，真机验证留待云端/用户环境。音频未接。
+
+- [x] host：Sunshine 采集编码链裁剪、与辰转星会话对接（内置 Sunshine 便携版 + 宿主管家）
+- [x] client：Moonlight 解码渲染链裁剪、输入注入（common-c + OpenH264 + Compose）
+- [x] 登录页 + 「高级」服务器配置档：默认公益服务器；可添加自有 HTTPS 服务器 + 其凭据；多配置档切换；凭据入 Keystore/DPAPI
+- [x] 单应用双角色：同一可执行文件按会话切换 控制端/被控端
+- [x] Windows ↔ Windows 打通（代码与打包完成；真机验证待环境）
 
 ### M3 — 全平台与功能面
 - [ ] Android 控制端 + 被控端（miuix UI）
