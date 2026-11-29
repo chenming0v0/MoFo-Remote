@@ -85,7 +85,7 @@ MoFo-Remote/                     # 大仓库
 - [ ] Oreach 内嵌简易后端：engine 内 mini 后端（复用 Ornova），无服务器局域网/直连
 
 ### M2 — 画面与控制（Oreach）
-> **M2 交付状态（v0.4.0-m2，2026-11-29）**：宿主核心改为 **Sunshine 源码二改构建**（headless、无 Web 前端、无官方整包），Moonlight 客户端（common-c + 配对 + 解码 + 输入）、Compose 串流窗口、真实账号/服务器/线路 UI 全部落地。云端冒烟通过（源码宿主：配对 → launch → 首帧 1280×720，2.1s）；Onexus server 与 cf-edge 全链路 API 冒烟通过。音频未接；官方公益后端待部署（需 CF 授权）。
+> **M2 交付状态（v0.5.0-m2，2026-11-29）**：宿主核心为 **Sunshine 源码二改构建**（headless、无 Web 前端、无官方整包），Moonlight 客户端（common-c + 配对 + H.264/Opus 解码 + 输入）、Compose 串流窗口、真实账号/服务器/线路 UI 全部落地。云端冒烟通过（源码宿主：配对 → launch → 首帧 1280×720，2.1s）；Onexus server 与 cf-edge 全链路 API 冒烟通过。音频链路已接入（云端无音源，需有声卡设备验证）；官方公益后端待部署（需 CF 授权）。
 
 - [x] host：Sunshine 采集编码链裁剪、与辰转星会话对接（内置 Sunshine 便携版 + 宿主管家）
 - [x] client：Moonlight 解码渲染链裁剪、输入注入（common-c + OpenH264 + Compose）
