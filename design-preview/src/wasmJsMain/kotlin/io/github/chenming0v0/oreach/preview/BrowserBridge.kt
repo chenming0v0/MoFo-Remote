@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+@file:OptIn(kotlin.js.ExperimentalWasmJsInterop::class)
+
+package io.github.chenming0v0.oreach.preview
+
+import kotlin.JsFun
+
+@JsFun("(name) => new URLSearchParams(window.location.search).get(name) || ''")
+external fun parameter(name: String): String
+
+// 只向验收脚本暴露状态，不暴露邀请、密码或令牌。
+@JsFun("(operation, status) => { document.body.dataset.demoOperation = operation; document.body.dataset.demoStatus = status; }")
+external fun publishEngine(operation: String, status: String)
+
+@JsFun("(theme) => { document.body.dataset.demoTheme = theme; }")
+external fun publishTheme(theme: String)
+
+@JsFun("() => { document.body.dataset.previewReady = 'true'; document.getElementById('boot').hidden = true; }")
+external fun publishReady()
+
+@JsFun("() => { document.getElementById('boot').textContent = '中文字体加载失败，请刷新或检查预览包是否完整。'; }")
+external fun publishFontFailure()

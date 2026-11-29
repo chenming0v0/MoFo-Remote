@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>辰夕易达 · 演示数据</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fff; }
+    body { display: flex; flex-direction: column; font: 13px system-ui, sans-serif; }
+    #demo-banner { flex: 0 0 auto; padding: 6px 12px; background: #eaf2ff; color: #184d9b; text-align: center; line-height: 20px; }
+    #app { width: 100%; flex: 1 1 auto; min-height: 0; position: relative; }
+    #boot { position: absolute; inset: 40% 20px auto; text-align: center; color: #666; pointer-events: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="demo-banner">交互原型 · 全部为演示数据 · 刷新后清空</div>
+  <div id="app"></div>
+  <p id="boot" role="status">正在加载共享界面与中文字体…</p>
+  <noscript>此交互原型需要启用 JavaScript 和 WebAssembly。</noscript>
+  <script src="boot.js"></script>
+  <script src="oreach-preview.js"></script>
+</body>
+</html>

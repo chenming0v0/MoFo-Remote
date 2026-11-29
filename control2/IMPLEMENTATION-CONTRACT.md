@@ -1,5 +1,7 @@
 # 实现契约（对照组锁定，所有实现代理先读）
 
+当前标准传输合同依据D008/D010、报告19和任务35；正在迁移，不能将合同内容当成全部已实现。界面遵循UI-REQUIREMENTS.md，完整验收跟踪FEATURE-ACCEPTANCE.md。
+
 ## 工作边界
 四仓 dev2，主代理统一 Git/Issues/合并。禁止切分支/提交/推送/调用子代理；不能改他人文件。源码写 UTF-8/LF。应用与 Rust 编译只在 GitHub Actions，本地只准静态检查和编排。当前根目录 C:/Users/HEI/Desktop/MoFo-Remote(2)。首版版本 v0.1.0-control2.1，展示 0.1.0-control2.1。
 
@@ -26,7 +28,7 @@ EnginePort.request 抛异常表示失败，响应是 JSON。UI 使用 kotlinx.se
 
 ## Rust FFI（engine 代理 owner）
 engine/Cargo.toml workspace；ffi package oreach-ffi，library oreach_engine (cdylib,rlib)，bindings package oreach-bindgen。UniFFI宏模式。
-生成 Kotlin 包统一 io.github.chenming0v0.oreach.ffi；desktop与android配置分开文件 engine/ffi/uniffi-desktop.toml、uniffi-android.toml，android=true 仅Android。
+生成 Kotlin 包统一 io.github.chenming0v0.oreach.ffi；desktop与android配置分开文件 engine/ffi/uniffi-desktop.toml、uniffi-android.toml，android=true 仅Android，且 java_8_compatible=true 支持API24–27。FFI错误字段使用code/detail，不能以message重复生成Kotlin异常属性。
 ```rust
 #[derive(uniffi::Object)] pub struct Engine { ... }
 #[uniffi::constructor] pub fn new(identity_pkcs8: Option<String>) -> Result<Arc<Self>, EngineError>;
@@ -37,17 +39,17 @@ Kotlin 生成类 Engine(identityPkcs8: String?)、request(operation,payload)、s
 
 操作统一：
 - info {} → {version,protocol,device_id,public_key,capabilities:{direct_udp,stun,backend_api,tailscale,media_host,media_client},status}
-- listen {bind_addr:"0.0.0.0:0",advertise_addr?:"192.168.1.2"} → {invite,expires_at,address,status:"listening"}，启动有限生命周期监听并生成邀请。
-- connect {invite:"ornova://..."} → {session_id,peer_device_id,transport:"ornova-udp",status:"connected"}，必须握手确认才返回。
+- listen {bind_addr:"0.0.0.0:0",advertise_addr?:"192.168.1.2",expected_peer_public_key?:base64url} → {invite,expires_at,address,status:"listening"}，启动有限生命周期监听并生成邀请。
+- connect {invite:"ornova://invite/v1#...",expected_peer_public_key?:base64url} → {session_id,peer_device_id,peer_public_key,transport:"quic-v1",status:"connected"}，必须标准双向TLS与业务授权完成才返回。
 - probe {message:"hello"} → {message:"hello",rtt_ms:number}，必须真实密文往返。
 - status {} → {status,error?:...,peer_device_id?:...}。
 - disconnect {} → {status:"idle"}，关闭连接/监听资源。
 - export_identity {} → {pkcs8_pem}，仅本地安全存储路径可调用。
 - backend {url,certificate_pem?:...,fingerprint?:...,method,path,body?:object,token?:string} → HTTP响应JSON；HTTPS-only、禁重定向、CA验证或明确pin，仅允许 /v0 路径。若尚未实现返回明确 unsupported，不能伪造。
-错误稳定包含 invalid_input, identity_changed, invitation_expired, timeout, unavailable, unsupported, io。协议DATA帧上限512字节，其中诊断kind与nonce占17字节，用户诊断文本上限495 UTF-8字节。
+错误稳定包含 invalid_input, identity_changed, invitation_expired, timeout, unavailable, unsupported, io；迁移新增cancelled/invitation_used/invalid_state/authorization_denied按35映射。QUIC流上的业务消息上限512字节，其中诊断kind与匹配ID占17字节，用户诊断文本上限495 UTF-8字节。加密、重传与重放处理由标准传输库负责。
 
 ## Ornova 最小跨仓 Rust API（协议代理 owner）
-crate package ornova，目录 impl，edition2021；根workspace。模块细分 identity,wire,crypto,handshake,stun,transport。公共导出在 lib.rs。
+crate package ornova，目录 impl，edition2021；根workspace。模块细分identity、invite、stun、候选编排与transport；旧wire/crypto/handshake/replay运行时代码删除。协议标识ornova/0.2，QUIC v1/TLS1.3由Quinn0.11.12+rustls0.23.46实现。公共导出在lib.rs，新增PeerTrust/DeviceTransportIdentity/CancelHandle等签名按任务35。
 ```rust
 pub struct Identity; // generate(), from_pkcs8_pem(&str)->Result<Self>, to_pkcs8_pem()->Result<String>, public_key()->[u8;32], device_id()->String
 pub struct DirectListener;
@@ -66,13 +68,19 @@ impl DirectSession {
  pub fn session_id(&self)->String;
 }
 ```
-允许为生命周期补充 close/cancel 和 Identity 显式 Clone（不能打印秘密）。核心同步网络接口配合有界timeout方便Rust引擎worker；握手详规参照05探索报告、D004。mini backend复用DirectListener，不能另外实现不兼容HTTPS协议替代Ornova。
+生命周期必须支持close/cancel与共享证书材料的Identity::Clone（不打印秘密）。同步网络接口由持续Tokio运行期驱动，有界队列；accept/recv轮询不能取消后台半帧读取。证书profile、标准TLS首次登记/正式授权依据报告19、任务35和D010；05探索及D004的自定义密码协议部分已作废。mini backend复用DirectListener。
 Onexus不需要读取设备私钥；stun提供 encode_binding_request(transaction_id:[u8;12])->Vec<u8>、encode_binding_success(transaction_id,SocketAddr)->Vec<u8>、decode_binding_success(packet,expected_id)->Result<SocketAddr>。如果命名必须变更写实现报告，主代理集成。
 
 ## 依赖锁定与CI
-实现阶段 Oreach engine / Onexus Cargo 中 ornova 使用 git=https://github.com/chenming0v0/Chenova-Ornova，branch=dev2；集成后主代理替换为审核 commit rev，并提交云端生成的Cargo.lock。工作流禁止自动向任何分支推送。
+三仓serde统一1.0.229、serde_json1.0.154。Oreach engine / Onexus 的Ornova来源为git=https://github.com/chenming0v0/Chenova-Ornova，集成时主代理固定审核commit rev，并提交云端生成的Cargo.lock；正式发布不能使用浮动branch依赖。工作流禁止自动向任何分支推送。
 每个 workflow 触发 push:[dev2,main2]、pull_request:[main2]、workflow_dispatch；branch-policy job对PR验证head=dev2且同仓。构建upload-artifact必须 if-no-files-found:error。
 所有工作流将 dist/（真实二进制、SHA256SUMS、构建元信息）上传；主代理发布Release。build版本固定0.1.0-control2.1；jpackage版本必须为0.1.0，产品中展示完整版本。
 
-## 文件owner
-协议代理独占 Chenova-Ornova（除主代理 .gitattributes）。引擎代理独占 Oreach/engine、rust-toolchain.toml、.github/workflows/engine-control2.yml。UI代理独占根Gradle/Wrapper、app/build.gradle.kts、app/src/commonMain、commonTest。Android代理独占androidApp、app/src/androidMain、android-control2.yml和scripts/verify_android_apk.py。Windows代理独占desktopApp、app/src/desktopMain、windows-control2.yml和scripts/windows-*。后端代理分CF和Rust两块，之后派发。OpenAPI由契约规划定稿，不另维护对接文档。
+## 当前文件owner
+- 35：Ornova全仓及Oreach engine core/mini/ffi/根Cargo/engine CI，具体见35-execution-scope；不碰TS目录、UI、后端。
+- 40：Oreach app/commonMain、commonTest、app/build.gradle.kts，四导航与线路/身份模型。
+- 42：Oreach engine/tunnel、engine/native/tsnet、新tunnel-control2.yml。
+- 18：根design-preview及prototype-control2.yml，通过sourceSets复用commonMain。
+- 22：Onexus只读审查，结束确认后44接全仓后端修复与T6迁移。
+- 36：上游媒体规划与37系列实施任务，完成后按文件拆分owner。
+- 主代理：根文档/交付脚本、Git/CI/Issues编排、未被owner占用的平台打包文件。不能覆盖运行中代理文件。

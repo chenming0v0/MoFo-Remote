@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>辰夕易达 · 双平台交互预览</title>
+  <link rel="stylesheet" href="preview.css">
+  <script type="module" src="preview.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#devices">跳到交互原型</a>
+  <header class="intro">
+    <div><p class="eyebrow">CHENOVA / OREACH</p><h1>一套界面，两种体验。</h1>
+      <p class="subtitle">在 Windows 与 Android 视口中，体验辰夕易达的连接、账号与外观设置。</p></div>
+    <span class="badge">交互原型 · 演示数据</span>
+  </header>
+  <main>
+    <section class="toolbar" aria-label="原型控制台">
+      <div class="control"><span id="view-label">预览平台</span>
+        <div class="segmented" role="group" aria-labelledby="view-label">
+          <button data-view="both" aria-pressed="true">双平台</button>
+          <button data-view="windows" aria-pressed="false">Windows</button>
+          <button data-view="android" aria-pressed="false">Android</button>
+        </div>
+      </div>
+      <label class="control">演示场景
+        <select id="scenario">
+          <option value="success">正常连接</option><option value="slow">慢速握手 / 取消</option>
+          <option value="timeout">连接超时</option><option value="expired">邀请过期</option>
+          <option value="identity">身份不一致</option><option value="connected">已连接 / 诊断</option>
+          <option value="empty">账号空状态</option><option value="account-error">账号验证失败</option>
+        </select>
+      </label>
+      <label class="control">初始外观
+        <select id="theme"><option value="Light">浅色</option><option value="Dark">深色</option><option value="System">跟随系统</option></select>
+      </label>
+      <button id="reset" class="secondary">重置演示</button>
+    </section>
+    <aside class="guide" aria-label="操作说明">
+      <div><strong>从一次邀请开始</strong><p id="scenario-help">创建邀请或粘贴演示邀请，体验连接与账号流程。</p></div>
+      <button id="copy">复制演示邀请</button>
+      <span id="feedback" role="status" aria-live="polite"></span>
+      <input id="invite-fallback" aria-label="演示邀请（可选中复制）" readonly hidden value="ornova://demo-only/not-a-real-invitation">
+    </aside>
+    <p class="disclosure">所有设备、连接与账号均为虚拟数据，刷新后清空。请使用演示密码。远程画面、声音与输入控制尚未开放。</p>
+    <section id="devices" class="devices" data-view="both" aria-label="双平台交互原型">
+      <article class="device windows" data-platform="windows">
+        <div class="device-label"><h2>Windows</h2><span>1440 × 900 · 应用视口</span></div>
+        <div class="frame-stage"><div class="frame-shell">
+          <div class="window-bar" aria-hidden="true"><span>辰夕易达</span><span>演示窗口</span></div>
+          <iframe id="windows-preview" title="Windows 辰夕易达交互原型（演示数据）" width="1440" height="900"></iframe>
+        </div></div>
+        <a class="open-preview" data-platform="windows" target="_blank" rel="noopener">打开完整视口 ↗</a>
+      </article>
+      <article class="device android" data-platform="android">
+        <div class="device-label"><h2>Android</h2><span>390 × 844 · 应用视口</span></div>
+        <div class="frame-stage"><div class="frame-shell">
+          <div class="phone-safe-top" aria-hidden="true"><span>9:41</span><span class="camera"></span><span>100%</span></div>
+          <iframe id="android-preview" title="Android 辰夕易达交互原型（演示数据）" width="390" height="844"></iframe>
+          <div class="phone-safe-bottom" aria-hidden="true"><span></span></div>
+        </div></div>
+        <a class="open-preview" data-platform="android" target="_blank" rel="noopener">打开完整视口 ↗</a>
+      </article>
+    </section>
+  </main>
+  <footer><p>两种视口共享应用页面、miuix 组件与主题。切换场景或初始外观会重新开始演示；平台切换保留当前操作。</p>
+    <nav aria-label="预览资料"><a href="BUILD-INFO.json">构建版本</a><a href="sources.zip">对应源码</a><a href="legal/THIRD-PARTY-NOTICES.md">许可证与依赖</a></nav>
+  </footer>
+</body>
+</html>

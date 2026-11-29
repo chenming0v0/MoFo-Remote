@@ -55,3 +55,5 @@ CF16完成关闭，提交294dcd6；云端46223817744通过OpenAPI但TS类型/Clo
 32应用修复已提交687bc52并push；40共享UI实现代理01a225aa-b74d-7e33-b65d-9611ce90cbe0运行，仅commonMain/commonTest/app gradle。42进程内TS任务书已准备，后续槽位启动，优先成熟官方tsnet而非自制密码协议。
 
 19标准传输规划已完成已读关闭；D010/Issue4采纳，35实现代理01a225b7-a361-7ef1-9915-f451a1435ba4运行，范围见35-execution-scope。42 TS实现代理01a225ad-5e8d-77b2-aa21-aac336e4d2de运行。主代理已补两平台cloud完整归档和Windows run_attempt，纯Python归档样本通过，报告41-oreach-package-integration。协议和UI/TS仍在修改，请只stage你自己完成的文件。
+
+18原型实现已完成已读，35文件+prototype workflow；首次CI先使用已提交Oreach ae0127e（旧UI，32修复），40新UI完成后更新gitlink。共源Wasm工程首次构建/Playwright待验。主代理更新IMPLEMENTATION-CONTRACT移除旧D004路线、README区分目标与实际，FEATURE-ACCEPTANCE逐项记录整体缺口，43协调/44后端任务已备。
