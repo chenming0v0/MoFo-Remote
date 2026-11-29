@@ -13,3 +13,6 @@
 
 ## D002：许可边界
 自有代码采用 AGPL-3.0；GPLv3 上游和修改部分继续 GPLv3，组合遵守网络源码提供条款。crate manifest、源码 SPDX、分发 NOTICE/许可证与源码归档必须一致。原文：https://www.gnu.org/licenses/gpl-3.0.en.html#section13 。此前 README 中“将上游 GPL 部分改为 AGPL”的说法已纠正。
+
+## D003：后端接口以 OpenAPI 为单一契约
+用户要求 cf-edge 与 Rust 后端共享开放格式 `Chenova-Onexus/openapi.yaml`；不重复维护手写对接文档。先独立规划，再锁定实现所需路径和数据类型，以 CI lint 和运行时响应校验防止漂移。规划中的未来路径不得伪装成已实现。
