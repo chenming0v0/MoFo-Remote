@@ -49,3 +49,5 @@ Ornova已推125064e，CI46222072148失败（Linux network短accept测试294行Wo
 CF16完成关闭，提交294dcd6；云端46223817744通过OpenAPI但TS类型/Cloudflare测试模块失败，34CF修复01a22585-020c-7d12-bf58-5940d68cbd1f运行。Onexus Rust17仍运行。已下载CF package-lock与旧Ornova Cargo.lock到.local/control2-ci/locks，正式源未回填。根主PR4、Ornova PR3、Oreach PR3均draft附到聊天。
 
 23审查完成已读并关闭；32应用修复代理01a22593-dc29-7d10-90a9-7a77563cb497运行。34CF修复完成已读关闭；17Rust实现完成已读关闭，合并CF锁与修复后Onexus推送a8ac7a2触发CF/Rust CI。22后端审查代理01a22595-6bdc-71e1-83eb-4aecd100067a运行，禁止期间修改Onexus源码。33交付修复完成已读，48纯Python回归通过，需各云端workflow补build-info字段和规范外层发布包，详见33报告。
+
+36媒体集成规划代理01a22596-d317-7240-be0f-611fedcab6de运行。用户新增深色miuix磨砂渐变、四导航与线路/账号展示要求已落control2/UI-REQUIREMENTS.md、D009、Oreach Issue4。40-shared-ui-refresh任务待32修复完成后派发；别给运行代理发消息。CF云端14测试+构建成功46225377563，但下载包漏隐藏.gitkeep不满足hash全量验收。Rust46225377572依赖冲突待统一。Onexus PR4草稿已附到聊天。

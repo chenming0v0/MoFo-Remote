@@ -6,3 +6,7 @@
 - Oreach Windows run46222184891：同setup-android默认tools包失败；早期失败时没有证据文件导致上传步骤也失败。UniFFI旧CLI参数另待修复。
 
 失败日志在忽略目录.local/control2-ci。独立审查21/23/24正在运行，遵循用户要求，审查完成前不改它们所审实现。后端CF16和Rust17并行继续。首轮失败必须修复后再构建，不能标记完成。
+
+## Onexus a8ac7a2 第二轮
+- CF control2 run46225377563成功：类型检查、OpenAPI编译、14个真实workerd/D1测试、Worker构建及交付包上传通过。下载包后发现upload-artifact默认忽略隐藏文件webui/.gitkeep，原始SHA256SUMS仍包含它，故当前下载包不满足完整性验收，后续云端外层归档修复。证据.local/control2-ci/cf-46225377563。
+- Rust control2 run46225377572失败：Axum serde_core与Ornova固定serde1.0.219的serde_derive版本冲突，尚未开始编译；日志已保存。标准传输迁移后统一三仓serde1.0.229/serde_json1.0.154再生成锁。
