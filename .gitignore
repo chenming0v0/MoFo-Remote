@@ -24,3 +24,7 @@ Thumbs.db
 
 # 对照组交付产物仅在本地和 GitHub Releases 保存
 /artifacts/
+
+# Python 验证工具缓存
+__pycache__/
+*.pyc

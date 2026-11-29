@@ -26,6 +26,12 @@ def main():
         assert run["conclusion"] == "success", f"{repo}: 构建未成功"
         commit = json.loads(gh("api", f"repos/{repo}/commits/{version}"))["sha"]
         assert commit == run["head_sha"], f"{repo}: 标签与构建提交不同"
+        required_runs = []
+        for run_id in component.get("required_run_ids", [component["run_id"]]):
+            check = json.loads(gh("api", f"repos/{repo}/actions/runs/{run_id}"))
+            assert check["conclusion"] == "success", f"{repo}: {check['name']} 未成功"
+            assert check["head_sha"] == commit and check["head_branch"] == "main2", f"{repo}: CI 来源提交不一致"
+            required_runs.append({key: check[key] for key in ("id", "name", "conclusion", "head_sha", "head_branch", "html_url")})
         folder = args.root / component["name"] / version
         records = folder / "杂项" / "构建记录"
         records.mkdir(parents=True, exist_ok=True)
@@ -57,6 +63,7 @@ def main():
             "run_url": run["html_url"],
             "release_url": release["html_url"],
             "assets": [assets[name] for name in component["assets"]],
+            "required_runs": required_runs,
         }
         (records / "provenance.json").write_text(json.dumps(provenance, indent=2), encoding="utf-8")
         (folder / "杂项" / "交付报告.md").write_text(component["report"] + f"\n\n源码提交：`{commit}`\n构建：{run['html_url']}\n发布：{release['html_url']}\n", encoding="utf-8", newline="\n")

@@ -80,6 +80,11 @@ def verify_component(folder, suffixes, version):
     assert provenance["branch"] == "main2", f"{folder}: 构建不来自 main2"
     assert re.fullmatch(r"[0-9a-f]{40}", provenance["head_sha"]), f"{folder}: 无效源码提交"
     assert provenance["release_target_sha"] == provenance["head_sha"], f"{folder}: Release 与构建提交不一致"
+    required_runs = provenance["required_runs"]
+    assert required_runs, f"{folder}: 没有完整 CI 记录"
+    for run in required_runs:
+        assert run["conclusion"] == "success", f"{folder}: {run['name']} 未成功"
+        assert run["head_sha"] == provenance["head_sha"] and run["head_branch"] == "main2", f"{folder}: CI 提交或分支不一致"
     assets = {a["name"]: a for a in provenance["assets"]}
     for name, expected in entries.items():
         path = folder / name

@@ -26,3 +26,6 @@
 第一轮六代理均完成并关闭；报告已读。OpenAPI代理 01a2252e-f053-7251-ae8c-0c3ad5607f6d 正在规划。
 第二轮：11-protocol 01a22534-9839-7231-a7ef-a84593634b02；12-engine 01a22534-94e1-7761-9a7a-48c680c040b3；13-ui 01a22534-96a1-7501-94cb-9e30148bde38；14-android 01a22534-99db-73b3-9557-d646b099395c；15-windows 01a22534-9345-7fd2-a437-7965a899cdbc。
 共同接口锁定在 IMPLEMENTATION-CONTRACT.md，版本选Android报告稳定组合（miuix0.9.4）而非UI报告RC。协议crate的DirectListener/DirectSession、FFI Engine.request JSON、common EnginePort/SecretStore均已写固定签名。不能打扰运行代理；结果回来后审查再更改。OpenAPI完成后释放槽位启动CF，然后有槽位启动Rust Onexus，后端必须共用OpenAPI。
+
+## 签名与发布状态补充
+固定Android预览签名已生成并放入本机忽略目录 .local/control2-signing，Oreach GitHub四个CONTROL2_签名secrets已配置（不得读取或输出值）。公开证书指纹见SIGNING.md。主仓草稿PR #4 https://github.com/chenming0v0/MoFo-Remote/pull/4 已关联聊天；当前两项检查通过。OpenAPI计划草案与报告已出现但代理仍运行，等最终报告后关闭槽位再启动16-cf。17-onexus任务书已准备，后续有槽位就启动。不要提前改正在工作的代理文件。
