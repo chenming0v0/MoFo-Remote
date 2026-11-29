@@ -6,9 +6,10 @@
 
 1. 官方 VB-CABLE Pack46 下载长度、SHA256 与 `sources.json` 一致；安装器 Authenticode 和签名者固定指纹通过；微软签名 catalog、INF/SYS 归属通过当前系统内核策略的 `signtool verify /kp /o`。
 2. `AudioEndpointBuilder`、`Audiosrv` 均运行；已安装的签名驱动为 3.5.2.0；没有新增重启指示或 VB-CABLE 设备错误。
-3. 真实 WASAPI 枚举得到唯一活跃 `CABLE Input (VB-Audio...)` 播放端点及 `CABLE Output (VB-Audio...)` 采集端点。16 声道备用播放口不会被误选。日志保存所有端点状态、格式及实际使用的 ID。
-4. 先收到实际采集数据包，再经 WASAPI 播放当前随机 32 字节 nonce 对应的六段动态音调。原始 PCM16/48kHz/双声道回录必须匹配频率（±4Hz）、RMS（±20%）、纯度（≥90%）、时长（±60ms）、静音间隔（±50ms），两个声道都需通过；全程保存真实 WAV。
-5. 分析器在云端先通过有效信号及静音、错序、缺段、低音量、缺失声道、nonce 不符的校验。该合成结果只校验分析器，机器结果必须同时通过真实 WASAPI 录制。
+3. 在 GitHub 一次性 Windows runner 上，为录音探针运行期间临时设置 Windows `LetAppsAccessMicrophone_ForceAllowUnsigned` 策略。它作用于该 runner 上的未签名应用；若检测到显式拒绝策略则保留拒绝。录音结束后恢复原值并保存策略前后证据。下一次云端运行将验证这是否解决此前 `IAudioClient::Initialize` 返回的 `E_ACCESSDENIED`。
+4. 真实 WASAPI 枚举得到唯一活跃 `CABLE Input (VB-Audio...)` 播放端点及 `CABLE Output (VB-Audio...)` 采集端点。16 声道备用播放口不会被误选。日志保存所有端点状态、格式及实际使用的 ID。
+5. 先收到实际采集数据包，再经 WASAPI 播放当前随机 32 字节 nonce 对应的六段动态音调。原始 PCM16/48kHz/双声道回录必须匹配频率（±4Hz）、RMS（±20%）、纯度（≥90%）、时长（±60ms）、静音间隔（±50ms），两个声道都需通过；全程保存真实 WAV。
+6. 分析器在云端先通过有效信号及静音、错序、缺段、低音量、缺失声道、nonce 不符的校验。该合成结果只校验分析器，机器结果必须同时通过真实 WASAPI 录制。
 
 不使用 `continue-on-error`、成功 skip 或软件内存复制来替代回录。安装器采用官方论坛更正后的 `-i -h`，120 秒超时即失败；系统驱动信任弹框不自动点击。安装返回 3010/1641、设备代码 14 或新增系统重启指示均返回红色失败。官方手册建议安装后重启；若当前 VM 无需重启已实际回录通过，只能证明这次运行可用。若重启不可持续，报告待解决，不尝试重启 runner。
 

@@ -67,3 +67,6 @@
 
 ## D016：云端临时音频环境评估
 81使用官方VB-CABLE Pack46和固定NAudio进行独立GitHub托管VM临时回录评估，验证官方签名与真实端点/nonce音调。驱动不纳入产品，不修改信任根或安全设置。持续CI使用须落实其许可，初次评估不扩展为无限部署；安装弹框/重启按真实结果失败，不当成功。产品声音仍需Sunshine/Moonlight完整链路验证。
+
+## D017：GitHub托管Windows回录探针的麦克风隐私策略
+记录在 issue #7。run 46280746824 的活跃VB-CABLE采集端点在 `IAudioClient::Initialize` 返回 `E_ACCESSDENIED`，设备、签名、服务及安装均通过。仅在一次性GitHub-hosted Windows VM运行未签名Win32回录探针时，临时将 `LetAppsAccessMicrophone_ForceAllowUnsigned` 设为1；显式 `ForceDenyUnsigned` 保持优先并导致验收失败。探针退出后立即恢复原值并记录策略前后状态。该措施仅用于定位和验收托管VM的真实WASAPI采集，不进入产品、不修改开发设备；必须以真实nonce双声道回录和策略恢复证据通过后才能确认有效。依据：[Microsoft Privacy Policy CSP](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy)。

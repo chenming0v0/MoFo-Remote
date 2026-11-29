@@ -43,6 +43,61 @@ function Start-AudioServices {
     }
 }
 
+function Enable-HostedMicrophoneAccess([string]$Evidence) {
+    Assert-HostedAudioEnvironment
+    $path = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'
+    $allowName = 'LetAppsAccessMicrophone_ForceAllowUnsigned'
+    $denyName = 'LetAppsAccessMicrophone_ForceDenyUnsigned'
+    $keyExisted = Test-Path -LiteralPath $path
+    $policy = if ($keyExisted) { Get-ItemProperty -LiteralPath $path } else { $null }
+    $allow = if ($policy) { $policy.PSObject.Properties[$allowName] } else { $null }
+    $deny = if ($policy) { $policy.PSObject.Properties[$denyName] } else { $null }
+    $state = [ordered]@{
+        registry_path = $path
+        allow_value_name = $allowName
+        allow_value_existed = ($null -ne $allow)
+        allow_value_before = if ($allow) { [int]$allow.Value } else { $null }
+        deny_value_before = if ($deny) { [int]$deny.Value } else { $null }
+        registry_key_existed = $keyExisted
+        purpose = 'temporary GitHub-hosted unsigned Win32 WASAPI capture probe'
+    }
+    Write-JsonFile $state (Join-Path $Evidence 'microphone-policy-before.json')
+    if ($deny -and [int]$deny.Value -eq 1) {
+        throw 'The hosted Windows image explicitly denies microphone access to unsigned apps; preserving that policy.'
+    }
+    if (-not $keyExisted) { New-Item -Path $path -Force | Out-Null }
+    New-ItemProperty -LiteralPath $path -Name $allowName -Value 1 -PropertyType DWord -Force | Out-Null
+    $effective = Get-ItemPropertyValue -LiteralPath $path -Name $allowName
+    if ([int]$effective -ne 1) { throw 'Unable to enable the scoped hosted microphone policy.' }
+    Write-JsonFile ([ordered]@{registry_path=$path; value_name=$allowName; value=$effective}) `
+        (Join-Path $Evidence 'microphone-policy-enabled.json')
+    return [pscustomobject]@{
+        Path = $path; AllowName = $allowName; HadKey = $keyExisted
+        HadAllowValue = ($null -ne $allow); OldAllowValue = if ($allow) { [int]$allow.Value } else { $null }
+        Evidence = $Evidence
+    }
+}
+
+function Restore-HostedMicrophoneAccess($State) {
+    Assert-HostedAudioEnvironment
+    if ($State.HadAllowValue) {
+        Set-ItemProperty -LiteralPath $State.Path -Name $State.AllowName -Value $State.OldAllowValue
+    } else {
+        Remove-ItemProperty -LiteralPath $State.Path -Name $State.AllowName -ErrorAction SilentlyContinue
+    }
+    if (-not $State.HadKey) {
+        $key = Get-Item -LiteralPath $State.Path -ErrorAction SilentlyContinue
+        if ($key -and $key.Property.Count -eq 0 -and @(Get-ChildItem -LiteralPath $State.Path).Count -eq 0) {
+            Remove-Item -LiteralPath $State.Path
+        }
+    }
+    $restored = Get-ItemProperty -LiteralPath $State.Path -ErrorAction SilentlyContinue
+    $remaining = if ($restored) { $restored.PSObject.Properties[$State.AllowName] } else { $null }
+    Write-JsonFile ([ordered]@{registry_path=$State.Path; value_name=$State.AllowName;
+        value_restored=if ($State.HadAllowValue) { $remaining -and [int]$remaining.Value -eq $State.OldAllowValue } else { $null -eq $remaining }}) `
+        (Join-Path $State.Evidence 'microphone-policy-restored.json')
+}
+
 function Save-DriverDiagnostics([string]$Evidence) {
     Assert-HostedAudioEnvironment
     # 仅保存设备安装及代码完整性日志，不枚举环境变量或凭据。
