@@ -12,7 +12,7 @@ export const peer = 'demo-workstation-b410';
 export const navigation = ['我的设备', '远程协助', '服务器', '我的'];
 
 export async function boot(page, { width, height, platform }, scenario = 'success', theme) {
-  await page.setViewportSize({ width, height: height + 32 });
+  await page.setViewportSize({ width, height });
   const params = new URLSearchParams({ platform, scenario });
   if (theme) params.set('theme', theme);
   await page.goto(`/app.html?${params}`);
@@ -41,9 +41,11 @@ export async function reveal(page, locator) {
   const size = page.viewportSize();
   for (let attempt = 0; attempt < 28; attempt++) {
     const box = await locator.boundingBox();
-    if (box && box.width > 0 && box.height > 8 && box.y >= 110 && box.y + box.height < size.height - 90) return;
+    const bottom = size.height - (size.width < 720 ? 70 : 5);
+    const center = box ? box.y + box.height / 2 : null;
+    if (box && box.width > 0 && box.height > 8 && center >= 165 && center < bottom) return;
     await page.mouse.move(size.width * .6, size.height * .5);
-    await page.mouse.wheel(0, attempt === 0 ? -10_000 : 220);
+    await page.mouse.wheel(0, center !== null && center < 165 ? -180 : 180);
     await page.waitForTimeout(160);
   }
   throw new Error(`无法滚动到控件：${await locator.textContent()}`);
@@ -65,7 +67,7 @@ export async function clickAction(page, label) {
 }
 
 export function card(page, text) {
-  return page.getByRole('button').filter({ hasText: text });
+  return page.getByRole('button').filter({ hasText: text }).filter({ hasNot: page.locator('[role="button"]') });
 }
 
 export async function clickText(page, label) {

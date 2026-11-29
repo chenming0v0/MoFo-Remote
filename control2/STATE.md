@@ -78,3 +78,9 @@ CF16完成关闭，提交294dcd6；云端46223817744通过OpenAPI但TS类型/Clo
 - 46/49/51/52原代理继续，不联系运行中代理。任务49报告虽已出现但未获最终完成，不能整合其独占文件。
 - 47原型已完成关闭；主代理将DemoEngine补齐50要求的protocol/peer_public_key及可选pin，仍为标识清楚的演示数据。
 - 引擎82d515b锁已下载 .local/control2-ci/engine-lock-46236699674（250包）；49正在改Cargo.toml，暂未回填engine锁，后续须新云端生成与固定。媒体schema本机缺jsonschema依赖，完整验证交CI；生成器字节一致和Rust格式检查已通过。
+
+## 恢复记录：08:55–09:05 UTC
+- Ornova f1ba4df 媒体协议三平台push46244469348/PR46244474076全绿。Onexus fe4f8d6既有CF/Rust全绿；59后端媒体grant新代理Kuhn=01a2268f-03cb-73f0-96cc-92cab16c1eaf独占相关OpenAPI/会话源码。
+- Oreach 8c22c5e最新；51公共Moonlight和54Win呈现最终报告完整读完并close，准备限域装配。55/56/57/58仍运行，不联系。
+- Engine46244481299失败于旧tailscale空payload测试仍预期unsupported，实际invalid_input；需保持无配置能力为false并验证合法status路径。Windows46244481431 WiX103尚缺详细原因；重放jpackage因相对目录错误未成功，下一步修采集路径。media-source46244481298失败URL空字段，交60构建集成。
+- 根原型Canvas偏移/定位修复待提交；已有51/54/52源码等待真实编译及画面，不能宣称完成。
