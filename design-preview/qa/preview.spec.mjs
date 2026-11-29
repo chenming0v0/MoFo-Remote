@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { test, expect } from '@playwright/test';
+import { test, expect } from './evidence.mjs';
 import { boot, sizes, invite, peer, clickAction, card, clickText, navigate, enterText, capture, field, clickSemantic, reveal } from './interactions.mjs';
 
 for (const size of sizes) {
@@ -12,6 +12,7 @@ for (const size of sizes) {
     await clickSemantic(page, page.getByRole('radio').filter({ hasText: 'Ornova 直连' }));
     await expect(card(page, '已选择 · Ornova 直连  ›')).toBeAttached();
     await capture(page, info, `${size.platform}-dark-assistance`);
+    await clickAction(page, '高级 · 创建诊断邀请');
     await clickAction(page, '开启监听并创建邀请');
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'listening');
     await clickAction(page, '查看 / 复制设备连接凭据');
@@ -21,7 +22,7 @@ for (const size of sizes) {
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'idle');
     await enterText(page, '伙伴的设备 ID', peer);
     await enterText(page, '连接凭据 · ornova:// 邀请', invite);
-    await clickAction(page, '验证邀请并连接');
+    await clickAction(page, '使用手动邀请诊断直连');
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'connecting');
     await capture(page, info, `${size.platform}-connecting`);
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'connected');
@@ -40,7 +41,7 @@ for (const size of sizes) {
     await clickAction(page, '断开 / 停止监听');
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'idle');
     await clickAction(page, '最近连接');
-    await clickAction(page, peer);
+    await clickAction(page, `${peer} · 手动配对`);
     await expect(field(page, '伙伴的设备 ID')).toContainText(peer);
     expect(errors).toEqual([]);
   });
@@ -49,14 +50,14 @@ for (const size of sizes) {
     await boot(page, size, 'timeout');
     await navigate(page, '远程协助');
     await enterText(page, '连接凭据 · ornova:// 邀请', invite);
-    await clickAction(page, '验证邀请并连接');
+    await clickAction(page, '使用手动邀请诊断直连');
     await expect(page.getByText('诊断代码：timeout', { exact: true })).toBeAttached();
     await reveal(page, page.getByText('诊断代码：timeout', { exact: true }));
     await capture(page, info, `${size.platform}-timeout`);
     await boot(page, size, 'slow');
     await navigate(page, '远程协助');
     await enterText(page, '连接凭据 · ornova:// 邀请', invite);
-    await clickAction(page, '验证邀请并连接');
+    await clickAction(page, '使用手动邀请诊断直连');
     await clickAction(page, '取消并关闭连接');
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'idle');
     await page.waitForTimeout(12_500);
@@ -76,7 +77,7 @@ for (const size of sizes) {
       await boot(page, size, scenario);
       await navigate(page, '远程协助');
       await enterText(page, '连接凭据 · ornova:// 邀请', invite);
-      await clickAction(page, '验证邀请并连接');
+      await clickAction(page, '使用手动邀请诊断直连');
       await expect(page.getByText(`诊断代码：${code}`, { exact: true })).toBeAttached();
       await reveal(page, page.getByText(`诊断代码：${code}`, { exact: true }));
       await capture(page, info, `${size.platform}-${scenario}`);

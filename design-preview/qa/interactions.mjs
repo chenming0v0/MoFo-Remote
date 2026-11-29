@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { expect } from '@playwright/test';
+import { expect, record, settleSemantics } from './evidence.mjs';
+import { inspectGeometry } from './geometry.mjs';
 import { PNG } from 'pngjs';
 import fs from 'node:fs/promises';
 
@@ -8,7 +9,7 @@ export const sizes = [
   { platform: 'android', width: 390, height: 844 },
 ];
 export const invite = 'ornova://demo-only/not-a-real-invitation';
-export const peer = 'demo-workstation-b410';
+export const peer = '01065ac0f622c3a31da586dbf53494b86ba0164be87db947b0eb35e8710cebdd';
 export const navigation = ['我的设备', '远程协助', '服务器', '我的'];
 
 export async function boot(page, { width, height, platform }, scenario = 'success', theme) {
@@ -22,10 +23,13 @@ export async function boot(page, { width, height, platform }, scenario = 'succes
   await expect(page.locator('#demo-watermark')).toBeVisible();
   await expect(page.locator('body')).toHaveAttribute('data-demo-status', scenario === 'connected' ? 'connected' : 'idle');
   // 等待共享层完成全部账户恢复，避免点击落在 busy 门禁中。
-  if (!['signed-out', 'empty', 'account-error'].includes(scenario)) {
+  if (!['signed-out', 'empty', 'account-error', 'tailscale-only'].includes(scenario)) {
     const last = scenario === 'self-only' ? '1' : 'demo-official';
-    const path = scenario === 'stale-identity' ? '/v0/account' : '/v0/devices';
-    await expect.poll(() => backendEvents(page).then(events => events.some(e => e.profile === last && e.path === path))).toBe(true);
+    if (scenario === 'stale-identity') {
+      await expect.poll(() => backendEvents(page).then(events => events.some(e => e.profile === last && e.path === '/v0/account' && e.outcome === 'rejected'))).toBe(true);
+    } else {
+      await expect.poll(() => dtoCalls(page).then(events => events.some(e => e.operation === 'control_plane' && e.request.op === 'sessions' && e.request.profile_id === last && e.response))).toBe(true);
+    }
   }
   await expect(page.getByRole('button', { name: '刷新设备', exact: true })).toBeAttached();
   await page.waitForTimeout(250);
@@ -35,31 +39,42 @@ export async function backendEvents(page) {
   return JSON.parse(await page.locator('body').getAttribute('data-demo-backend') || '[]');
 }
 
-// 语义DOM透明且不接受指针，按其边界向真实画布点击；滚轮同时适用于正文和弹层。
+// 只用鼠标滚轮移动 Canvas；不改 DOM scrollTop，也不调用 Compose 的语义动作。
 export async function reveal(page, locator) {
   await expect(locator).toHaveCount(1);
-  const size = page.viewportSize();
-  for (let attempt = 0; attempt < 28; attempt++) {
-    const box = await locator.boundingBox();
-    const bottom = size.height - (size.width < 720 ? 70 : 5);
-    const center = box ? box.y + box.height / 2 : null;
-    if (box && box.width > 0 && box.height > 8 && center >= 165 && center < bottom) return;
-    await page.mouse.move(size.width * .6, size.height * .5);
-    await page.mouse.wheel(0, center !== null && center < 165 ? -180 : 180);
-    await page.waitForTimeout(160);
+  await settleSemantics(page);
+  let previous, unchanged = 0;
+  for (let attempt = 0; attempt < 48; attempt++) {
+    const geometry = await locator.evaluate(inspectGeometry);
+    await record(page, 'reveal', { attempt, geometry });
+    if (geometry.ready) return geometry;
+    const { point, direction } = geometry.scroll;
+    if (!point?.canvasHit || !direction) throw new Error(`无法从可见语义顺序确定滚动方向：${JSON.stringify(geometry)}`);
+    const signature = JSON.stringify([geometry.target.box, geometry.scroll.before, geometry.scroll.after]);
+    unchanged = signature === previous ? unchanged + 1 : 0;
+    if (unchanged >= 3) throw new Error(`滚轮未移动目标区域：${JSON.stringify(geometry)}`);
+    previous = signature;
+    const deltaY = direction * Math.min(240, geometry.scroll.region.box.height / 2);
+    await record(page, 'wheel', { point, deltaY, region: geometry.scroll.region });
+    await page.mouse.move(point.x, point.y);
+    await page.mouse.wheel(0, deltaY);
+    await settleSemantics(page);
   }
-  throw new Error(`无法滚动到控件：${await locator.textContent()}`);
+  throw new Error(`48 次真实滚轮后仍未显示控件：${await locator.textContent()}`);
 }
 
 export async function clickSemantic(page, locator, scroll = true) {
-  if (scroll) await reveal(page, locator);
-  else await expect(locator).toHaveCount(1);
-  const box = await locator.boundingBox();
-  expect(box).not.toBeNull();
-  expect(box.width).toBeGreaterThan(0);
-  expect(box.height).toBeGreaterThan(0);
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  await page.waitForTimeout(150);
+  let geometry;
+  if (scroll) geometry = await reveal(page, locator);
+  else {
+    await expect(locator).toHaveCount(1);
+    await settleSemantics(page);
+    geometry = await locator.evaluate(inspectGeometry);
+  }
+  // 导航本身与父容器同高，不要求其边界远离父容器边缘。
+  expect(geometry.point?.canvasHit, '真实指针必须命中 Canvas').toBe(true);
+  await record(page, 'click', { geometry });
+  await page.mouse.click(geometry.point.x, geometry.point.y);
 }
 
 export async function clickAction(page, label) {
@@ -67,7 +82,7 @@ export async function clickAction(page, label) {
 }
 
 export function card(page, text) {
-  return page.getByRole('button').filter({ hasText: text }).filter({ hasNot: page.locator('[role="button"]') });
+  return page.getByRole('button').filter({ hasText: text });
 }
 
 export async function clickText(page, label) {
@@ -94,23 +109,44 @@ function textboxes(page) {
 export function field(page, label) {
   // 固定版Web映射用EditableText覆盖合并标签，字段没有可用的aria-label。
   // 此处只映射已核对的共享表单顺序；填入前由enterText检查当前表单。
-  const positions = { '伙伴的设备 ID': 0, '连接凭据 · ornova:// 邀请': 1, '此服务器的用户名': 0, '密码': 1 };
+  const positions = {
+    '伙伴的设备 ID': 0, 'TS 目标服务端口（使用 TS 时必填）': 2, '连接凭据 · ornova:// 邀请': 3,
+    '本机名称': 0, '此服务器的用户名': 1, '密码': 2,
+  };
+  if (label === '一次性 Auth Key') return textboxes(page).last();
   expect(Object.hasOwn(positions, label)).toBe(true);
   return textboxes(page).nth(positions[label]);
 }
 
 export async function enterText(page, label, value) {
-  const account = ['此服务器的用户名', '密码'].includes(label);
-  await expect(page.getByText(account ? '账号' : '协助伙伴的设备', { exact: true })).toBeAttached();
-  if (account) await expect(textboxes(page)).toHaveCount(2);
-  else expect(await textboxes(page).count()).toBeGreaterThanOrEqual(3);
+  if (['TS 目标服务端口（使用 TS 时必填）', '连接凭据 · ornova:// 邀请'].includes(label)) await openDiagnostics(page);
+  const account = ['本机名称', '此服务器的用户名', '密码'].includes(label);
+  const tailscale = label === '一次性 Auth Key';
+  await expect(page.getByText(tailscale ? '内置 Tailscale' : account ? '本机设备注册' : '远程控制伙伴设备', { exact: true })).toBeAttached();
+  // 服务器表单多了本机名称；TS初始化后Auth Key位于最后。高级编辑器另有字段，禁止误定位。
+  if (account || tailscale) await expect(page.getByText('高级服务器配置', { exact: true })).toHaveCount(0);
+  if (['此服务器的用户名', '密码'].includes(label)) {
+    await expect(page.getByRole('button', { name: '登录此服务器', exact: true })).toBeAttached();
+    expect(await textboxes(page).count()).toBeGreaterThanOrEqual(3);
+  } else if (!account && !tailscale) expect(await textboxes(page).count()).toBeGreaterThanOrEqual(label === '伙伴的设备 ID' ? 1 : 4);
+
   await clickSemantic(page, field(page, label));
   const backing = page.locator('.compose-backing-field');
   await expect(backing).toHaveCount(1);
-  await backing.focus();
+  await expect(backing).toBeFocused();
+  const previousLength = (await backing.inputValue()).length;
   await page.keyboard.press('ControlOrMeta+A');
+  await expect.poll(() => backing.evaluate(el => [el.selectionStart, el.selectionEnd]))
+    .toEqual([0, previousLength]);
   await page.keyboard.insertText(value);
+  await expect(backing).toHaveValue(value);
+  // 密码语义返回遮蔽字符；必须等共享 UI 也收到输入，不能只看到原生 input 有值就继续。
+  const masked = ['密码', '连接凭据 · ornova:// 邀请', '一次性 Auth Key'].includes(label);
+  await expect(field(page, label)).toHaveText(masked ? '•'.repeat(value.length) : value);
+  await record(page, 'input-accepted', { label, length: value.length, masked,
+    geometry: await field(page, label).evaluate(inspectGeometry) });
   await page.keyboard.press('Tab');
+  await settleSemantics(page);
 }
 
 export async function capture(page, testInfo, name) {
@@ -131,4 +167,14 @@ export async function capture(page, testInfo, name) {
   await testInfo.attach(name, { body: bytes, contentType: 'image/png' });
   await fs.writeFile(testInfo.outputPath(`${name}.aria.yml`), await page.locator('body').ariaSnapshot());
   return png;
+}
+
+export async function dtoCalls(page) {
+  return JSON.parse(await page.locator('body').getAttribute('data-demo-calls') || '[]');
+}
+
+export async function openDiagnostics(page) {
+  const open = page.getByRole('button', { name: '高级 · 邀请与通路诊断', exact: true });
+  if (await open.count()) await clickSemantic(page, open);
+  await expect(page.getByText('高级 · 诊断连接', { exact: true })).toBeAttached();
 }

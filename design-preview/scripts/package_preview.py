@@ -10,6 +10,7 @@ import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
+from verify_qa import verify_interactions
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
@@ -23,6 +24,10 @@ REQUIRED_SCREENSHOTS = (
     'light-devices', 'theme-dark-devices', 'empty-config', 'dark-assistance', 'invitation',
     'connecting', 'diagnostics', 'latency-cleared', 'timeout', 'cancelled', 'expired', 'identity', 'account-error',
     'self-only', 'preconnected',
+    'control-pending', 'control-confirmation', 'control-accepted', 'control-closed', 'control-rejected',
+    'route-selected', 'route-awaiting', 'route-probe', 'route-expired',
+    'tailscale-login-url', 'tailscale-pinned', 'tailscale-fallback', 'tailscale-only',
+    'tailscale-peer', 'tailscale-port-required', 'tailscale-transport', 'tailscale-stale', 'tailscale-unreachable',
 )
 
 
@@ -99,6 +104,7 @@ def stage():
         'gradle': '9.7.0', 'node': '22.14.0', 'package_manager': 'npm (kotlin.js.yarn=false)',
         'shared_sources_sha256': hashes(files_under(shared), WORKSPACE),
         'source_files_sha256': source_hashes, 'wasm_sha256': hashes(wasm, WEB),
+        'shared_ui_contract': json.loads((ROOT / 'shared-ui-contract.json').read_text(encoding='utf-8')),
         'qa': '尚待 Playwright 验收',
     }
     assert info['oreach_gitlink'] == info['oreach_commit']
@@ -110,7 +116,8 @@ def finish():
     require_ci()
     data = json.loads((ROOT / 'qa/test-results/results.json').read_text())
     stats = data['stats']
-    assert stats['expected'] >= 17 and all(stats.get(key, 0) == 0 for key in ('unexpected', 'skipped', 'flaky')), stats
+    assert stats['expected'] >= 31 and all(stats.get(key, 0) == 0 for key in ('unexpected', 'skipped', 'flaky')), stats
+    verify_interactions(ROOT / 'qa/test-results')
     screenshots = sorted((ROOT / 'qa/test-results').rglob('*.png'))
     for platform in ('windows', 'android'):
         for scene in REQUIRED_SCREENSHOTS:
@@ -120,6 +127,7 @@ def finish():
     qa_paths = files_under(ROOT / 'qa/test-results') + files_under(ROOT / 'qa/playwright-report')
     info['qa'] = {'runner': 'Playwright 1.58.2 Chromium', 'stats': stats,
                   'screenshots': [p.relative_to(ROOT / 'qa').as_posix() for p in screenshots],
+                  'evidence': {'data': '演示DTO', 'interaction': '正式共源UI的真实Canvas与键盘输入', 'network_media': '未执行真实网络或媒体'},
                   'viewport': {'windows': [1440, 900], 'android': [390, 844]}, 'demo_watermark': True}
     info['qa_files_sha256'] = hashes(qa_paths, ROOT / 'qa')
     # BUILD-INFO自身由站点ZIP内SHA256SUMS覆盖，避免自引用摘要。

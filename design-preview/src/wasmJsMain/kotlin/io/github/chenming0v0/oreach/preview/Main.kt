@@ -12,6 +12,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.platform.Font
 import androidx.compose.ui.window.ComposeViewport
 import io.github.chenming0v0.oreach.OreachApp
+import io.github.chenming0v0.oreach.domain.LocalDevice
 import kotlinx.coroutines.CancellationException
 import org.jetbrains.skiko.loadBytesFromPath
 
@@ -19,7 +20,9 @@ import org.jetbrains.skiko.loadBytesFromPath
 fun main() {
     val scenario = parameter("scenario").ifEmpty { "success" }
     val theme = parameter("theme").takeIf { it in listOf("Light", "Dark", "System") }
-    val engine = DemoEnginePort(scenario, parameter("platform").ifEmpty { "windows" })
+    val platform = parameter("platform").takeIf { it in listOf("windows", "android") } ?: "windows"
+    val localDevice = LocalDevice(if (platform == "android") "演示 Android 手机" else "演示 Windows 电脑", platform)
+    val engine = DemoEnginePort(scenario, platform)
     val secrets = DemoSecretStore(theme, scenario)
     publishTheme(theme ?: "Dark")
     ComposeViewport("app", configure = { isA11YEnabled = true }) {
@@ -35,7 +38,7 @@ fun main() {
             } catch (_: Exception) { publishFontFailure() }
         }
         if (fontsReady) {
-            OreachApp(engine, secrets, officialServer = DemoFixtures.official)
+            OreachApp(engine, secrets, officialServer = DemoFixtures.official, localDevice = localDevice)
             LaunchedEffect(Unit) { publishReady() }
         }
     }

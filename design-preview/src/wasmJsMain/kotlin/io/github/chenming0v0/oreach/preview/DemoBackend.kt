@@ -4,55 +4,43 @@ package io.github.chenming0v0.oreach.preview
 import io.github.chenming0v0.oreach.domain.InputFailure
 import io.github.chenming0v0.oreach.domain.ServerProfile
 import kotlinx.coroutines.delay
-import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import kotlin.time.Clock
 
-/** 按服务地址和令牌隔离的模拟后端；不会访问任何网络地址。 */
+/** 只模拟账号 HTTP 合同；设备和会话统一走 control_plane。 */
 class DemoBackend(private val scenario: String) {
     private val accounts = DemoFixtures.signedIn(scenario).associate { it.id to DemoFixtures.username(it) }.toMutableMap()
 
     suspend fun request(input: JsonObject): JsonObject {
+        input.fields(setOf("url", "method", "path"), setOf("fingerprint", "certificate_pem", "token", "body"))
         delay(180)
         val profile = DemoFixtures.profiles.firstOrNull { it.url == input.text("url") } ?: throw InputFailure("unavailable")
+        requireDemo(input.text("fingerprint") == profile.fingerprint && input.text("certificate_pem") == profile.certificatePem, "fingerprint")
         val path = input.text("path")
         try {
             val response = when (path) {
                 "/v0/auth/login" -> {
-                    requireMethod(input, "POST")
+                    requireDemo(input.text("method") == "POST")
                     if (scenario == "account-error") throw InputFailure("invalid_credentials")
-                    val body = input["body"] as? JsonObject ?: throw InputFailure("invalid_input")
-                    if (body.text("username").isBlank() || body.text("password").isEmpty()) throw InputFailure("invalid_credentials")
+                    val body = input.obj("body")
+                    body.fields(setOf("username", "password"))
+                    requireDemo(body.text("username").isNotBlank() && body.text("password").isNotEmpty(), "invalid_credentials")
                     accounts[profile.id] = body.text("username")
                     buildJsonObject {
                         put("access_token", DemoFixtures.token(profile)); put("token_type", "Bearer")
-                        put("expires_at", Clock.System.now().epochSeconds + 3_600); put("account", account(profile))
+                        put("expires_at", demoSeconds() + 3_600); put("account", account(profile))
                     }
                 }
-                "/v0/capabilities" -> {
-                    requireMethod(input, "GET")
-                    buildJsonObject { put("features", buildJsonObject {
-                        put("devices", true)
-                        // 服务端宣告中继不等于引擎已经提供线路拨号；共享UI仍显示不可选。
-                        put("relay", profile == DemoFixtures.selfHosted)
-                    }) }
+                "/v0/account" -> {
+                    requireDemo(input.text("method") == "GET")
+                    authorize(profile, input.text("token")); account(profile)
                 }
-                else -> {
-                    authorize(profile, input)
-                    when {
-                        path == "/v0/account" -> { requireMethod(input, "GET"); account(profile) }
-                        path == "/v0/auth/logout" -> {
-                            requireMethod(input, "POST"); accounts.remove(profile.id); buildJsonObject {}
-                        }
-                        path == "/v0/devices" || path == "/v0/devices?cursor=demo%20page%2F2%2B" -> {
-                            requireMethod(input, "GET"); devices(profile, path.contains('?'))
-                        }
-                        else -> throw InputFailure("unsupported")
-                    }
+                "/v0/auth/logout" -> {
+                    requireDemo(input.text("method") == "POST")
+                    authorize(profile, input.text("token")); logout(profile.id); buildJsonObject {}
                 }
+                else -> throw InputFailure("unsupported")
             }
             publishBackend(profile.id, path, "ok")
             return response
@@ -62,42 +50,13 @@ class DemoBackend(private val scenario: String) {
         }
     }
 
-    private fun authorize(profile: ServerProfile, input: JsonObject) {
-        if (input.text("token") != DemoFixtures.token(profile) || profile.id !in accounts ||
-            (scenario == "stale-identity" && profile == DemoFixtures.official)) throw InputFailure("unauthorized")
+    internal fun authorize(profile: ServerProfile, token: String) {
+        requireDemo(token == DemoFixtures.token(profile) && profile.id in accounts &&
+            !(scenario == "stale-identity" && profile == DemoFixtures.official), "unauthorized")
     }
-
-    private fun account(profile: ServerProfile) = buildJsonObject {
-        put("username", accounts.getValue(profile.id)); put("account_id", "demo-account-${profile.id}")
+    internal fun account(profile: ServerProfile) = buildJsonObject {
+        put("username", accounts.getValue(profile.id)); put("account_id", DemoFixtures.accountId(profile)); put("created_at", demoSeconds() - 86_400)
     }
-
-    private fun devices(profile: ServerProfile, nextPage: Boolean): JsonObject = buildJsonObject {
-        val now = Clock.System.now().epochSeconds
-        val items = when {
-            scenario == "devices-empty" -> emptyList()
-            nextPage -> listOf(device("demo-tablet", "演示平板", "android", false, false, now - 60))
-            profile == DemoFixtures.official -> listOf(
-                device(DemoFixtures.peerId, "演示工作站", "windows", true, true, now + 3_600),
-                device("demo-phone", "演示手机", "android", false, false, now - 60),
-            )
-            else -> listOf(
-                device("demo-home", "演示家庭主机", "linux", true, false, now + 3_600),
-                device("demo-expired", "演示租约过期设备", "windows", true, true, now - 60),
-            )
-        }
-        put("items", JsonArray(items))
-        if (profile == DemoFixtures.official && !nextPage && scenario != "devices-empty") put("next_cursor", DemoFixtures.nextCursor)
-    }
-
-    private fun device(id: String, name: String, platform: String, online: Boolean, accepting: Boolean, expiry: Long) = buildJsonObject {
-        put("device_id", id); put("display_name", name); put("platform", platform)
-        put("online", online); put("accepting_sessions", accepting); put("lease_expires_at", expiry)
-    }
-
-    private fun requireMethod(input: JsonObject, method: String) {
-        if (input.text("method") != method) throw InputFailure("invalid_input")
-    }
+    internal fun logout(id: String) { accounts.remove(id) }
     fun clear() = accounts.clear()
 }
-
-internal fun JsonObject.text(key: String) = (get(key) as? JsonPrimitive)?.content.orEmpty()

@@ -27,3 +27,9 @@ run46251475581通过详细重放定位LGHT0103：jpackage临时根加完整JAR�
 ## 传输证据发布资产方案
 
 当前六通道CI已绿，发布策略仍只检查workflow、没有要求该证据文件，可能造成最终下载遗漏。新增QUIC/Tailnet两项固定角色，云端将原始证据目录打为独立发布ZIP；验收要求源SHA、run/attempt、完整内部哈希、真实测试日志及FIN结果一致。仍保持四个顶层组件，传输证据收在Oreach-exe版本目录。原型和原生媒体资产待其稳定合同再逐项补齐。
+
+## 65媒体集成首轮真实运行
+
+Engine46255132519已通过Rust类型/常规测试，真实媒体集成4例3过1败：授权到期、offer/唯一读者/stream/FIN/datagram/关闭、profile退出通过；拒绝诊断升级/设备撤销测试创建步骤遇HTTP429（support/control_media.rs:15）。日志在.local/control2-ci/control-media-46255132519/control-plane-test.log。72正独占该测试范围；等其交回再修，不能跳过后端限频或擅自降低门禁。
+
+66已最终读取关闭；Windows原生装配需73先解决MTU上界，避免宣称首帧。ffi依赖与desktop安装器描述独立先提交云端解析；完整FFI/desktop源码等73 route文件交回共同整合，不提前混入运行代理版本。

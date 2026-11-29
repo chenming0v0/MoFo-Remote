@@ -31,6 +31,8 @@
           <option value="devices-empty">已登录但无设备</option><option value="slow">慢速握手 / 取消</option>
           <option value="timeout">连接超时</option><option value="expired">邀请过期</option>
           <option value="identity">身份不一致</option><option value="connected">已连接 / 诊断</option>
+          <option value="tailscale-only">仅 TS 身份与线路</option><option value="tailscale-stale">TS 测量过期</option>
+          <option value="tailscale-unreachable">TS 测量不可达</option>
           <option value="empty">无自建配置</option><option value="account-error">账号验证失败</option>
         </select>
       </label>
@@ -45,7 +47,7 @@
       <span id="feedback" role="status" aria-live="polite"></span>
       <input id="invite-fallback" aria-label="演示邀请（可选中复制）" readonly hidden value="ornova://demo-only/not-a-real-invitation">
     </aside>
-    <p class="disclosure">所有设备、连接与账号均为虚拟数据，刷新后恢复所选场景。请使用演示密码。远程画面、声音与输入控制尚未开放。</p>
+    <p class="disclosure">正式应用共源界面，设备、连接与账号均为演示数据，刷新后恢复所选场景。登录与 Auth Key 可填写任意非空演示值，授权链接为演示占位。远程画面、声音与输入控制尚未开放。</p>
     <section id="devices" class="devices" data-view="both" aria-label="双平台交互原型">
       <article class="device windows" data-platform="windows">
         <div class="device-label"><h2>Windows</h2><span>1440 × 900 · 应用视口</span></div>

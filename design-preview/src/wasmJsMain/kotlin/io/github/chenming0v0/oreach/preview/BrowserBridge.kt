@@ -27,3 +27,6 @@ external fun publishReady()
 
 @JsFun("() => { document.getElementById('boot').textContent = '中文字体加载失败，请刷新或检查预览包是否完整。'; }")
 external fun publishFontFailure()
+
+@JsFun("(entry) => { const entries = JSON.parse(document.body.dataset.demoCalls || '[]'); entries.push(JSON.parse(entry)); document.body.dataset.demoCalls = JSON.stringify(entries.slice(-500)); }")
+external fun publishDto(entry: String)

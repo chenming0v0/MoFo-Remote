@@ -1,57 +1,45 @@
-# 对照组恢复状态（2026-11-29更新）
+# 对照组恢复状态（2026-11-29）
 
 ## 绝对边界
-- 只工作于 `C:/Users/HEI/Desktop/MoFo-Remote(2)`；不带(2)目录属于另一组，不读写其实现。
-- 四仓独立Git，只dev2→main2；不动main/dev/默认分支。main2已保护、快照snapshot-control2-20261129已推。
-- 用户禁止当前电脑安装、运行、调试Sunshine/Moonlight/应用和媒体，禁止本机runner。应用与Rust/Go/Kotlin/TS/C++编译运行全部GitHub云端；本机只编辑/静态解析/格式/hash/归档/GitHub编排。
-- 不联系运行代理、不改其独占范围；完成报告读完后close再整合。不用rm -rf。不输出secret。
+- 工作根仅 C:/Users/HEI/Desktop/MoFo-Remote(2)，不读写另一组无(2)目录。
+- 四仓独立Git，只dev2→main2；不动main/dev/默认分支。快照snapshot-control2-20261129已推，main2保护，草稿PR root#4、Ornova#3、Oreach#3、Onexus#4。
+- CLOUD-ONLY.md：本机禁止安装、启动、运行、调试Sunshine/Moonlight/应用/模拟器/驱动/runner。所有应用与Rust/Go/Kotlin/TS/C++编译运行在真正云端；本机仅编辑、静态解析、格式、文件/hash/归档、GitHub编排。
+- 不联系运行代理、不编辑其独占文件；最终报告全文读完后close再整合。不用rm -rf，不输出secret。
 
-## 当前提交与已验证证据
-- Ornova f1ba4df：三平台CI46244469348/46244474076成功，标准QUIC/TLS1.3，媒体grant、stream/datagram。
-- Onexus 8629e79：媒体grant契约/双实现。CF46250422431/46250417769及Rust46250422448/46250417828全成功。69正在扩会话续期，尚未提交。
-- Oreach 53ce0c2：51/54/55/60媒体源码7764c23，61共享UI+57/63完整传输3594987，workspace/Windows许可路径ae46986，云端267包Cargo.lock53ce0c2。
-- 锁来源46252923603，SHA256 ea7a3087b7d5986ec9db378e3acf686c195111b9d76521e607b515c767e7e746。原262包registry版本/来源/checksum全部不变，只新增5本地成员。65/66 manifest完成后需再次云端更新。
-- 真实双HTTPS后端、两Engine登记/审批/拒绝/mTLS诊断/撤销/隔离在46247520464成功；不能当成媒体画面成功。
-- Windows46251475581详细日志已定位WiX LGHT0103：两份JVM许可路径超长。scripts/windows-audit.py短目录+完整映射/hash已推，待云端打包验证。
-- Android46251475542 Kotlin编译失败已交67；API24既有smoke失败46249321877也交67。
-- 原生媒体46251475621/46251475528 pacman-key验签失败交68，不能跳过验签。
-- 原型46247583329 17项3过14败；64完成真实trace定位/滚动/点击同步修复。70负责适配61新UI，之后再跑。
+## 最新提交与证据
+- Ornova f1ba4df：三平台CI46244469348/46244474076成功，标准QUIC/TLS1.3；73正在修真实媒体MTU，后续需新CI/消费者rev。
+- Onexus b5cf51f：69媒体续租，CF46256197641/46256202628及Rust46256197620/46256202745全成功。D012/Issue#5已记录。76开始中继/部署扩展。
+- Oreach cf07a07：a4863b7整合71共享media_session/94状态测试、56+68 Android原生构建/来源许可及MSYS调用修复；cf07a07排除Python缓存。新media run46258739678（a4863b7）已dispatch。
+- 依赖锁来源46257180382，SHA256 a11a428e1fa11cf1d09076649dd609203e4736b75bd930f9034a09a7942e7952，267→286包，仅新增JNI依赖族，原有版本/checksum全部不变。正式build仍--locked。
+- 六通道46253245668：QUIC7/7、Tailnet5/5含FIN，原始ZIP及内全文件hash通过，.local/control2-ci/transport-46253245668。不能算媒体画面成功。
+- 65真实媒体控制4例3过1败：46255132519的control_plane_media.rs中撤销用例触发HTTP429；72独占相关范围，待完成后整合修复，不放宽生产限频。
+- Windows WiX长许可路径已修；LGHT0311中文description改英文在20eeeee，最新云端待验。WindowsHTTPSfixture close_notify在b23aaa1，待云端Windows复验。
+- Android67修Editable?和API24 getconf失败，源码待75装配后统一提交；68原生来源/双ABI构建已提交，仍待真实链接/运行。
+- 原型70已完成并关闭，31组真实交互/双平台47截图与当前71共源接口核对；源码已静态通过，待根提交云端。旧17项3过14败不能当新证据。
 
-## 代理状态与文件所有权
-已完成并读报告close：51/54/55/56/57/58/59/60/61/63/64，以及早期轮次；代码完整性与云端结果分开记录。
-
-|任务|ID|独占概述|
+## 活跃任务与独占
+|任务|ID|独占|
 |---|---|---|
-|71 共享媒体界面|01a226e8-a457-7d42-b31b-50e051ed1162|app/commonMain、commonTest|
-|66 原生FFI和Win应用|01a226cb-a78c-7733-8f26-6acdf94c62ea|ffi/lib、assembly、platform、desktop源码/Gradle、tests/media/app/windows|
-|67 Android正式装配|01a226d6-ef89-72d2-aef0-a1492852dc73|androidApp全部、host/client android Java、tests/media/app/android|
-|68 云端原生构建|01a226d6-f1af-79d0-b23e-6df7fc407582|scripts/media、media/source workflows、锁/许可、Android host C++/CMake/patch/云端host测试|
-|69 后端续租|01a226d6-f376-7c23-9e87-986f56c9474f|Onexus会话OpenAPI/CF/Rust/测试|
-|70 原型新UI适配|01a226e3-7833-70d2-9edf-b92a646cf381|design-preview、prototype workflow|
+|72 核心续租|01a22701-6338-74c2-919d-05a4d32668ce|core/control_plane、coordination、control_plane_media/support与续租测试、control_plane_e2e.py|
+|73 标准MTU|01a2270a-d68a-7183-be03-0b3fc649e7d5|Ornova transport/media测试/spec；Oreach media-client、moonlight patch、协议测试/MTU传输、ffi assembly/route.rs|
+|74 Windows共享媒体接管|01a2271b-7335-7641-8e9d-639a63851506|desktopApp src、ffi assembly(api/authorization/windows/mod与新文件，不动route/MTU)、trusted.rs、tests/media/app/windows|
+|75 Android可信媒体接管|01a22721-c126-70e1-839d-2e7cd546e1d8|androidApp、ffi lib/platform/新android_assembly、tests/media/app/android、必要Android Java；不动assembly/core/锁|
+|76 标准中继/部署|01a22724-e0a9-7ea1-b5ca-e4094a5a02ca|Chenova-Onexus全仓、report76|
+|77 虚拟显示器|01a22724-e294-7861-b134-ec8144f3020d|Oreach virtual-display、新专用workflow、report77|
 
-任务书control2/tasks/63–70，最终报告control2/reports同编号。65报告可能已存在但未最终通知，不能提前整合。
+已全文读完关闭：51/54/55/56/57/58/59/60/61/63/64/65/66/67/68/69/70/71及更早轮次。不得重复应用58 integration/transport patch，已在3594987/94520f7整合。
 
-## 主代理下一步
-1. 70继续原型，主代理核对新云端失败（shared76测试、engine新成员/transport、Windows路径修复）。适度批量推送减少取消正在跑的构建。
-2. 58 transport-integration.patch已在3594987应用并格式化；不用重应用。65负责core integration.patch，66负责FFI装配。
-3. 65/66完成后读取、关闭、精确提交；根Cargo/lock由主代理统一。lock-refresh-control2云端生成待审核锁，正常流水线不放宽--locked。
-4. 67/68完成后联合Android端到端，不能以host/client静态源码当真实帧。Windows完整云端交互资源仍待落实，绝不本机替代。
-5. 后续缺口：长期会话消费69接口、TS媒体授权链、共享UI媒体统一入口、四方向30秒画面/音频/输入/恢复、虚拟副屏、自建中继/registry与真实部署；全部需按PLAN继续。
-6. 最后独立审查代理+临时验证脚本、修复、四仓dev2→main2、main2全CI、三仓Release、四组下载、Python二次hash、交付表格。当前不能宣称完成。
+## 主代理工作
+1. 提交70原型与根gitlink，云端Wasm/31交互与94状态测试；维护证据与发布脚本。
+2. 73/74/75完成后一起整合FFI及正式平台，避免提前提交其他任务未完成文件。新的manifest由主代理统一、云端lock刷新；所有依赖精确rev。
+3. 72完成后接D012并跑超120秒真实双端续租/撤销；处理HTTP429夹具实际问题，保留生产限频。
+4. 68原生云端实际编译/签名/AVD失败逐个定位修复；最终把所有媒体DSO/Sunshine/tsnet/许可源码装进发行包。
+5. 仍需TS媒体批准/租约/控制流、四方向30秒图像/声音/OS输入/重连/1%丢包、云端交互桌面资源、手机副屏整合、中继端消费、真实部署。
+6. 最后独立审查代理+复现脚本→修复→四仓dev2 PR合main2→main2全部CI+完整资产→三仓Release→四组下载→Python二次hash→最终表格。尚无最终Release，不能标记完成。
 
-## 发布
-- v0.1.0-control2.1，prerelease且非latest。草稿PR root#4、Ornova#3、Oreach#3、Onexus#4。
-- artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Ornova，各自版本目录和杂项/构建记录/交付报告；artifacts忽略，不入Git。
-- 固定发布门禁13工作流，18资产角色尚需加入媒体/原型/TS/驱动角色。外部冻结计划、reviewed main2 SHA、run_attempt、原始Actions ZIP、Release hash不可删。示例approved=false。
-- Android固定签名secrets已配置；私钥.local/control2-signing禁止读出。公开证书SHA256 b899ca78accd28bbc7f6881a334fe13157819b472802266cf59f43ee342354bd。
-
-## 10:50 UTC后增量
-- 65最终报告已全文读完并close，core/manager源码在94520f7，ffi Cargo/trusted/tests仍待66一起整合；勿重复应用integration.patch。
-- b23aaa1回填云端46254091585锁（仅core新增media-api path），并为既有Windows HTTPS夹具补TLS关闭通知及错误诊断。
-- 46253245668真实QUIC7/7、Tailnet5/5全绿；两份原始ActionsZIP与内部全hash已核对，.local/control2-ci/transport-46253245668。
-- Windows46253245664旧长路径已消除，实际新失败LGHT0311/1252不支持中文安装器description；等66结束后修desktop Gradle，当前不能碰。
-
-## 11:20 UTC后增量
-- 69完成已全文读取关闭；Onexus b5cf51f新增双方续租，Issue#5/D012已记录，云端待结果。72端侧续租代理Banach=01a22701-6338-74c2-919d-05a4d32668ce运行，独占core/control_plane、coordination、control_plane_media/support、control_plane_e2e.py，禁止主代理改这些范围。
-- Oreach f0f7a0f为六通道加入成功发布ZIP；bb1436f补真实GitHub hosted的OREACH_MEDIA_CLOUD_ACK环境确认。
-- 交付固定角色20个、54回归通过；新transport_delivery.py已对两份真实ZIP成功验收。仍待媒体/原型/TS/副屏其他角色。
+## 发布约束
+- v0.1.0-control2.1，prerelease、非latest。
+- artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Ornova各版本/杂项/构建记录/交付报告；本地ignored，云端Release。
+- 已有13固定workflow、20资产角色、54交付回归；transport_delivery对两真实包通过。媒体/原型/TS/副屏角色仍需补齐。
+- 冻结外部plan、reviewed main2 SHA、run_attempt、原始ZIP/Release hash与tag关联，approved=false示例不冒充审批。
+- Android固定签名secrets已配置，私钥.local/control2-signing禁止读出。公开证书SHA256 b899ca78accd28bbc7f6881a334fe13157819b472802266cf59f43ee342354bd。

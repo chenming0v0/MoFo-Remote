@@ -8,6 +8,7 @@ import subprocess
 import tomllib
 from pathlib import Path
 from prepare import verify_wrapper
+from verify_contract import verify_contract
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
@@ -22,6 +23,7 @@ def main():
     parser.add_argument('--require-clean-source', action='store_true')
     args = parser.parse_args()
     verify_wrapper()
+    verify_contract()
     shared = WORKSPACE / 'Chenova-Oreach/app/src/commonMain/kotlin'
     assert shared.is_dir() and list(shared.rglob('App.kt')), '缺少真实共享源码'
     build = (ROOT / 'build.gradle.kts').read_text()

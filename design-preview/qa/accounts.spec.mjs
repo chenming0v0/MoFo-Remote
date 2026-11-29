@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { test, expect } from '@playwright/test';
+import { test, expect } from './evidence.mjs';
 import { boot, sizes, peer, navigation, navItem, clickAction, card, clickText, clickSemantic, navigate,
-  enterText, capture, field, reveal, backendEvents } from './interactions.mjs';
+  enterText, capture, field, reveal, backendEvents, dtoCalls } from './interactions.mjs';
 
 for (const size of sizes) {
   test(`${size.platform}：四导航、在线离线设备、分页与收藏`, async ({ page }, info) => {
@@ -29,16 +29,20 @@ for (const size of sizes) {
     await clickAction(page, '加载更多 · 官方演示服务');
     await expect(page.getByText('离线设备  3', { exact: true })).toBeAttached();
     await expect(card(page, '演示平板')).toBeAttached();
-    expect(await backendEvents(page)).toContainEqual({ profile: 'demo-official', path: '/v0/devices?cursor=demo%20page%2F2%2B', outcome: 'ok' });
-    await clickText(page, '演示工作站');
+    expect(await dtoCalls(page)).toContainEqual(expect.objectContaining({ operation: 'control_plane', request: { op: 'list', profile_id: 'demo-official', cursor: 'demo page/2+' }, response: expect.objectContaining({ items: expect.any(Array) }) }));
+    await clickSemantic(page, card(page, '演示工作站').getByRole('button', { name: '设备详情 / 收藏 / 撤销', exact: true }));
     await expect(page.getByText(peer, { exact: true })).toBeAttached();
     await capture(page, info, `${size.platform}-device-details`);
     await clickAction(page, '收藏设备');
     await expect(page.getByRole('button', { name: '取消收藏', exact: true })).toBeAttached();
     await clickAction(page, '在远程协助中打开');
     await expect(field(page, '伙伴的设备 ID')).toContainText(peer);
+    await expect(page.getByText('远程控制伙伴设备', { exact: true })).toBeAttached();
+    await expect(page.getByText('当前平台尚未接入远程画面', { exact: true })).toBeAttached();
+    await clickAction(page, '请求远程控制');
+    expect((await dtoCalls(page)).filter(e => e.operation === 'connect' || e.operation.startsWith('media.'))).toEqual([]);
     await clickAction(page, '收藏设备');
-    await clickAction(page, '演示工作站');
+    await clickAction(page, '演示工作站 · 服务器 demo-official');
     await expect(field(page, '伙伴的设备 ID')).toContainText(peer);
   });
 
@@ -59,10 +63,10 @@ for (const size of sizes) {
     await navigate(page, '服务器');
     await clickAction(page, /^(?:✓\s*)?演示家庭服务器$/);
     await expect(page.getByText('已验证账号：家庭演示账号', { exact: true })).toBeAttached();
-    await clickAction(page, '验证账号会话');
+    await clickAction(page, '验证账号并注册 / 刷新设备');
     await expect(page.getByText('账号会话与设备列表已更新。', { exact: true })).toBeAttached();
     await clickAction(page, '退出并清除本地令牌');
-    await expect(page.getByText('已退出账号。', { exact: true })).toBeAttached();
+    await expect(page.getByText('本机注册与授权已关闭；服务器撤销处理中。', { exact: true })).toBeAttached();
     await navigate(page, '我的');
     await expect(card(page, '官方演示账号')).toBeAttached();
     await expect(card(page, '置顶身份已失效或退出，已恢复自动选择。')).toBeAttached();
@@ -73,9 +77,12 @@ for (const size of sizes) {
     await expect(card(page, '演示家庭主机')).toHaveCount(0);
     await navigate(page, '服务器');
     await clickAction(page, '官方演示服务');
-    await clickAction(page, '验证账号会话');
+    await clickAction(page, '验证账号并注册 / 刷新设备');
     await expect(page.getByText('账号会话与设备列表已更新。', { exact: true })).toBeAttached();
     expect((await backendEvents(page)).filter(e => e.outcome !== 'ok')).toEqual([]);
+    const calls = await dtoCalls(page);
+    expect(calls.filter(e => e.operation === 'control_plane' && e.request.op === 'logout').map(e => e.request.profile_id)).toEqual(['1']);
+    expect(calls.filter(e => e.operation === 'control_plane' && e.request.op === 'register').map(e => e.request.source.profile_id).sort()).toEqual(['1', 'demo-official']);
   });
 
   test(`${size.platform}：线路弹层和不可用线路拒选`, async ({ page }, info) => {
@@ -85,9 +92,9 @@ for (const size of sizes) {
     await expect(page.getByText('选择连接线路', { exact: true })).toBeAttached();
     await capture(page, info, `${size.platform}-route-dialog`);
     for (const [name, reason] of [
-      ['官方演示服务', /公益服务无中继，设备协调拨号尚未接入/],
-      ['演示家庭服务器', /服务器支持中继，当前引擎尚未提供线路拨号接口/],
-      ['Tailscale', /当前引擎尚未提供进程内 Tailscale/],
+      ['官方演示服务', /已注册；输入目标后向引擎查询线路/],
+      ['演示家庭服务器', /已注册；输入目标后向引擎查询线路/],
+      ['Tailscale', /在服务器页登录，选择真实 peer 并填写目标端口后查询线路/],
     ]) {
       const option = page.getByRole('radio').filter({ hasText: name });
       await expect(option).toHaveCount(1);
@@ -112,9 +119,12 @@ for (const size of sizes) {
     await enterText(page, '此服务器的用户名', '演示访客');
     await enterText(page, '密码', 'demo-password');
     await clickAction(page, '登录此服务器');
-    await expect(page.getByText('账号已通过服务器验证。', { exact: true })).toBeAttached();
-    await clickAction(page, '验证账号会话');
+    await expect(page.getByText('账号已验证，当前设备已注册。', { exact: true })).toBeAttached();
+    await clickAction(page, '验证账号并注册 / 刷新设备');
     await expect(page.getByText('账号会话与设备列表已更新。', { exact: true })).toBeAttached();
+    const registered = (await dtoCalls(page)).find(e => e.operation === 'control_plane' && e.request.op === 'register');
+    expect(registered.request).toMatchObject({ platform: size.platform, display_name: size.platform === 'android' ? '演示 Android 手机' : '演示 Windows 电脑', token: '[redacted]' });
+    expect(registered.response).toMatchObject({ registered: true, source: 'official' });
     await capture(page, info, `${size.platform}-account-login`);
     await navigate(page, '我的');
     await expect(card(page, '演示访客')).toBeAttached();
