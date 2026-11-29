@@ -41,3 +41,9 @@ Oreach应用独立审查23已启动：01a22567-b35e-79b2-83e6-e3dacec5adff，源
 
 ## 首轮云端真实结果
 Ornova已推125064e，CI46222072148失败（Linux network短accept测试294行WouldBlock；Win/Android Clippy chunks_exact→as_chunks）。Oreach已推6d79e09，Engine46222184893失败serde精确版本冲突；Android46222184880失败setup-android默认tools包已移除。详见CI-STATUS.md与.local/control2-ci日志。审查代理21=01a2256c-8370-7653-b550-671f284f7e7a，23=01a22567-b35e-79b2-83e6-e3dacec5adff，24=01a22569-1d8b-72c0-91f8-822889d6773b；尚在运行，不能改所审源码直到最终报告。11实现代理已关闭。Ornova lock artifact已可下载，统一serde版本后需重生成。
+
+## 最新用户纠正（最高优先级）
+用户要求全部正常使用才算完成，诊断预览不能终结任务；另加Win/Android高保真Web预览，共享真实miuix UI持续一致。18原型代理01a2258a-88cf-7843-b219-52f09ceb0a57已派。
+用户禁止自己搞整套密码协议：自定义H1-H4/HKDF/AEAD组合路线撤销（D008）；不再派31旧协议修复。19标准传输规划代理01a2258a-8a4d-7da2-8115-82e9ce4fecd3已派，优先成熟TLS1.3/QUIC实现，辰转星只扩展业务发现/授权/协调。Issue Ornova#4。
+21协议审查已结束并关闭，报告21-protocol-review.md已读；18个Win Rust测试通过但探测丢ACK有实际问题，旧握手不继续扩大。23应用审查仍运行；24交付审查已完成并关闭，4问题已派33交付修复01a2257f-6bd9-7363-9d4d-849573c77d0a。
+CF16完成关闭，提交294dcd6；云端46223817744通过OpenAPI但TS类型/Cloudflare测试模块失败，34CF修复01a22585-020c-7d12-bf58-5940d68cbd1f运行。Onexus Rust17仍运行。已下载CF package-lock与旧Ornova Cargo.lock到.local/control2-ci/locks，正式源未回填。根主PR4、Ornova PR3、Oreach PR3均draft附到聊天。
