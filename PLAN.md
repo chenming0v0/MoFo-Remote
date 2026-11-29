@@ -60,14 +60,16 @@ MoFo-Remote/                     # 大仓库
 
 ## 2. 里程碑
 
+> **M1 交付状态（v0.1.0-m1，2026-11-29）**：协议 v0 规格+实现、密钥方案、cf-edge 公益后端 v0、all-in-one server v0、部署 TUI、mini 后端骨架、engine workspace 均已交付并通过三仓库 Release 发布；STUN 打洞的客户端采集/会话接线与 Tailscale 实际拨号属 M2 联调项。
+
 ### M0 — 骨架（当前）
 - [x] 立意、README、PLAN
 - [x] 上游源码就位（.temp/，不入库）
 - [x] 三个子项目文件夹建立（Oreach / Onexus / Ornova）
 - [x] 三个子仓库创建并绑定（GitHub 仓库 + git submodule）
-- [ ] Oreach/app Compose Multiplatform 工程初始化（common / android / desktop 三 target，接入 miuix）
-- [ ] Oreach/engine Rust crate + UniFFI 骨架
-- [ ] Ornova、Onexus Cargo workspace 初始化
+- [x] Oreach/app Compose Multiplatform 工程初始化（shared / androidApp / desktopApp 三模块，接入 miuix）
+- [x] Oreach/engine Rust crate + UniFFI 骨架
+- [x] Ornova、Onexus Cargo workspace 初始化
 
 ### M1 — 通路（先让两台机器连上）
 - [ ] 辰转星协议 v0（Ornova/spec）：信令注册、公网坐标交换、报文版本化
