@@ -1,74 +1,111 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-"""依据显式资产清单收集 Release、云端校验和与构建记录。"""
+"""依据冻结审核计划收集 Release 和原始 Actions artifact，并立即独立验收。"""
 import argparse
 import json
-import re
 import subprocess
 from pathlib import Path
+
+from delivery_policy import (
+    ROLES, evidence_root, load_plan, parse_json, parse_sums, provenance, require,
+    validate_artifact, validate_release, validate_run, verify_cloud_file,
+)
+from verify_delivery import ERRORS, verify
 
 
 def gh(*args):
     return subprocess.check_output(["gh", *args], text=True, encoding="utf-8")
 
 
-def main():
+def download_artifact(repository, artifact_id, destination):
+    # gh api 跟随 GitHub 的下载重定向；直接保存原始 ZIP 字节。
+    with destination.open("wb") as stream:
+        subprocess.run(["gh", "api", f"repos/{repository}/actions/artifacts/{artifact_id}/zip"], stdout=stream, check=True)
+
+
+def save_api(endpoint, destination):
+    raw = gh("api", endpoint)
+    value = parse_json(raw)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(raw, encoding="utf-8", newline="\n")
+    return value
+
+
+def save_json(destination, value):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def release_download(repo, version, name, directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    gh("release", "download", version, "-R", repo, "--pattern", name, "--dir", str(directory))
+
+
+def collect(plan_path, root, plan_hash):
+    plan = load_plan(plan_path, plan_hash)
+    require(not root.exists() or not any(root.iterdir()), "输出目录必须为空；请为本次收集使用新目录")
+    evidence = evidence_root(root, plan["version"])
+    evidence.mkdir(parents=True)
+    (evidence / "release-plan.json").write_bytes(plan_path.read_bytes())
+    releases, checksums = {}, {}
+    for key, repo in plan["repositories"].items():
+        folder = evidence / key
+        api = f"repos/{repo['repository']}"
+        for workflow, expected in repo["workflows"].items():
+            run_folder = folder / "runs" / str(expected["run_id"])
+            run = save_api(f"{api}/actions/runs/{expected['run_id']}", run_folder / "run.json")
+            validate_run(run, repo, workflow, expected)
+            log = gh("run", "view", str(expected["run_id"]), "-R", repo["repository"], "--attempt", str(expected["run_attempt"]), "--log")
+            require(log.strip(), f"{workflow}: GitHub 未返回构建日志")
+            (run_folder / "build.log").write_text(log, encoding="utf-8", newline="\n")
+        if key == "root":
+            continue
+        release = save_api(f"{api}/releases/tags/{plan['version']}", folder / "release.json")
+        tag = save_api(f"{api}/commits/{plan['version']}", folder / "tag.json")
+        assets = validate_release(release, tag, repo, plan["version"])
+        checksum = repo["checksum_asset"]
+        release_download(repo["repository"], plan["version"], checksum["name"], folder / "checksums")
+        path = folder / "checksums" / checksum["name"]
+        verify_cloud_file(path, checksum, assets)
+        releases[key], checksums[key] = assets, parse_sums(path.read_bytes())
+    downloaded = set()
+    for component, specs in ROLES.items():
+        folder = root / component / plan["version"]
+        selected = plan["components"][component]["assets"]
+        for label, spec in specs.items():
+            asset = selected[label]
+            repo = plan["repositories"][spec["repo"]]
+            require(checksums[spec["repo"]].get(asset["name"]) == asset["sha256"], "原始云端校验清单缺条目或哈希不符")
+            release_download(repo["repository"], plan["version"], asset["name"], folder)
+            verify_cloud_file(folder / asset["name"], asset, releases[spec["repo"]])
+            artifact = asset["artifact"]
+            identity = (spec["repo"], artifact["id"])
+            if identity not in downloaded:
+                destination = evidence / spec["repo"] / "artifacts"
+                meta = save_api(f"repos/{repo['repository']}/actions/artifacts/{artifact['id']}", destination / f"{artifact['id']}.json")
+                validate_artifact(meta, artifact, repo, repo["workflows"][spec["workflow"]])
+                download_artifact(repo["repository"], artifact["id"], destination / f"{artifact['id']}.zip")
+                downloaded.add(identity)
+        # 平铺清单仅从审核过的云端原始清单选取；验收仍要求完整原件存在。
+        key = next(iter(specs.values()))["repo"]
+        (folder / "SHA256SUMS").write_text("".join(f"{checksums[key][a['name']]}  {a['name']}\n" for a in selected.values()), encoding="utf-8", newline="\n")
+        save_json(folder / "杂项" / "构建记录" / "provenance.json", provenance(plan, plan_hash, component))
+        (folder / "杂项" / "交付报告.md").write_text(plan["components"][component]["report"] + "\n", encoding="utf-8", newline="\n")
+        print(f"[COLLECTED] {component}: {len(selected)} 个资产")
+    return verify(root, plan, plan_hash)
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("manifest", type=Path)
+    parser.add_argument("plan", type=Path)
     parser.add_argument("root", type=Path)
-    args = parser.parse_args()
-    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-    version = manifest["version"]
-    for component in manifest["components"]:
-        repo = component["repository"]
-        release = json.loads(gh("api", f"repos/{repo}/releases/tags/{version}"))
-        run = json.loads(gh("api", f"repos/{repo}/actions/runs/{component['run_id']}"))
-        assert run["conclusion"] == "success", f"{repo}: 构建未成功"
-        commit = json.loads(gh("api", f"repos/{repo}/commits/{version}"))["sha"]
-        assert commit == run["head_sha"], f"{repo}: 标签与构建提交不同"
-        required_runs = []
-        for run_id in component.get("required_run_ids", [component["run_id"]]):
-            check = json.loads(gh("api", f"repos/{repo}/actions/runs/{run_id}"))
-            assert check["conclusion"] == "success", f"{repo}: {check['name']} 未成功"
-            assert check["head_sha"] == commit and check["head_branch"] == "main2", f"{repo}: CI 来源提交不一致"
-            required_runs.append({key: check[key] for key in ("id", "name", "conclusion", "head_sha", "head_branch", "html_url")})
-        folder = args.root / component["name"] / version
-        records = folder / "杂项" / "构建记录"
-        records.mkdir(parents=True, exist_ok=True)
-        assets = {a["name"]: a for a in release["assets"]}
-        for name in [*component["assets"], component["checksum_asset"]]:
-            assert name in assets, f"{repo}: 缺少 Release 资产 {name}"
-            target = records if name == component["checksum_asset"] else folder
-            gh("release", "download", version, "-R", repo, "--pattern", name, "--dir", str(target), "--clobber")
-        upstream_sums = (records / component["checksum_asset"]).read_text(encoding="utf-8-sig")
-        selected = {}
-        for line in upstream_sums.splitlines():
-            match = re.fullmatch(r"([a-fA-F0-9]{64})\s+\*?(.+)", line.strip())
-            if match:
-                digest, name = match.groups()
-                if name in component["assets"]:
-                    assert name not in selected, f"重复 SHA256 条目 {name}"
-                    selected[name] = digest
-        assert set(selected) == set(component["assets"]), f"{repo}: 云端 SHA256 清单缺条目"
-        (folder / "SHA256SUMS").write_text("".join(f"{selected[name]}  {name}\n" for name in component["assets"]), encoding="utf-8", newline="\n")
-        (records / "run.json").write_text(json.dumps(run, indent=2), encoding="utf-8")
-        (records / "release.json").write_text(json.dumps(release, indent=2), encoding="utf-8")
-        (records / "build.log").write_text(gh("run", "view", str(run["id"]), "-R", repo, "--log"), encoding="utf-8")
-        provenance = {
-            "version": version,
-            "conclusion": run["conclusion"],
-            "branch": run["head_branch"],
-            "head_sha": run["head_sha"],
-            "release_target_sha": commit,
-            "run_url": run["html_url"],
-            "release_url": release["html_url"],
-            "assets": [assets[name] for name in component["assets"]],
-            "required_runs": required_runs,
-        }
-        (records / "provenance.json").write_text(json.dumps(provenance, indent=2), encoding="utf-8")
-        (folder / "杂项" / "交付报告.md").write_text(component["report"] + f"\n\n源码提交：`{commit}`\n构建：{run['html_url']}\n发布：{release['html_url']}\n", encoding="utf-8", newline="\n")
-        print(f"[COLLECTED] {component['name']}: {len(component['assets'])} 个资产")
-    return 0
+    parser.add_argument("--plan-sha256", required=True, help="独立审核保存的发布计划 SHA256")
+    args = parser.parse_args(argv)
+    try:
+        return collect(args.plan, args.root, args.plan_sha256)
+    except (*ERRORS, subprocess.SubprocessError) as error:
+        print(f"[FAIL] {error}")
+        return 1
 
 
 if __name__ == "__main__":

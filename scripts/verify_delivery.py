@@ -1,122 +1,99 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-"""独立复核 GitHub 构建产物；不生成或修正 SHA256SUMS。"""
+"""按外部审核计划独立复核交付、原始 Actions artifact 和完整云端证据。"""
 import argparse
-import hashlib
-import json
-import re
-import struct
+import tarfile
 import zipfile
 from pathlib import Path
 
-COMPONENTS = {
-    "Chenova-Oreach-app": (".apk",),
-    "Chenova-Oreach-exe": (".exe",),
-    "Chenova-Onexus": (".zip", ".tar.gz"),
-    "Chenova-Ornova": (".zip", ".tar.gz"),
-}
+from delivery_policy import (
+    Archive, DeliveryError, ROLES, digest, evidence_root, inspect_asset, load_plan,
+    parse_sums, provenance, read_json, require, validate_artifact, validate_release,
+    validate_run, verify_cloud_file,
+)
+
+ERRORS = (OSError, ValueError, KeyError, TypeError, tarfile.TarError, zipfile.BadZipFile)
 
 
-def digest(path):
-    value = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            value.update(chunk)
-    return value.hexdigest()
-
-
-def inspect_binary(path):
-    if path.suffix == ".exe":
-        with path.open("rb") as stream:
-            assert stream.read(2) == b"MZ", f"{path.name}: 非 PE 文件"
-            stream.seek(0x3C)
-            offset = struct.unpack("<I", stream.read(4))[0]
-            stream.seek(offset)
-            assert stream.read(4) == b"PE\0\0", f"{path.name}: PE 签名缺失"
-    if path.suffix in (".zip", ".apk"):
-        with zipfile.ZipFile(path) as archive:
-            assert archive.testzip() is None, f"{path.name}: ZIP CRC 失败"
-            names = archive.namelist()
-            assert names, f"{path.name}: 空归档"
-            if path.suffix == ".apk":
-                for entry in ("AndroidManifest.xml", "classes.dex"):
-                    assert entry in names, f"{path.name}: 缺少 {entry}"
-                assert any(n.startswith("lib/arm64-v8a/") and n.endswith(".so") for n in names), f"{path.name}: 缺少 arm64 引擎"
-    if path.name.endswith(".tar.gz"):
-        import tarfile
-        with tarfile.open(path, "r:gz") as archive:
-            members = archive.getmembers()
-            assert members, f"{path.name}: 空归档"
-            for member in members:
-                if member.isfile():
-                    with archive.extractfile(member) as stream:
-                        while stream.read(1024 * 1024):
-                            pass
-
-
-def verify_component(folder, suffixes, version):
-    assert folder.is_dir(), f"缺少目录 {folder}"
-    sums = folder / "SHA256SUMS"
-    entries = {}
-    for line in sums.read_text(encoding="utf-8-sig").splitlines():
-        if not line.strip() or line.startswith("#"):
+def verify_evidence(root, plan, plan_hash):
+    evidence = evidence_root(root, plan["version"])
+    require(digest(evidence / "release-plan.json") == plan_hash, "保存的审核计划不符")
+    releases, checksums = {}, {}
+    for key, repo in plan["repositories"].items():
+        folder = evidence / key
+        for workflow, expected in repo["workflows"].items():
+            run_folder = folder / "runs" / str(expected["run_id"])
+            validate_run(read_json(run_folder / "run.json"), repo, workflow, expected)
+            require((run_folder / "build.log").read_text(encoding="utf-8").strip(), f"{workflow}: 原始日志为空")
+        if key == "root":
             continue
-        match = re.fullmatch(r"([a-fA-F0-9]{64})\s+\*?(.+)", line.strip())
-        assert match, f"{sums}: 无效 SHA256 行"
-        expected, name = match.groups()
-        assert name == Path(name).name and name not in (".", "..") and "\\" not in name, f"不安全资产名 {name}"
-        assert name not in entries, f"重复资产名 {name}"
-        entries[name] = expected.lower()
-    assert entries, f"{sums}: 校验清单为空"
+        assets = validate_release(read_json(folder / "release.json"), read_json(folder / "tag.json"), repo, plan["version"])
+        checksum = repo["checksum_asset"]
+        path = folder / "checksums" / checksum["name"]
+        verify_cloud_file(path, checksum, assets)
+        releases[key], checksums[key] = assets, parse_sums(path.read_bytes())
+    return releases, checksums
+
+
+def verify_component(root, plan, plan_hash, component, releases, checksums, cache):
+    folder = Path(root) / component / plan["version"]
+    require(folder.is_dir(), f"缺少组件目录: {component}")
+    selected = plan["components"][component]["assets"]
+    expected = {asset["name"]: asset["sha256"] for asset in selected.values()}
     files = {p.name for p in folder.iterdir() if p.is_file() and p.name != "SHA256SUMS"}
-    assert files == set(entries), f"{folder}: 资产与清单不同，缺少 {set(entries)-files}，多余 {files-set(entries)}"
-    assert any(name.endswith(suffixes) for name in files), f"{folder}: 缺少预期 {suffixes} 产物"
+    require(files == set(expected), f"{component}: 本地资产与固定角色集合不同")
+    require(parse_sums((folder / "SHA256SUMS").read_bytes()) == expected, "本地校验清单与审核计划不符")
     records = folder / "杂项" / "构建记录"
-    report = folder / "杂项" / "交付报告.md"
-    assert report.is_file() and report.stat().st_size > 20, f"{folder}: 缺少交付报告"
-    provenance = json.loads((records / "provenance.json").read_text(encoding="utf-8"))
-    assert provenance["version"] == version, f"{folder}: 来源版本不符"
-    assert provenance["conclusion"] == "success", f"{folder}: 构建未成功"
-    assert provenance["branch"] == "main2", f"{folder}: 构建不来自 main2"
-    assert re.fullmatch(r"[0-9a-f]{40}", provenance["head_sha"]), f"{folder}: 无效源码提交"
-    assert provenance["release_target_sha"] == provenance["head_sha"], f"{folder}: Release 与构建提交不一致"
-    required_runs = provenance["required_runs"]
-    assert required_runs, f"{folder}: 没有完整 CI 记录"
-    for run in required_runs:
-        assert run["conclusion"] == "success", f"{folder}: {run['name']} 未成功"
-        assert run["head_sha"] == provenance["head_sha"] and run["head_branch"] == "main2", f"{folder}: CI 提交或分支不一致"
-    assets = {a["name"]: a for a in provenance["assets"]}
-    for name, expected in entries.items():
-        path = folder / name
-        actual = digest(path)
-        assert actual == expected, f"{path}: SHA256 不匹配"
-        assert name in assets and assets[name]["size"] == path.stat().st_size, f"{path}: 云端资产记录不匹配"
-        cloud_digest = assets[name].get("digest")
-        if cloud_digest:
-            assert cloud_digest == "sha256:" + actual, f"{path}: GitHub digest 不匹配"
-        inspect_binary(path)
-    assert (records / "build.log").is_file(), f"{folder}: 缺少构建日志"
-    return len(entries)
+    require(read_json(records / "provenance.json") == provenance(plan, plan_hash, component), "provenance 与外部审核计划不符")
+    require((folder / "杂项" / "交付报告.md").read_text(encoding="utf-8").strip() == plan["components"][component]["report"].strip(), "交付报告与审核内容不符")
+    for label, spec in ROLES[component].items():
+        asset = selected[label]
+        path = folder / asset["name"]
+        require(checksums[spec["repo"]].get(asset["name"]) == asset["sha256"], "原始云端 SHA256SUMS 缺条目或与审核计划不符")
+        verify_cloud_file(path, asset, releases[spec["repo"]])
+        artifact = asset["artifact"]
+        identity = (spec["repo"], artifact["id"])
+        if identity not in cache:
+            base = evidence_root(root, plan["version"]) / spec["repo"] / "artifacts"
+            repo = plan["repositories"][spec["repo"]]
+            validate_artifact(read_json(base / f"{artifact['id']}.json"), artifact, repo, repo["workflows"][spec["workflow"]])
+            archive_path = base / f"{artifact['id']}.zip"
+            require(digest(archive_path) == artifact["archive_sha256"], "原始 Actions ZIP 与审核哈希不符")
+            with Archive(archive_path) as archive:
+                cache[identity] = archive.hashes
+        require(cache[identity].get(artifact["member"]) == asset["sha256"], f"{asset['name']}: Release 字节不是审核 Actions artifact 成员")
+        inspect_asset(path, asset, spec, plan, selected)
+    return len(expected)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
-    parser.add_argument("version")
-    args = parser.parse_args()
-    failures = []
-    total = 0
-    for component, suffixes in COMPONENTS.items():
+def verify(root, plan, plan_hash):
+    releases, checksums = verify_evidence(root, plan, plan_hash)
+    failures, total, cache = [], 0, {}
+    for component in ROLES:
         try:
-            count = verify_component(args.root / component / args.version, suffixes, args.version)
+            count = verify_component(root, plan, plan_hash, component, releases, checksums, cache)
             total += count
             print(f"[OK] {component}: {count} 个产物")
-        except (AssertionError, OSError, ValueError, KeyError, struct.error, zipfile.BadZipFile) as error:
+        except ERRORS as error:
             failures.append(f"{component}: {error}")
     for failure in failures:
         print(f"[FAIL] {failure}")
-    print(f"验证 {total} 个产物，{len(failures)} 个失败组件")
+    print(f"验证 {total} 个产物，{len(failures)} 个失败组件；四仓 7 个必需 workflow 已核对")
     return 1 if failures else 0
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--plan-sha256", required=True, help="独立审核保存的发布计划 SHA256")
+    args = parser.parse_args(argv)
+    try:
+        plan = load_plan(args.plan, args.plan_sha256)
+        return verify(args.root, plan, args.plan_sha256)
+    except ERRORS as error:
+        print(f"[FAIL] {error}")
+        return 1
 
 
 if __name__ == "__main__":

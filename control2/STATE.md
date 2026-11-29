@@ -47,3 +47,5 @@ Ornova已推125064e，CI46222072148失败（Linux network短accept测试294行Wo
 用户禁止自己搞整套密码协议：自定义H1-H4/HKDF/AEAD组合路线撤销（D008）；不再派31旧协议修复。19标准传输规划代理01a2258a-8a4d-7da2-8115-82e9ce4fecd3已派，优先成熟TLS1.3/QUIC实现，辰转星只扩展业务发现/授权/协调。Issue Ornova#4。
 21协议审查已结束并关闭，报告21-protocol-review.md已读；18个Win Rust测试通过但探测丢ACK有实际问题，旧握手不继续扩大。23应用审查仍运行；24交付审查已完成并关闭，4问题已派33交付修复01a2257f-6bd9-7363-9d4d-849573c77d0a。
 CF16完成关闭，提交294dcd6；云端46223817744通过OpenAPI但TS类型/Cloudflare测试模块失败，34CF修复01a22585-020c-7d12-bf58-5940d68cbd1f运行。Onexus Rust17仍运行。已下载CF package-lock与旧Ornova Cargo.lock到.local/control2-ci/locks，正式源未回填。根主PR4、Ornova PR3、Oreach PR3均draft附到聊天。
+
+23审查完成已读并关闭；32应用修复代理01a22593-dc29-7d10-90a9-7a77563cb497运行。34CF修复完成已读关闭；17Rust实现完成已读关闭，合并CF锁与修复后Onexus推送a8ac7a2触发CF/Rust CI。22后端审查代理01a22595-6bdc-71e1-83eb-4aecd100067a运行，禁止期间修改Onexus源码。33交付修复完成已读，48纯Python回归通过，需各云端workflow补build-info字段和规范外层发布包，详见33报告。
