@@ -5,25 +5,33 @@ import io.github.chenming0v0.oreach.SecretStore
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import kotlin.time.Clock
 
-/** 演示专用内存存储；刷新销毁全部配置和虚拟令牌。 */
-class DemoSecretStore(theme: String, empty: Boolean) : SecretStore {
-    private val values = mutableMapOf("theme" to theme)
+/** 每个视口独立的内存存储；刷新时恢复所选场景，不保存密码。 */
+class DemoSecretStore(theme: String?, scenario: String) : SecretStore {
+    private val values = mutableMapOf<String, String>()
 
     init {
-        if (!empty) {
+        theme?.let { values["theme"] = it }
+        if (scenario != "empty") {
+            val profile = DemoFixtures.selfHosted
             values["server-profiles"] = buildJsonObject {
                 put("profiles", JsonArray(listOf(buildJsonObject {
-                    put("id", "1")
-                    put("name", "演示服务器 · 虚拟数据")
-                    put("url", "https://preview.example.invalid")
-                    put("fingerprint", "")
-                    put("certificate_pem", "")
+                    put("id", profile.id); put("name", profile.name); put("url", profile.url)
+                    put("fingerprint", ""); put("certificate_pem", "")
                 })))
             }.toString()
-            values["selected-profile"] = "1"
             values["profile-sequence"] = "1"
         }
+        values["selected-profile"] = DemoFixtures.official.id
+        val now = Clock.System.now()
+        DemoFixtures.signedIn(scenario).forEach { profile ->
+            values[profile.tokenKey] = DemoFixtures.token(profile)
+            values["expiry-${profile.id}"] = (now.epochSeconds + 3_600).toString()
+            // 自建登录更近，用于验证官方优先级高于最近登录时间。
+            values["login-time-${profile.id}"] = (now.toEpochMilliseconds() - if (profile == DemoFixtures.official) 60_000 else 1_000).toString()
+        }
+        if (scenario == "stale-identity") values["display-identity"] = DemoFixtures.official.id
     }
 
     override fun read(key: String): String? = values[key]

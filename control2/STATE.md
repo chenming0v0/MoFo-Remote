@@ -66,3 +66,15 @@ CF16完成关闭，提交294dcd6；云端46223817744通过OpenAPI但TS类型/Clo
 - 原型run46231238431失败于Kotlin Node下载仓库与FAIL_ON_PROJECT_REPOS冲突。
 - 新运行45合同阶段A Galileo=01a225ec-dac3-77b3-bcab-237cb7825e8f，仅media-api/公共C ABI/contracts；46构建基础 Leibniz=01a225ec-d935-7480-91c2-e874b61e5fb8，仅媒体锁/脚本/独立workflow；47原型 Sagan=01a225ef-0a17-7cb0-900a-23c13ef885cc，仅design-preview和prototype workflow。
 - 35/42/44仍独占原范围，禁止联系运行中代理或混合提交其未完成源码。根出现未跟踪.github/workflows/tunnel-control2.yml，可能42路径写偏，等其最终报告再核对。
+
+## 用户最新限制：媒体仅云端运行
+用户明确禁止在当前设备安装、运行或调试Moonlight/Sunshine，详情CLOUD-ONLY.md。本轮只读进程名快照未发现sunshine/moonlight/oreach进程；未杀其他组或用户进程。活动任务书已追加此限制，未来任务同样必须携带。本机不能作为自托管runner。
+
+## 恢复记录：云端成功与媒体推进（07:40 UTC附近）
+- 四仓仍dev2，main/dev未动。Onexus d15ec3a修复Windows UTF8及SQLite夹具连接关闭并纳入云端Cargo.lock；Oreach新增50配对信任及媒体生成物格式/SDK/归档修复，确切SHA请git log。
+- Ornova dbc2145 push46235912639/PR46235915689成功；Oreach82d515b共享UI46236699775成功；Onexus80bab22 CF46236701729成功。不能据此宣称整个媒体产品完成。
+- 48协议审查完成已全文读取关闭；两个P2：邀请reserved/consumed后失败吞没、STUN discover取消不响应。50配对UI完成已全文读取关闭，新增17例待云端，原34例保留。
+- 新53 Ornova审查修复/媒体流DATAGRAM代理Boole=01a22635-c252-7360-911f-fe5be04eaac5；54 Windows客户端呈现代理Copernicus=01a22635-c42b-7243-a609-488d179b3bfa。均严禁本机编译/媒体运行。
+- 46/49/51/52原代理继续，不联系运行中代理。任务49报告虽已出现但未获最终完成，不能整合其独占文件。
+- 47原型已完成关闭；主代理将DemoEngine补齐50要求的protocol/peer_public_key及可选pin，仍为标识清楚的演示数据。
+- 引擎82d515b锁已下载 .local/control2-ci/engine-lock-46236699674（250包）；49正在改Cargo.toml，暂未回填engine锁，后续须新云端生成与固定。媒体schema本机缺jsonschema依赖，完整验证交CI；生成器字节一致和Rust格式检查已通过。

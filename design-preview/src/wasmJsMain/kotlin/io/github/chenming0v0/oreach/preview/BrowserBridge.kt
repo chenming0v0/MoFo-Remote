@@ -12,6 +12,13 @@ external fun parameter(name: String): String
 @JsFun("(operation, status) => { document.body.dataset.demoOperation = operation; document.body.dataset.demoStatus = status; }")
 external fun publishEngine(operation: String, status: String)
 
+// 仅记录虚拟来源、接口路径和结果，供验收跨账号隔离；不记录请求体或令牌。
+@JsFun("(profile, path, outcome) => { const entries = JSON.parse(document.body.dataset.demoBackend || '[]'); entries.push({profile, path, outcome}); document.body.dataset.demoBackend = JSON.stringify(entries.slice(-100)); }")
+external fun publishBackend(profile: String, path: String, outcome: String)
+
+@JsFun("(route, keys) => { document.body.dataset.demoConnectRoute = route; document.body.dataset.demoConnectKeys = keys; }")
+external fun publishConnect(route: String, keys: String)
+
 @JsFun("(theme) => { document.body.dataset.demoTheme = theme; }")
 external fun publishTheme(theme: String)
 

@@ -68,5 +68,14 @@
   "font": {
     "tag": "Sans2.004",
     "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+  },
+  "kotlin_node_env_spec": {
+    "documentation": "https://kotlinlang.org/docs/js-project-setup.html#use-pre-installed-node-js",
+    "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.21/kotlin-gradle-plugin-2.4.21-sources.jar",
+    "sha256": "b87cafddffef7eb80e8c43dc4a8bd6168c2554f4124431a82c11c1c3be4d338f",
+    "api": "WasmNodeJsPlugin / WasmNodeJsEnvSpec.download.set(false)",
+    "node": "22.14.0",
+    "package_manager": "kotlin.js.yarn=false selects npm for Wasm via NodeJsRootPluginApplier",
+    "binaryen": "BinaryenEnvSpec.downloadBaseUrl.unset(); settings Ivy limited to com.github.webassembly:binaryen, default version 130"
   }
 }

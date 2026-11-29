@@ -47,3 +47,6 @@
 
 ## D011：上游媒体接入与单应用入口
 采用36报告：Windows被控端随应用分发固定Sunshine源码构建的内部子进程，由Rust管理生命周期与私有配置；用户使用一个Oreach入口。双平台控制端复用同一moonlight-common-c，GameStream配对、媒体、输入与加密沿用上游。Android被控端移植Sunshine服务核心至MediaProjection/MediaCodec/Accessibility平台实现。固定SHA、GPL来源、源码提供与依赖许可按36报告执行。先冻结media-v1合同，再并行角色实现和云端构建；四方向真实画面与输入验收完成后才能发布最终版。
+
+## 用户最新限制：媒体仅云端运行
+用户明确禁止在当前设备安装、运行或调试Moonlight/Sunshine，详情CLOUD-ONLY.md。本轮只读进程名快照未发现sunshine/moonlight/oreach进程；未杀其他组或用户进程。活动任务书已追加此限制，未来任务同样必须携带。本机不能作为自托管runner。

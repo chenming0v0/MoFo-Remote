@@ -1,117 +1,113 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { test, expect } from '@playwright/test';
-import { boot, clickAction, navigate, enterText, capture } from './interactions.mjs';
-
-const sizes = [
-  { platform: 'windows', width: 1440, height: 900 },
-  { platform: 'android', width: 390, height: 844 },
-];
-const invite = 'ornova://demo-only/not-a-real-invitation';
+import { boot, sizes, invite, peer, clickAction, card, clickText, navigate, enterText, capture, field, clickSemantic, reveal } from './interactions.mjs';
 
 for (const size of sizes) {
-  test(`${size.platform}：邀请、连接、诊断、断开及主题`, async ({ page }, info) => {
+  test(`${size.platform}：邀请、显式直连、诊断和目标变更`, async ({ page }, info) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await boot(page, size);
-    await navigate(page, '连接');
-    await capture(page, info, `${size.platform}-01-light-connect`);
-    await navigate(page, '本机');
+    await navigate(page, '远程协助');
+    await clickText(page, '连接线路');
+    await clickSemantic(page, page.getByRole('radio').filter({ hasText: 'Ornova 直连' }));
+    await expect(card(page, '已选择 · Ornova 直连  ›')).toBeAttached();
+    await capture(page, info, `${size.platform}-dark-assistance`);
     await clickAction(page, '开启监听并创建邀请');
-    await expect(page.getByText(invite, { exact: true })).toBeAttached();
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'listening');
-    await capture(page, info, `${size.platform}-02-invitation`);
+    await clickAction(page, '查看 / 复制设备连接凭据');
+    await expect(page.getByText(invite, { exact: true })).toBeAttached();
+    await capture(page, info, `${size.platform}-invitation`);
     await clickAction(page, '断开 / 停止监听');
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'idle');
-    await navigate(page, '连接');
-    await enterText(page, 0, invite);
+    await enterText(page, '伙伴的设备 ID', peer);
+    await enterText(page, '连接凭据 · ornova:// 邀请', invite);
     await clickAction(page, '验证邀请并连接');
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'connecting');
-    await capture(page, info, `${size.platform}-03-connecting`);
+    await capture(page, info, `${size.platform}-connecting`);
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'connected');
+    await expect(page.locator('body')).toHaveAttribute('data-demo-connect-route', 'direct');
+    await expect(page.locator('body')).toHaveAttribute('data-demo-connect-keys', 'invite');
     await clickAction(page, '发送加密往返探测');
-    await expect(page.getByText('往返时延：18.42 ms', { exact: true })).toBeAttached();
-    await capture(page, info, `${size.platform}-04-diagnostics`);
+    await expect(page.getByText('到设备 · 加密 RTT：18.42 ms', { exact: true }).first()).toBeAttached();
+    await capture(page, info, `${size.platform}-diagnostics`);
+    await clickText(page, /^当前线路 · /);
+    await clickSemantic(page, page.getByRole('radio').filter({ hasText: '优先选择当前可用路径' }));
+    await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'connected');
+    await enterText(page, '伙伴的设备 ID', 'demo-another-target');
+    await expect(page.getByText('到设备 · 加密 RTT：18.42 ms', { exact: true })).toHaveCount(0);
+    await expect(page.getByText('到设备 · 加密 RTT · 待测速', { exact: true }).first()).toBeAttached();
+    await capture(page, info, `${size.platform}-latency-cleared`);
     await clickAction(page, '断开 / 停止监听');
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'idle');
-    await navigate(page, '设置');
-    await clickAction(page, '深色');
-    await expect(page.locator('body')).toHaveAttribute('data-demo-theme', 'Dark');
-    await capture(page, info, `${size.platform}-05-dark-settings`);
-    await navigate(page, '连接');
-    await capture(page, info, `${size.platform}-06-dark-connect`);
+    await clickAction(page, '最近连接');
+    await clickAction(page, peer);
+    await expect(field(page, '伙伴的设备 ID')).toContainText(peer);
     expect(errors).toEqual([]);
   });
 
-  test(`${size.platform}：账号登录、验证和退出`, async ({ page }, info) => {
-    await boot(page, size);
-    await navigate(page, '账号');
-    await enterText(page, 0, '演示访客');
-    await enterText(page, 1, 'demo-password');
-    await clickAction(page, '登录此服务器');
-    await expect(page.getByText('已验证账号：演示访客', { exact: true })).toBeAttached();
-    await capture(page, info, `${size.platform}-07-account`);
-    await clickAction(page, '验证账号会话');
-    await expect(page.getByText(/^账号会话(?:已通过服务器验证。|与设备列表已更新。)$/)).toBeAttached();
-    await clickAction(page, '退出并清除本地令牌');
-    await expect(page.getByText('已退出账号。', { exact: true })).toBeAttached();
-    await page.reload();
-    await expect(page.locator('body')).toHaveAttribute('data-preview-ready', 'true');
-    await navigate(page, '账号');
-    await expect(page.getByText('已验证账号：演示访客', { exact: true })).toHaveCount(0);
-  });
-
-  test(`${size.platform}：超时、取消和账号空状态`, async ({ page }, info) => {
+  test(`${size.platform}：超时与取消`, async ({ page }, info) => {
     await boot(page, size, 'timeout');
-    await navigate(page, '连接');
-    await enterText(page, 0, invite);
+    await navigate(page, '远程协助');
+    await enterText(page, '连接凭据 · ornova:// 邀请', invite);
     await clickAction(page, '验证邀请并连接');
     await expect(page.getByText('诊断代码：timeout', { exact: true })).toBeAttached();
-    await capture(page, info, `${size.platform}-08-timeout`);
+    await reveal(page, page.getByText('诊断代码：timeout', { exact: true }));
+    await capture(page, info, `${size.platform}-timeout`);
     await boot(page, size, 'slow');
-    await navigate(page, '连接');
-    await enterText(page, 0, invite);
+    await navigate(page, '远程协助');
+    await enterText(page, '连接凭据 · ornova:// 邀请', invite);
     await clickAction(page, '验证邀请并连接');
     await clickAction(page, '取消并关闭连接');
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'idle');
     await page.waitForTimeout(12_500);
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'idle');
-    await boot(page, size, 'empty');
-    await navigate(page, '账号');
-    await expect(page.getByText('公益服务器地址尚未发布。可在高级配置中添加自己的 HTTPS 服务器。', { exact: true })).toBeAttached();
-    await capture(page, info, `${size.platform}-09-empty-account`);
+    await capture(page, info, `${size.platform}-cancelled`);
+    await boot(page, size, 'connected');
+    await navigate(page, '远程协助');
+    await clickAction(page, '发送加密往返探测');
+    await expect(page.getByText('到设备 · 加密 RTT：18.42 ms', { exact: true }).first()).toBeAttached();
+    await capture(page, info, `${size.platform}-preconnected`);
+    await clickAction(page, '断开 / 停止监听');
+    await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'idle');
   });
-  test(`${size.platform}：邀请过期、身份不一致与账号失败`, async ({ page }, info) => {
+
+  test(`${size.platform}：邀请过期、身份错误和账号失败`, async ({ page }, info) => {
     for (const [scenario, code] of [['expired', 'invitation_expired'], ['identity', 'identity_changed']]) {
       await boot(page, size, scenario);
-      await navigate(page, '连接');
-      await enterText(page, 0, invite);
+      await navigate(page, '远程协助');
+      await enterText(page, '连接凭据 · ornova:// 邀请', invite);
       await clickAction(page, '验证邀请并连接');
       await expect(page.getByText(`诊断代码：${code}`, { exact: true })).toBeAttached();
+      await reveal(page, page.getByText(`诊断代码：${code}`, { exact: true }));
       await capture(page, info, `${size.platform}-${scenario}`);
     }
     await boot(page, size, 'account-error');
-    await navigate(page, '账号');
-    await enterText(page, 0, '演示访客');
-    await enterText(page, 1, 'demo-password');
+    await navigate(page, '服务器');
+    await enterText(page, '此服务器的用户名', '演示访客');
+    await enterText(page, '密码', 'demo-password');
     await clickAction(page, '登录此服务器');
     await expect(page.getByText('诊断代码：invalid_credentials', { exact: true })).toBeAttached();
+    await reveal(page, page.getByText('诊断代码：invalid_credentials', { exact: true }));
     await capture(page, info, `${size.platform}-account-error`);
   });
 }
 
-test('外框尺寸、平台切换与源码入口', async ({ page }, info) => {
+test('外框尺寸、默认深色、平台切换与源码入口', async ({ page }, info) => {
   await page.setViewportSize({ width: 1900, height: 1200 });
   await page.goto('/');
   for (const size of sizes) {
     const frame = page.frameLocator(`#${size.platform}-preview`);
     await expect(frame.locator('body')).toHaveAttribute('data-preview-ready', 'true', { timeout: 60_000 });
-    expect(await frame.locator('body').evaluate(() => [innerWidth, innerHeight])).toEqual([size.width, size.height]);
+    await expect(frame.locator('#demo-watermark')).toBeVisible();
+    expect(await frame.locator('#app').evaluate(el => [el.clientWidth, el.clientHeight])).toEqual([size.width, size.height]);
+    await expect(frame.locator('body')).toHaveAttribute('data-demo-theme', 'Dark');
   }
   await page.screenshot({ path: info.outputPath('dual-platform.png'), fullPage: true });
   await page.getByRole('button', { name: 'Android', exact: true }).click();
   await expect(page.locator('.windows')).toBeHidden();
-  await page.getByLabel('初始外观').selectOption('Dark');
-  await expect(page.frameLocator('#android-preview').locator('body')).toHaveAttribute('data-demo-theme', 'Dark');
+  await page.getByLabel('初始外观').selectOption('Light');
+  await expect(page.frameLocator('#android-preview').locator('body')).toHaveAttribute('data-demo-theme', 'Light');
+  await expect(page.getByRole('link', { name: '对应源码' })).toHaveAttribute('href', 'sources.zip');
   await page.setViewportSize({ width: 375, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: info.outputPath('gallery-mobile.png'), fullPage: true });

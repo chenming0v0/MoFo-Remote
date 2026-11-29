@@ -18,10 +18,10 @@ import org.jetbrains.skiko.loadBytesFromPath
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
     val scenario = parameter("scenario").ifEmpty { "success" }
-    val theme = parameter("theme").takeIf { it in listOf("Light", "Dark", "System") } ?: "Light"
+    val theme = parameter("theme").takeIf { it in listOf("Light", "Dark", "System") }
     val engine = DemoEnginePort(scenario, parameter("platform").ifEmpty { "windows" })
-    val secrets = DemoSecretStore(theme, scenario == "empty")
-    publishTheme(theme)
+    val secrets = DemoSecretStore(theme, scenario)
+    publishTheme(theme ?: "Dark")
     ComposeViewport("app", configure = { isA11YEnabled = true }) {
         val resolver = LocalFontFamilyResolver.current
         var fontsReady by remember { mutableStateOf(false) }
@@ -35,7 +35,7 @@ fun main() {
             } catch (_: Exception) { publishFontFailure() }
         }
         if (fontsReady) {
-            OreachApp(engine, secrets)
+            OreachApp(engine, secrets, officialServer = DemoFixtures.official)
             LaunchedEffect(Unit) { publishReady() }
         }
     }

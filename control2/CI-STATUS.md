@@ -14,3 +14,8 @@
 ## 共享UI与原型首次云端
 - Oreach Shared UI run46229827292在androidApp/build.gradle.kts配置失败：SourceSet不允许Provider实例；已改为前置CI生成目录的实际File。
 - 根Prototype run46230661163在collect-dependencies脚本编译失败：旧LenientConfiguration.files已删除；已用Gradle官方ArtifactView lenient API替换。两次日志保存在.local/control2-ci，修复后继续云端验证。
+
+## 共享界面云端验证
+- Oreach49e95586013ffde0bc03d06806c2e59d8c362ff7，PR run46233147628成功。下载8份JUnit XML，实际34测试、0失败、0错误、0跳过。报告在.local/control2-ci/shared-ui-46233147628。
+- 同提交push run46233143807失败于Gradle下载serialization插件，已重新执行失败job。此前f9044e7的侧栏作用域编译问题已修正。
+- 发布校验必需workflow扩展至12项，Python实际50回归通过；完整媒体workflow尚待实现，发布门禁保持关闭。

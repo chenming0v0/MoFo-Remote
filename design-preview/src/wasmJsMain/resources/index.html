@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="Dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,24 +26,26 @@
       </div>
       <label class="control">演示场景
         <select id="scenario">
-          <option value="success">正常连接</option><option value="slow">慢速握手 / 取消</option>
+          <option value="success">双身份与设备列表</option><option value="signed-out">未登录</option>
+          <option value="self-only">仅自建身份</option><option value="stale-identity">官方失效回退</option>
+          <option value="devices-empty">已登录但无设备</option><option value="slow">慢速握手 / 取消</option>
           <option value="timeout">连接超时</option><option value="expired">邀请过期</option>
           <option value="identity">身份不一致</option><option value="connected">已连接 / 诊断</option>
-          <option value="empty">账号空状态</option><option value="account-error">账号验证失败</option>
+          <option value="empty">无自建配置</option><option value="account-error">账号验证失败</option>
         </select>
       </label>
       <label class="control">初始外观
-        <select id="theme"><option value="Light">浅色</option><option value="Dark">深色</option><option value="System">跟随系统</option></select>
+        <select id="theme"><option value="Dark">深色</option><option value="Light">浅色</option><option value="System">跟随系统</option></select>
       </label>
       <button id="reset" class="secondary">重置演示</button>
     </section>
     <aside class="guide" aria-label="操作说明">
-      <div><strong>从一次邀请开始</strong><p id="scenario-help">创建邀请或粘贴演示邀请，体验连接与账号流程。</p></div>
+      <div><strong>从设备与身份开始</strong><p id="scenario-help">创建邀请或粘贴演示邀请，体验连接与账号流程。</p></div>
       <button id="copy">复制演示邀请</button>
       <span id="feedback" role="status" aria-live="polite"></span>
       <input id="invite-fallback" aria-label="演示邀请（可选中复制）" readonly hidden value="ornova://demo-only/not-a-real-invitation">
     </aside>
-    <p class="disclosure">所有设备、连接与账号均为虚拟数据，刷新后清空。请使用演示密码。远程画面、声音与输入控制尚未开放。</p>
+    <p class="disclosure">所有设备、连接与账号均为虚拟数据，刷新后恢复所选场景。请使用演示密码。远程画面、声音与输入控制尚未开放。</p>
     <section id="devices" class="devices" data-view="both" aria-label="双平台交互原型">
       <article class="device windows" data-platform="windows">
         <div class="device-label"><h2>Windows</h2><span>1440 × 900 · 应用视口</span></div>

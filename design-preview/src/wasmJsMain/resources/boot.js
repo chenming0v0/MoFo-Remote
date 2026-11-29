@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 if (window.parent !== window && new URLSearchParams(location.search).get('framed') === '1') {
   document.getElementById('demo-banner').hidden = true;
+  document.body.dataset.framed = 'true';
 }
 window.addEventListener('error', () => {
   const boot = document.getElementById('boot');

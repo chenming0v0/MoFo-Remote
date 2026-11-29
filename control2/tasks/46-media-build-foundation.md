@@ -1,3 +1,5 @@
+> 最新执行约束：先读 `control2/CLOUD-ONLY.md`，禁止本机安装/运行/调试任何媒体程序，包括将本机注册为CI runner。
+
 # 46：媒体源码获取与云端构建基础
 
 工作根 C:/Users/HEI/Desktop/MoFo-Remote(2)，Oreach子仓在其下。直接实现，禁止本地编译、Git写、调用或联系子代理、访问另一组。shell全用fastctx。先阅读37-media-07-build-qa.md、36报告、D011；实际固定源码与上游CI要核对，不能凭空写成功占位。

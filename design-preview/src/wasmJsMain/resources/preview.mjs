@@ -4,14 +4,18 @@ const devices = document.querySelector('#devices');
 const scenario = document.querySelector('#scenario');
 const theme = document.querySelector('#theme');
 const hints = {
-  success: '在远程协助中创建邀请或粘贴演示邀请。旧版入口为「本机 / 连接」。账号可使用任意非空演示用户名和密码。',
+  success: '官方与自建两账号已登录。查看在线 / 离线设备，在「我的」切换展示身份，在「远程协助」查看线路。仅邀请直连可用于模拟连接。',
+  'signed-out': '已配置官方与自建服务，均未登录。可用任意非空演示用户名和密码登录。',
+  'self-only': '仅自建账号已登录，「我的」自动展示家庭演示账号。',
+  'stale-identity': '置顶的官方身份验证失效，自动回退到仍有效的自建账号。',
+  'devices-empty': '两个身份有效，但设备列表为空；查看空列表与身份卡。',
   slow: '粘贴演示邀请后连接，握手过程持续 12 秒，可以体验取消并关闭连接。',
   timeout: '粘贴演示邀请并连接，稍后显示超时原因；断开后可重新尝试。',
   expired: '粘贴演示邀请并连接，显示邀请已过期的提示。',
   identity: '粘贴演示邀请并连接，显示对端身份与邀请不一致的提示。',
   connected: '已预置连接状态，可直接发送加密往返探测，查看模拟时延并断开。',
-  empty: '到服务器与账号页面查看未配置服务器的空状态，并体验高级服务器配置。',
-  'account-error': '到服务器与账号页面输入任意非空演示用户名和密码，登录后显示账号验证失败。',
+  empty: '官方演示服务已注入，自建配置为空。到服务器页添加配置或体验官方模拟登录。',
+  'account-error': '到「服务器」页输入任意非空演示用户名和密码，登录后显示账号验证失败。',
 };
 if (Object.hasOwn(hints, query.get('scenario'))) scenario.value = query.get('scenario');
 if (['Light', 'Dark', 'System'].includes(query.get('theme'))) theme.value = query.get('theme');

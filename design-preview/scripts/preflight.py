@@ -27,6 +27,13 @@ def main():
     build = (ROOT / 'build.gradle.kts').read_text()
     assert 'kotlin.srcDir("../Chenova-Oreach/app/src/commonMain/kotlin")' in build
     assert 'exclude(' not in build and 'androidTarget' not in build and 'jvm(' not in build
+    assert 'plugins.withType<WasmNodeJsPlugin>' in build and 'extensions.configure<WasmNodeJsEnvSpec>' in build
+    assert 'download.set(false)' in build and 'version.set("22.14.0")' in build
+    settings = (ROOT / 'settings.gradle.kts').read_text()
+    assert 'FAIL_ON_PROJECT_REPOS' in settings and 'mavenCentral()' in settings and 'google()' in settings
+    assert 'downloadBaseUrl.unset()' in build and 'extensions.configure<BinaryenEnvSpec>' in build
+    assert 'includeModule("com.github.webassembly", "binaryen")' in settings
+    assert 'kotlin.js.yarn=false' in (ROOT / 'gradle.properties').read_text()
     versions = tomllib.loads((WORKSPACE / 'Chenova-Oreach/gradle/libs.versions.toml').read_text())
     assert all(versions['versions'][key] for key in ('kotlin', 'compose', 'miuix', 'coroutines', 'serialization'))
     for path in ROOT.rglob('*'):
