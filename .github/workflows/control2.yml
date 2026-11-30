@@ -39,3 +39,5 @@ jobs:
           PY
       - name: Verify delivery gates with positive and negative fixtures
         run: python3 -B scripts/test_delivery.py --scratch "$RUNNER_TEMP/control2-delivery-tests"
+      - name: Verify artifact verifier with positive and negative fixtures
+        run: python3 -B scripts/test_verify_artifacts.py
