@@ -233,8 +233,11 @@ def verify_password_display(shared: Path, contract: dict):
     interactions_qa = (ROOT / 'qa/interactions.mjs').read_text(encoding='utf-8')
     preview_qa = (ROOT / 'qa/preview.spec.mjs').read_text(encoding='utf-8')
     sensitive_recording_off = "test.use({ trace: 'off', video: 'off', screenshot: 'off' });"
-    assert accounts_qa.count(sensitive_recording_off) == 2
-    assert sensitive_recording_off in preview_qa
+    # 会强制新 worker 的录制开关不能放在 describe 内，改由全局配置关闭全部自动录制。
+    config_qa = (ROOT / 'qa/playwright.config.mjs').read_text(encoding='utf-8')
+    assert "trace: 'off', video: 'off', screenshot: 'off'" in config_qa
+    assert sensitive_recording_off not in accounts_qa
+    assert sensitive_recording_off not in preview_qa
     for marker in ('_'.join(('SYNTHETIC', '127', suffix)) for suffix in ('OFFICIAL', 'SELF_HOSTED', 'LOGIN')):
         assert all(marker not in source for source in (demo_fixtures, accounts_qa, screenshot_helper, interactions_qa, preview_qa))
 

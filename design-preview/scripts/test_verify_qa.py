@@ -88,14 +88,16 @@ class VerifyQARedactionTests(unittest.TestCase):
         expected = {
             'tailscale.spec.mjs': 1,
             'tailnet-media.spec.mjs': 1,
-            'accounts.spec.mjs': 2,
-            'preview.spec.mjs': 1,
+            'accounts.spec.mjs': 0,
+            'preview.spec.mjs': 0,
         }
         setting = "test.use({ trace: 'off', video: 'off', screenshot: 'off' });"
         for filename, count in expected.items():
             source = (QA / filename).read_text(encoding='utf-8')
             self.assertEqual(source.count(setting), count, filename)
             self.assertNotIn(SYNTHETIC_AUTH_KEY, source, filename)
+        config = (QA / 'playwright.config.mjs').read_text(encoding='utf-8')
+        self.assertIn("trace: 'off', video: 'off', screenshot: 'off'", config)
         interactions = (QA / 'interactions.mjs').read_text(encoding='utf-8')
         self.assertIn("['demo-only', 'auth-key'].join('-')", interactions)
         self.assertIn('await expect.poll(async () => (await backing.inputValue()) === value,', interactions)
