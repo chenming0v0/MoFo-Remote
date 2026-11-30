@@ -21,8 +21,13 @@
 
 每个版本目录均含 `杂项/<本次构建记录目录>/` 和 `杂项/交付报告.md`。构建记录必须保存 GitHub run URL、run API JSON、完整日志、Release asset JSON、源提交；交付报告说明真实实现能力、使用入口和未完成里程碑。
 
+根 `artifacts/` 顶层只放上述四个固定组件目录，不放原始证据目录。collector 将完整 run/Release/tag/checksum API、日志及 Actions ZIP 保存到根外 `.local/control2-delivery/<版本>/`；同时把每组件对应的根仓门禁、组件仓及所需 Ornova 依赖仓 run JSON/完整日志，以及该组件仓 Release asset JSON、tag JSON 和原始 `release-SHA256SUMS` 逐字节副本放入 `杂项/构建记录/<版本>/`。其中 `provenance.json` 记录独立审核计划 SHA、来源仓库 SHA、run 身份和该组件计划资产。
+
+每个 GitHub Release 的资产集合必须精确等于该仓冻结计划中分配给角色的文件名、`checksum_asset` 文件名和 `scripts/delivery_policy.py` 明确列出的额外白名单；未计划资产、重复名和大小写冲突均阻断收集。当前额外资产白名单为空。
+
 ## 二次校验
-- Python 根据预期目录集合拒绝缺仓、空目录、缺资产。
+- `scripts/verify_delivery.py` 使用外部审核计划及其独立保存的 SHA256，验证20个冻结角色、Release API 精确资产集合、来源 run、根外原始证据及组件构建记录副本；递归拒绝未计划文件/目录及符号链接、junction/reparse point。
+- `scripts/verify_artifacts.py` 根据四个固定目录递归核对本地结构、完整资产清单和 SHA256 哈希，并检查构建记录证据树。它只确认本地清单与目录自洽，不替代上述带计划 SHA 的正式交付验收。
 - 校验从云端取得的 SHA256SUMS，必要时对照 GitHub API asset digest；不得先给错误产物重新生成校验和再宣称通过。
 - APK 必须是包含 AndroidManifest.xml、classes.dex、arm64 原生库的 ZIP；EXE 必须有有效 PE 文件头；压缩包可完整读取。
 - 版本、GitHub release tag、build headSha、文件清单相互对应。

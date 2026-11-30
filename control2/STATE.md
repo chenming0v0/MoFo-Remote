@@ -1,4 +1,4 @@
-# 对照组恢复状态（2026-11-29）
+# 对照组恢复状态（原记录 2026-11-29；当前进度见文末 2026-11-30 接手波次）
 
 ## 绝对边界
 - 只C:/Users/HEI/Desktop/MoFo-Remote(2)，不读写另一组；四仓dev2→main2，禁止main/dev/default变更。
@@ -18,7 +18,7 @@
 - 81独立云端真实音频环境已回交，根workflow/scripts/cloud_audio待提交后首跑。
 - 根transport_delivery/test_delivery PMTU门禁56文件回归已过，待提交。
 
-## 活跃任务（独占）
+## 历史活跃任务记录（2026-11-29，现状以文末更新为准）
 |任务|ID|范围|
 |---|---|---|
 |82正式媒体打包|01a22775-9e45-79c2-8d0f-eed7506a7e97|Oreach windows/android发布workflow、scripts/windows-*、scripts/release_media、desktopApp/build.gradle、tests/release_media|
@@ -29,7 +29,7 @@
 
 72–81全部已全文读完关闭。此前51–71也已关闭。不要重复应用旧patch。
 
-## 接下来
+## 历史计划（2026-11-29，现状以文末更新为准）
 1. 云端锁刷新结果审查回填两个仓；类型/原生/原型失败逐项修复，不能本机编译。
 2. 81根workflow首跑、80原型新云端验收；下载core9结果确认真通过，CLippy修后重跑。
 3. 82–86最终交回再整合。TS UI/FFI互相报告接缝需主代理核对。
@@ -38,3 +38,124 @@
 
 ## 发布
 artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Ornova/<版本>/杂项/构建记录/交付报告。产物ignored，放Release。所有门禁绑定reviewed SHA/run/attempt/原始ZIP/Release/tag。Android签名私钥.local/control2-signing禁止读取输出，公开cert SHA256 b899ca78accd28bbc7f6881a334fe13157819b472802266cf59f43ee342354bd。
+
+## 最新接手波次（2026-11-30）
+
+### 工作边界与 GitHub 基线
+- 本轮仅操作 `C:/Users/HEI/Desktop/MoFo-Remote(2)`；四仓都在 `dev2`，各自 PR 目标是 `main2`。没有切换或写入 `main`、`dev`、`main2`，未提交或推送。
+- 已提交/远端 `dev2` 旧 SHA：MoFo-Remote `533298ced50a94267721b7778c356dddde1c0189`；Oreach `7e098535ca24a7b35610494f42b936c0c611a193`；Onexus `97058ed969eab0efbcc10774d03eb8497d57fac6`；Ornova `959f725ab9547e41a704ad4ebacf94ab6ae60847`。当前未提交树的所有本地修复都必须在产生新 SHA 后重新跑 hosted CI，不能引用旧 SHA run作验收。
+- `artifacts/` 只有 `Chenova-Oreach-app`、`Chenova-Oreach-exe`、`Chenova-Onexus`、`Chenova-Ornova` 四个空归档目录；四仓 `v0.1.0-control2.1` Release 尚不存在。没有产物、哈希交付或正式 Release可验。
+- 主 PR branch protection 为 strict，唯一必需 check `branch-policy`。最终仅接受各自 `dev2 → main2`；branch-policy及全部 required CI、资产校验通过后再合入和发 prerelease。
+- 不在本机运行项目构建、测试、应用、Sunshine/Moonlight、模拟器、驱动、媒体或 runner；这些必须 GitHub-hosted。允许静态、纯 Python fixture、Git/GitHub编排。禁止 `rm -rf` 和任何 secret 输出。
+
+### 本轮已完成的本地接手工作
+- 任务144（Kuhn）：修正 TURN QUIC session evidence 漏验，Rust test、runner、最终 gate 现在要求精确应用层 DATAGRAM `1414` 收达、`1415` 拒绝；真实 adapter 外层 UDP 长度独立要求双向 `RecvMeta.len=1452` 与 `try_send(1453)=InvalidInput`。静态正负 fixture 通过；hosted待新 SHA。
+- 任务145（Wegener）：修正 `verify_delivery.py` 对根外原始证据树不拒绝计划外文件/空目录。`test_delivery.py` 71/71、`test_verify_artifacts.py` 25/25；实际空 artifacts 按预期不通过。
+- 任务146（Turing）：修正 `removeSelected()` lazy coroutine 启动前取消会漏本地 profile 清理的竞态，改 `CoroutineStart.UNDISPATCHED`，新增立即取消 commonTest。身份优先级、加密 SecretStore与清理源码复核完；commonTest/hosted待验。
+- 任务147（Pauli）：预览/凭据脱敏独立审查，QA Python回归6/6。发现3份共源摘要失配和官方线路双平台正向选线缺用例，交任务153。Wasm/Playwright hosted待新 SHA。
+- 任务148（Banach）：只读映射四仓旧 SHA 失败 job/log、PR/branch protection与本地差异，报告148完成。指出Ornova先跑、之后Oreach/Onexus固定新revision并hosted lock-refresh。后续Windows2022/2025 device对照实测均因runner `testsigning Yes` 在preflight安全拒绝；官方签名driver已核验、无需额外signed-helper输入，修正见report148补充。
+- 任务149（Russell）：修复 Android API34输入映射必须等待系统 `onCapturedContentResize` 正尺寸确认；权限拒绝 fixture 等系统撤权完成。91源码/74语法树静态检查通过；设备/cloud未验。`media-control2.yml` 当前只运行单设备client测试，host双设备系统流程从未接入，交任务154。
+- 任务150（Laplace）：修正 Windows active media 阶段虚拟显示 helper 可能被取消过早断开，保留媒体停止/join/route shutdown后再恢复拓扑；静态生命周期检查通过，媒体/设备待 hosted。
+- 任务151（Ptolemy）：核实 Onexus旧 run Linux/Windows 都在 Rustfmt 失败；现有工作树含格式修复。新的 lock 阻塞为 Cargo.toml pin Ornova `959f725…`、Cargo.lock仍 `acd6a02…`；需新 SHA hosted lock-refresh审核后回填，再跑完整CI。
+- 任务142：SPDX scanner 修复后498文件覆盖，fixture14/14；真实 hosted待新 SHA。任务143：敏感 Playwright 输入关闭 auto trace/video/failure screenshot，深度ZIP Auth Key扫描；fixture6/6，hosted待新 SHA。
+
+任务与报告均在 `control2/tasks/`、`control2/reports/` 按编号保存；重要进展已评论在根Issue #2/#5、Oreach #4/#7、Onexus #1、Ornova #6。
+
+### 当前代理与复审波次
+- 任务152（Avicenna）本地复核完成：固定Sunshine GPL patch的source-lock角色/target/license和SPDX hash同步错标AGPL仍可通过scanner，已固定绑定；15/15 fixture、4/4归档合同和1/1 catalog通过，hosted待新SHA。
+- 任务153（Beauvoir）本地实现完成：45份commonMain合同同步；双视口官方线路Canvas点击与同route_id拨号回归，43/42交互、8几何、58张/平台截图；preflight/verify合同与Python7/7通过，hosted待新SHA。
+- 任务154（Arendt）本地实现完成：Android API34双AVD真实host媒体系统场景接入最终gate、失败时仍留双端日志/录像/证据；静态验证通过。但原计划要求仓库URL/账号/PIN四项配置，当前repo没有这些变量，未运行hosted。
+- 任务162（Meitner）：评估并实现GitHub runner临时启动固定SHA真实Onexus HTTPS服务，用run内随机账号和TLS精确pin替代持久Secrets，不使用mock，运行后清理；不覆盖CF公益端点/公网TURN验收。
+- 任务161（Aquinas）本地修复完成：logout逐键尽力清理，单键失败仍失效内存身份/增加密码revision并保留本地io+远端timeout诊断；新增删除故障commonTest。限定静态19/19通过，Kotlin/commonTest待新SHA。
+- 任务164完成：commonMain 45项逐项一致，仅task161的AccountStore SHA相对task153变化；聚合SHA=`1bf791b4de873a2ca276e765ce127888b0a026a18b3dfdbd1fefe26496fcf980`。preflight/verify合同、QA7/7通过；clean-source因root Oreach gitlink旧SHA而停，提交子仓后需更新gitlink再hosting验。
+- 任务155（Nash）：虚拟显示设备runner策略调查；两种公开Windows镜像都报告`testsigning Yes`，只可保持安全拒绝并寻找合规云端runner。
+- 任务156（Confucius）只读独立复审完成：TURN应用层1414/1415与adapter层1452/1453、Coturn日志脱敏及final gate正反fixture均通过，无可复现新问题；hosted待新SHA。
+- 任务157（Bernoulli）只读独立复审完成：delivery 71/71、artifact checker 25/25，collector两层正例和计划外文件/目录/额外Release/junction负例通过；真实Release未生成。
+- 任务158（Lagrange）：Oreach身份优先级、SecretStore、profile撤销/取消清理只读独立复审。
+- 任务159（Zeno）只读独立复审完成：GPL patch角色固定绑定无误；发现catalog字段未与source lock交叉校验的P2，交任务160。
+- 任务160（Newton）实现完成：catalog与source lock的35包id/license/revision、74文件license_files路径/hash、20个NVIDIA许可头及lock驱动归档index精确核验；定向fixture4/4通过，hosted待新SHA。
+- 任务163（Bohr）：独立只读复审task160错标重封绕过及catalog/source lock归档路径完整性。
+- 任务189只读复审task108完成：run `46363099032` 的 `windows-sunshine` 在官方签名/`TRUST_FULLY` 后由旧 SHA 复现 gettext `.tar.lz` 误拒绝；当前 diff 的真实配方与 hash 正例通过，但缺实体加 `.py` 可绕过配方及包版本检查（P2）。真实 `prepare_packages` 文件/控制流接缝 8/8 纯 Python 场景通过；报告已写，待补强负例和新 SHA Windows hosted 验收。
+
+### 下一步依赖顺序
+1. 收齐152–154并审阅代理报告/diff；按准确报告更新TODO、Issue和本状态文件。之后对144–146、149–153分仓独立复审并修复实际问题。
+2. Ornova实现合入 `dev2` 新 SHA后先跑 `protocol-control2.yml`，要求所有 format/test/clippy/build、真实 coturn九场景、socket边界、脱敏和最终gate成功。
+3. 将已通过的Ornova新SHA同步到Oreach/Onexus manifest与 transport pin；分别在各自新SHA上跑 `lock-refresh-control2.yml`，审核run/attempt/lock diff后回填 Cargo.lock，再跑Oreach Engine/transport/media/shared-ui及Onexus Rust/CF全部CI。
+4. Oreach完成后把最终提交SHA更新到根仓gitlink；合入预览/交付合同后跑 root `prototype-control2.yml` 与 `control2.yml`。核对45项源hash、41+交互、40 Canvas、8几何、两平台各57截图、QA凭据脱敏和两个delivery checker。
+5. 完成独立审查与真实功能缺口：Android双端host媒体、Windows声音/画面/OS输入、签名虚拟显示驱动与拓扑恢复、TS双方完整媒体、默认TURN/注册表部署等；没有证据的功能保持未通过并继续派修复代理。
+6. 四仓各自 `dev2 → main2` PR required checks全绿后才合并；更新固定20角色交付计划。创建三仓 prerelease，下载四类资产到对应 `artifacts/<组件>/<版本>/`，保存构建记录/报告；运行 collector 与两个 Python checker、二次SHA256核验并最终报告。
+
+### 当前阻断状态
+- 尚无包含当前工作树修复的新SHA、hosted运行、正式Release、真实资产或本地 artifacts 版本目录。不得宣称项目、平台媒体、预览、TURN或交付闭环完成。
+- Oreach和Onexus仍pin Ornova旧提交且Cargo.lock不一致；需先Ornova成功再lock-refresh。
+- Oreach Android双端host系统测试尚无CI job（任务154中）。虚拟显示已对 Windows 2022 run 46342727765 与 Windows 2025 run 46343500409 显式启用真实device job：两类runner的 `boot-policy.log` 都是 `testsigning Yes`，安全preflight拒绝安装；helper/driver构建及官方CAT/DLL签名与catalog成员核验通过，实际驱动安装、屏幕像素和拓扑恢复未发生。任务155调查合规云端设备，不放宽策略。
+- 用户凭据/运行runner资源不应暴露到日志；如目标 hosted 环境不能执行真实测试，要记录具体外部能力阻断并继续完成其它可行工作。
+
+## 新代理接手波次（客户端日期 2026-11-29）
+
+- 用户继续授权发新代理接手旧工作；162尚在进行，不打扰其独占文件。165修许可归档catalog/index字节绑定；166复审logout；167后端CI准备；168客户端CI/打包准备；169合规Windows云端设备路径；170共源原型需求核对。所有派发内容持久化tasks，代理只改独占范围。
+- 主代理即时关键路径：复核Ornova已有5文件diff及156报告，提交并推送dev2新SHA后跑protocol全部gate，再按结果推进revision/lock依赖链；不等待旁路只读报告才启动关键构建。
+- 163已确认task160残余P2，归档须将catalog与独立source-lock生成index按包/许可/revision/路径/SHA精确绑定，交165；161完成未代表commonTest已运行。
+
+### Ornova 提交与云端验证（客户端日期 2026-11-29）
+- 按任务156的独立复审，通过源码/测试/hosted gate与限定 diff 检查后，提交 Ornova `dev2`：`b50112fb01e8b8603db53e4238974e840841b1ea`（`fix: 完善 TURN 云端验收`），已推送 `origin/dev2`。本提交含5个已复审文件，共1209新增、33删除；只改dev2。
+- workflow push触发自动 CI；上一轮查询尚只显示旧 SHA runs，因此新 SHA run ID/attempt待出现后确认。不能用旧run替代。
+- 本地仅执行限定 `git diff --check`，未运行项目、Cargo或coturn。
+
+### Ornova workflow调度根因（客户端日期 2026-11-29）
+- 新SHA `b50112fb01e8b8603db53e4238974e840841b1ea` 的 run `46353821108` attempt 1 failure但Jobs API为0、check suite为0 check runs、无日志。actionlint 1.7.12指出`.github/workflows/protocol-control2.yml:207-210` job-level env不允许`${{ runner.temp }}`。这会在runner调度前使workflow无效，尚未运行任一构建/gate。任务171先修step-level runner temp初始化并通过Actions重新验收。
+
+### CI与退出清理新发现（客户端日期 2026-11-29）
+- Ornova `fd3e7c0cb80da3a6e18f925e1381e0b0415e1d11` 的真实 run `46355386429` attempt 1 已创建并执行job：branch-policy、lock、source成功；Linux失败原因不是代码编译，而是 `cargo fmt --all --check` 要求 `queue.rs` 一处 assert展开，详 task172；tests/build/turn relay随后跳过，最终gate显式失败。
+- 任务166复审task161发现 Android `AtomicFile.delete()` 忽略底层 `File.delete()` false 的现实静默失败；注销时密文残留却无io诊断，详report166；实现接手任务173。
+- 任务162实现已完成；11纯文件fixture和脚本静态检查通过，真实服务构建/Android双端场景待新SHA hosted。任务167、169 readiness/资源调查完成，报告待整合。
+
+- 任务171提交 `fd3e7c0cb80da3a6e18f925e1381e0b0415e1d11` 修复job级 `runner.temp` 使用不合法；新SHA run `46355386429` attempt1证明调度成功，branch-policy/lock/source通过。Linux rustfmt在queue.rs一个断言格式处失败，tests/build/turn relay未执行，任务172接手。详情见report171与Ornova Issue #6 comment。
+- 任务162已完成静态实现（11 pure fixtures；真实Android hosted未跑），174独立复审中。任务165归档漂移修复完成（7/7纯Python），175独立复审中。任务166确认Android AtomicFile false-delete漏报P2，173实现中。任务169 Windows签名设备云资源调查完成，当前无合规runner，见报告。
+
+- task173已完成Android SecretStore AtomicFile删除后base/.new/.bak残留检查及Android instrumentation路径用例，Python文件状态fixture 5/5；真实instrumentation待同SHA hosted。独立复审任务177已建立。
+
+- Ornova run `46357380339` attempt1 SHA `bdb552e3fc92045d53eddd8a11464dccea43a8fc`：branch-policy/lock/source、rustfmt成功，Linux tests在 `enrollment_mtls_echo_listener_drop_and_reliable_backpressure` 的远端关闭 `Closed`断言失败，其他network tests成功。可疑代码路径为关闭Err先入events后worker取消，`receive_two(prefer_ready=false)`先看取消；实际Err未打印。任务176要求实证并精确修复，不放宽断言。Windows/Android/Clippy/build/真实TURN未跑。
+
+### 新SHA hosted路径与并发接手（客户端日期 2026-11-29）
+- 任务171修复workflow无效runner context，任务172修复真实run报告的queue.rs格式，Ornova `dev2` 当前最新提交 `bdb552e3fc92045d53eddd8a11464dccea43a8fc`。push run `46357380339` attempt1已通过branch-policy/lock/source、Rustfmt，并启动真实tests。
+- 该run的Linux tests失败于 `enrollment_mtls_echo_listener_drop_and_reliable_backpressure`：client close后server `recv()`未返回严格要求的 `Closed`，另外4个network tests通过。任务176追查真实终态，不允许放宽错误匹配；最终Clippy/build/relay/gate没有运行。
+- Oreach task173 Android AtomicFile修复完成：base/.new/.bak残留转换为IO错误，不存在文件仍视为成功；instrumentation新增、Python回放5/5；task177独立复审中。task162 hosted Onexus/Android后台接线完成并由174复审中。task165许可归档漂移修复7/7及独立task175复审通过。
+- task167/168云端矩阵已完成；task169确认当前无合规VDD runner。task170生产UI/45文件合同审查通过，官方路线双视口Demo通过静态定义，但未提交/Wasm/Playwright未验；生产功能仍由Oreach云端验收。报告里列出的 Windows interactive 配置和 release-acceptance 缺口仍待专门实现任务。
+
+- 已预写依赖Ornova最终成功SHA的两个下一批实现任务：178更新Onexus manifest→hosted lock-refresh候选审核；179同步Oreach全部pin→hosted lock-refresh。二者都禁止猜revision、改错库或本机构建，等待Ornova所有protocol/relay gate全绿后再派发。
+
+- task177已独立审查task173并发现第二处P2：`File.exists()`对Android目录查询EACCES折叠false，可能让删不掉的base/.new/.bak仍通过。任务180改用精确errno查询，仅ENOENT为不存在，EACCES/EIO走现有io错误。
+
+### 2026-11-30 接续
+- 任务176于 Ornova `dev2` SHA `3a2c53aadf10dfe1540bb1809ebe978509044ec4` 修复首次远端关闭竞态；该 SHA 的 Linux tests 通过，Clippy 失败点由任务185修正。
+- task183 默认 origin 已经 task186 独立复审并提交 Oreach SHA `58441e1939e7f8b60dda4ca2244ac47daeeecdef`。该 SHA hosted：Shared UI、Tailscale tunnel、source-license、MTU通过；Engine Rustfmt、QUIC/Tailnet固定revision失败；Windows Sunshine真实构建仍在gettext缺实体 fallback拒绝。正式Windows/Android候选包配置尚未验收。
+- task182 复审 task180 发现 instrumentation 残留测试尾随lambda误绑lstat的假阳性。task187 已修正为显式 no-op delete、真实默认 `Os.lstat` 检测；Python复现旧假阳性3/3、修复残留3/3、正常2/2、errno6/6。Android instrumentation待hosted。
+- task184发现 Ornova 队列满时丢终态/丢FIFO payload；task188将错误终态分离为容量1通道、保持payload FIFO，新增6项Rust合同；task191独立审查通过，建议补一次并发poll屏障用例（建议不阻塞，现有直调测试与实现合同通过）。
+- task193确认 Coturn `-V` 启动服务而非退出，版本探针已在工作树改成有界 `--version` 并与4.6.3来源pin逐字节对照，纯脚本通过；与task188一起提交 Ornova SHA `40084a1c072d28ec8d51af2be94ef846a80a579c`。上一轮挂住的 runs `46362132506`、`46362138323` 已取消；新SHA完整Rust/三平台/Coturn九场景待hosted。
+- task181 正在 Cloudflare Dashboard 配置独立官方后端，目标为 `p2p.chenl.ing`，保留 `openaikey`。辰林说明名为 `work` 的 Worker 是其本人主动删除；D020已修正为记录该账户现状、说明与本次部署无关。
+- Ornova `40084a1c072d28ec8d51af2be94ef846a80a579c` 已启动 push/PR全量workflow，runs `46368446184`、`46368454458`。branch-policy/lock/source通过，Linux协议测试和三平台build正在执行；`turn-relay` 需确认 `--version` probe快退后开始Coturn九场景。
+- Onexus `dev2=e8508839cf6f876c88f96dcba31c5fba45f91a5a` 的 CF control2 jobs通过；Rust run `46367453834` Linux source/contract、test/build、真实HTTPS/UDP、WebUI隔离及交互部署通过，Linux TURN与Windows构建仍在执行。
+
+### 2026-11-30 最新接续
+- Ornova `b48125bf327183d352675bf034823ddd6eb9312f` 的 push/PR runs `46384486049`、`46384477850` attempt1：Linux、Windows、Android arm64、lock/source、真实 TURN 和 final gate 全部通过。
+- Onexus task196 提交 `ecbe5a26240983fc7b425fbb4b044c90539e81ff` 的两组 Rust/CF run通过。task178 固定来源 M=`b816fd362fdd55c6afc4548b352a1809501ae31e`；hosted lock-refresh `46401874413` attempt1 artifact hash `9fae1db105991eb3797bc5d26f0c8a60ae478f2b5c87d74ce8204b97adacaaa2`已核验，锁提交 N=`2b8d611bac80c590c90d42daa99cae37128341c6`。N 的Rust runs `46402457653/46402447344`和CF runs `46402457749/46402447311`进行中。
+- 官方CF `https://p2p.chenl.ing` 的 health、capabilities、`/openapi.yaml` 实测200；公开OpenAPI与仓库文件逐字节一致，SHA256=`2b3b2ad115fb29c3461b00d3c775b2df6471d01c07ab6e5c0a61d2db00232deb`。public/open已确认，真实注册/登录与账号会话闭环由任务203验收中。
+- Oreach任务201确认旧run `46363099098` 的 `tailnet_pending_expires_and_never_revives` 70秒未观察到expired，当前改动未覆盖；task207独立修复已派发。gettext失败由task194本地修复，需新SHA Windows hosted验收。task179四处pin已同步到b48125...，Cargo.lock仍需Oreach hosted refresh。
+- 任务202双端预览新增Tailnet媒体Auth Key busy等待修复，本地QA fixture 8/8通过；严格预览hosted等待Oreach干净提交和根仓gitlink同步。
+- 当前没有正式Release/完整本地产物；不得把旧SHA门禁、静态检查或已通过的lock artifact视为完整首版验收。
+
+### 2026-11-30 进度刷新（用户询问任务与代理状态后）
+- Onexus 当前 `dev2` SHA `b0b229f64d360caca8b4d9ba2a233d327985440a`。官方 smoke `46409486492` attempt 1 全绿，真实验证 health、capabilities、OpenAPI、注册/登录、两设备签名注册、会话批准与关闭；CF runs `46409486486`、`46409494906` 全绿；Rust runs `46409486478`、`46409494908` 全绿。Linux 完成真实 HTTPS/UDP、WebUI、交互部署、隔离云网标准 TURN、打包上传；Windows build/真实 HTTPS-UDP/WebUI和打包通过，Linux-only部署/TURN步骤按条件跳过。前一次 smoke `46408647353` 因生成33字符用户名超契约上限失败，没创建账号；缩短为32字符后成功。本次 smoke 清理设备令牌并注销，但API不支持删除账号，留下一个随机 `official_smoke_*` 测试账号。
+- Ornova 已验收 SHA `b48125bf327183d352675bf034823ddd6eb9312f`，Linux/Windows/Android arm64、真实 Coturn 九场景、锁与最终 gate 全通过。
+- Oreach 最新已提交 SHA仍是 `1cbb1e1acf917f9a0896277d843d7349915b8313`。push transport `46406135171` 与 Tailnet consent、QUIC、Shared UI、Tailscale tunnel 成功；PR transport run `46406125754` 的 Tailnet transport 失败。Engine 两个 run因三项 relay 生命周期测试未获得真实 `OREACH_TEST_URL/PIN` 失败；Media Source `46406135198` 因 gettext 源码实体检查失败（task194修复尚未进新SHA）；虚拟显示 `46406136755` helper/driver 构建通过但设备 job skipped，真实安装/像素/拓扑未验。task209正修复Engine workflow接线；当前大量媒体、Android host、profile/SecretStore及预览改动仍在未提交工作树。
+- 根仓最后已提交 SHA仍为 `533298ced50a94267721b7778c356dddde1c0189`，当前根原型源码与交付校验有未提交改动；最后一次 prototype workflow在旧 SHA失败，等待 Oreach 最终 SHA和gitlink更新后重跑。
+- `artifacts/` 只有 `Chenova-Oreach-app`、`Chenova-Oreach-exe`、`Chenova-Onexus`、`Chenova-Ornova` 四个空目录；无正式 Release、版本文件夹、可交付APK/EXE或最终Python SHA256复核。
+- Onexus `b0b229f` 的 Rust push/PR runs `46409486478`、`46409494908` 均已完成成功。Linux 标准 TURN 客户端仅在隔离 hosted 网络验证通过，不等同公共日本 VPS 生产部署；检查到的 GitHub secrets 仅用于 Oreach Android 签名，没有 VPS 主机变量或部署 SSH 凭据，因此生产 TURN 仍无部署证据。
+- task210已完成且审阅关闭：原型45/45共享源码SHA、QA 8/8及58张/平台截图合同静态通过；没有改UI/workflow，需等Oreach最终SHA更新根gitlink后才跑Wasm/Playwright。
+- task211已完成且审阅关闭：Windows静音代码静态通过，发现 P2 hosted coverage 缺口（stereo初始音量0后恢复路径未被调用），task212已派发补 workflow/evidence门禁。
+- task213独立复审task209发现 P2：固定Onexus `b5cf51fbbd1afaa7c61981bf89b448570411128f` 不支持relay，`--no-relay`/relay配置不兼容且capabilities=`relay=false`，导致真实relay场景必失败。 task216已派发把backend固定revision切换至已全绿Onexus `b0b229f64d360caca8b4d9ba2a233d327985440a`，核对实际CLI/schema并增加 `/v0/capabilities` `relay=true` fail-closed断言；仍需新Oreach SHA hosted验证。
+- task214根交付链复审完成：collector→两 checker 的 synthetic 正例、20角色和主要错误资产/哈希/ZIP/junction负例通过；发现 collector下载中断后固定 evidence目录使同路径重试失败P2，task217已派发修事务化 staging。真实三个组件Release仍404、artifacts为空。
+- task215复审task212 Windows stereo 零音量WASAPI workflow通过；纯Python 5类状态与两轮证据阈值复现通过，未发现P1/P2；同 SHA hosted仍未运行。
+- task216已把Oreach Engine relay测试backend revision更新到 Onexus `b0b229f64d360caca8b4d9ba2a233d327985440a`，加入启动后 `/v0/capabilities.features.relay=true` 检查和Python合同测试；静态/CI与最终报告仍待task216完成及新SHA hosted。
+- 代理状态：task209/210/211/212/213/214/215报告已完成；task216正在收尾relay backend兼容修复，task217正在修复collector重试，均需独立复审。task212仍待新SHA Windows hosted；根交付需等三仓Release。

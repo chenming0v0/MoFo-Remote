@@ -73,3 +73,12 @@
 
 ## D018：Windows音频验收复用产品WASAPI输出回环
 记录在 issue #8。Sunshine Windows host 在 `engine/host/windows/src/audio.rs` 以 `AUDCLNT_STREAMFLAGS_LOOPBACK` 初始化默认 Render 端点。云端验收因此在 `CABLE Input` 播放nonce音调，并使用同一Render端点的 `WasapiLoopbackCapture` 回录；它验证与产品一致的系统输出采集API和真实PCM样本，不依赖VB-CABLE Capture端点或麦克风隐私授权。原双声道频率、幅度、纯度、时长、静音间隔和nonce分析门槛保持不变。云端真实回录通过前不宣称音频环境验收成功。
+
+## D019：按 profile 加密留存并默认遮蔽账号密码
+用户最新明确要求“我的”显示当前展示来源的用户名和密码，覆盖 Oreach Issue #4 早先“只用于单次登录、不持久化”的规则。官方与每个自建 profile 的密码仅在 `/v0/auth/login` 响应、Bearer 类型、过期时间和账号身份全部校验成功后，按 `profile-<id>-password` 写入现有加密 `SecretStore`；不写 profile JSON、普通设置、共享账号状态或诊断输出。Android 沿用 Android Keystore AES-GCM，Windows 沿用当前用户 DPAPI，不增加算法或平台存储实现。Tailscale 仅展示实际身份名，不读取服务器密码。密码仅在用户主动点击后读取，“我的”默认遮蔽；隐藏、离开页面、展示身份切换、登录/注销/移除或信任变更时清除页面内存中的显示值。注销、移除 profile、修改服务器地址或证书/指纹时清理对应 profile 的密码与令牌，不影响其它 profile。决议同步到 Oreach Issue #4。
+
+## D020：官方控制面域名与独立部署边界
+记录于 Chenova-Onexus Issue #1。官方账号/设备/信令控制面部署在 `https://p2p.chenl.ing`，OpenAPI `/v0` 为客户端唯一接口契约；Android 与 Windows 正式包在没有用户自定义 `OREACH_OFFICIAL_ORIGIN` 时默认使用该 HTTPS origin，自建 origin 仍可覆盖。配置官方地址不创建账号、不自动登录；无已验证会话时“我的”继续显示未登录。CF Worker 只承担 HTTPS 控制面，不承载原始 UDP、TURN 或 Sunshine/Moonlight 音视频。现有 `openaikey` 服务保持独立；辰林说明 Cloudflare 中名为 `work` 的 Worker 由其本人删除，这一账户变更与本次 `p2p.chenl.ing` 官方控制面部署无关。首次注册策略、CF真实部署与套餐容量以专用部署任务的实际核验为准；未实测前不宣称官方账号链路已上线。
+
+## D021：采用已通过全平台门禁的 Ornova 依赖提交
+Ornova `dev2` 固定到 `b48125bf327183d352675bf034823ddd6eb9312f`；GitHub-hosted runs `46384486049`、`46384477850` attempt 1 的 Linux、Windows、Android arm64、真实 TURN relay、锁文件和最终 gate 全部成功。Onexus 与 Oreach 使用完整不可变 SHA，后续 Cargo.lock 仅接受对应 GitHub-hosted lock-refresh artifact 审核后回填。来源更新及 CF 官方健康/能力/OpenAPI 实测进度记于 Chenova-Onexus Issue #1；固定来源集成报告见 `control2/reports/178-onexus-ornova-pin.md` 与 `179-oreach-ornova-pin.md`。
