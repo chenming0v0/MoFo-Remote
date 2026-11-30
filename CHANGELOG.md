@@ -5,6 +5,16 @@
 
 ## [Unreleased]
 
+## [0.5.1-m2] - 2026-11-30
+
+### Fixed
+- 配对码流程：客户端生成 4 位 PIN 并展示，宿主端输入该 PIN 批准；修复宿主端错误的 `pendingPairing/approvePairing` 调用。
+- 串流启动失败时刷新配对码。
+
+### Added
+- 桌面 UI 点击级 E2E 8 项（四 Tab、添加服务器、登录成功/失败、线路选择、被控端开关、持久化），并设为 MSI 打包前置门禁。
+- cf-edge 一键部署流水线（`deploy-cf-edge`，配置 CF secrets 后可创建 D1/KV、部署并冒烟）。
+
 ## [0.5.0-m2] - 2026-11-29
 
 ### Added
