@@ -64,7 +64,6 @@ for (const size of sizes) {
   });
 
   test.describe(`${size.platform}：密码查看时关闭浏览器敏感录制`, () => {
-    test.use({ trace: 'off', video: 'off', screenshot: 'off' });
     test(`${size.platform}：双身份自动优先级、置顶、密码显隐与注销隔离`, async ({ page }, info) => {
       await boot(page, size, 'password-visibility');
       await navigate(page, '我的');
@@ -137,7 +136,6 @@ for (const size of sizes) {
   });
 
   test.describe(`${size.platform}：提交合成口令时关闭浏览器敏感录制`, () => {
-    test.use({ trace: 'off', video: 'off', screenshot: 'off' });
     test(`${size.platform}：未登录、登录与刷新重置`, async ({ page }, info) => {
       await boot(page, size, 'signed-out');
       await navigate(page, '我的');

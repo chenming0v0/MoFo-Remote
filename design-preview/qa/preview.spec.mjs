@@ -73,7 +73,6 @@ for (const size of sizes) {
   });
 
   test.describe(`${size.platform}：账号失败凭据保护`, () => {
-    test.use({ trace: 'off', video: 'off', screenshot: 'off' });
     test(`${size.platform}：邀请过期、身份错误和账号失败`, async ({ page }, info) => {
       for (const [scenario, code] of [['expired', 'invitation_expired'], ['identity', 'identity_changed']]) {
         await boot(page, size, scenario);
