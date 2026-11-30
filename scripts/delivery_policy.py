@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import re
+import stat
 import struct
 import tarfile
 import tomllib
@@ -56,6 +57,10 @@ ROLES = {
         "source": role("ornova", "protocol", "ornova-source"),
     },
 }
+
+# Release 只能包含计划中的二十个角色、对应的校验清单，以及显式列出的例外。
+# 当前没有任何额外资产获批；新增例外必须在这里逐仓审核登记。
+RELEASE_ASSET_ALLOWLIST = {key: frozenset() for key in REPOSITORIES}
 
 class DeliveryError(ValueError):
     pass
@@ -145,10 +150,12 @@ def validate_plan(plan):
             asset = item["assets"][label]
             keys(asset, ("name", "sha256", "workflow", "target", "adapter", "content_root", "artifact"), label)
             safe_path(asset["name"], flat=True)
-            require(asset["name"] not in {"SHA256SUMS", "杂项"}, "资产名占用本地记录路径")
-            require(asset["name"] != plan["repositories"][spec["repo"]]["checksum_asset"]["name"], "资产与校验清单重名")
-            require(asset["name"] not in names[spec["repo"]], "同仓资产文件名重复")
-            names[spec["repo"]].add(asset["name"])
+            require(asset["name"].casefold() not in {"sha256sums", "杂项".casefold()}, "资产名占用本地记录路径")
+            checksum_name = plan["repositories"][spec["repo"]]["checksum_asset"]["name"]
+            require(asset["name"].casefold() != checksum_name.casefold(), "资产与校验清单重名")
+            folded_name = asset["name"].casefold()
+            require(folded_name not in names[spec["repo"]], "同仓资产文件名重复或大小写冲突")
+            names[spec["repo"]].add(folded_name)
             require(hex_value(asset["sha256"], 64), f"{label}: 必须冻结资产 SHA256")
             for field in ("workflow", "target", "adapter"):
                 require(asset[field] == spec[field], f"{label}: {field} 不符合固定角色策略")
@@ -405,13 +412,62 @@ def inspect_asset(path, asset, spec, plan, siblings):
 
 
 def evidence_root(root, version):
-    return Path(root) / "_delivery" / version
+    """把原始 API/日志/Actions ZIP 保存在发布归档根之外的私人目录。"""
+    output_root = Path(root).resolve()
+    return output_root.parent / ".local" / "control2-delivery" / version
+
+
+def component_evidence_repositories(component):
+    component_repo = next(iter(ROLES[component].values()))["repo"]
+    required = {"root", component_repo}
+    if component_repo in ("oreach", "onexus"):
+        required.add("ornova")
+    return tuple(key for key in REPOSITORIES if key in required)
+
+
+def record_evidence_sources(root, plan, component):
+    """返回组件构建记录中应逐字节保存的原始证据文件。"""
+    evidence = evidence_root(root, plan["version"])
+    sources = {}
+    for repo_key in component_evidence_repositories(component):
+        repo = plan["repositories"][repo_key]
+        for workflow, run in repo["workflows"].items():
+            workflow_file = PurePosixPath(workflow).name
+            require(workflow_file.endswith(".yml"), f"无效 workflow 路径: {workflow}")
+            workflow_key = workflow_file[:-4]
+            run_id = str(run["run_id"])
+            raw = evidence / repo_key / "runs" / run_id
+            base = PurePosixPath("runs") / repo_key / workflow_key / run_id
+            sources[str(base / "run.json")] = raw / "run.json"
+            sources[str(base / "build.log")] = raw / "build.log"
+
+    component_repo = next(iter(ROLES[component].values()))["repo"]
+    repo = plan["repositories"][component_repo]
+    release = evidence / component_repo
+    checksum = repo["checksum_asset"]["name"]
+    sources[f"releases/{component_repo}/release.json"] = release / "release.json"
+    sources[f"releases/{component_repo}/tag.json"] = release / "tag.json"
+    sources[f"releases/{component_repo}/checksums/{checksum}"] = release / "checksums" / checksum
+    return sources
 
 
 def provenance(plan, plan_hash, component):
-    return {"plan_sha256": plan_hash, "version": plan["version"],
-            "repository": plan["repositories"][next(iter(ROLES[component].values()))["repo"]],
-            "assets": plan["components"][component]["assets"]}
+    component_repo = next(iter(ROLES[component].values()))["repo"]
+    evidence_repos = component_evidence_repositories(component)
+    return {
+        "schema_version": 1,
+        "plan_sha256": plan_hash,
+        "version": plan["version"],
+        "component": component,
+        "repository": plan["repositories"][component_repo],
+        "source_shas": {key: plan["repositories"][key]["reviewed_sha"] for key in evidence_repos},
+        "runs": {key: plan["repositories"][key]["workflows"] for key in evidence_repos},
+        "release": {
+            "repository": component_repo,
+            "checksum_asset": plan["repositories"][component_repo]["checksum_asset"]["name"],
+        },
+        "assets": plan["components"][component]["assets"],
+    }
 
 
 def validate_run(run, repo, workflow, expected):
@@ -433,15 +489,103 @@ def validate_artifact(meta, artifact, repo, run):
         require(meta["digest"] == "sha256:" + artifact["archive_sha256"], "Actions artifact API digest 不符")
 
 
-def validate_release(release, tag, repo, version):
+def release_asset_names(plan, repository_key):
+    names = {plan["repositories"][repository_key]["checksum_asset"]["name"]}
+    for component, specs in ROLES.items():
+        for label, spec in specs.items():
+            if spec["repo"] == repository_key:
+                names.add(plan["components"][component]["assets"][label]["name"])
+    names.update(RELEASE_ASSET_ALLOWLIST[repository_key])
+    return names
+
+
+def release_checksum_hashes(plan, repository_key):
+    return {
+        plan["components"][component]["assets"][label]["name"]:
+        plan["components"][component]["assets"][label]["sha256"]
+        for component, specs in ROLES.items()
+        for label, spec in specs.items()
+        if spec["repo"] == repository_key
+    }
+
+
+def validate_release_checksums(entries, plan, repository_key):
+    expected = release_checksum_hashes(plan, repository_key)
+    require(set(entries) == set(expected),
+            f"原始云端校验清单缺条目或包含未计划成员（缺少 {sorted(set(expected) - set(entries))}；额外 {sorted(set(entries) - set(expected))}）")
+    for name, digest_value in expected.items():
+        require(entries[name] == digest_value, f"原始 Release SHA256SUMS 与计划哈希不符: {name}")
+
+
+def validate_release(release, tag, repo, version, allowed_names):
     require(tag.get("sha") == repo["reviewed_sha"], "标签不指向审核 SHA")
     require(release.get("tag_name") == version and release.get("draft") is False and release.get("prerelease") is True, "Release 标签/发布状态不符")
     require(release.get("html_url") == f"https://github.com/{repo['repository']}/releases/tag/{version}", "Release 仓库/URL 不符")
     assets = {}
+    folded_names = set()
     for item in release["assets"]:
-        require(item["name"] not in assets, "Release API 资产名重复")
-        assets[item["name"]] = item
+        name = item.get("name")
+        require(isinstance(name, str) and name, "Release API 资产名无效")
+        folded = name.casefold()
+        require(folded not in folded_names, "Release API 资产名重复或大小写冲突")
+        folded_names.add(folded)
+        assets[name] = item
+    allowed = set(allowed_names)
+    require(set(assets) == allowed,
+            f"Release API 资产集合与审核计划不符（缺少 {sorted(allowed - set(assets))}；额外 {sorted(set(assets) - allowed)}）")
     return assets
+
+
+def is_reparse_point(path):
+    """识别符号链接、Windows junction 和其他 reparse point，不访问其目标。"""
+    path = Path(path)
+    try:
+        metadata = path.lstat()
+    except OSError:
+        return False
+    if stat.S_ISLNK(metadata.st_mode):
+        return True
+    attributes = getattr(metadata, "st_file_attributes", 0)
+    reparse_flag = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400)
+    if attributes & reparse_flag:
+        return True
+    is_junction = getattr(path, "is_junction", None)
+    if is_junction is not None:
+        try:
+            return bool(is_junction())
+        except OSError:
+            return True
+    return False
+
+
+def tree_manifest(root):
+    """递归列举普通文件和目录；遇到链接、特殊文件或不可读目录即失败。"""
+    root = Path(root)
+    require(not is_reparse_point(root), f"不允许符号链接/junction/reparse point: {root}")
+    require(root.is_dir(), f"目录不存在: {root}")
+    entries = {}
+    pending = [root]
+    while pending:
+        parent = pending.pop()
+        try:
+            children = sorted(parent.iterdir(), key=lambda item: item.name)
+        except OSError as error:
+            raise DeliveryError(f"无法读取目录 {parent}: {error}") from error
+        for child in children:
+            relative = child.relative_to(root).as_posix()
+            require(not is_reparse_point(child), f"不允许符号链接/junction/reparse point: {relative}")
+            try:
+                metadata = child.lstat()
+            except OSError as error:
+                raise DeliveryError(f"无法读取路径 {relative}: {error}") from error
+            if stat.S_ISDIR(metadata.st_mode):
+                entries[relative] = "dir"
+                pending.append(child)
+            elif stat.S_ISREG(metadata.st_mode):
+                entries[relative] = "file"
+            else:
+                raise DeliveryError(f"不允许特殊文件: {relative}")
+    return entries
 
 
 def verify_cloud_file(path, expected, assets):

@@ -6,6 +6,7 @@ import contextlib
 import copy
 import io
 import json
+import os
 import struct
 import subprocess
 import sys
@@ -19,6 +20,7 @@ from unittest.mock import patch
 import collect_release as collector
 import delivery_policy as policy
 import verify_delivery as verifier
+import verify_artifacts as artifact_verifier
 
 SCRATCH = None
 OLD_SHA = "a" * 40
@@ -67,6 +69,20 @@ def elf(machine):
 
 def sums(entries):
     return "".join(f"{policy.sha256(data)}  {name}\n" for name, data in entries.items()).encode()
+
+
+def rust_test_log(tests):
+    names = sorted(tests)
+    lines = "".join(f"test {name} ... ok\n" for name in names)
+    return (lines + f"test result: ok. {len(names)} passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n").encode()
+
+
+def reseal_tailnet_media(entries):
+    prefix = "tailnet-media-consent/"
+    entries[prefix + "sha256.json"] = dump({
+        name[len(prefix):]: policy.sha256(data)
+        for name, data in entries.items() if name.startswith(prefix) and name != prefix + "sha256.json"
+    })
 
 
 def model():
@@ -160,7 +176,7 @@ def model():
                 info.update(run_id=str(run["run_id"]), cargo_lock_sha256=policy.sha256(lock))
                 links = ["source"]
             elif kind == "transport-record":
-                from transport_delivery import QUIC, TAILNET, PMTU
+                from transport_delivery import QUIC, TAILNET, PMTU, TAILNET_MEDIA, TAILNET_MEDIA_SOURCE_FILES
                 route = spec["target"]
                 required = QUIC if route == "quic" else TAILNET
                 sources = {"Chenova-Oreach": repo["reviewed_sha"], "Chenova-Ornova": revision}
@@ -172,12 +188,38 @@ def model():
                           "media_presented": False, "input_feedback_verified": False,
                           route: {"passed": len(required), "ignored": 0, "filtered": 0, "tests": sorted(required)}}
                 if route == "tailnet":
-                    checks |= {"go-download", "go-bridge", "tsnet-build", "abi", "go-mod-verify"}
+                    checks |= {"go-download", "go-bridge", "tsnet-build", "abi", "go-mod-verify",
+                               "tailnet-media-consent"}
                     native = elf(62)
                     result.update(tailnet_fin_gate="passed", testcontrol_exit_code=0,
                                   tsnet_library_sha256=policy.sha256(native))
                     entries.update({"liboreach_tsnet.so": native, **{n: b"format fixture" for n in
                         ("go.mod", "go.sum", "testcontrol.log", "generated-abi.h", "oreach_tsnet.h")}})
+                    media_files = {
+                        "go-version.log": b"go version go1.27.1 linux/amd64\n",
+                        "rust-version.log": b"rustc 1.100.1\n",
+                        "compile.log": b"compiled on hosted runner\n",
+                        "native-build.log": b"built on hosted runner\n",
+                        "testcontrol.log": b"=== RUN   TestTailnetMediaControl\n--- PASS: TestTailnetMediaControl (0.00s)\nPASS\n",
+                        "go-mod-verify.log": b"all modules verified\n",
+                    }
+                    for media_label, cases in TAILNET_MEDIA.items():
+                        media_files[media_label + ".log"] = rust_test_log(cases)
+                    media_files["result.json"] = dump({
+                        "status": "tailnet_consent_control_transport_passed",
+                        "oreach_sha": repo["reviewed_sha"], "run_id": run["run_id"],
+                        "run_attempt": run["run_attempt"], "testcontrol_exit_code": 0,
+                        "source_sha256": {name: "a" * 64 for name in TAILNET_MEDIA_SOURCE_FILES},
+                        "native_sha256": "b" * 64,
+                        "checks": [{"name": name, "exit_code": 0} for name in sorted(
+                            {"go-version", "rust-version", "compile", "native-build", "go-mod-verify"}
+                            | set(TAILNET_MEDIA))],
+                    })
+                    media_files["sha256.json"] = dump({
+                        name: policy.sha256(blob) for name, blob in media_files.items()
+                    })
+                    entries.update({"tailnet-media-consent/" + name: blob
+                                    for name, blob in media_files.items()})
                 if route == "quic":
                     checks.add("pmtu")
                     result["pmtu"] = {"passed": len(PMTU), "ignored": 0, "filtered": 0, "tests": sorted(PMTU)}
@@ -189,6 +231,8 @@ def model():
                         f"test result: ok. {len(required)} passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n").encode(),
                     **{n: b"format fixture" for n in ("Cargo.seed.lock", "sources.tar.gz", "sources-sha256.json",
                                                     "compile.log", "unit.log", "media-transport-control2.yml")}})
+                if route == "tailnet":
+                    entries["tailnet-media-consent.log"] = b"tailnet media evidence archived\n"
             for other in links:
                 entries[assets[other]["name"]] = payloads[spec["repo"]][assets[other]["name"]]
             entries["BUILD-INFO.json" if kind in ("cf", "transport-record") else "build-info.json"] = dump(info)
@@ -257,6 +301,8 @@ def edit_info(data, component, label, **changes):
 class FakeGitHub:
     def __init__(self, data):
         self.data, self.calls = data, []
+        self.interrupt_release_download = None
+        self.interrupt_artifact_download = None
 
     def gh(self, *args):
         self.calls.append(args)
@@ -278,6 +324,10 @@ class FakeGitHub:
             repo, name = args[args.index("-R")+1], args[args.index("--pattern")+1]
             key = next(k for k, r in policy.REPOSITORIES.items() if r == repo)
             destination = Path(args[args.index("--dir")+1]) / name
+            if self.interrupt_release_download == name:
+                self.interrupt_release_download = None
+                destination.write_bytes(b"partial interrupted download")
+                raise subprocess.CalledProcessError(1, ["gh", *args])
             destination.write_bytes(self.data["files"][key][name])
             return ""
         if args[:2] == ("run", "view"):
@@ -286,6 +336,10 @@ class FakeGitHub:
 
     def download(self, repository, artifact_id, destination):
         key = next(k for k, r in policy.REPOSITORIES.items() if r == repository)
+        if self.interrupt_artifact_download == artifact_id:
+            self.interrupt_artifact_download = None
+            destination.write_bytes(b"partial interrupted Actions artifact")
+            raise subprocess.CalledProcessError(1, ["gh", "api", f"artifact:{artifact_id}"])
         destination.write_bytes(self.data["artifact_bytes"][key, artifact_id])
 
 
@@ -331,12 +385,198 @@ class DeliveryTests(unittest.TestCase):
     def ready(self):
         self.assertEqual(self.collect(), 0, self.output)
 
+    @staticmethod
+    def tree_snapshot(path):
+        path = Path(path)
+        if not path.exists():
+            return None
+        return {
+            item.relative_to(path).as_posix(): item.read_bytes() if item.is_file() else None
+            for item in sorted(path.rglob("*"))
+        }
+
+    def assert_failed_attempt_is_clean(self, evidence):
+        self.assertFalse(self.root.exists(), "失败时不能发布 artifacts 根")
+        self.assertFalse(evidence.exists(), "失败时不能留下看似成功的正式 evidence")
+        self.assertEqual(
+            [item.name for item in self.base.iterdir() if item.name.startswith(collector.STAGE_PREFIX)],
+            [],
+            "异常退出应按本次 run marker 清理 staging",
+        )
+
+    def test_interrupted_download_cleans_staging_and_same_source_retry_passes_both_checkers(self):
+        evidence = policy.evidence_root(self.root, self.data["plan"]["version"])
+        self.fake.interrupt_release_download = "release-SHA256SUMS"
+        self.assertEqual(self.collect(), 1, self.output)
+        self.assertIn("returned non-zero exit status 1", self.output)
+        self.assert_failed_attempt_is_clean(evidence)
+
+        apk = self.asset(APP, "apk")
+        self.fake.interrupt_artifact_download = apk["artifact"]["id"]
+        self.assertEqual(self.collect(), 1, self.output)
+        self.assertIn("returned non-zero exit status 1", self.output)
+        self.assert_failed_attempt_is_clean(evidence)
+
+        self.assertEqual(self.collect(), 0, self.output)
+        self.assertIn("[PUBLISHED]", self.output)
+        self.assertEqual(self.verify(), 0, self.output)
+        checked, problems = artifact_verifier.verify_artifacts(self.root)
+        self.assertEqual(problems, [])
+        self.assertEqual({component for component, _ in checked}, set(policy.ROLES))
+        self.assertTrue(evidence.is_dir())
+        self.assertEqual(
+            [item.name for item in self.base.iterdir() if item.name.startswith(collector.STAGE_PREFIX)],
+            [],
+        )
+
+    def test_precreated_empty_component_directories_accept_verified_publish(self):
+        self.root.mkdir()
+        for component in policy.ROLES:
+            (self.root / component).mkdir()
+        self.ready()
+        self.assertEqual(self.verify(), 0, self.output)
+        checked, problems = artifact_verifier.verify_artifacts(self.root)
+        self.assertEqual(problems, [])
+        self.assertEqual({component for component, _ in checked}, set(policy.ROLES))
+
+    def test_interrupted_component_publish_resumes_same_verified_source(self):
+        real_replace = os.replace
+        calls = 0
+
+        def interrupt_second_component(source, destination):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                raise OSError("injected component install interruption")
+            return real_replace(source, destination)
+
+        with patch.object(collector.os, "replace", interrupt_second_component):
+            self.assertEqual(self.collect(), 1, self.output)
+        self.assertIn("injected component install interruption", self.output)
+        self.assertEqual({path.name for path in self.root.iterdir()}, {next(iter(policy.ROLES))})
+        evidence = policy.evidence_root(self.root, self.data["plan"]["version"])
+        self.assertFalse(evidence.exists(), "组件安装不完整时不能发布根外 evidence")
+        self.assertEqual(
+            [item.name for item in self.base.iterdir() if item.name.startswith(collector.STAGE_PREFIX)],
+            [],
+        )
+
+        self.assertEqual(self.collect(), 0, self.output)
+        self.assertEqual(self.verify(), 0, self.output)
+        checked, problems = artifact_verifier.verify_artifacts(self.root)
+        self.assertEqual(problems, [])
+        self.assertEqual({component for component, _ in checked}, set(policy.ROLES))
+
+    def test_different_source_plan_cannot_replace_completed_delivery(self):
+        self.ready()
+        root_before = self.tree_snapshot(self.root)
+        evidence = policy.evidence_root(self.root, self.data["plan"]["version"])
+        evidence_before = self.tree_snapshot(evidence)
+
+        other = model()
+        other_sha = "f" * 40
+        other["plan"]["repositories"]["root"]["reviewed_sha"] = other_sha
+        for (repository, _), run in other["runs"].items():
+            if repository == "root":
+                run["head_sha"] = other_sha
+        self.data = other
+        self.fake = FakeGitHub(other)
+
+        self.assertEqual(self.collect(), 1, self.output)
+        self.assertIn("与本次计划不完全相同", self.output)
+        self.assertEqual(self.tree_snapshot(self.root), root_before)
+        self.assertEqual(self.tree_snapshot(evidence), evidence_before)
+        self.assertEqual(
+            [item.name for item in self.base.iterdir() if item.name.startswith(collector.STAGE_PREFIX)],
+            [],
+        )
+
+    def test_different_source_cannot_replace_completed_evidence(self):
+        self.ready()
+        evidence = policy.evidence_root(self.root, self.data["plan"]["version"])
+        evidence_before = self.tree_snapshot(evidence)
+        self.root.rename(self.base / "previous-artifacts")
+
+        other = model()
+        other_sha = "f" * 40
+        other["plan"]["repositories"]["root"]["reviewed_sha"] = other_sha
+        for (repository, _), run in other["runs"].items():
+            if repository == "root":
+                run["head_sha"] = other_sha
+        self.data = other
+        self.fake = FakeGitHub(other)
+
+        self.assertEqual(self.collect(), 1, self.output)
+        self.assertIn("与本次完整来源不完全相同", self.output)
+        self.assertFalse(self.root.exists())
+        self.assertEqual(self.tree_snapshot(evidence), evidence_before)
+        self.assertEqual(
+            [item.name for item in self.base.iterdir() if item.name.startswith(collector.STAGE_PREFIX)],
+            [],
+        )
+
+    def test_stage_cleanup_requires_this_run_marker(self):
+        self.plan_path.write_bytes(dump(self.data["plan"]))
+        plan_hash = policy.digest(self.plan_path)
+        plan = policy.validate_plan(self.data["plan"])
+        token = "marker-fixture"
+        stage = self.base / (collector.STAGE_PREFIX + token)
+        stage.mkdir()
+        identity = collector._stage_identity(token, plan, plan_hash)
+        marker = stage / collector.STAGE_MARKER
+        wrong_identity = dict(identity, owner="another-process")
+        marker.write_text(json.dumps(wrong_identity), encoding="utf-8")
+
+        with self.assertRaisesRegex(ValueError, "ownership marker"):
+            collector._cleanup_stage(stage, self.base, token, identity)
+        self.assertTrue(stage.exists(), "foreign marker 下的目录必须保留")
+
+        marker.write_text(json.dumps(identity), encoding="utf-8")
+        collector._cleanup_stage(stage, self.base, token, identity)
+        self.assertFalse(stage.exists(), "匹配本次 token 和计划身份后才清理")
+
     def test_valid_format_fixture(self):
         self.ready()
         self.assertEqual(self.verify(), 0, self.output)
         self.assertIn("验证 20 个产物，0 个失败组件", self.output)
+        self.assertEqual({item.name for item in self.root.iterdir()}, set(policy.ROLES))
+        self.assertFalse((self.root / "_delivery").exists())
+        self.assertEqual(policy.evidence_root(self.root, self.data["plan"]["version"]).parent.parent.name, ".local")
+        checked, problems = artifact_verifier.verify_artifacts(self.root)
+        self.assertEqual(problems, [])
+        self.assertEqual(len(checked), 4)
         queried = [c for c in self.fake.calls if c[0] == "api" and "/actions/runs/" in c[1]]
         self.assertEqual(len(queried), sum(map(len, policy.WORKFLOWS.values())))
+        record = self.folder(EXE) / "杂项" / "构建记录" / self.data["plan"]["version"]
+        provenance = json.loads((record / "provenance.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(provenance["source_shas"]), {"root", "oreach", "ornova"})
+        self.assertTrue((record / "runs/root/control2/101/run.json").is_file())
+        self.assertTrue((record / "runs/oreach/windows-control2/203/run.json").is_file())
+        self.assertTrue((record / "releases/oreach/release.json").is_file())
+        self.assertTrue((record / "releases/oreach/checksums/release-SHA256SUMS").is_file())
+
+    def test_unplanned_release_asset_is_rejected(self):
+        self.data["files"]["onexus"]["unplanned-release-asset.bin"] = b"not in the reviewed plan"
+        reseal(self.data)
+        self.reject("Release API 资产集合与审核计划不符")
+
+    def test_unplanned_cloud_checksum_member_is_rejected(self):
+        repo_key = "oreach"
+        checksum = self.data["plan"]["repositories"][repo_key]["checksum_asset"]
+        content = self.data["files"][repo_key][checksum["name"]]
+        content += ("f" * 64 + "  unplanned-release-asset.bin\n").encode()
+        self.data["files"][repo_key][checksum["name"]] = content
+        checksum["sha256"] = policy.sha256(content)
+        api_asset = next(item for item in self.data["releases"][repo_key]["assets"] if item["name"] == checksum["name"])
+        api_asset.update(size=len(content), digest="sha256:" + checksum["sha256"])
+        self.reject("原始云端校验清单缺条目或包含未计划成员")
+
+    def test_release_asset_case_collision_is_rejected(self):
+        assets = self.data["releases"]["oreach"]["assets"]
+        checksum_asset = next(item for item in assets if item["name"] == "release-SHA256SUMS")
+        duplicate = dict(checksum_asset, id=999999, name="RELEASE-SHA256SUMS")
+        assets.append(duplicate)
+        self.reject("重复或大小写冲突")
 
     def test_partial_ci_omitted_from_manifest(self):
         self.data["runs"]["oreach", 201]["conclusion"] = "failure"
@@ -391,6 +631,19 @@ class DeliveryTests(unittest.TestCase):
         self.ready()
         (self.evidence("onexus") / "release.json").unlink()
         self.assertEqual(self.verify(), 1)
+
+    def test_unplanned_raw_evidence_file_and_empty_directory_are_rejected(self):
+        self.ready()
+        evidence = self.evidence("oreach")
+        extra_file = evidence / "artifacts" / "unplanned-evidence.json"
+        extra_file.write_text('{"unexpected": true}\n', encoding="utf-8")
+        self.assertEqual(self.verify(), 1)
+        self.assertIn("原始证据文件集合与计划不符", self.output)
+
+        extra_file.unlink()
+        (evidence / "unexpected" / "nested").mkdir(parents=True)
+        self.assertEqual(self.verify(), 1)
+        self.assertIn("原始证据目录集合与计划不符", self.output)
 
     def test_missing_component(self):
         self.ready()
@@ -545,7 +798,7 @@ class DeliveryTests(unittest.TestCase):
 
     def test_provenance_cannot_override_review(self):
         self.ready()
-        path = self.folder() / "杂项/构建记录/provenance.json"
+        path = self.folder() / "杂项/构建记录" / self.data["plan"]["version"] / "provenance.json"
         value = json.loads(path.read_bytes())
         value["repository"]["reviewed_sha"] = OLD_SHA
         path.write_bytes(dump(value))
@@ -622,6 +875,73 @@ class DeliveryTests(unittest.TestCase):
         repack(self.data, EXE, "transport-quic", lambda e: e.update({"pmtu.log": b"path shrink failed"}))
         self.reject("原始测试日志")
 
+    def test_transport_quic_fault_case_is_required(self):
+        def change(entries):
+            result = json.loads(entries["results.json"])
+            result["quic"]["tests"].remove(
+                "quic_faults::asymmetric_receive_keeps_half_closed_tcp_and_routes_alive")
+            result["quic"]["passed"] -= 1
+            entries["results.json"] = dump(result)
+        repack(self.data, EXE, "transport-quic", change)
+        self.reject("quic传输必测用例")
+
+    def test_transport_duplicate_case_is_rejected(self):
+        def change(entries):
+            result = json.loads(entries["results.json"])
+            result["quic"]["tests"].append(result["quic"]["tests"][0])
+            entries["results.json"] = dump(result)
+        repack(self.data, EXE, "transport-quic", change)
+        self.reject("quic传输必测用例")
+
+    def test_transport_event_sha_must_match_reviewed_source(self):
+        def change(entries):
+            result = json.loads(entries["results.json"])
+            result["event_sha"] = OLD_SHA
+            entries["results.json"] = dump(result)
+        repack(self.data, EXE, "transport-quic", change)
+        self.reject("事件提交")
+
+    def test_transport_build_attempt_must_match_reviewed_run(self):
+        def change(entries):
+            info = json.loads(entries["BUILD-INFO.json"])
+            info["run_attempt"] = "2"
+            entries["BUILD-INFO.json"] = dump(info)
+        repack(self.data, EXE, "transport-quic", change)
+        self.reject("run/attempt")
+
+    def test_transport_result_run_id_must_match_reviewed_run(self):
+        def change(entries):
+            result = json.loads(entries["results.json"])
+            result["run_id"] = 999999
+            entries["results.json"] = dump(result)
+        repack(self.data, EXE, "transport-quic", change)
+        self.reject("run/attempt")
+
+    def test_transport_tailnet_media_peer_removal_case_is_required(self):
+        def change(entries):
+            name = "tailnet-media-consent/tailnet_media_faults.log"
+            entries[name] = entries[name].replace(
+                b"test tailnet_netmap_peer_removal_revokes_without_waiting_for_heartbeat ... ok\n", b"")
+        repack(self.data, EXE, "transport-tailnet", change)
+        self.reject("tailnet_media_faults真实Tailnet媒体用例")
+
+    def test_transport_tailnet_media_attempt_must_match_reviewed_run(self):
+        def change(entries):
+            name = "tailnet-media-consent/result.json"
+            result = json.loads(entries[name])
+            result["run_attempt"] = 2
+            entries[name] = dump(result)
+            reseal_tailnet_media(entries)
+        repack(self.data, EXE, "transport-tailnet", change)
+        self.reject("Tailnet媒体run/attempt")
+
+    def test_transport_tailnet_media_inner_checksum_is_required(self):
+        def change(entries):
+            name = "tailnet-media-consent/compile.log"
+            entries[name] += b"tampered\n"
+        repack(self.data, EXE, "transport-tailnet", change)
+        self.reject("Tailnet媒体证据原始SHA256清单不符")
+
     def test_example_is_not_a_release_plan(self):
         example = policy.read_json(Path(__file__).parents[1] / "control2/release-plan.example.json")
         with self.assertRaisesRegex(policy.DeliveryError, "尚未审核批准"):
@@ -650,6 +970,53 @@ class DeliveryTests(unittest.TestCase):
         self.ready()
         (self.folder() / "unexpected.zip").write_bytes(b"extra")
         self.assertEqual(self.verify(), 1)
+
+    def test_unlisted_nested_file_and_directory_are_rejected(self):
+        self.ready()
+        nested = self.folder() / "extra" / "deep"
+        nested.mkdir(parents=True)
+        (nested / "asset.bin").write_bytes(b"unlisted nested asset")
+        self.assertEqual(self.verify(), 1)
+        self.assertIn("递归文件集合", self.output)
+        (nested / "asset.bin").unlink()
+        nested.rmdir()
+        (self.folder() / "extra").rmdir()
+        (self.folder() / "empty-unlisted-directory").mkdir()
+        self.assertEqual(self.verify(), 1)
+        self.assertIn("递归目录集合", self.output)
+
+    def test_missing_build_record_source_is_rejected(self):
+        self.ready()
+        record = self.folder(EXE) / "杂项" / "构建记录" / self.data["plan"]["version"]
+        (record / "runs/oreach/windows-control2/203/run.json").unlink()
+        self.assertEqual(self.verify(), 1)
+        self.assertIn("递归文件集合", self.output)
+
+    def test_symlink_or_junction_escape_is_rejected_by_both_checkers(self):
+        self.ready()
+        target = self.base / "outside-record"
+        target.mkdir()
+        (target / "not-in-delivery.bin").write_bytes(b"outside")
+        link = self.folder() / "outside-link"
+        try:
+            link.symlink_to(target, target_is_directory=True)
+        except OSError:
+            if os.name != "nt":
+                self.skipTest("当前系统不允许创建目录符号链接")
+            result = subprocess.run(
+                ["cmd.exe", "/d", "/c", "mklink", "/J", str(link), str(target)],
+                capture_output=True, text=True, encoding="utf-8", check=False,
+            )
+            if result.returncode:
+                self.skipTest("当前 Windows 账户不允许创建目录 junction")
+        self.assertEqual(self.verify(), 1)
+        self.assertIn("符号链接/junction/reparse point", self.output)
+        _, problems = artifact_verifier.verify_artifacts(self.root)
+        self.assertTrue(any("符号链接/junction/reparse point" in problem for problem in problems), problems)
+        try:
+            link.unlink()
+        except (OSError, IsADirectoryError):
+            link.rmdir()
 
 
 if __name__ == "__main__":
