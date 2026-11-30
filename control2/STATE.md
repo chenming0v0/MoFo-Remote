@@ -159,3 +159,10 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - task215复审task212 Windows stereo 零音量WASAPI workflow通过；纯Python 5类状态与两轮证据阈值复现通过，未发现P1/P2；同 SHA hosted仍未运行。
 - task216已把Oreach Engine relay测试backend revision更新到 Onexus `b0b229f64d360caca8b4d9ba2a233d327985440a`，加入启动后 `/v0/capabilities.features.relay=true` 检查和Python合同测试；静态/CI与最终报告仍待task216完成及新SHA hosted。
 - 代理状态：task209/210/211/212/213/214/215报告已完成；task216正在收尾relay backend兼容修复，task217正在修复collector重试，均需独立复审。task212仍待新SHA Windows hosted；根交付需等三仓Release。
+
+### 2026-12-01 中继与客户端收敛
+- Oreach `dev2` 媒体中继断流定位到两处真实缺陷：标准 turn 客户端每 120 秒发起端口 0 的 CreatePermission 刷新，被 Onexus 监听器静默丢弃导致事务卡死；Oreach 30 秒整点续租与保守截止无余量。分别以 Onexus `73a0e13`（仅对 CreatePermission 接受端口 0）和 Oreach 20 秒续租修复。
+- 中继滚动用例在 `61d67ee`、`80ded9e` 的 hosted 运行中通过 130 秒持续送达与 95% 送达率门禁；`control_plane_e2e.py` 对显式关闭中继的场景传 `--no-relay`。
+- Tailnet pending 到期竞态：对端先关闭控制通道时，host 未到自身截止点会把会话记成 closed；`160263c` 将 pending 的通道关闭收敛为 expired。
+- Clippy 暴露的既有问题已修：`materials` 仅测试使用、`fetch_update` 改名、`abi.rs` 手写对齐判断；`bbb8f3c` 后原生装载测试包含 ffi 模块时允许未直接调用项。
+- 原型 Playwright 在 `46452986928` 出现 20 项失败（多为选择器 strict mode 与文案变更）；前端将由辰林替换，暂不在旧演示 UI 上继续修。虚拟显示仍因公共 runner TESTSIGNING 被安全策略拒绝，无合规真实设备路径（task223）。
