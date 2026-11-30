@@ -88,6 +88,13 @@ test('边缘仅13px的按钮继续滚动，完整51px按钮可真实点击', () 
   target.box = { x: 289, y: 887, width: 517, height: 13 };
   assert.equal(inspectGeometry(target).ready, false);
   assert.equal(inspectGeometry(target).scroll.direction, 1);
+  // Playwright run 46281530828 中，窗口底边仅露12px的整宽设备卡曾被误判为向上。
+  target.box = { x: 265, y: 888, width: 1151, height: 12 };
+  target.parentElement.box = { x: 265, y: 888, width: 1151, height: 12 };
+  const bottomClipped = inspectGeometry(target);
+  assert.equal(bottomClipped.clip.y, 888);
+  assert.equal(bottomClipped.clip.height, 12);
+  assert.equal(bottomClipped.scroll.direction, 1);
   target.parentElement.box = { x: 265, y: 500, width: 565, height: 400 };
   target.box = { x: 289, y: 600, width: 517, height: 51 };
   assert.equal(inspectGeometry(target).ready, true);

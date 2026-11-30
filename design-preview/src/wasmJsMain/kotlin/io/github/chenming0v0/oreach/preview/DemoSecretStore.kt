@@ -31,6 +31,10 @@ class DemoSecretStore(theme: String?, scenario: String) : SecretStore {
             // 自建登录更近，用于验证官方优先级高于最近登录时间。
             values["login-time-${profile.id}"] = (now.toEpochMilliseconds() - if (profile == DemoFixtures.official) 60_000 else 1_000).toString()
         }
+        if (scenario == "password-visibility") {
+            values[DemoFixtures.official.passwordKey] = DemoFixtures.syntheticOfficialPassword
+            values[DemoFixtures.selfHosted.passwordKey] = DemoFixtures.syntheticSelfHostedPassword
+        }
         if (scenario == "stale-identity") values["display-identity"] = DemoFixtures.official.id
     }
 

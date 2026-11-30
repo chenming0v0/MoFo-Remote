@@ -6,11 +6,12 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
-from verify_qa import verify_interactions
+from verify_qa import verify_interactions, verify_password_redaction
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
@@ -25,9 +26,12 @@ REQUIRED_SCREENSHOTS = (
     'connecting', 'diagnostics', 'latency-cleared', 'timeout', 'cancelled', 'expired', 'identity', 'account-error',
     'self-only', 'preconnected',
     'control-pending', 'control-confirmation', 'control-accepted', 'control-closed', 'control-rejected',
-    'route-selected', 'route-awaiting', 'route-probe', 'route-expired',
+    'route-selected', 'official-route-selected', 'route-awaiting', 'route-probe', 'route-expired',
     'tailscale-login-url', 'tailscale-pinned', 'tailscale-fallback', 'tailscale-only',
-    'tailscale-peer', 'tailscale-port-required', 'tailscale-transport', 'tailscale-stale', 'tailscale-unreachable',
+    'tailscale-peer', 'tailscale-port-required', 'tailscale-server-route-selected', 'tailscale-transport', 'tailscale-stale', 'tailscale-unreachable',
+    'tailnet-media-client-pending', 'tailnet-media-client-cancelled', 'tailnet-media-route-refresh',
+    'tailnet-media-client-approved', 'tailnet-media-client-rejected', 'tailnet-media-client-expired',
+    'tailnet-media-host-confirmation', 'tailnet-media-host-approved', 'tailnet-media-host-rejected',
 )
 
 
@@ -114,9 +118,10 @@ def stage():
 
 def finish():
     require_ci()
+    subprocess.check_call([sys.executable, '-B', str(ROOT / 'scripts/test_verify_qa.py')], cwd=ROOT)
     data = json.loads((ROOT / 'qa/test-results/results.json').read_text())
     stats = data['stats']
-    assert stats['expected'] >= 31 and all(stats.get(key, 0) == 0 for key in ('unexpected', 'skipped', 'flaky')), stats
+    assert stats['expected'] >= 41 and all(stats.get(key, 0) == 0 for key in ('unexpected', 'skipped', 'flaky')), stats
     verify_interactions(ROOT / 'qa/test-results')
     screenshots = sorted((ROOT / 'qa/test-results').rglob('*.png'))
     for platform in ('windows', 'android'):
@@ -127,7 +132,10 @@ def finish():
     qa_paths = files_under(ROOT / 'qa/test-results') + files_under(ROOT / 'qa/playwright-report')
     info['qa'] = {'runner': 'Playwright 1.58.2 Chromium', 'stats': stats,
                   'screenshots': [p.relative_to(ROOT / 'qa').as_posix() for p in screenshots],
-                  'evidence': {'data': '演示DTO', 'interaction': '正式共源UI的真实Canvas与键盘输入', 'network_media': '未执行真实网络或媒体'},
+                  'evidence': {'data': '演示DTO', 'interaction': '正式共源UI的真实Canvas与键盘输入',
+                              'network_media': '未执行真实网络或媒体',
+                              'prototype_media': '演示批准与平台生命周期；等待首帧且画面/音频帧计数为0',
+                              'real_media_evidence': False},
                   'viewport': {'windows': [1440, 900], 'android': [390, 844]}, 'demo_watermark': True}
     info['qa_files_sha256'] = hashes(qa_paths, ROOT / 'qa')
     # BUILD-INFO自身由站点ZIP内SHA256SUMS覆盖，避免自引用摘要。
@@ -138,6 +146,7 @@ def finish():
     shutil.copyfile(WEB / 'BUILD-INFO.json', DIST / 'BUILD-INFO.json')
     shutil.copyfile(WEB / 'sources.zip', DIST / 'sources.zip')
     zip_files(DIST / 'visual-qa.zip', qa_paths, ROOT / 'qa')
+    verify_password_redaction(ROOT / 'qa/test-results', [ROOT / 'qa/playwright-report', WEB / 'BUILD-INFO.json', DIST])
     outputs = [p for p in files_under(DIST) if p != DIST / 'SHA256SUMS']
     (DIST / 'SHA256SUMS').write_text(checksum_text(hashes(outputs, DIST)), encoding='utf-8')
     print('通过验收的预览 ZIP、源码、截图及 SHA256SUMS 已生成。')

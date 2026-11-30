@@ -11,6 +11,13 @@ export const sizes = [
 export const invite = 'ornova://demo-only/not-a-real-invitation';
 export const peer = '01065ac0f622c3a31da586dbf53494b86ba0164be87db947b0eb35e8710cebdd';
 export const navigation = ['我的设备', '远程协助', '服务器', '我的'];
+const screenshotCredentialMarkers = [
+  ['SYNTHETIC', '127', 'OFFICIAL'].join('_'),
+  ['SYNTHETIC', '127', 'SELF_HOSTED'].join('_'),
+  ['SYNTHETIC', '127', 'LOGIN'].join('_'),
+  ['demo', 'password'].join('-'),
+  ['demo-only', 'auth-key'].join('-'),
+];
 
 export async function boot(page, { width, height, platform }, scenario = 'success', theme) {
   await page.setViewportSize({ width, height });
@@ -23,7 +30,7 @@ export async function boot(page, { width, height, platform }, scenario = 'succes
   await expect(page.locator('#demo-watermark')).toBeVisible();
   await expect(page.locator('body')).toHaveAttribute('data-demo-status', scenario === 'connected' ? 'connected' : 'idle');
   // 等待共享层完成全部账户恢复，避免点击落在 busy 门禁中。
-  if (!['signed-out', 'empty', 'account-error', 'tailscale-only'].includes(scenario)) {
+  if (!['signed-out', 'empty', 'account-error', 'tailscale-only', 'tailnet-media', 'tailnet-media-expired'].includes(scenario)) {
     const last = scenario === 'self-only' ? '1' : 'demo-official';
     if (scenario === 'stale-identity') {
       await expect.poll(() => backendEvents(page).then(events => events.some(e => e.profile === last && e.path === '/v0/account' && e.outcome === 'rejected'))).toBe(true);
@@ -63,7 +70,7 @@ export async function reveal(page, locator) {
   throw new Error(`48 次真实滚轮后仍未显示控件：${await locator.textContent()}`);
 }
 
-export async function clickSemantic(page, locator, scroll = true, ready) {
+export async function clickSemantic(page, locator, scroll = true, ready, waitEnabled = false) {
   let geometry;
   if (scroll) geometry = await reveal(page, locator);
   else {
@@ -71,11 +78,12 @@ export async function clickSemantic(page, locator, scroll = true, ready) {
     await settleSemantics(page);
     geometry = await locator.evaluate(inspectGeometry);
   }
-  if (ready) {
-    await expect(ready).toHaveCount(1);
-    // 等待可选状态后重新量取，不复用等待前的坐标。
+  if (ready) await expect(ready).toHaveCount(1);
+  if (waitEnabled) await expect(locator).toBeEnabled();
+  if (ready || waitEnabled) {
+    // 状态门禁可能等待后台操作结束，完成后重新量取，不复用等待前的坐标。
     geometry = await locator.evaluate(inspectGeometry);
-    expect(geometry.ready, '等待可选状态后控件仍须可见').toBe(true);
+    if (ready) expect(geometry.ready, '等待可选状态后控件仍须可见').toBe(true);
   }
   // 导航本身与父容器同高，不要求其边界远离父容器边缘。
   expect(geometry.point?.canvasHit, '真实指针必须命中 Canvas').toBe(true);
@@ -83,8 +91,8 @@ export async function clickSemantic(page, locator, scroll = true, ready) {
   await page.mouse.click(geometry.point.x, geometry.point.y);
 }
 
-export async function clickAction(page, label) {
-  await clickSemantic(page, page.getByRole('button', { name: label, exact: true }));
+export async function clickAction(page, label, waitEnabled = false) {
+  await clickSemantic(page, page.getByRole('button', { name: label, exact: true }), true, undefined, waitEnabled);
 }
 
 export function card(page, text) {
@@ -116,7 +124,8 @@ export function field(page, label) {
   // 固定版Web映射用EditableText覆盖合并标签，字段没有可用的aria-label。
   // 此处只映射已核对的共享表单顺序；填入前由enterText检查当前表单。
   const positions = {
-    '伙伴的设备 ID': 0, 'TS 目标服务端口（使用 TS 时必填）': 2, '连接凭据 · ornova:// 邀请': 3,
+    // 85将远控申请放到诊断表单之前；两张卡共享设备ID，但各自有端口输入。
+    '伙伴的设备 ID': 0, 'TS 目标服务端口（使用 TS 时必填）': 3, '连接凭据 · ornova:// 邀请': 4,
     '本机名称': 0, '此服务器的用户名': 1, '密码': 2,
   };
   if (label === '一次性 Auth Key') return textboxes(page).last();
@@ -145,10 +154,22 @@ export async function enterText(page, label, value) {
   await expect.poll(() => backing.evaluate(el => [el.selectionStart, el.selectionEnd]))
     .toEqual([0, previousLength]);
   await page.keyboard.insertText(value);
-  await expect(backing).toHaveValue(value);
-  // 密码语义返回遮蔽字符；必须等共享 UI 也收到输入，不能只看到原生 input 有值就继续。
   const masked = ['密码', '连接凭据 · ornova:// 邀请', '一次性 Auth Key'].includes(label);
-  await expect(field(page, label)).toHaveText(masked ? '•'.repeat(value.length) : value);
+  if (masked) {
+    // 只比较布尔结果，避免断言失败时把输入凭据写入 Playwright 报告。
+    await expect.poll(async () => (await backing.inputValue()) === value,
+      { message: '敏感字段已接收完整输入' }).toBe(true);
+  } else {
+    await expect(backing).toHaveValue(value);
+  }
+  // 密码语义返回遮蔽字符；布尔断言避免失败报告包含输入值。
+  if (masked) {
+    const hidden = '•'.repeat(value.length);
+    await expect.poll(async () => (await field(page, label).textContent()) === hidden,
+      { message: '敏感字段已按界面策略遮蔽' }).toBe(true);
+  } else {
+    await expect(field(page, label)).toHaveText(value);
+  }
   await record(page, 'input-accepted', { label, length: value.length, masked,
     geometry: await field(page, label).evaluate(inspectGeometry) });
   await page.keyboard.press('Tab');
@@ -158,6 +179,10 @@ export async function enterText(page, label, value) {
 export async function capture(page, testInfo, name) {
   await page.waitForTimeout(350);
   await expect(page.locator('#demo-watermark')).toBeVisible();
+  const visibleText = await page.locator('#app').ariaSnapshot();
+  if (screenshotCredentialMarkers.some(marker => visibleText.includes(marker))) {
+    throw new Error('凭据仍以明文显示，拒绝保存演示截图');
+  }
   const bytes = await page.locator('#app').screenshot({ path: testInfo.outputPath(`${name}.png`) });
   const png = PNG.sync.read(bytes);
   const size = sizes.find(s => name.startsWith(s.platform + '-'));

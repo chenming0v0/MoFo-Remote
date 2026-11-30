@@ -3,8 +3,10 @@ import { test, expect } from './evidence.mjs';
 import { boot, sizes, clickAction, clickSemantic, clickText, navigate, enterText, capture, dtoCalls, card, reveal, openDiagnostics } from './interactions.mjs';
 
 const homePeer = '476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7';
+const officialPeer = '01065ac0f622c3a31da586dbf53494b86ba0164be87db947b0eb35e8710cebdd';
 const controlCalls = async (page, op) => (await dtoCalls(page)).filter(e => e.operation === 'control_plane' && e.request.op === op);
 const selectedRoute = async page => (await dtoCalls(page)).filter(e => e.operation === 'routes').at(-1)?.response?.routes.find(r => r.available && r.profile_id === '1');
+const officialRoute = async page => (await dtoCalls(page)).filter(e => e.operation === 'routes').at(-1)?.response?.routes.find(r => r.available && r.profile_id === 'demo-official');
 
 async function selfRoutes(page, size) {
   await boot(page, size);
@@ -101,6 +103,47 @@ for (const size of sizes) {
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'connected');
     await clickAction(page, '断开 / 停止监听');
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'idle');
+  });
+
+  test(`${size.platform}：官方线路在服务器页选中并沿同一route_id拨号`, async ({ page }, info) => {
+    await boot(page, size);
+    await navigate(page, '远程协助');
+    await enterText(page, '伙伴的设备 ID', officialPeer);
+    await openDiagnostics(page);
+    await clickAction(page, '查询 / 刷新真实线路');
+    await expect.poll(() => officialRoute(page).then(route => route?.route_id)).toBeTruthy();
+
+    const discovery = (await dtoCalls(page)).filter(e => e.operation === 'routes').at(-1);
+    const route = discovery.response.routes.find(item => item.available && item.profile_id === 'demo-official');
+    expect(route).toMatchObject({ source: 'official', profile_id: 'demo-official', path: 'direct-quic', available: true });
+    expect(route.latency).toMatchObject({
+      target: 'server', target_id: 'https://official.preview.example.invalid',
+      measurement_state: 'success', rtt_ms: 6.25,
+    });
+    expect(discovery).toMatchObject({ evidence_kind: 'prototype_demo', demo: true, real_media_evidence: false });
+
+    await navigate(page, '服务器');
+    await clickText(page, '连接线路');
+    const option = page.getByRole('radio').filter({ hasText: '官方演示服务' });
+    await expect(option).toContainText('可连接 · 30 秒内有效');
+    await expect(option).toContainText('到服务器 · HTTPS 请求：6.25 ms');
+    await clickSemantic(page, option);
+    await expect(card(page, '已选择 · 官方演示服务')).toBeAttached();
+    await capture(page, info, `${size.platform}-official-route-selected`);
+
+    await navigate(page, '远程协助');
+    await clickAction(page, '按所选诊断线路连接设备');
+    await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'awaiting_approval');
+    await expect(page.locator('body')).toHaveAttribute('data-demo-connect-route', route.route_id);
+    await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'connected');
+    const connected = (await dtoCalls(page)).filter(e => e.operation === 'connect').at(-1);
+    expect(connected.request).toEqual({ route_id: route.route_id, target_device_id: officialPeer, bind_addr: '0.0.0.0:0' });
+    expect(connected.response).toMatchObject({
+      route_id: route.route_id, source: 'official', profile_id: 'demo-official',
+      peer_device_id: officialPeer, status: 'connected',
+    });
+    expect(connected).toMatchObject({ evidence_kind: 'prototype_demo', demo: true, real_media_evidence: false });
+    await expect(page.getByText('到设备 · 待测速', { exact: true }).first()).toBeAttached();
   });
 
   test(`${size.platform}：刷新及过期后显式线路不自动回退`, async ({ page }, info) => {

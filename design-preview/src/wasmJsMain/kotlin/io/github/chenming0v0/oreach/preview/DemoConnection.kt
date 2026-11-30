@@ -8,7 +8,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 /** 只模拟诊断/隧道状态；所有状态由正式UI发出的EnginePort请求推动。 */
-internal class DemoConnection(private val scenario: String, private val control: DemoControlPlane, private val routes: DemoRoutes) {
+internal class DemoConnection(private val scenario: String, private val control: DemoControlPlane, private val routes: DemoRoutes, private val tailnet: DemoTailnetMedia) {
     var status = if (scenario == "connected") "connected" else "idle"
         private set
     private var failure: String? = null
@@ -43,7 +43,7 @@ internal class DemoConnection(private val scenario: String, private val control:
             }
         }
         "disconnect" -> {
-            input.fields(emptySet()); generation++
+            input.fields(emptySet()); generation++; tailnet.cancelPendingClient()
             if (profileId.isNotEmpty()) runCatching { control.get(profileId).sessions.close(sessionId, "user_cancelled") }
             clear(); state()
         }
@@ -64,6 +64,7 @@ internal class DemoConnection(private val scenario: String, private val control:
         profileId = selected?.profileId.orEmpty()
         sessionId = demoId()
         publishConnect(selected?.id ?: "direct", input.keys.sorted().joinToString(","))
+        if (selected?.source == "tailscale" && selected.value.text("grant") == "media_session") return tailnet.connect(selected)
         var pending: JsonObject? = null
         if (profileId.isNotEmpty()) {
             val registered = control.get(profileId)

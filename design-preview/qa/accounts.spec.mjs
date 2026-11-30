@@ -4,6 +4,22 @@ import { chooseIdentity, identityCard } from './identity.mjs';
 import { boot, sizes, peer, navigation, navItem, clickAction, card, clickText, clickSemantic, navigate,
   enterText, capture, field, reveal, backendEvents, dtoCalls } from './interactions.mjs';
 
+const syntheticPrefix = ['SYNTHETIC', '127'].join('_') + '_';
+const syntheticOfficialPassword = syntheticPrefix + 'OFFICIAL';
+const syntheticSelfHostedPassword = syntheticPrefix + 'SELF_HOSTED';
+const syntheticLoginPassword = syntheticPrefix + 'LOGIN';
+const hiddenPasswordHint = '密码默认隐藏；点击后查看已保存状态。';
+
+async function verifyPasswordRevealAndHide(page, expected) {
+  await clickAction(page, '显示密码', true);
+  try {
+    await expect.poll(async () => (await page.locator('#app').ariaSnapshot()).includes(expected)).toBe(true);
+  } finally {
+    await clickAction(page, '隐藏密码');
+  }
+  await expect.poll(async () => !(await page.locator('#app').ariaSnapshot()).includes(expected)).toBe(true);
+}
+
 for (const size of sizes) {
   test(`${size.platform}：四导航、在线离线设备、分页与收藏`, async ({ page }, info) => {
     await boot(page, size);
@@ -47,42 +63,52 @@ for (const size of sizes) {
     await expect(field(page, '伙伴的设备 ID')).toContainText(peer);
   });
 
-  test(`${size.platform}：双身份自动优先级、置顶与注销隔离`, async ({ page }, info) => {
-    await boot(page, size);
-    await navigate(page, '我的');
-    await expect(card(page, '官方演示账号')).toBeAttached();
-    await expect(page.getByRole('button', { name: /^✓\s*深色$/ })).toBeAttached();
-    await capture(page, info, `${size.platform}-dark-mine`);
-    await clickText(page, '官方演示账号');
-    await expect(page.getByText('展示哪个身份', { exact: true })).toBeAttached();
-    await capture(page, info, `${size.platform}-identity-dialog`);
-    await chooseIdentity(page, '家庭演示账号 · 演示家庭服务器', '家庭演示账号');
-    await expect(identityCard(page)).toContainText('已置顶展示 · 切换身份');
-    await navigate(page, '远程协助');
-    await expect(card(page, '自动推荐 · Ornova 直连  ›')).toBeAttached();
-    await navigate(page, '服务器');
-    await clickAction(page, /^(?:✓\s*)?演示家庭服务器$/);
-    await expect(page.getByText('已验证账号：家庭演示账号', { exact: true })).toBeAttached();
-    await clickAction(page, '验证账号并注册 / 刷新设备');
-    await expect(page.getByText('账号会话与设备列表已更新。', { exact: true })).toBeAttached();
-    await clickAction(page, '退出并清除本地令牌');
-    await expect(page.getByText('本机注册与授权已关闭；服务器撤销处理中。', { exact: true })).toBeAttached();
-    await navigate(page, '我的');
-    await expect(card(page, '官方演示账号')).toBeAttached();
-    await expect(card(page, '置顶身份已失效或退出，已恢复自动选择。')).toBeAttached();
-    await capture(page, info, `${size.platform}-identity-fallback`);
-    await navigate(page, '我的设备');
-    await clickAction(page, '刷新设备');
-    await expect(page.getByText('在线设备  1', { exact: true })).toBeAttached();
-    await expect(card(page, '演示家庭主机')).toHaveCount(0);
-    await navigate(page, '服务器');
-    await clickAction(page, '官方演示服务');
-    await clickAction(page, '验证账号并注册 / 刷新设备');
-    await expect(page.getByText('账号会话与设备列表已更新。', { exact: true })).toBeAttached();
-    expect((await backendEvents(page)).filter(e => e.outcome !== 'ok')).toEqual([]);
-    const calls = await dtoCalls(page);
-    expect(calls.filter(e => e.operation === 'control_plane' && e.request.op === 'logout').map(e => e.request.profile_id)).toEqual(['1']);
-    expect(calls.filter(e => e.operation === 'control_plane' && e.request.op === 'register').map(e => e.request.source.profile_id).sort()).toEqual(['1', 'demo-official']);
+  test.describe(`${size.platform}：密码查看时关闭浏览器敏感录制`, () => {
+    test.use({ trace: 'off', video: 'off', screenshot: 'off' });
+    test(`${size.platform}：双身份自动优先级、置顶、密码显隐与注销隔离`, async ({ page }, info) => {
+      await boot(page, size, 'password-visibility');
+      await navigate(page, '我的');
+      await expect(card(page, '官方演示账号')).toBeAttached();
+      await expect(page.getByRole('button', { name: /^✓\s*深色$/ })).toBeAttached();
+      await expect(page.getByText(hiddenPasswordHint, { exact: true })).toBeAttached();
+      await capture(page, info, `${size.platform}-dark-mine`);
+      await verifyPasswordRevealAndHide(page, syntheticOfficialPassword);
+      await clickText(page, '官方演示账号');
+      await expect(page.getByText('展示哪个身份', { exact: true })).toBeAttached();
+      await capture(page, info, `${size.platform}-identity-dialog`);
+      await chooseIdentity(page, '家庭演示账号 · 演示家庭服务器', '家庭演示账号');
+      await expect(identityCard(page)).toContainText('已置顶展示 · 切换身份');
+      await expect(page.getByText(hiddenPasswordHint, { exact: true })).toBeAttached();
+      await expect.poll(async () => (await page.locator('#app').ariaSnapshot()).includes(syntheticOfficialPassword)).toBe(false);
+      await verifyPasswordRevealAndHide(page, syntheticSelfHostedPassword);
+      await expect.poll(async () => (await page.locator('#app').ariaSnapshot()).includes(syntheticOfficialPassword)).toBe(false);
+      await navigate(page, '远程协助');
+      await expect(card(page, '自动推荐 · Ornova 直连  ›')).toBeAttached();
+      await navigate(page, '服务器');
+      await clickAction(page, /^(?:✓\s*)?演示家庭服务器$/, true);
+      await expect(page.getByRole('button', { name: /^✓\s*演示家庭服务器$/ })).toBeAttached();
+      await expect(page.getByText('已验证账号：家庭演示账号', { exact: true })).toBeAttached();
+      await clickAction(page, '验证账号并注册 / 刷新设备');
+      await expect(page.getByText('账号会话与设备列表已更新。', { exact: true })).toBeAttached();
+      await clickAction(page, '退出并清除本地令牌');
+      await expect(page.getByText('本机注册与授权已关闭；服务器撤销处理中。', { exact: true })).toBeAttached();
+      await navigate(page, '我的');
+      await expect(card(page, '官方演示账号')).toBeAttached();
+      await expect(card(page, '置顶身份已失效或退出，已恢复自动选择。')).toBeAttached();
+      await capture(page, info, `${size.platform}-identity-fallback`);
+      await navigate(page, '我的设备');
+      await clickAction(page, '刷新设备');
+      await expect(page.getByText('在线设备  1', { exact: true })).toBeAttached();
+      await expect(card(page, '演示家庭主机')).toHaveCount(0);
+      await navigate(page, '服务器');
+      await clickAction(page, '官方演示服务', true);
+      await clickAction(page, '验证账号并注册 / 刷新设备');
+      await expect(page.getByText('账号会话与设备列表已更新。', { exact: true })).toBeAttached();
+      expect((await backendEvents(page)).filter(e => e.outcome !== 'ok')).toEqual([]);
+      const calls = await dtoCalls(page);
+      expect(calls.filter(e => e.operation === 'control_plane' && e.request.op === 'logout').map(e => e.request.profile_id)).toEqual(['1']);
+      expect(calls.filter(e => e.operation === 'control_plane' && e.request.op === 'register').map(e => e.request.source.profile_id).sort()).toEqual(['1', 'demo-official']);
+    });
   });
 
   test(`${size.platform}：线路弹层和不可用线路拒选`, async ({ page }, info) => {
@@ -110,35 +136,45 @@ for (const size of sizes) {
     await expect(page.locator('body')).not.toHaveAttribute('data-demo-connect-route');
   });
 
-  test(`${size.platform}：未登录、登录与刷新重置`, async ({ page }, info) => {
-    await boot(page, size, 'signed-out');
-    await navigate(page, '我的');
-    await expect(card(page, '登录后展示账号身份')).toBeAttached();
-    await capture(page, info, `${size.platform}-signed-out`);
-    await navigate(page, '服务器');
-    await enterText(page, '此服务器的用户名', '演示访客');
-    await enterText(page, '密码', 'demo-password');
-    await clickAction(page, '登录此服务器');
-    await expect(page.getByText('账号已验证，当前设备已注册。', { exact: true })).toBeAttached();
-    await clickAction(page, '验证账号并注册 / 刷新设备');
-    await expect(page.getByText('账号会话与设备列表已更新。', { exact: true })).toBeAttached();
-    const registered = (await dtoCalls(page)).find(e => e.operation === 'control_plane' && e.request.op === 'register');
-    expect(registered.request).toMatchObject({ platform: size.platform, display_name: size.platform === 'android' ? '演示 Android 手机' : '演示 Windows 电脑', token: '[redacted]' });
-    expect(registered.response).toMatchObject({ registered: true, source: 'official' });
-    await capture(page, info, `${size.platform}-account-login`);
-    await navigate(page, '我的');
-    await expect(card(page, '演示访客')).toBeAttached();
-    await page.reload();
-    await expect(page.locator('body')).toHaveAttribute('data-preview-ready', 'true');
-    await navigate(page, '我的');
-    await expect(card(page, '登录后展示账号身份')).toBeAttached();
+  test.describe(`${size.platform}：提交合成口令时关闭浏览器敏感录制`, () => {
+    test.use({ trace: 'off', video: 'off', screenshot: 'off' });
+    test(`${size.platform}：未登录、登录与刷新重置`, async ({ page }, info) => {
+      await boot(page, size, 'signed-out');
+      await navigate(page, '我的');
+      await expect(card(page, '登录后展示账号身份')).toBeAttached();
+      await capture(page, info, `${size.platform}-signed-out`);
+      await navigate(page, '服务器');
+      await enterText(page, '此服务器的用户名', '演示访客');
+      await enterText(page, '密码', syntheticLoginPassword);
+      await clickAction(page, '登录此服务器');
+      await expect(page.getByText('账号已验证，当前设备已注册。', { exact: true })).toBeAttached();
+      await clickAction(page, '验证账号并注册 / 刷新设备');
+      await expect(page.getByText('账号会话与设备列表已更新。', { exact: true })).toBeAttached();
+      const registered = (await dtoCalls(page)).find(e => e.operation === 'control_plane' && e.request.op === 'register');
+      expect(registered.request).toMatchObject({ platform: size.platform, display_name: size.platform === 'android' ? '演示 Android 手机' : '演示 Windows 电脑', token: '[redacted]' });
+      expect(registered.response).toMatchObject({ registered: true, source: 'official' });
+      await capture(page, info, `${size.platform}-account-login`);
+      await navigate(page, '我的');
+      await expect(card(page, '演示访客')).toBeAttached();
+      await expect(page.getByText(hiddenPasswordHint, { exact: true })).toBeAttached();
+      await verifyPasswordRevealAndHide(page, syntheticLoginPassword);
+      await page.reload();
+      await expect(page.locator('body')).toHaveAttribute('data-preview-ready', 'true');
+      await navigate(page, '我的');
+      await expect(card(page, '登录后展示账号身份')).toBeAttached();
+    });
   });
 
   test(`${size.platform}：身份验证失效、设备空态及主题保存`, async ({ page }, info) => {
     await boot(page, size, 'self-only');
     await navigate(page, '我的');
     await expect(card(page, '家庭演示账号')).toBeAttached();
+    await expect(page.getByText(hiddenPasswordHint, { exact: true })).toBeAttached();
     await capture(page, info, `${size.platform}-self-only`);
+    await clickAction(page, '显示密码', true);
+    await expect(page.getByText('密码未保存，可重新登录保存。', { exact: true })).toBeAttached();
+    await clickAction(page, '隐藏密码');
+    await expect(page.getByText('密码未保存，可重新登录保存。', { exact: true })).toHaveCount(0);
     await boot(page, size, 'stale-identity');
     await navigate(page, '我的');
     await expect(card(page, '家庭演示账号')).toBeAttached();

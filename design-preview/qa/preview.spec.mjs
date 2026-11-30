@@ -72,24 +72,27 @@ for (const size of sizes) {
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'idle');
   });
 
-  test(`${size.platform}：邀请过期、身份错误和账号失败`, async ({ page }, info) => {
-    for (const [scenario, code] of [['expired', 'invitation_expired'], ['identity', 'identity_changed']]) {
-      await boot(page, size, scenario);
-      await navigate(page, '远程协助');
-      await enterText(page, '连接凭据 · ornova:// 邀请', invite);
-      await clickAction(page, '使用手动邀请诊断直连');
-      await expect(page.getByText(`诊断代码：${code}`, { exact: true })).toBeAttached();
-      await reveal(page, page.getByText(`诊断代码：${code}`, { exact: true }));
-      await capture(page, info, `${size.platform}-${scenario}`);
-    }
-    await boot(page, size, 'account-error');
-    await navigate(page, '服务器');
-    await enterText(page, '此服务器的用户名', '演示访客');
-    await enterText(page, '密码', 'demo-password');
-    await clickAction(page, '登录此服务器');
-    await expect(page.getByText('诊断代码：invalid_credentials', { exact: true })).toBeAttached();
-    await reveal(page, page.getByText('诊断代码：invalid_credentials', { exact: true }));
-    await capture(page, info, `${size.platform}-account-error`);
+  test.describe(`${size.platform}：账号失败凭据保护`, () => {
+    test.use({ trace: 'off', video: 'off', screenshot: 'off' });
+    test(`${size.platform}：邀请过期、身份错误和账号失败`, async ({ page }, info) => {
+      for (const [scenario, code] of [['expired', 'invitation_expired'], ['identity', 'identity_changed']]) {
+        await boot(page, size, scenario);
+        await navigate(page, '远程协助');
+        await enterText(page, '连接凭据 · ornova:// 邀请', invite);
+        await clickAction(page, '使用手动邀请诊断直连');
+        await expect(page.getByText(`诊断代码：${code}`, { exact: true })).toBeAttached();
+        await reveal(page, page.getByText(`诊断代码：${code}`, { exact: true }));
+        await capture(page, info, `${size.platform}-${scenario}`);
+      }
+      await boot(page, size, 'account-error');
+      await navigate(page, '服务器');
+      await enterText(page, '此服务器的用户名', '演示访客');
+      await enterText(page, '密码', ['SYNTHETIC', '127', 'LOGIN'].join('_'));
+      await clickAction(page, '登录此服务器');
+      await expect(page.getByText('诊断代码：invalid_credentials', { exact: true })).toBeAttached();
+      await reveal(page, page.getByText('诊断代码：invalid_credentials', { exact: true }));
+      await capture(page, info, `${size.platform}-account-error`);
+    });
   });
 }
 

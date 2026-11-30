@@ -20,6 +20,8 @@ object DemoFixtures {
     const val tsPeer = "demo-tailnet-peer"
     const val tsName = "演示 Tailnet 工作站"
     const val tsIdentity = "Tailnet 演示账号"
+    val syntheticOfficialPassword = "SYNTHETIC_127_" + "OFFICIAL"
+    val syntheticSelfHostedPassword = "SYNTHETIC_127_" + "SELF_HOSTED"
     const val invite = "ornova://demo-only/not-a-real-invitation"
     const val nextCursor = "demo page/2+"
 
@@ -41,7 +43,7 @@ object DemoFixtures {
     fun username(profile: ServerProfile) = if (profile == official) "官方演示账号" else "家庭演示账号"
     fun token(profile: ServerProfile) = "a1_" + (if (profile == official) "A" else "B").repeat(42) + "A"
     fun signedIn(scenario: String): List<ServerProfile> = when (scenario) {
-        "signed-out", "empty", "account-error", "tailscale-only" -> emptyList()
+        "signed-out", "empty", "account-error", "tailscale-only", "tailnet-media", "tailnet-media-expired" -> emptyList()
         "self-only" -> listOf(selfHosted)
         else -> profiles
     }

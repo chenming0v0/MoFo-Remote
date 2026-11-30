@@ -11,6 +11,7 @@ import kotlinx.serialization.json.put
 /** 只输出请求结果副本；验收只读此轨迹，凭据与探测正文一律脱敏。 */
 internal fun publishCall(operation: String, input: JsonObject, result: JsonObject?, code: String? = null) {
     publishDto(buildJsonObject {
+        put("evidence_kind", "prototype_demo"); put("demo", true); put("real_media_evidence", false)
         put("operation", operation); put("request", sanitize(input))
         result?.let { put("response", sanitize(it)) }
         code?.let { put("error", it) }

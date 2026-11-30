@@ -3,6 +3,9 @@ import { test, expect } from './evidence.mjs';
 import { chooseIdentity, identityCard } from './identity.mjs';
 import { boot, sizes, clickAction, clickSemantic, clickText, navigate, enterText, capture, dtoCalls, card, reveal, openDiagnostics } from './interactions.mjs';
 
+test.use({ trace: 'off', video: 'off', screenshot: 'off' });
+
+const syntheticAuthKey = ['demo-only', 'auth-key'].join('-');
 const tsPeer = 'demo-tailnet-peer';
 const tsName = '演示 Tailnet 工作站';
 const tsIdentity = 'Tailnet 演示账号';
@@ -14,10 +17,10 @@ async function initialize(page) {
   expect((await tsCalls(page, 'initialize')).at(-1).request).toEqual({ op: 'initialize' });
 }
 async function login(page) {
-  await enterText(page, '一次性 Auth Key', 'demo-only-auth-key');
-  await clickAction(page, '使用 Auth Key 登录');
+  await enterText(page, '一次性 Auth Key', syntheticAuthKey);
+  await clickAction(page, '使用 Auth Key 登录', true);
   await expect(page.getByText(`已登录 · ${tsIdentity}`, { exact: true })).toBeAttached();
-  expect((await tsCalls(page, 'login_auth_key')).at(-1).request.auth_key).toBe('[redacted]');
+  expect((await tsCalls(page, 'login_auth_key')).at(-1).request.auth_key === '[redacted]').toBe(true);
 }
 
 for (const size of sizes) {
@@ -62,6 +65,8 @@ for (const size of sizes) {
     await expect.poll(() => dtoCalls(page).then(c => c.filter(e => e.operation === 'control_plane' && e.request.op === 'logout').length)).toBe(2);
     await navigate(page, '我的');
     await expect(card(page, tsIdentity)).toContainText('自动选择身份');
+    await expect(page.getByText('Tailscale 身份无密码凭据。', { exact: true })).toBeAttached();
+    await expect(page.getByRole('button', { name: '显示密码', exact: true })).toHaveCount(0);
     await capture(page, info, `${size.platform}-tailscale-only`);
   });
 
@@ -71,14 +76,11 @@ for (const size of sizes) {
     await login(page);
     await expect(page.getByText(`${tsName} · 在线 · unknown`, { exact: true })).toBeAttached();
     await expect(page.getByText('到设备 · 加密 RTT · 待测速', { exact: true })).toBeAttached();
-    await clickAction(page, '测量到此设备的延迟');
-    await expect(page.getByText('到设备 · 加密 RTT：24.75 ms', { exact: true })).toBeAttached();
-    expect((await tsCalls(page, 'ping')).at(-1).request).toEqual({ op: 'ping', peer_id: tsPeer, timeout_ms: 10000 });
-    await capture(page, info, `${size.platform}-tailscale-peer`);
-    await clickAction(page, '选择此设备的 TS 线路');
-    await expect.poll(() => dtoCalls(page).then(c => c.some(e => e.operation === 'routes' && e.response?.target_device_id === tsPeer))).toBe(true);
+    await navigate(page, '远程协助');
+    await enterText(page, '伙伴的设备 ID', tsPeer);
     await openDiagnostics(page);
     await clickAction(page, '查询 / 刷新真实线路');
+    await expect.poll(() => dtoCalls(page).then(c => c.filter(e => e.operation === 'routes').at(-1)?.response?.target_device_id)).toBe(tsPeer);
     await expect.poll(() => dtoCalls(page).then(c => c.filter(e => e.operation === 'routes').at(-1)?.response?.routes.some(r => r.reason_code === 'invalid_input'))).toBe(true);
     await clickText(page, '连接线路');
     const missingPort = page.getByRole('radio').filter({ hasText: 'invalid_input' });
@@ -94,9 +96,21 @@ for (const size of sizes) {
     const discovery = (await dtoCalls(page)).filter(e => e.operation === 'routes').at(-1);
     expect(discovery.request).toMatchObject({ target_device_id: tsPeer, tailscale_port: 47998, tailscale_network: 'tcp', sources: [], include_tailscale: true });
     const route = discovery.response.routes.find(r => r.available);
-    expect(route).toMatchObject({ source: 'tailscale', grant: 'transport_socket', path: 'derp' });
+    expect(discovery).toMatchObject({ evidence_kind: 'prototype_demo', demo: true, real_media_evidence: false });
+    expect(route).toMatchObject({ source: 'tailscale', grant: 'transport_socket', path: 'unknown' });
+    expect(route.latency).toMatchObject({ target: 'device', measurement_state: 'unmeasured', rtt_ms: null, measured_at: null });
+    await navigate(page, '服务器');
     await clickText(page, '连接线路');
     await clickSemantic(page, page.getByRole('radio').filter({ hasText: tsName }));
+    const selectedRoute = card(page, `已选择 · ${tsName}`);
+    await expect(selectedRoute).toBeAttached();
+    await expect(selectedRoute).toContainText('到设备 · 加密 RTT：待测速');
+    await capture(page, info, `${size.platform}-tailscale-server-route-selected`);
+    await clickAction(page, '测量到此设备的延迟');
+    await expect(page.getByText('到设备 · 加密 RTT：24.75 ms', { exact: true })).toBeAttached();
+    expect((await tsCalls(page, 'ping')).at(-1).request).toEqual({ op: 'ping', peer_id: tsPeer, timeout_ms: 10000 });
+    await capture(page, info, `${size.platform}-tailscale-peer`);
+    await navigate(page, '远程协助');
     await clickAction(page, '按所选诊断线路连接设备');
     await expect(page.locator('body')).toHaveAttribute('data-demo-status', 'transport_ready');
     const connected = (await dtoCalls(page)).filter(e => e.operation === 'connect').at(-1);

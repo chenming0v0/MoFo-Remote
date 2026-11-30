@@ -2,7 +2,18 @@
 import fs from 'node:fs/promises';
 import { test as base, expect } from '@playwright/test';
 
+const failureRedactions = [
+  ['demo-only', 'auth-key'].join('-'),
+  ['SYNTHETIC', '127', 'OFFICIAL'].join('_'),
+  ['SYNTHETIC', '127', 'SELF_HOSTED'].join('_'),
+  ['SYNTHETIC', '127', 'LOGIN'].join('_'),
+  ['demo', 'password'].join('-'),
+];
 const journals = new WeakMap();
+
+function redactFailureEvidence(value) {
+  return failureRedactions.reduce((safe, secret) => safe.split(secret).join('[redacted]'), value);
+}
 export async function record(page, action, details) {
   const journal = journals.get(page);
   if (journal) await fs.appendFile(journal, JSON.stringify({ time: new Date().toISOString(), action, ...details }) + '\n');
@@ -31,11 +42,12 @@ export const test = base.extend({
     finally {
       if (!page.isClosed()) {
         const calls = await page.locator('body').getAttribute('data-demo-calls');
-        await fs.writeFile(info.outputPath('demo-dto.json'), calls || '[]');
+        await fs.writeFile(info.outputPath('demo-dto.json'), redactFailureEvidence(calls || '[]'));
       }
       await info.attach('真实交互坐标与命中证据', { path: journal, contentType: 'application/x-ndjson' });
       if (info.status !== info.expectedStatus && !page.isClosed()) {
-        await fs.writeFile(info.outputPath('failure.aria.yml'), await page.locator('body').ariaSnapshot());
+        const snapshot = await page.locator('body').ariaSnapshot();
+        await fs.writeFile(info.outputPath('failure.aria.yml'), redactFailureEvidence(snapshot));
       }
       journals.delete(page);
     }

@@ -76,11 +76,13 @@ export function inspectGeometry(element) {
   const leaves = visibleLeaves(region);
   const before = leaves.filter(node => !element.contains(node) && Boolean(element.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_PRECEDING));
   const after = leaves.filter(node => !element.contains(node) && Boolean(element.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING));
-  // 零面积没有方向；仅使用同一祖先内可见节点的文档顺序判定上方/下方。
+  // 零面积使用同一区域内可见节点顺序；部分裁剪时按滚动区域的上下边缘判向。
   let direction = before.length && !after.length ? 1 : after.length && !before.length ? -1 : 0;
-  if (positive(box)) {
-    if (box.y <= clip.y + 1) direction = -1;
-    else if (box.y + box.height >= clip.y + clip.height - 1) direction = 1;
+  if (positive(visible)) {
+    const nearTop = visible.y <= regionBox.y + 1;
+    const nearBottom = visible.y + visible.height >= regionBox.y + regionBox.height - 1;
+    // 目标本身也可能是裁剪边界；不能用裁剪矩形顶部误判底部只露出的控件。
+    if (nearTop !== nearBottom) direction = nearTop ? -1 : 1;
   }
   const point = pointIn(visible);
   const interactive = ['button', 'textbox', 'radio'].includes(element.getAttribute('role'));

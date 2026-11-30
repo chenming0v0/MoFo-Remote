@@ -61,7 +61,7 @@ def main():
         assert linked == actual, '子模块未固定在主仓 gitlink'
         assert not git('status', '--porcelain', cwd=WORKSPACE / 'Chenova-Oreach'), '共享源工作区存在未提交修改'
     digest = hashlib.sha256()
-    for path in sorted(shared.rglob('*.kt')):
+    for path in sorted(shared.rglob('*.kt'), key=lambda item: item.relative_to(shared).as_posix()):
         digest.update(path.relative_to(shared).as_posix().encode())
         digest.update(path.read_bytes())
     print(f'静态检查通过；共享 Kotlin 文件 {len(list(shared.rglob("*.kt")))} 个，内容摘要 {digest.hexdigest()}')

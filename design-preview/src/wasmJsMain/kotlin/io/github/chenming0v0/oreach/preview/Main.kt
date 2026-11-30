@@ -38,7 +38,10 @@ fun main() {
             } catch (_: Exception) { publishFontFailure() }
         }
         if (fontsReady) {
-            OreachApp(engine, secrets, officialServer = DemoFixtures.official, localDevice = localDevice)
+            DemoTailnetPreview(engine) {
+                OreachApp(engine, secrets, officialServer = DemoFixtures.official, localDevice = localDevice,
+                    mediaPlatform = engine.mediaPlatform)
+            }
             LaunchedEffect(Unit) { publishReady() }
         }
     }
