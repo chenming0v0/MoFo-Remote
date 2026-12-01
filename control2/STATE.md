@@ -394,3 +394,5 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 366修复46c media工作流在job.env层引用runner.temp导致尚未生成job即失败的问题：835d2dc改首步骤env/GITHUB_ENV，新media46743573358已正常pending。现835 Shared UI push46743573406/PR46743591855均success；369核artifact15539416141/ZIP SHA69dfefc7e3221194ecbeea89b07227959abc02b4b16319f6b699057605e7e139，45类280项全过，新增公共配置12+UI7均实际通过，364的429等待已由新候选成功替代。
 - 351已全文复审/关闭，71849b4整合为cdb6975；Windows开始消费真实冻结偏好并使用AUTO，仍保留软件回退、音量0与输入关闭默认。367/b0ebf9d把15项配置用例加入Windows必需验收及局部过滤，纯文件复核69项源码及四种拒绝路径，已推dev；实际平台/媒体仍待当前候选。
 - 368在新temp工作树实现Windows Moonlight客户端精确模式probe，与360的Sunshine host范围互斥；旧INT_MAX和软件60自检不能用于放开120。当前继续六条代理：344、352、360、361、365、368，全部持久任务文件，主代理不联系运行代理。
+
+- 361最终取证已全文复审/关闭：固定fdd的五个精确Windows归档全部API/CRC/内部来源核验；B-bridge48提交47解码24接点且最后引用23→24，完整DLL no-B/ref1可见48/48/48、隐藏12/12/0+12回收。四轮默认smoke各900提交782呈现，两次resize各等待约2秒IDR；不冒充900全部呈现或网络实时恢复。Sunshine仅构建/来源通过，无本报告内最终运行编码器选择证据。371独立工作树补同sink隐藏再显示的实际新回归，不改368生产decoder。
