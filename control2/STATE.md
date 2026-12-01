@@ -305,3 +305,13 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 382b433的传输push46710904161成功，但PR46710916821的tailnet-consent六通道失败，控制/音频recv_from超时。精确artifact15521893664已核验ZIP SHA256/CRC，修复交305；不把单个push绿色当整体验收完成。引擎46710904419在本次push前仍处于Real HTTPS registration步骤，需跟踪取消或最终日志与下一候选结果。
 - 活动工作全部先有任务文件并使用独立.temp/agent-worktrees：302 Android会话AudioTrack音量、303真实CF签票→Rust UDP验票、304上游固定源码下载瞬断修复、305 Tailnet六通道时序排查。代理不得互相改文件/联系/派生；主代理审阅后统一整合推送。302/303未交付，不计完成。
 - 更正历史统计：46690853822的Android host-pair是8次执行/7个case名（音频场景执行两次），非九次；Windows interactive顶层248条清单实际246文件通过，两个隐藏文件缺失，嵌套SHA256SUMS不属于顶层，见292/293。完整双端媒体仍待新SHA通过；同SHA原型视觉、120FPS硬件与合规VDD验收仍未完成，四个dev→main PR保持草稿。
+
+## 2026-12-02 当前结果与新增音量能力（306–313）
+
+- Oreach 96e7760的Shared UI run46715097349成功，精确artifact15524436657的ZIP digest/CRC和41份XML核验通过：41类252项、0失败/错误/跳过；真实FPS新增11项实际执行。证据307-shared-ui-success.json。后续c46af00的Shared UI push46717164020/PR46717176970也成功（本段252数量来源仍明确绑定96e）。
+- 根仓fa46381仍固定Oreach cafb408，原型工作流已经进入实际浏览器测试。上一轮46715850306完成259项、258通过，multi-profile新用例遭Mocha默认2秒超时；309按已有双平台各10秒内部截止配置25秒外层，继续由310独立工作树跟踪真实结果并修复。39项Python门禁通过，148交互/111业务图/64三联及像素门槛保留。
+- Oreach304下载重试修复整合037a373；c46af00媒体46717164126的source-license与Moonlight来源检查已成功，Sunshine/Windows原生/Android构建继续中。305真实UDP回环夹具整合c46af00，保留六通道与所有长度，使用就绪确认/有界逐包重传处理UDP实际丢包，不变更生产传输。
+- 308移除携票候选的多余八参包装，保留既有七参探测函数与取消/期限/timeout逻辑，并将Clippy提前。云端锁任务46717160277成功且锁不变，但格式产物漏收engine外的tests；实际Engine46717163990在approved_udp排版检查失败。313按云端输出修正9处格式并将产物diff改从仓库根收集，不能用旧空diff宣称全仓格式通过。
+- Android会话音量302已全文审阅并整合ed2ec9e，9fa2777把3类10项独立instrumentation纳入云端名单；生产链校验当前Surface/批准/mediaId/generation/客户端活lease，操作真实AudioTrack局部增益，停止/旧代次不回填。连同313格式修复16424e0已推Oreach dev，仍待实际平台运行。302报告已从隔离实现树复制到父仓统一保存；原报告提交保留。
+- 当前并行执行310原型云端修复、311独立审阅303的CF签票→RustUDP集成、312真实双端音量的控制/观看/无音频三场景CI接线。均先有持久任务文件与独占.temp工作树，主代理没有修改其运行中的写集。303实现e7a5109尚未整合推送，features.punch保持false。
+- 这轮仍未完成当前同SHA完整Android/Windows媒体、120FPS硬件、合规VDD设备与原型视觉验收，四个草稿PR保持开放。所有编译、应用、浏览器和媒体运行继续仅在云端。

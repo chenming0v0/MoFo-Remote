@@ -11,3 +11,5 @@
 为实际生命周期与错误场景写有意义的云端 instrumentation（至少音量边界、成功回填、当前/过期owner、stop/reconnect隔离、host/不可用状态），并提供主代理接入现有CI类名单的准确类名和位置。本机只允许源码/文档/Git/Python内存夹具与静态解析，不执行 Gradle/Java/Android/ADB/媒体/编译。不要做镜像实现的假验证；用临时脚本验证可静态或纯数据重现的逻辑，实际平台断言留云端。只处理现实问题、不要过度防御。
 
 不能派生或联系其他子代理，不推送、不dispatch、不改主checkout。不 git clean/reset --hard/rm -rf。提交使用精确路径 git commit --only，英文前缀中文标题与专业正文。最后报告改动路径、SHA、验证实绩、剩余云端步骤，并停止让主代理审阅整合。
+
+主代理整合补充：实现51e1351已复审所有者/锁顺序/真实客户端lease读取与三类独立测试，将前三类追加到tests/media/android-client/cloud_instrumentation.sh并保留原五类；同一脚本不运行需要双端的SessionVolumeUserPathTest。双端场景接入已独立写任务312并派隔离代理。报告从原实现工作树复制至父仓统一保存，原文件与报告提交保留。
