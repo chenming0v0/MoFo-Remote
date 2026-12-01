@@ -16,7 +16,7 @@ class DemoEnginePort(scenario: String, private val platform: String) : EnginePor
     private val tunnel = DemoTailscale(scenario)
     private val routes = DemoRoutes(control, tunnel)
     private val tailnet = DemoTailnetMedia(tunnel, scenario)
-    internal val mediaPlatform = DemoMediaPlatform(tailnet)
+    internal val mediaPlatform = DemoMediaPlatform(tailnet, DemoPreconnectConfiguration(scenario))
     internal val demoPeerRequest get() = tailnet.pendingPeerRequest
     internal fun decideAsDemoPeer(id: String, accept: Boolean) = tailnet.decideAsDemoPeer(id, accept)
     private val connection = DemoConnection(scenario, control, routes, tailnet)

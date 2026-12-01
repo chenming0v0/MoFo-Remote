@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "prototype_demo",
+  "real_media_evidence": false,
+  "source_root_baseline": "781b489d39410e4680f85d90c1e55626cb18534d",
+  "required_oreach_commit": "d36ef91081e3d9287435a6bf4194645047824bd1",
+  "tests_per_suite": {
+    "preconnect.spec.mjs": 18
+  },
+  "required_app_screenshots": [
+    "windows-preconnect-120-preference",
+    "windows-preconnect-14000-saved",
+    "windows-preconnect-budget-2",
+    "windows-preconnect-budget-20",
+    "windows-preconnect-conflict",
+    "windows-preconnect-conflict-reselected",
+    "windows-preconnect-saving",
+    "windows-preconnect-save-complete",
+    "windows-preconnect-approval-expired",
+    "windows-preconnect-default-restored",
+    "windows-preconnect-explicit-reconnect",
+    "windows-preconnect-target-changed",
+    "android-preconnect-120-preference",
+    "android-preconnect-14000-saved",
+    "android-preconnect-budget-2",
+    "android-preconnect-budget-20",
+    "android-preconnect-conflict",
+    "android-preconnect-conflict-reselected",
+    "android-preconnect-saving",
+    "android-preconnect-save-complete",
+    "android-preconnect-approval-expired",
+    "android-preconnect-default-restored",
+    "android-preconnect-explicit-reconnect",
+    "android-preconnect-target-changed",
+    "phone-Dark-preconnect-expanded",
+    "phone-Dark-preconnect-collapsed",
+    "phone-Light-preconnect-expanded",
+    "phone-Light-preconnect-collapsed",
+    "landscape-Dark-preconnect-expanded",
+    "landscape-Dark-preconnect-collapsed",
+    "landscape-Light-preconnect-expanded",
+    "landscape-Light-preconnect-collapsed",
+    "compact-Dark-preconnect-expanded",
+    "compact-Dark-preconnect-collapsed",
+    "compact-Light-preconnect-expanded",
+    "compact-Light-preconnect-collapsed"
+  ],
+  "required_preview_test_classes": {
+    "DemoPreconnectConfigurationTest": 7,
+    "DemoPreconnectRuntimeTest": 2
+  },
+  "retained_gates": {
+    "interactions": 148,
+    "business_screenshots": 111,
+    "comparison_groups": 64
+  },
+  "integrated_gates": {
+    "interactions": 166,
+    "business_screenshots": 147,
+    "comparison_groups": 64
+  },
+  "cases": [
+    {
+      "title": "windows C05 连接前保存120帧偏好与14000kbps",
+      "viewport": {
+        "platform": "windows",
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "windows-preconnect-120-preference",
+        "windows-preconnect-14000-saved"
+      ],
+      "scenario": "success"
+    },
+    {
+      "title": "windows C05 自定义2到20Mbps只在保存后写入",
+      "viewport": {
+        "platform": "windows",
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "windows-preconnect-budget-2",
+        "windows-preconnect-budget-20"
+      ],
+      "scenario": "success"
+    },
+    {
+      "title": "windows C05 revision冲突重读后须再次显式保存",
+      "viewport": {
+        "platform": "windows",
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "windows-preconnect-conflict",
+        "windows-preconnect-conflict-reselected"
+      ],
+      "scenario": "preconnect-conflict"
+    },
+    {
+      "title": "windows C05 保存期间连接禁用且不提前更新偏好",
+      "viewport": {
+        "platform": "windows",
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "windows-preconnect-saving",
+        "windows-preconnect-save-complete"
+      ],
+      "scenario": "preconnect-saving"
+    },
+    {
+      "title": "windows C05 批准过期失败页恢复默认后显式重新连接",
+      "viewport": {
+        "platform": "windows",
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "windows-preconnect-approval-expired",
+        "windows-preconnect-default-restored",
+        "windows-preconnect-explicit-reconnect"
+      ],
+      "scenario": "tailnet-media-expired"
+    },
+    {
+      "title": "windows C05 更换设备保留偏好并重新声明能力未知",
+      "viewport": {
+        "platform": "windows",
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "windows-preconnect-target-changed"
+      ],
+      "scenario": "success"
+    },
+    {
+      "title": "android C05 连接前保存120帧偏好与14000kbps",
+      "viewport": {
+        "platform": "android",
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "android-preconnect-120-preference",
+        "android-preconnect-14000-saved"
+      ],
+      "scenario": "success"
+    },
+    {
+      "title": "android C05 自定义2到20Mbps只在保存后写入",
+      "viewport": {
+        "platform": "android",
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "android-preconnect-budget-2",
+        "android-preconnect-budget-20"
+      ],
+      "scenario": "success"
+    },
+    {
+      "title": "android C05 revision冲突重读后须再次显式保存",
+      "viewport": {
+        "platform": "android",
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "android-preconnect-conflict",
+        "android-preconnect-conflict-reselected"
+      ],
+      "scenario": "preconnect-conflict"
+    },
+    {
+      "title": "android C05 保存期间连接禁用且不提前更新偏好",
+      "viewport": {
+        "platform": "android",
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "android-preconnect-saving",
+        "android-preconnect-save-complete"
+      ],
+      "scenario": "preconnect-saving"
+    },
+    {
+      "title": "android C05 批准过期失败页恢复默认后显式重新连接",
+      "viewport": {
+        "platform": "android",
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "android-preconnect-approval-expired",
+        "android-preconnect-default-restored",
+        "android-preconnect-explicit-reconnect"
+      ],
+      "scenario": "tailnet-media-expired"
+    },
+    {
+      "title": "android C05 更换设备保留偏好并重新声明能力未知",
+      "viewport": {
+        "platform": "android",
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "android-preconnect-target-changed"
+      ],
+      "scenario": "success"
+    },
+    {
+      "title": "phone Dark C05 连接前设置展开收起与按钮可达",
+      "viewport": {
+        "name": "phone",
+        "platform": "android",
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "phone-Dark-preconnect-expanded",
+        "phone-Dark-preconnect-collapsed"
+      ],
+      "scenario": "success"
+    },
+    {
+      "title": "phone Light C05 连接前设置展开收起与按钮可达",
+      "viewport": {
+        "name": "phone",
+        "platform": "android",
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Light",
+      "screenshots": [
+        "phone-Light-preconnect-expanded",
+        "phone-Light-preconnect-collapsed"
+      ],
+      "scenario": "success"
+    },
+    {
+      "title": "landscape Dark C05 连接前设置展开收起与按钮可达",
+      "viewport": {
+        "name": "landscape",
+        "platform": "android",
+        "width": 844,
+        "height": 390
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "landscape-Dark-preconnect-expanded",
+        "landscape-Dark-preconnect-collapsed"
+      ],
+      "scenario": "success"
+    },
+    {
+      "title": "landscape Light C05 连接前设置展开收起与按钮可达",
+      "viewport": {
+        "name": "landscape",
+        "platform": "android",
+        "width": 844,
+        "height": 390
+      },
+      "theme": "Light",
+      "screenshots": [
+        "landscape-Light-preconnect-expanded",
+        "landscape-Light-preconnect-collapsed"
+      ],
+      "scenario": "success"
+    },
+    {
+      "title": "compact Dark C05 连接前设置展开收起与按钮可达",
+      "viewport": {
+        "name": "compact",
+        "platform": "windows",
+        "width": 960,
+        "height": 640
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "compact-Dark-preconnect-expanded",
+        "compact-Dark-preconnect-collapsed"
+      ],
+      "scenario": "success"
+    },
+    {
+      "title": "compact Light C05 连接前设置展开收起与按钮可达",
+      "viewport": {
+        "name": "compact",
+        "platform": "windows",
+        "width": 960,
+        "height": 640
+      },
+      "theme": "Light",
+      "screenshots": [
+        "compact-Light-preconnect-expanded",
+        "compact-Light-preconnect-collapsed"
+      ],
+      "scenario": "success"
+    }
+  ],
+  "browser_coverage_limits": [
+    "失败页浏览器路径使用已有tailnet-media-expired；不是能力拒绝路径。",
+    "更换目标用例验证未知能力与偏好保存；已有能力不沿用由正式投影Kotlin测试覆盖。",
+    "真实能力拒绝后的浏览器恢复需要主集成提供显式远端批准入口；不能自动批准或从脚本写入会话。",
+    "submitted隔离和再次begin采用默认值由真实S0端口Kotlin测试覆盖；当前浏览器无授权因此submitted为空。",
+    "任何120帧值仅为偏好；所有demo记录real_media_evidence=false。"
+  ]
+}

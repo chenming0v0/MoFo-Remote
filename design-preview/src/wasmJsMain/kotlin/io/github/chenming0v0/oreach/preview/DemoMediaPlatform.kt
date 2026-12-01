@@ -7,6 +7,7 @@ import io.github.chenming0v0.oreach.domain.MediaPlatformPort
 import io.github.chenming0v0.oreach.domain.MediaPlatformState
 import io.github.chenming0v0.oreach.domain.MediaRole
 import io.github.chenming0v0.oreach.domain.MediaTarget
+import io.github.chenming0v0.oreach.domain.StreamConfigurationPhase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.json.JsonArray
@@ -16,7 +17,10 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 /** 共用媒体接口的内存演示实现；永不报告首帧、播放、音频或远程输入成功。 */
-internal class DemoMediaPlatform(private val tailnet: DemoTailnetMedia) : MediaPlatformPort {
+internal class DemoMediaPlatform(
+    private val tailnet: DemoTailnetMedia,
+    override val streamConfigurationPort: DemoPreconnectConfiguration,
+) : MediaPlatformPort {
     private val mutable = MutableStateFlow(MediaPlatformState(
         clientAvailable = true, hostAvailable = true,
         permissionHint = "演示媒体流程 · 网络批准已完成；未采集或呈现画面，声音与远程输入不可用。",
@@ -32,23 +36,29 @@ internal class DemoMediaPlatform(private val tailnet: DemoTailnetMedia) : MediaP
         tailnet.requireAuthorized(authorization)
         requireDemo(this.authorization == null, "busy")
         this.authorization = authorization; mediaId = ++nextId; interrupted = false
+        streamConfigurationPort.begin(authorization)
         phase = if (authorization.role == MediaRole.Client) "waiting_for_frame" else "awaiting_permission"
+        if (authorization.role == MediaRole.Client) streamConfigurationPort.submitted(MediaTarget(mediaId.toULong(), authorization.generation))
         val result = accepted()
         audit("start", authorization, result)
         return result.toString()
     }
     override suspend fun interrupt(authorization: MediaAuthorization) {
-        requireSame(authorization); interrupted = true; phase = "stopping"
+        requireSame(authorization); interrupted = true
+        // 配置拒绝发生在 OperationAccepted 前，没有 target 需要发送 media.stop。
+        phase = if (streamConfigurationPort.streamConfiguration.value.phase == StreamConfigurationPhase.Failed) "closed" else "stopping"
         audit("interrupt", authorization)
     }
     override suspend fun release(authorization: MediaAuthorization) {
         requireSame(authorization); requireDemo(interrupted && phase == "closed", "busy")
         audit("release", authorization)
         this.authorization = null
+        streamConfigurationPort.closed()
     }
     override fun onUiDetached(authorization: MediaAuthorization?) {
         tailnet.identityChanged()
         interrupted = true; phase = "closed"; this.authorization = null
+        streamConfigurationPort.closed()
         authorization?.let { audit("detach", it) }
     }
     override suspend fun setVolume(target: MediaTarget, percent: Int): Unit = throw InputFailure("unsupported")
