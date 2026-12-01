@@ -222,3 +222,13 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - UI审计227完整报告已读。43原始WIP按232哈希逐字节保存到独立Oreach工作树 .local/wt/ui，分支codex/prototype-parity-20261201，基线提交53cd29d；主Oreach原件保持不变。快照自带两处既有EOF空行，未为备份改字节。
 - 240（Archimedes，01a230fe-0b81-75c2-8501-abdf6fb7a860）负责A组真实状态/动作/根；241（Hubble，01a23160-9cfd-77d1-aa9d-f12cbd8394a4）负责F组精确SVG/原型图片/主题；243（Faraday，01a230f9-9253-7d41-9c5c-24eba1d5e59c）负责D组完整会话/输入组件。全部仅写UI工作树互斥范围。238 CF部署仍活动。
 - 主代理242已提交UI工作树5fedbdc：引导先开场景再找目标、保持返回方向、提供SecretGuideSeenStore。正式根持久化接线待240完成后整合，详报告。UI B/C页面真实按钮、E扫码、G同入口云端预览尚待后续任务，不能宣称原型全部完成。
+
+### 双端解码通过，正式原型入口补齐中（最新接续）
+
+- Windows首次月光云端run46634068043的两轮renderer各呈现782帧，首帧23/4ms；Android两轮引擎decoded/presented143/143、141/141，真实音频通过。Sunshine来源及构建完整通过。硬件120fps尚待真实设备性能验收。
+- 新run46641935931（60e95cc）双端基础媒体、来源、WASAPI、Kotlin仍成功；完整Windows回环已通过桌面及签名音频准备，失败在OCR安装目录无程序。主代理251已改固定归档解包，提交6569c34已推Oreach dev，等待真实云端。
+- Android双端最新失败与PR Tailnet同SHA差异交253（Socrates，01a231a6-d2e6-73e3-bbb9-969c1ba3d273）核验新artifact并修复，任务禁止本机编译/媒体。VDD编译成功但实际设备验收未运行，不能算安装/扩屏成功。
+- 238已完成官方Worker当前契约部署bcac0323，Onexus7620932的CF构建和生产smoke成功；具体报告238。后端固定SHA同步计划254等待253结束后统一改同范围文件。
+- UI工作树已提交240真实状态4dd9306、241素材7d7b1db、242引导5fedbdc、248手机引导44ab681、249真实扫码47c2a6c、250真实输入73b1848、243远控组件1499e05。243完整报告已审阅，代理已关闭并复用到252正式挂载与平台画面选项；保留原43WIP。
+- 活动UI任务：245手机业务页（Archimedes）、246桌面业务页（Harvey）、247同根预览/云端截图（Hubble）、252正式远控挂载（Faraday）。全部先有任务文件，互斥范围；不要联系运行代理或修改其文件。主代理当前仅修云端Windows准备与记录。
+- 接续：审阅活动任务报告 → 安全保存主Oreach原43文件并合并UI完整分支 → 同步后端pin/根gitlink → 推dev云端编译、真实媒体和原型截图验收 → 修实际失败。Android release/R8需同SHA成功producer。草稿PR保持，不合main、不发布。

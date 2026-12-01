@@ -1,0 +1,30 @@
+{
+  "version": "0.1.0-control2.1",
+  "commit": "76209326b6fea38a13630ea4af0454fd004111ef",
+  "target": "cloudflare-workers",
+  "run_attempt": 1,
+  "run_url": "https://github.com/chenming0v0/Chenova-Onexus/actions/runs/46639632249",
+  "node": "24.22.3",
+  "npm": "11.19.1",
+  "production_deployed": true,
+  "artifact_id": 15484277367,
+  "artifact_size": 482078,
+  "manifest_checks": 37,
+  "worker_sha256": "d4eb5fe2730bcef4244e6342c806026aeb93041f056fffd2f2d34d03f26b827d",
+  "openapi_sha256": "377a3e6872f52613d9c62360b5385e77c37eb86977daf03cde6201c3a0f747d3",
+  "official_smoke_run": 46639632324,
+  "official_smoke_attempt": 1,
+  "official_smoke_conclusion": "success",
+  "production_version": "bcac0323-9e73-4a5b-95e1-e3a2ddb626fa",
+  "production_deployed_at": "2026-12-01T11:44:06Z",
+  "cron": "*/5 * * * *",
+  "cron_persisted_after_reload": true,
+  "source_verified_after_reload": true,
+  "traffic_percent": 100,
+  "features": {
+    "punch": false,
+    "relay": false
+  },
+  "database_migration_required": false,
+  "test_accounts_created": 1
+}
