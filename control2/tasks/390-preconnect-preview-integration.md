@@ -1,0 +1,5 @@
+# 390：连接前配置的正式根云端验收整合
+
+主代理执行。381全文报告已读并关闭，交付a95fd5a93177adfb4a7c76c503c4a1b4a72b1879根提交9文件，18浏览器用例/36业务图/9Kotlin回归。先复审demo action→S0真实owner、授权先于begin、只读证据/零帧无confirmed，以及scope用户点击/滑块/副作用断言，再cherry-pick。应用已审阅四处合同增量补丁（acceptance manifest、legacy constructor检查、test_qa精确业务图数、verify_matrix两个preview类）；166交互/147业务图/64三联，保留原集合。根Oreach指针更新至已推f0e76a1或之后统一候选。
+
+现有375在独立树修旧qa/reference，不修改其文件。381修改的demo adapter和新增preconnect文件在375原写集外；如未来冲突逐段合并，不覆盖。先运行原型共源静态及相关Python门槛，应用和浏览器全部云端。缺失的显式伙伴批准浏览器场景后续单独接线，不把批准超时场景冒充能力拒绝。报告/STATE/草稿PR按真实候选更新，原WIP保留。

@@ -1,0 +1,9 @@
+# 384：HTTPS修复整合与同批准流级切换合同
+
+主代理执行。378已全文复审报告及三文件diff、关闭代理；精确首失败为probe unavailable，修复有界等待主机本端发布状态并核双方session/identity/认证引用。保留一次真实probe失败即报错及九场景/清理合同。先拣选b4206380cd57d25404f31e35f6aed91c994843a9，检查LF/静态与新日志gate；推送dev并以该SHA触发既有云端lock-refresh，精确核回填Rust格式，后续Engine真实九场景仍必须通过。
+
+当前主线余项S1依据350报告和现有manager实际源码继续确认：media.stop在request_stop、worker.stop和auth.close都撤销lease/route，Windows host disconnect直接PeerClosed，因此不能实现为现有stop→start。阶段化方案先保留原用户stop/撤销语义，新增独立有版本流配置状态/动作和经过已认证控制流的prepare/ready/commit/result；对端能力缺失明确Unsupported。streamRevision不能混用authorization generation；新流回调必须在旧backend join后另绑定revision，停止优先。只在实际host配置回执、新decoder输出尺寸与新首帧齐备后Applied，next/requested/observed分离。
+
+编码前必须完整确认MediaManager/ClientBackend/HostBackend、route lease和QUIC/Tailnet消息兼容路径、两个平台backend可复用程度；先把具体写集/方案落报告再建独立temp树实施。冻结C sink ABI、engine/media-client及上游算法保持复用，非必要不扩范围。正在运行代理范围：374 Android、379 Windows native探测/桥接、383 Windows live测试、375/381根preview、382只读取证，主代理不得同时改它们的文件。若平台接口需要新接缝，待代理交付后按精确版本另派任务，不能造未调用的占位动作宣称完成。
+
+仅本机Git/源码编辑/Python文件hash静态mock/GitHub编排，所有编译/rustfmt/应用/服务/媒体在云端。原报告WIP保留。用户已授权继续提交推送dev/草稿PR，不合并发布部署，不clean/reset--hard/rm-rf。

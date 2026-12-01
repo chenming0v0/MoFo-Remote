@@ -413,3 +413,13 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 当前六线：374 Android协商复审/接线、375原型、377来源清单、378 HTTPS、379客户端目标FPS配置、381连接前UI云端路径。新temp工作树均按任务文件创建并附加。原261/265报告WIP保留；S1同批准重启/回执、真实120FPS和VDD继续待完成。
 
 - 377已全文复审/关闭，fb46632整合为71dbb8f0887b1a86fa5605f520028d7176070e28并推dev；整合后17项来源许可文件验证通过。当前批次包含368/370/371/380全部提交，待新SHA云端。空出的名额已分派382，核71a精确Android ABI与双端系统结果，其他五线继续。
+
+
+## 2026-12-02 Android协商与新原型计划整合（378–390）
+
+- Oreach dev/origin已推f0e76a14ca2ba02813cda5e985ea3d4d840595e2：378整合5b7cf5f，352整合4e9e9c9，374整合c71777f；f0e76a1只回填精确云端HTTPS格式。Android单机名单13类59项，原13双端轮次后新增3场景；61项Python和Android host70文件/45语法/14合同、Moonlight来源通过，实际新设备运行待同SHA。
+- 379已交付/关闭，41ec0caf真实非testOnly/Pacer/合法bridge配置接缝尚未合dev；387独立temp复审并接Windows实际构建/产物、26配置必需/80完整平台名单和同源DLL/独立probe。383另树补完整live AUTO与帧/decoder同会话证据。
+- 382已全文核验/关闭：71a/run46735646567 ABI实际AVD成功，单端46项0skip，两轮146/146呈现与189120音频播放；双端host冷启动null-root/缺XML被误作XML，44.425秒提前失败，13轮0开始。退出后emulator日志追加246字节导致唯一内部hash失配。389独立修就绪重采样与wait后封存，不削弱媒体门槛。
+- 同71a Windows交互失败位于OCR：精确artifact15541757614的原图可见nonce/text，OCR exit0/空stdout；真实按钮/text/松键均已记录。388新独立云端对照入口复用固定OCR工具与原图，布局模式原因尚待实跑，不把读取图片当完整视频通过。
+- 381已全文复审/关闭并整合根99c6bed，9dba72f接入四处合同：166交互/147业务图/64三联，保留旧148/111集合；新增18/36与9项preview Kotlin待云端。14项Python门禁和共源165文件/53可发现类通过。批准过期恢复场景不等于完整能力拒绝浏览器路径，后续仍需显式伙伴批准入口。
+- 当前六线：375旧完整原型、383 Windows live AUTO、385共享UI精确新成功、387 Moonlight配置复审/接线、388固定图片OCR对照、389 Android冷启动/封存修复。原261/265报告WIP继续保留，S1/实际回执/120FPS硬件与VDD未完成。
