@@ -379,3 +379,14 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 348已交付并关闭：ddaa169e98781aabb404bbfa10e26d2fe6fd02e0在独立工作树接入真实相机手电筒和系统单图选择；14文件、4个Android测试类21项，尚未整合dev。357在新的temp工作树独立复审并接云端扫码验收，不能改344视觉范围或媒体既有门槛。
 - 356在独立temp工作树处理当前71a客户端ticketed-punch失败：run46735645594/job142966103771，精确artifact15535684081；先核实际证据再修，默认/线上punch不自动开启。350继续高帧率合同与351/352任务，未联系运行代理。
 - fdd完整media/run46734165393的android-client已success，358正在核验精确artifact15537690122；host-pair来源检查因旧pin失败，71a已修。android-abi因模拟器安装归档损坏失败，运行中定向rerun被GitHub403拒绝；354在整轮终态或新候选等价实际成功后处理，不取消其余长任务。
+
+
+- 358已核验fdd/run46734165393 Android client精确artifact15537690122：10类46项全过，含PiP owner13和availability1；两轮解码/呈现147/147及146/146，音频各191040帧，音量两轮0/37/100回填。385项纯文件/来源/归档检查通过。fdd Windows native及Sunshine构建已success，361独立核精确新产物；interactive仍在执行。
+- 356最终交付a5627b6已复审/关闭，整合95cdbe2并推dev。首个携票会话已通过真实STUN/QUIC/TLS/数据交换，旧产物在关闭阶段退出101；修复可复现的引用撤销等待竞态并新增去敏panic位置。24项Python通过，修复后完整真实链路待云端。
+- 350已交付/关闭。359主代理在隔离temp实现S0共同合同14ef45d并合dev，95cdbe2的Shared UI push46741690266/PR46741711904均success；362核44类273项0失败/跳过，新增12项合同回归通过。后续UI971aefa整合并推为7ac9b57，新增7项UI回归待新云端；根必需类从44增46。当前平台尚在消费S0，不能宣称流配置全链生效。
+- 当前六条子代理：344原型、357扫码复审/云端接线、351 Windows启动配置/AUTO、352 Android协商/同VD重配、360固定Sunshine精确模式probe、361 Windows原生实际证据。351/352/360均从明确S0_SHA14ef45d建立temp工作树；写集互斥，所有任务先落文件且不联系运行代理。
+- .local/wt/and与win已核干净并快进至95cdbe2。原始两份无文本diff的报告WIP继续保留。S1同批准动态重启/回执、连接前配置入口（须等344交还phone/desktop）、真实120FPS硬件和合规VDD仍未完成。
+
+- 357已全文复审/关闭，348与357整合为4681b93/34e2fbd，主代理46c3819补android-scan到最终汇总needs，完整候选已推。14项Python与工作流静态通过；23项扫码真实设备用例尚待新候选。
+- fdd/run46734165393现已整体failure：Windows原生/Sunshine构建成功，interactive在run_protocol_os真实键盘文本/up等待超时，365独立工作树修复；361仍只读取证原生成功，范围互斥。344跟进的root7dfa完整原型也已终态failure，代理继续精确图像/日志取证。
+- 364确认7ac Shared UI失败是Maven Central HEAD429，尚未进入编译/测试，46c当前候选继续验证。354复核旧ABI定向rerun存在同attempt产物名不匹配，优先取新候选同批实际ABI；没有把环境失败改绿。

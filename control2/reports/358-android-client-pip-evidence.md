@@ -1,0 +1,9 @@
+# 358：含PiP owner的Android客户端实际验收通过
+
+Oreach fdd9536b97dc97475e9ff99575ced00ec7916f7a，完整media run46734165393、android-client job142963309411实际success。精确artifact15537690122，66562814bytes，ZIP SHA256 `ca5929ce3f0a967cd3b0e234d6b99ce85df37a3a4225bcaf644ff72d899a0bc9`。
+
+10类46项全部实际执行并通过，0失败/错误/忽略/假设跳过；instrumentation状态、logcat逐项起止、固定提交里的测试方法和job原始输出一致。新增AndroidPipOwnerTest13项和AndroidPipAvailabilityTest1项均通过。两轮生产JNI sink分别147/147、146/146解码/呈现；每轮音频实际播放191040帧。会话音量两轮0/37/100均实际回填且播放头继续增长。
+
+385项纯文件核验通过：精确ZIP及CRC、来源锁36份upstream revision、57个构建脚本、21项collection manifest、24项证据摘要与97项tunnel摘要、两APK及10个原生库的归档/ELF/副本hash。详细证据见同名JSON及scratch/358-verification.json。本机未运行APK、媒体或编译。
+
+这是API34 x86_64软件codec功能结果，不是120FPS性能证明。系统PiP进入/恢复/关闭仍由双端13轮验证；本轮host-pair被旧Onexus pin检查挡住，71a4df2已修且完整媒体排队。扫码新实现不在fdd来源内，另由357接云端。

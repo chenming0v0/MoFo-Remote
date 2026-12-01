@@ -1,0 +1,1736 @@
+{
+  "schema_version": 1,
+  "task": 358,
+  "verified_at_utc": "2026-12-01T20:39:00.992910+00:00",
+  "source": {
+    "sha": "fdd9536b97dc97475e9ff99575ced00ec7916f7a",
+    "repository": "chenming0v0/Chenova-Oreach",
+    "run_id": "46734165393",
+    "attempt": 1,
+    "job_id": "142963309411",
+    "job_id_evidence": "任务358指定；日志及BUILD-INFO未携带job_id字段",
+    "artifact_id": "15537690122",
+    "job_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46734165393/job/142963309411",
+    "artifact_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46734165393/artifacts/15537690122"
+  },
+  "archive": {
+    "path": "C:/Users/HEI/.fastctx/world/conversations/codex-074a2d7f/scratch/358-android-client-fdd.zip",
+    "size_bytes": 66562814,
+    "sha256": "ca5929ce3f0a967cd3b0e234d6b99ce85df37a3a4225bcaf644ff72d899a0bc9",
+    "reused": true,
+    "entries": 172,
+    "crc_verified": true
+  },
+  "source_verification": {
+    "lock_path": "third_party/media/upstreams.lock.json",
+    "lock_sha256": "995beb85718def57e00c4470661a41dce79e596988580513337387caf18e0f09",
+    "build_script_count": 57,
+    "upstream_revision_count": 36
+  },
+  "instrumentation": {
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "errors": 0,
+    "ignored": 0,
+    "assumption_failed": 0,
+    "status_code_counts": {
+      "1": 46,
+      "0": 46
+    },
+    "runner_result_code": -1,
+    "stdout_sha256": "c3236fbafdc4882bc98d92f3db8575f557754d83a4c8f1b0825d3f183b4748df",
+    "classes": [
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+        "count": 2,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaSinkTest.kt",
+        "sha256": "7721a5633d02893997e8a66dfca8e110ae61ea8532ba0014f6a00fa9a9a97a22",
+        "methods": [
+          "unavailableCodecDoesNotHoldSurfaceOrBlockNextConnection",
+          "realSurfaceOpusRecoveryAndSecondConnection"
+        ]
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+        "count": 3,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt",
+        "sha256": "90fc309d1bcfceb8af0cf7c1bd76bb12ef0e3c385ab33ab0b7790d9b9b208c21",
+        "methods": [
+          "capturedMouseUsesRelativeAxesAndCaptureLossReleasesHeldKeys",
+          "capturedTouchpadUsesRelativeAxesAndPreservesBatchedMotion",
+          "letterboxMouseFallbackFocusAndIme"
+        ]
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+        "count": 4,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt",
+        "sha256": "79eb7cbdbcf43a2f093d24c97d14ac521306ae69f358c74b692c4eb231df536c",
+        "methods": [
+          "captureCallbackFocusLossAndSystemCancelReleasePressedInput",
+          "deniedAndThrowingCaptureRequestsStayClosedAndReleaseInput",
+          "pinchPansAndMapsNextClickWithoutReplacingTheMediaSurface",
+          "capturedPointerCancelExitsCaptureAndReleasesAll"
+        ]
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.app.CloudRegistrationDiagnosticsTest",
+        "count": 1,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/app/CloudRegistrationDiagnosticsTest.kt",
+        "sha256": "097cd8fd7828a36c525fa738dc0e6b92eae5f302b5cfda474da57536d7abf6d0",
+        "methods": [
+          "beginReturnsThePersistedAttemptForEachRound"
+        ]
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "count": 12,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "sha256": "94430b1839e06788be9b29a9c9e52a76a33b8db860067d613a3fb2acb9cb036a",
+        "methods": [
+          "invalidOrIncompleteContainerCannotProduceGestures",
+          "aLateProbeIsRejectedAndNeverStartsAnotherCall",
+          "disabledTargetCannotPass",
+          "smallRemainingBudgetDoesNotStartAGesture",
+          "keepsSearchingForwardPastHalfTheBudgetWhileContentChanges",
+          "zeroBudgetAndDialogSearchNeverScroll",
+          "idleConfigurationIsRestoredOnSuccessAndFailure",
+          "findsATargetAboveTheStartingViewportAfterConfirmingTheEnd",
+          "stationaryPageTriesBothLanesThenBothDirectionsAndStops",
+          "reacquiresAStaleContainerBeforeContinuing",
+          "waitsForEnabledTargetWithoutScrollingItAway",
+          "consumesAnInitialHitIncludingTheExactDeadline"
+        ]
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+        "count": 4,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt",
+        "sha256": "e28a1851476da7bed901c11d5b50c727c0d94ba9be3e8a5bb72b685618202f21",
+        "methods": [
+          "invalidPercentPreservesSuccessfulVolumeAndDoesNotNotify",
+          "boundariesApplyToSameTrackAndLeaveSystemVolumeUnchanged",
+          "frameworkErrorDoesNotCommitRequestedVolume",
+          "cleanupClearsClaimEvenWithoutAudioSetup"
+        ]
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "count": 5,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "sha256": "58a63bb18bc1a85d791d21afe19cdc2c791929d46219eeb0ea16c42e6452b199",
+        "methods": [
+          "targetAuthorizationAndRevocationRejectWithoutChangingTrack",
+          "stopReconnectAndLateOldCallbacksCannotChangeNewOwner",
+          "controlAndWatchBothApplyAndReadBackLocalVolume",
+          "stopBeforeNativeCreationDoesNotClaimNextSession",
+          "setupAndStreamingAreBothRequiredAndHostNeverPublishes"
+        ]
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.client.SessionVolumeNativeSinkTest",
+        "count": 1,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/SessionVolumeNativeSinkTest.kt",
+        "sha256": "b5fa12a978f8bd8e25a7b300bd04712b1150e4a8e605b6ae71990afca2018130",
+        "methods": [
+          "nativeOwnerVolumeKeepsOpusPlaybackAndResetsAfterReconnect"
+        ]
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "count": 13,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "sha256": "942695648ea059dc97496bfdba6e021a8d0a274de2b15fb8d54233b9e5512412",
+        "methods": [
+          "oldActionHostMissingFrameAndUnsupportedWindowStayUnavailable",
+          "rejectedSystemRequestDoesNotPublishSuccessOrStopPlayback",
+          "replacedSessionRejectsLateOldExitWithoutFinishingNewActivity",
+          "ratiosUseRemoteDimensionsWithinSystemLimits",
+          "closureRechecksTargetWindowAndAuthorizationAfterInputWait",
+          "dismissAfterFalseCallbackClosesOnceAndOldCallbackCannotCloseNewSession",
+          "resumeBeforeExitCallbackAlsoRestoresWithoutClosing",
+          "retiredLeaseCanOnlyRestoreInputAfterTheWindowReturns",
+          "stoppingMediaFinishesOnlyItsPipWindowAndWatchCanEnter",
+          "revokedLiveAuthorizationRejectsEvenWithPresentableSnapshot",
+          "replacementBetweenStopAndDestroyCannotBecomeCleanupTarget",
+          "acceptedRequestWaitsForSystemCallbackAndRestoreKeepsOwner",
+          "destroyingCurrentActivityAlsoReleasesOwnerWithoutPip"
+        ]
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipAvailabilityTest",
+        "count": 1,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipAvailabilityTest.kt",
+        "sha256": "e5f276bd11c5f8cec9a9af98f1e89947ca9146006099a7898d4861d296e6a447",
+        "methods": [
+          "realActivityCapabilityRequiresSystemSupportAndCurrentMedia"
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "number": 1,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+        "method": "unavailableCodecDoesNotHoldSurfaceOrBlockNextConnection",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          1,
+          15
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "unavailableCodecDoesNotHoldSurfaceOrBlockNextConnection",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+          "line": 3040,
+          "device_timestamp": "12-01 20:32:14.716"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "unavailableCodecDoesNotHoldSurfaceOrBlockNextConnection",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+          "line": 6254,
+          "device_timestamp": "12-01 20:32:20.562"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaSinkTest.kt",
+        "source_line": 161
+      },
+      {
+        "number": 2,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+        "method": "realSurfaceOpusRecoveryAndSecondConnection",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          16,
+          29
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "realSurfaceOpusRecoveryAndSecondConnection",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+          "line": 6274,
+          "device_timestamp": "12-01 20:32:20.637"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "realSurfaceOpusRecoveryAndSecondConnection",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+          "line": 19623,
+          "device_timestamp": "12-01 20:32:46.434"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaSinkTest.kt",
+        "source_line": 172
+      },
+      {
+        "number": 3,
+        "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+        "method": "capturedMouseUsesRelativeAxesAndCaptureLossReleasesHeldKeys",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          30,
+          44
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "capturedMouseUsesRelativeAxesAndCaptureLossReleasesHeldKeys",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 19624,
+          "device_timestamp": "12-01 20:32:46.444"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "capturedMouseUsesRelativeAxesAndCaptureLossReleasesHeldKeys",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 19625,
+          "device_timestamp": "12-01 20:32:46.453"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt",
+        "source_line": 18
+      },
+      {
+        "number": 4,
+        "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+        "method": "capturedTouchpadUsesRelativeAxesAndPreservesBatchedMotion",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          45,
+          58
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "capturedTouchpadUsesRelativeAxesAndPreservesBatchedMotion",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 19631,
+          "device_timestamp": "12-01 20:32:46.462"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "capturedTouchpadUsesRelativeAxesAndPreservesBatchedMotion",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 19652,
+          "device_timestamp": "12-01 20:32:46.488"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt",
+        "source_line": 47
+      },
+      {
+        "number": 5,
+        "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+        "method": "letterboxMouseFallbackFocusAndIme",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          59,
+          72
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "letterboxMouseFallbackFocusAndIme",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 19654,
+          "device_timestamp": "12-01 20:32:46.497"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "letterboxMouseFallbackFocusAndIme",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 19662,
+          "device_timestamp": "12-01 20:32:46.521"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt",
+        "source_line": 75
+      },
+      {
+        "number": 6,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+        "method": "captureCallbackFocusLossAndSystemCancelReleasePressedInput",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          73,
+          87
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "captureCallbackFocusLossAndSystemCancelReleasePressedInput",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 19663,
+          "device_timestamp": "12-01 20:32:46.523"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "captureCallbackFocusLossAndSystemCancelReleasePressedInput",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 20036,
+          "device_timestamp": "12-01 20:32:47.525"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt",
+        "source_line": 200
+      },
+      {
+        "number": 7,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+        "method": "deniedAndThrowingCaptureRequestsStayClosedAndReleaseInput",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          88,
+          101
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "deniedAndThrowingCaptureRequestsStayClosedAndReleaseInput",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 20038,
+          "device_timestamp": "12-01 20:32:47.526"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "deniedAndThrowingCaptureRequestsStayClosedAndReleaseInput",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 20674,
+          "device_timestamp": "12-01 20:32:49.006"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt",
+        "source_line": 224
+      },
+      {
+        "number": 8,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+        "method": "pinchPansAndMapsNextClickWithoutReplacingTheMediaSurface",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          102,
+          115
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "pinchPansAndMapsNextClickWithoutReplacingTheMediaSurface",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 20681,
+          "device_timestamp": "12-01 20:32:49.011"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "pinchPansAndMapsNextClickWithoutReplacingTheMediaSurface",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 20895,
+          "device_timestamp": "12-01 20:32:49.656"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt",
+        "source_line": 145
+      },
+      {
+        "number": 9,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+        "method": "capturedPointerCancelExitsCaptureAndReleasesAll",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          116,
+          129
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "capturedPointerCancelExitsCaptureAndReleasesAll",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 20902,
+          "device_timestamp": "12-01 20:32:49.663"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "capturedPointerCancelExitsCaptureAndReleasesAll",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 21146,
+          "device_timestamp": "12-01 20:32:50.201"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt",
+        "source_line": 241
+      },
+      {
+        "number": 10,
+        "class": "io.github.chenming0v0.oreach.android.media.app.CloudRegistrationDiagnosticsTest",
+        "method": "beginReturnsThePersistedAttemptForEachRound",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          130,
+          144
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "beginReturnsThePersistedAttemptForEachRound",
+          "class": "io.github.chenming0v0.oreach.android.media.app.CloudRegistrationDiagnosticsTest",
+          "line": 21149,
+          "device_timestamp": "12-01 20:32:50.204"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "beginReturnsThePersistedAttemptForEachRound",
+          "class": "io.github.chenming0v0.oreach.android.media.app.CloudRegistrationDiagnosticsTest",
+          "line": 21151,
+          "device_timestamp": "12-01 20:32:50.218"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/app/CloudRegistrationDiagnosticsTest.kt",
+        "source_line": 12
+      },
+      {
+        "number": 11,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "invalidOrIncompleteContainerCannotProduceGestures",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          145,
+          159
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "invalidOrIncompleteContainerCannotProduceGestures",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21152,
+          "device_timestamp": "12-01 20:32:50.219"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "invalidOrIncompleteContainerCannotProduceGestures",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21153,
+          "device_timestamp": "12-01 20:32:50.221"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 88
+      },
+      {
+        "number": 12,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "aLateProbeIsRejectedAndNeverStartsAnotherCall",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          160,
+          173
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "aLateProbeIsRejectedAndNeverStartsAnotherCall",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21155,
+          "device_timestamp": "12-01 20:32:50.228"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "aLateProbeIsRejectedAndNeverStartsAnotherCall",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21157,
+          "device_timestamp": "12-01 20:32:50.229"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 111
+      },
+      {
+        "number": 13,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "disabledTargetCannotPass",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          174,
+          187
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "disabledTargetCannotPass",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21158,
+          "device_timestamp": "12-01 20:32:50.230"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "disabledTargetCannotPass",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21159,
+          "device_timestamp": "12-01 20:32:50.231"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 73
+      },
+      {
+        "number": 14,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "smallRemainingBudgetDoesNotStartAGesture",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          188,
+          201
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "smallRemainingBudgetDoesNotStartAGesture",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21160,
+          "device_timestamp": "12-01 20:32:50.232"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "smallRemainingBudgetDoesNotStartAGesture",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21161,
+          "device_timestamp": "12-01 20:32:50.236"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 104
+      },
+      {
+        "number": 15,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "keepsSearchingForwardPastHalfTheBudgetWhileContentChanges",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          202,
+          215
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "keepsSearchingForwardPastHalfTheBudgetWhileContentChanges",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21179,
+          "device_timestamp": "12-01 20:32:50.244"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "keepsSearchingForwardPastHalfTheBudgetWhileContentChanges",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21180,
+          "device_timestamp": "12-01 20:32:50.245"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 51
+      },
+      {
+        "number": 16,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "zeroBudgetAndDialogSearchNeverScroll",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          216,
+          229
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "zeroBudgetAndDialogSearchNeverScroll",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21182,
+          "device_timestamp": "12-01 20:32:50.248"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "zeroBudgetAndDialogSearchNeverScroll",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21184,
+          "device_timestamp": "12-01 20:32:50.255"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 129
+      },
+      {
+        "number": 17,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "idleConfigurationIsRestoredOnSuccessAndFailure",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          230,
+          243
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "idleConfigurationIsRestoredOnSuccessAndFailure",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21188,
+          "device_timestamp": "12-01 20:32:50.259"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "idleConfigurationIsRestoredOnSuccessAndFailure",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21189,
+          "device_timestamp": "12-01 20:32:50.260"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 119
+      },
+      {
+        "number": 18,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "findsATargetAboveTheStartingViewportAfterConfirmingTheEnd",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          244,
+          257
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "findsATargetAboveTheStartingViewportAfterConfirmingTheEnd",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21191,
+          "device_timestamp": "12-01 20:32:50.263"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "findsATargetAboveTheStartingViewportAfterConfirmingTheEnd",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21192,
+          "device_timestamp": "12-01 20:32:50.264"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 58
+      },
+      {
+        "number": 19,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "stationaryPageTriesBothLanesThenBothDirectionsAndStops",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          258,
+          271
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "stationaryPageTriesBothLanesThenBothDirectionsAndStops",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21211,
+          "device_timestamp": "12-01 20:32:50.278"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "stationaryPageTriesBothLanesThenBothDirectionsAndStops",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21217,
+          "device_timestamp": "12-01 20:32:50.291"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 80
+      },
+      {
+        "number": 20,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "reacquiresAStaleContainerBeforeContinuing",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          272,
+          285
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "reacquiresAStaleContainerBeforeContinuing",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21218,
+          "device_timestamp": "12-01 20:32:50.294"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "reacquiresAStaleContainerBeforeContinuing",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21219,
+          "device_timestamp": "12-01 20:32:50.295"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 97
+      },
+      {
+        "number": 21,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "waitsForEnabledTargetWithoutScrollingItAway",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          286,
+          299
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "waitsForEnabledTargetWithoutScrollingItAway",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21220,
+          "device_timestamp": "12-01 20:32:50.296"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "waitsForEnabledTargetWithoutScrollingItAway",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21221,
+          "device_timestamp": "12-01 20:32:50.297"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 66
+      },
+      {
+        "number": 22,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "consumesAnInitialHitIncludingTheExactDeadline",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          300,
+          313
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "consumesAnInitialHitIncludingTheExactDeadline",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21222,
+          "device_timestamp": "12-01 20:32:50.298"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "consumesAnInitialHitIncludingTheExactDeadline",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 21223,
+          "device_timestamp": "12-01 20:32:50.310"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 44
+      },
+      {
+        "number": 23,
+        "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+        "method": "invalidPercentPreservesSuccessfulVolumeAndDoesNotNotify",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          314,
+          328
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "invalidPercentPreservesSuccessfulVolumeAndDoesNotNotify",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 21224,
+          "device_timestamp": "12-01 20:32:50.311"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "invalidPercentPreservesSuccessfulVolumeAndDoesNotNotify",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 21231,
+          "device_timestamp": "12-01 20:32:50.339"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt",
+        "source_line": 70
+      },
+      {
+        "number": 24,
+        "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+        "method": "boundariesApplyToSameTrackAndLeaveSystemVolumeUnchanged",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          329,
+          342
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "boundariesApplyToSameTrackAndLeaveSystemVolumeUnchanged",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 21232,
+          "device_timestamp": "12-01 20:32:50.342"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "boundariesApplyToSameTrackAndLeaveSystemVolumeUnchanged",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 21238,
+          "device_timestamp": "12-01 20:32:50.356"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt",
+        "source_line": 46
+      },
+      {
+        "number": 25,
+        "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+        "method": "frameworkErrorDoesNotCommitRequestedVolume",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          343,
+          356
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "frameworkErrorDoesNotCommitRequestedVolume",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 21239,
+          "device_timestamp": "12-01 20:32:50.357"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "frameworkErrorDoesNotCommitRequestedVolume",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 21246,
+          "device_timestamp": "12-01 20:32:50.363"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt",
+        "source_line": 89
+      },
+      {
+        "number": 26,
+        "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+        "method": "cleanupClearsClaimEvenWithoutAudioSetup",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          357,
+          370
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "cleanupClearsClaimEvenWithoutAudioSetup",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 21247,
+          "device_timestamp": "12-01 20:32:50.364"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "cleanupClearsClaimEvenWithoutAudioSetup",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 21253,
+          "device_timestamp": "12-01 20:32:50.379"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt",
+        "source_line": 109
+      },
+      {
+        "number": 27,
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "method": "targetAuthorizationAndRevocationRejectWithoutChangingTrack",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          371,
+          385
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "targetAuthorizationAndRevocationRejectWithoutChangingTrack",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 21254,
+          "device_timestamp": "12-01 20:32:50.380"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "targetAuthorizationAndRevocationRejectWithoutChangingTrack",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 21260,
+          "device_timestamp": "12-01 20:32:50.395"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "source_line": 94
+      },
+      {
+        "number": 28,
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "method": "stopReconnectAndLateOldCallbacksCannotChangeNewOwner",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          386,
+          399
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "stopReconnectAndLateOldCallbacksCannotChangeNewOwner",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 21261,
+          "device_timestamp": "12-01 20:32:50.396"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "stopReconnectAndLateOldCallbacksCannotChangeNewOwner",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 21277,
+          "device_timestamp": "12-01 20:32:50.427"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "source_line": 112
+      },
+      {
+        "number": 29,
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "method": "controlAndWatchBothApplyAndReadBackLocalVolume",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          400,
+          413
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "controlAndWatchBothApplyAndReadBackLocalVolume",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 21278,
+          "device_timestamp": "12-01 20:32:50.428"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "controlAndWatchBothApplyAndReadBackLocalVolume",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 21284,
+          "device_timestamp": "12-01 20:32:50.459"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "source_line": 79
+      },
+      {
+        "number": 30,
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "method": "stopBeforeNativeCreationDoesNotClaimNextSession",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          414,
+          427
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "stopBeforeNativeCreationDoesNotClaimNextSession",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 21285,
+          "device_timestamp": "12-01 20:32:50.460"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "stopBeforeNativeCreationDoesNotClaimNextSession",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 21304,
+          "device_timestamp": "12-01 20:32:50.491"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "source_line": 135
+      },
+      {
+        "number": 31,
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "method": "setupAndStreamingAreBothRequiredAndHostNeverPublishes",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          428,
+          441
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "setupAndStreamingAreBothRequiredAndHostNeverPublishes",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 21305,
+          "device_timestamp": "12-01 20:32:50.492"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "setupAndStreamingAreBothRequiredAndHostNeverPublishes",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 21315,
+          "device_timestamp": "12-01 20:32:50.506"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "source_line": 57
+      },
+      {
+        "number": 32,
+        "class": "io.github.chenming0v0.oreach.android.media.client.SessionVolumeNativeSinkTest",
+        "method": "nativeOwnerVolumeKeepsOpusPlaybackAndResetsAfterReconnect",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          442,
+          456
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "nativeOwnerVolumeKeepsOpusPlaybackAndResetsAfterReconnect",
+          "class": "io.github.chenming0v0.oreach.android.media.client.SessionVolumeNativeSinkTest",
+          "line": 21316,
+          "device_timestamp": "12-01 20:32:50.507"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "nativeOwnerVolumeKeepsOpusPlaybackAndResetsAfterReconnect",
+          "class": "io.github.chenming0v0.oreach.android.media.client.SessionVolumeNativeSinkTest",
+          "line": 22950,
+          "device_timestamp": "12-01 20:32:54.572"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/SessionVolumeNativeSinkTest.kt",
+        "source_line": 57
+      },
+      {
+        "number": 33,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "oldActionHostMissingFrameAndUnsupportedWindowStayUnavailable",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          457,
+          471
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "oldActionHostMissingFrameAndUnsupportedWindowStayUnavailable",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 22951,
+          "device_timestamp": "12-01 20:32:54.574"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "oldActionHostMissingFrameAndUnsupportedWindowStayUnavailable",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 22997,
+          "device_timestamp": "12-01 20:32:54.656"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 109
+      },
+      {
+        "number": 34,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "rejectedSystemRequestDoesNotPublishSuccessOrStopPlayback",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          472,
+          485
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "rejectedSystemRequestDoesNotPublishSuccessOrStopPlayback",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 22998,
+          "device_timestamp": "12-01 20:32:54.658"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "rejectedSystemRequestDoesNotPublishSuccessOrStopPlayback",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 22999,
+          "device_timestamp": "12-01 20:32:54.662"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 88
+      },
+      {
+        "number": 35,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "replacedSessionRejectsLateOldExitWithoutFinishingNewActivity",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          486,
+          499
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "replacedSessionRejectsLateOldExitWithoutFinishingNewActivity",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23001,
+          "device_timestamp": "12-01 20:32:54.682"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "replacedSessionRejectsLateOldExitWithoutFinishingNewActivity",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23002,
+          "device_timestamp": "12-01 20:32:54.701"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 168
+      },
+      {
+        "number": 36,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "ratiosUseRemoteDimensionsWithinSystemLimits",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          500,
+          513
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "ratiosUseRemoteDimensionsWithinSystemLimits",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23003,
+          "device_timestamp": "12-01 20:32:54.702"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "ratiosUseRemoteDimensionsWithinSystemLimits",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23004,
+          "device_timestamp": "12-01 20:32:54.704"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 218
+      },
+      {
+        "number": 37,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "closureRechecksTargetWindowAndAuthorizationAfterInputWait",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          514,
+          527
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "closureRechecksTargetWindowAndAuthorizationAfterInputWait",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23005,
+          "device_timestamp": "12-01 20:32:54.706"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "closureRechecksTargetWindowAndAuthorizationAfterInputWait",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23006,
+          "device_timestamp": "12-01 20:32:54.727"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 99
+      },
+      {
+        "number": 38,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "dismissAfterFalseCallbackClosesOnceAndOldCallbackCannotCloseNewSession",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          528,
+          541
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "dismissAfterFalseCallbackClosesOnceAndOldCallbackCannotCloseNewSession",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23007,
+          "device_timestamp": "12-01 20:32:54.729"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "dismissAfterFalseCallbackClosesOnceAndOldCallbackCannotCloseNewSession",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23065,
+          "device_timestamp": "12-01 20:32:54.865"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 131
+      },
+      {
+        "number": 39,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "resumeBeforeExitCallbackAlsoRestoresWithoutClosing",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          542,
+          555
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "resumeBeforeExitCallbackAlsoRestoresWithoutClosing",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23066,
+          "device_timestamp": "12-01 20:32:54.868"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "resumeBeforeExitCallbackAlsoRestoresWithoutClosing",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23067,
+          "device_timestamp": "12-01 20:32:54.872"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 145
+      },
+      {
+        "number": 40,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "retiredLeaseCanOnlyRestoreInputAfterTheWindowReturns",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          556,
+          569
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "retiredLeaseCanOnlyRestoreInputAfterTheWindowReturns",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23068,
+          "device_timestamp": "12-01 20:32:54.873"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "retiredLeaseCanOnlyRestoreInputAfterTheWindowReturns",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23070,
+          "device_timestamp": "12-01 20:32:54.885"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 192
+      },
+      {
+        "number": 41,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "stoppingMediaFinishesOnlyItsPipWindowAndWatchCanEnter",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          570,
+          583
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "stoppingMediaFinishesOnlyItsPipWindowAndWatchCanEnter",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23073,
+          "device_timestamp": "12-01 20:32:54.891"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "stoppingMediaFinishesOnlyItsPipWindowAndWatchCanEnter",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23079,
+          "device_timestamp": "12-01 20:32:54.905"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 158
+      },
+      {
+        "number": 42,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "revokedLiveAuthorizationRejectsEvenWithPresentableSnapshot",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          584,
+          597
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "revokedLiveAuthorizationRejectsEvenWithPresentableSnapshot",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23080,
+          "device_timestamp": "12-01 20:32:54.908"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "revokedLiveAuthorizationRejectsEvenWithPresentableSnapshot",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23090,
+          "device_timestamp": "12-01 20:32:54.925"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 126
+      },
+      {
+        "number": 43,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "replacementBetweenStopAndDestroyCannotBecomeCleanupTarget",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          598,
+          611
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "replacementBetweenStopAndDestroyCannotBecomeCleanupTarget",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23091,
+          "device_timestamp": "12-01 20:32:54.928"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "replacementBetweenStopAndDestroyCannotBecomeCleanupTarget",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23096,
+          "device_timestamp": "12-01 20:32:54.954"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 180
+      },
+      {
+        "number": 44,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "acceptedRequestWaitsForSystemCallbackAndRestoreKeepsOwner",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          612,
+          625
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "acceptedRequestWaitsForSystemCallbackAndRestoreKeepsOwner",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23097,
+          "device_timestamp": "12-01 20:32:54.955"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "acceptedRequestWaitsForSystemCallbackAndRestoreKeepsOwner",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23098,
+          "device_timestamp": "12-01 20:32:54.961"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 66
+      },
+      {
+        "number": 45,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+        "method": "destroyingCurrentActivityAlsoReleasesOwnerWithoutPip",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          626,
+          639
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "destroyingCurrentActivityAlsoReleasesOwnerWithoutPip",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23099,
+          "device_timestamp": "12-01 20:32:54.962"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "destroyingCurrentActivityAlsoReleasesOwnerWithoutPip",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipOwnerTest",
+          "line": 23100,
+          "device_timestamp": "12-01 20:32:54.963"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipOwnerTest.kt",
+        "source_line": 209
+      },
+      {
+        "number": 46,
+        "class": "io.github.chenming0v0.oreach.android.media.AndroidPipAvailabilityTest",
+        "method": "realActivityCapabilityRequiresSystemSupportAndCurrentMedia",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          640,
+          654
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "realActivityCapabilityRequiresSystemSupportAndCurrentMedia",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipAvailabilityTest",
+          "line": 23101,
+          "device_timestamp": "12-01 20:32:54.966"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "realActivityCapabilityRequiresSystemSupportAndCurrentMedia",
+          "class": "io.github.chenming0v0.oreach.android.media.AndroidPipAvailabilityTest",
+          "line": 23650,
+          "device_timestamp": "12-01 20:32:56.032"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidPipAvailabilityTest.kt",
+        "source_line": 16
+      }
+    ],
+    "logcat_terminal": "46 tests, 0 failed, 0 ignored",
+    "job_output_identical": true,
+    "junit_xml_present": false
+  },
+  "sinks": [
+    {
+      "pass": 0,
+      "decoded": 147,
+      "presented": 147,
+      "audio_played_frames": 191040,
+      "idr_requests": 1,
+      "last_pts_us": 10899991,
+      "sdk": 34,
+      "abi": "x86_64",
+      "statistics": {
+        "frames_received": 140,
+        "frames_decoded": 134,
+        "frames_presented": 134,
+        "last_presented_pts_us": 10466662,
+        "last_presented_monotonic_us": 68550934,
+        "audio_packets_received": 199,
+        "audio_frames_decoded": 191040,
+        "audio_frames_played": 191040,
+        "audio_frames_captured": 0,
+        "video_packets_dropped": 1,
+        "oversize_datagrams": 0,
+        "video_queue_age_us": 0,
+        "decoder_name": "c2.android.avc.decoder",
+        "encoder_name": null,
+        "audio_source": "remote_opus"
+      }
+    },
+    {
+      "pass": 1,
+      "decoded": 146,
+      "presented": 146,
+      "audio_played_frames": 191040,
+      "idr_requests": 1,
+      "last_pts_us": 10866658,
+      "sdk": 34,
+      "abi": "x86_64",
+      "statistics": {
+        "frames_received": 147,
+        "frames_decoded": 141,
+        "frames_presented": 141,
+        "last_presented_pts_us": 10699993,
+        "last_presented_monotonic_us": 76942103,
+        "audio_packets_received": 199,
+        "audio_frames_decoded": 191040,
+        "audio_frames_played": 191040,
+        "audio_frames_captured": 0,
+        "video_packets_dropped": 1,
+        "oversize_datagrams": 0,
+        "video_queue_age_us": 0,
+        "decoder_name": "c2.android.avc.decoder",
+        "encoder_name": null,
+        "audio_source": "remote_opus"
+      }
+    }
+  ],
+  "session_volume": {
+    "source": "production_jni_audio_track",
+    "sdk": 34,
+    "samples": [
+      {
+        "pass": 0,
+        "percent": 0,
+        "confirmed": 0,
+        "played_before": 0,
+        "played_after": 15232,
+        "played_delta": 15232
+      },
+      {
+        "pass": 0,
+        "percent": 37,
+        "confirmed": 37,
+        "played_before": 15232,
+        "played_after": 34816,
+        "played_delta": 19584
+      },
+      {
+        "pass": 0,
+        "percent": 100,
+        "confirmed": 100,
+        "played_before": 34816,
+        "played_after": 54400,
+        "played_delta": 19584
+      },
+      {
+        "pass": 1,
+        "percent": 0,
+        "confirmed": 0,
+        "played_before": 0,
+        "played_after": 15232,
+        "played_delta": 15232
+      },
+      {
+        "pass": 1,
+        "percent": 37,
+        "confirmed": 37,
+        "played_before": 15232,
+        "played_after": 34816,
+        "played_delta": 19584
+      },
+      {
+        "pass": 1,
+        "percent": 100,
+        "confirmed": 100,
+        "played_before": 34816,
+        "played_after": 54400,
+        "played_delta": 19584
+      }
+    ],
+    "default_and_terminal_evidence": {
+      "json_contains_default_or_terminal_fields": false,
+      "basis": "同SHA SessionVolumeNativeSinkTest方法实际成功，所有循环断言运行，JSON在两轮关闭断言后写入",
+      "before_open_percent": -1,
+      "after_open_percent_each_pass": 100,
+      "last_active_percent_each_pass": 100,
+      "after_close_percent_each_pass": -1,
+      "close_return_each_pass": 0,
+      "sink_errors_after_each_step": 0,
+      "previous_owner_rejected_on_pass_1": true,
+      "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/SessionVolumeNativeSinkTest.kt",
+      "source_lines": [
+        64,
+        68,
+        71,
+        72,
+        89,
+        94,
+        97,
+        103
+      ]
+    }
+  },
+  "apk_verification": {
+    "producer_apk_or_native_sha256_manifest_present": false,
+    "hash_basis": "对已与上传ZIP摘要一致的归档实体自行计算；10个APK内原生库与归档apk-audit副本逐字节摘要相同",
+    "apks": [
+      {
+        "kind": "app",
+        "path": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "size_bytes": 73095545,
+        "sha256": "00cf99a826d53556dfd0fc6283796728c61067a6767a1d790621666e5efd5a4e",
+        "crc_verified": true,
+        "native_library_count": 9,
+        "required_entries": [
+          "lib/x86_64/libc++_shared.so",
+          "lib/x86_64/liboreach_android_host.so",
+          "lib/x86_64/liboreach_android_media.so",
+          "lib/x86_64/liboreach_app_registry.so",
+          "lib/x86_64/liboreach_engine.so",
+          "lib/x86_64/liboreach_media_client.so",
+          "lib/x86_64/liboreach_tsnet.so"
+        ]
+      },
+      {
+        "kind": "tests",
+        "path": "androidApp/build/outputs/apk/androidTest/debug/androidApp-debug-androidTest.apk",
+        "size_bytes": 5588822,
+        "sha256": "392945b697513c445d3b75ec886417c63837c84037962c544f3b9ce2dc310911",
+        "crc_verified": true,
+        "native_library_count": 1,
+        "required_entries": [
+          "assets/android-media/audio.opus",
+          "assets/android-media/video.au",
+          "lib/x86_64/liboreach_android_media_test.so"
+        ]
+      }
+    ],
+    "libraries": [
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/libandroidx.graphics.path.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/libandroidx.graphics.path.so",
+        "size_bytes": 10760,
+        "sha256": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/libc++_shared.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/libc++_shared.so",
+        "size_bytes": 1229808,
+        "sha256": "2e855857f80819737d25a663109fedf816a5e996a85423166806014a06593256",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/libjnidispatch.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/libjnidispatch.so",
+        "size_bytes": 116904,
+        "sha256": "288eafff19a70e833498201071c3d724f03f32ee8ff64a14fca50b57d975db70",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_android_host.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_android_host.so",
+        "size_bytes": 8502056,
+        "sha256": "29e7cf31b9b947743bc5658af13cc2e121b3e6dc92b26980615f88a6ae182f65",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_android_media.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_android_media.so",
+        "size_bytes": 290408,
+        "sha256": "e798432bc48fd1353b657ac4da28de120f0892cc1706344662fdfa63a37b5bcc",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_app_registry.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_app_registry.so",
+        "size_bytes": 255272,
+        "sha256": "7d430374be958309769cd605fea06217427a3917542ed19f53b9fbdd25f8c849",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_engine.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_engine.so",
+        "size_bytes": 9053224,
+        "sha256": "2763f3fb3af584f9118be8e6317778f544f0ff9b99cfb8565ddd042b4fd10d17",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_media_client.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_media_client.so",
+        "size_bytes": 7328192,
+        "sha256": "b2c8306de2b7e9e27b570259b2eb06fbbca0ed1d065877faeb9a1a4d88719430",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_tsnet.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_tsnet.so",
+        "size_bytes": 22884360,
+        "sha256": "7d86a44e5edd2522f5062d1685f1385e666212ec65809d3fc20428cdbf021243",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "tests",
+        "apk": "androidApp/build/outputs/apk/androidTest/debug/androidApp-debug-androidTest.apk",
+        "entry": "lib/x86_64/liboreach_android_media_test.so",
+        "audit_copy": "build/media-app-logs/apk-audit/tests/liboreach_android_media_test.so",
+        "size_bytes": 41168,
+        "sha256": "1d9c58833c4f31fbb778f4a7ec4074ec50277a628246011dbd13b60e672b1eef",
+        "audit_copy_hash_matches": true
+      }
+    ]
+  },
+  "verification_status": "passed",
+  "check_count": 385,
+  "verification_script": {
+    "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\verify_358_evidence.py",
+    "sha256": "2201da5059d7d6c5c84994edabac4f52e75db2feb25f5b01449396fb58d9b012"
+  },
+  "scope": {
+    "system_pip_host_pair": "pending on candidate with corrected Onexus pin",
+    "scan_tools": "not present in fdd9536",
+    "120fps": "not tested; API34 x86_64 c2.android.avc.decoder is software functional evidence"
+  }
+}
