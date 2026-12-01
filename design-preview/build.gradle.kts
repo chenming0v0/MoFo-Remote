@@ -34,6 +34,7 @@ kotlin {
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser { commonWebpackConfig { outputFileName = "oreach-preview.js" } }
+        nodejs()
         binaries.executable()
     }
     sourceSets {
@@ -45,13 +46,30 @@ kotlin {
                 implementation(compose.runtime)
                 implementation(compose.foundation)
                 implementation(compose.ui)
+                implementation(compose.components.resources)
                 implementation(libs.miuix.ui)
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.kotlinx.serialization.json)
+            }
+        }
+        commonTest {
+            kotlin.srcDir("../Chenova-Oreach/app/src/commonTest/kotlin")
+            dependencies {
+                implementation(kotlin("test"))
+                implementation(libs.kotlinx.coroutines.test)
             }
         }
         wasmJsMain {
             resources.srcDir(layout.buildDirectory.dir("generated/preview-resources"))
         }
     }
+}
+
+// 与正式应用共享资源包和原始素材，不生成第二套资源名称。
+compose.resources {
+    packageOfResClass = "io.github.chenming0v0.oreach.resources"
+    customDirectory(
+        sourceSetName = "commonMain",
+        directoryProvider = provider { layout.projectDirectory.dir("../Chenova-Oreach/app/src/commonMain/composeResources") },
+    )
 }

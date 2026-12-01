@@ -1,32 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-import { expect, record, settleSemantics } from './evidence.mjs';
-import { clickSemantic } from './interactions.mjs';
+import { titleControl } from './title-controls.mjs';
+import { expect } from './evidence.mjs';
+import { clickAction, navigate, control } from './interactions.mjs';
 
-export function identityCard(page) {
-  // 首页卡片有独立的“切换身份”提示；弹层容器和选项都不含这段文案。
-  return page.getByRole('button').filter({ hasText: /(?:自动选择身份 · 切换|已置顶展示 · 切换身份|登录后展示账号身份)/ });
-}
-
-export async function chooseIdentity(page, label, username) {
-  const title = page.getByText('展示哪个身份', { exact: true });
-  const choices = page.getByLabel('可选择的展示身份', { exact: true });
-  const syncing = page.getByLabel('账号身份同步中', { exact: true });
-  await expect(title).toBeAttached();
-  // 定时账号同步期间选项禁用。最多三次真实指针，每次都等待弹层可选并核对关闭结果。
-  for (let attempt = 0; attempt < 3; attempt++) {
-    // 上次点击的关闭语义也可能在等待期间到达，关闭后直接核对首页结果。
-    await expect.poll(async () => !await title.count() || await choices.count() === 1).toBe(true);
-    if (!await title.count()) break;
-    // reveal 的语义稳定等待可能跨过一次后台刷新；稳定范围不随 busy 更名而丢失。
-    const panel = choices.or(syncing);
-    const option = panel.getByRole('button', { name: label, exact: true });
-    await clickSemantic(page, option, true, choices);
-    await settleSemantics(page);
-    if (!await title.count()) break;
-    await record(page, 'identity-selection-pending', { attempt, syncing: await syncing.count() });
+export async function openAccount(page, size, username = '官方演示账号') {
+  if (size.platform === 'android') {
+    await navigate(page, '我的');
+    await clickAction(page, username);
+  } else {
+    await titleControl(page, 'account');
+    await clickAction(page, '我的账号');
   }
-  await expect(title).toHaveCount(0);
-  await expect(identityCard(page)).toHaveCount(1);
-  await expect(identityCard(page)).toContainText(username);
-  await expect(identityCard(page)).toContainText('已置顶展示');
+  await expect(page.getByText('我的账号', { exact: true })).toBeAttached();
+}
+export const identityCard = control;
+export async function chooseIdentity(page, label) {
+  await clickAction(page, '在「我的」页显示');
+  await clickAction(page, label);
+  const platform = await page.locator('body').getAttribute('data-preview-platform');
+  await clickAction(page, platform === 'android' ? '确定' : '完成');
 }

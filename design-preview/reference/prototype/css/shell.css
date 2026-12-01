@@ -1,0 +1,356 @@
+/* 评审台、手机/桌面外框、导航外壳、弹层 */
+body {
+  background: var(--stage-bg);
+  color: var(--stage-ink);
+  overflow: hidden;
+}
+
+/* —— 评审面板（原型外部，用来切换状态） —— */
+.review {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  bottom: 16px;
+  width: 236px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 16px;
+  overflow-y: auto;
+  background: var(--stage-panel);
+  border: 1px solid var(--stage-line);
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.review h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--on-surface);
+}
+
+.review .rv-sub {
+  margin-top: 4px;
+  line-height: 1.5;
+  color: var(--on-surface-2);
+}
+
+.rv-group > span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--on-surface-2);
+}
+
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--stage-line);
+}
+
+.seg button {
+  flex: 1 0 auto;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  color: var(--on-surface-2);
+  white-space: nowrap;
+}
+
+.seg button.on {
+  background: var(--surface);
+  color: var(--on-surface);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+}
+
+.review .rv-note {
+  margin-top: auto;
+  line-height: 1.6;
+  color: var(--on-surface-2);
+  font-size: 12px;
+}
+
+.review .rv-note a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* —— 舞台：外框按视口等比缩放 —— */
+#stage {
+  position: fixed;
+  inset: 0 0 0 268px;
+  overflow: hidden;
+}
+
+#fit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center center;
+}
+
+/* —— 手机外框 —— */
+.phone {
+  width: 390px;
+  height: 844px;
+  padding: 11px;
+  border-radius: 54px;
+  background: #0a0a0a;
+  box-shadow: var(--shadow-frame);
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--on-surface);
+}
+
+.phone .screen {
+  border-radius: 43px;
+}
+
+.statusbar {
+  flex: none;
+  height: 46px;
+  padding: 15px 28px 0 30px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.statusbar .sb-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--on-surface);
+  opacity: .82;
+  transform: translateX(-50%);
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* —— 桌面窗口外框 —— */
+.desktop {
+  width: 1200px;
+  height: 760px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-frame);
+}
+
+.titlebar {
+  flex: none;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+  font-size: 12.5px;
+  color: var(--on-surface-2);
+}
+
+.titlebar .tb-logo {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #3482ff, #8b6cff);
+}
+
+.titlebar .win-ctl {
+  margin-left: auto;
+  display: flex;
+}
+
+.titlebar .win-ctl span {
+  width: 46px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+
+/* —— 应用外壳 —— */
+.app {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.desktop .app {
+  flex-direction: row;
+}
+
+.page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 0 16px 28px;
+}
+
+.page::-webkit-scrollbar {
+  display: none;
+}
+
+.desktop .page {
+  padding: 4px 40px 40px;
+  scrollbar-width: thin;
+}
+
+.page-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* 手机底部导航（miuix NavigationBar） */
+.navbar {
+  flex: none;
+  display: flex;
+  height: 80px;
+  padding: 7px 8px 20px;
+  background: var(--nav);
+  border-top: 1px solid var(--divider);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--on-surface-2);
+  transition: color .2s;
+}
+
+.nav-item.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* —— 弹层：手机底部弹出，桌面居中 —— */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 12px 18px;
+  background: var(--scrim);
+  animation: fade .2s ease;
+}
+
+.desktop .overlay {
+  align-items: center;
+  padding: 24px;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 0 20px;
+  border-radius: var(--r-dialog);
+  background: var(--dialog);
+  box-shadow: var(--shadow-dialog);
+  animation: rise .32s var(--ease-rise);
+}
+
+.dialog.wide {
+  max-width: 460px;
+}
+
+.dialog-body {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.dialog-body::-webkit-scrollbar {
+  display: none;
+}
+
+.dialog .seg {
+  background: var(--surface-3);
+}
+
+[data-theme="light"] .dialog .seg {
+  background: var(--surface-2);
+}
+
+.dialog .seg button.on {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* 窄屏（手机上打开原型）：评审面板收起，外框铺满 */
+.rv-toggle {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .review {
+    display: none;
+    right: 16px;
+    width: auto;
+    bottom: auto;
+    max-height: calc(100% - 80px);
+  }
+
+  .review.open {
+    display: flex;
+  }
+
+  .rv-toggle {
+    display: block;
+    position: fixed;
+    right: 14px;
+    bottom: 14px;
+    z-index: 60;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 18px;
+    background: var(--stage-panel);
+    border: 1px solid var(--stage-line);
+    color: var(--on-surface);
+    font-size: 13px;
+  }
+
+  #stage {
+    inset: 0;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px) scale(.98); }
+}

@@ -75,7 +75,12 @@ def verify_interactions(results: Path):
         clicks = [entry for entry in entries if entry['action'] == 'click']
         if not clicks:
             # 外框用例只操作普通HTML，必须有双平台截图证明它不是漏掉的应用用例。
-            assert (journal.parent / 'dual-platform.png').is_file(), journal
+            assets = [entry for entry in entries if entry['action'] == 'asset-capture']
+            if assets:
+                assert all(e['entry'] in {'glyphs', 'images'} for e in assets), journal
+                assert list(journal.parent.glob('*.metadata.json')) and list(journal.parent.glob('*.png')), journal
+            else:
+                assert (journal.parent / 'dual-platform.png').is_file(), journal
             continue
         app_groups += 1
         assert all(entry['geometry']['point']['canvasHit'] for entry in clicks), journal

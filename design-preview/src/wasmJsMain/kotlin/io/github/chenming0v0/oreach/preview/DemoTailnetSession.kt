@@ -16,12 +16,11 @@ internal class DemoTailnetSession(
         private set
     var expiresAt = demoSeconds() + lifetime
         private set
-    private var changedAt = demoMillis()
     val terminal get() = state in setOf("rejected", "cancelled", "expired", "closed")
 
     fun transition(next: String) {
         if (terminal) return
-        state = next; revision++; changedAt = demoMillis()
+        state = next; revision++
         if (next == "active") expiresAt = demoSeconds() + 60
     }
     fun refresh() {
@@ -30,7 +29,8 @@ internal class DemoTailnetSession(
             state == "active" -> expiresAt = demoSeconds() + 60
             expiresAt <= demoSeconds() -> transition("expired")
             state == "connecting" -> transition("pending")
-            state == "accepted" && demoMillis() - changedAt >= 1_000 -> transition("active")
+            // 仅在明确批准后的查询返回演示授权；不靠计时推进成功。
+            state == "accepted" -> transition("active")
         }
     }
     fun view() = buildJsonObject {

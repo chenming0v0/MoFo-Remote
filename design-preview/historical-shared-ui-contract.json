@@ -1,0 +1,134 @@
+{
+  "shared_ui_commit": "3594987a781260e2a8e5f723d8eddb1fb7d583ea",
+  "evidence": "源码合同与演示夹具；不代表真实网络或媒体通过",
+  "files": {
+    "kotlin/io/github/chenming0v0/oreach/App.kt": "90665249711d070c8b93d4eb6aad526ef44d017de8103c3c49eda8435a23af7f",
+    "kotlin/io/github/chenming0v0/oreach/domain/AccountControl.kt": "732bfbc82b76f7670c7abdf3b35e4e98ffc6509a4cc01fdb49d21053e8cd45e7",
+    "kotlin/io/github/chenming0v0/oreach/domain/AccountState.kt": "b55b849c7d317b6c026bcc252a15737a2676e9787a96ed6eea261dedf98485f4",
+    "kotlin/io/github/chenming0v0/oreach/domain/AccountStore.kt": "ff342bd4704cdde2956eb570a999eeb477be23fc220e903859e0991483aaeb50",
+    "kotlin/io/github/chenming0v0/oreach/domain/BackendClient.kt": "8ebc57ba4307179ccabf4144a01592d794304b5523d0a4c9b4eba7de90bae147",
+    "kotlin/io/github/chenming0v0/oreach/domain/ConnectionState.kt": "b0490f97dc3badf78b1415c51379e2eaad4aeebb432bd1ce0e35090463609aed",
+    "kotlin/io/github/chenming0v0/oreach/domain/ConnectionStore.kt": "35a6dfd3aa6dfb543435042b201a8f4aafb5cba18f07c680a371b3f7148d8b15",
+    "kotlin/io/github/chenming0v0/oreach/domain/ControlPlaneClient.kt": "050a643e9f358eaf3b62e4ea9de8762eb435d0e57ec0395a09ea1b8b30409aef",
+    "kotlin/io/github/chenming0v0/oreach/domain/ControlPlaneModels.kt": "126a93a2f3d70bdb665acc3ac5f46ea7f679fc75703b6c0ba979fed738ec8a77",
+    "kotlin/io/github/chenming0v0/oreach/domain/ControlSessionStore.kt": "186f201e211a014f71955c0820f5b24bfc17381a657e4144ae8e7f22642634a5",
+    "kotlin/io/github/chenming0v0/oreach/domain/DeviceLibrary.kt": "57856d75fc1e9f0fde204c7cbfe4120d66bd48b866a937c923b499a8ab07a57e",
+    "kotlin/io/github/chenming0v0/oreach/domain/Devices.kt": "6c0ed6c090297cd1d833fe6ebc1c6910e6b2e3ec195db55f72f6782e41d3f626",
+    "kotlin/io/github/chenming0v0/oreach/domain/EngineJson.kt": "cd4c5884b8ced995eaaa11700dea7d55491ec4c8fe53f19be88eff4a9724526a",
+    "kotlin/io/github/chenming0v0/oreach/domain/Identities.kt": "eb37102ce72640bd2d140e064845be5a2d95c136390646cda8e30357ea9319e5",
+    "kotlin/io/github/chenming0v0/oreach/domain/Latency.kt": "e129ab987e6890dd89a6f2375afa2e77b56384cde0ccf8c0145be3eb1cb4308f",
+    "kotlin/io/github/chenming0v0/oreach/domain/MediaPlatformPort.kt": "dacab800ff3ce932a67038b51f72c994ad763c2ff6add60840a791f98cea86f5",
+    "kotlin/io/github/chenming0v0/oreach/domain/MediaState.kt": "7738ab77e31b5ed1905afb37a603679ad06a08c7de89f936a5f033597043856e",
+    "kotlin/io/github/chenming0v0/oreach/domain/MediaStore.kt": "b7cc3d1b5f21c01a4ed371cbc0cddf6485ba9b589378501af023c572dd883230",
+    "kotlin/io/github/chenming0v0/oreach/domain/PasswordDisplayResult.kt": "627ac084448962a902d0a46f09cfbc9fb4390f362b233ddc4933e0997245685d",
+    "kotlin/io/github/chenming0v0/oreach/domain/PeerTrustStore.kt": "a12b6e7430d3d46cf08557553760225eac24131eb9ed8dbc59829f4d122fc736",
+    "kotlin/io/github/chenming0v0/oreach/domain/Preferences.kt": "b53415a32e60c9f6d2445fab19d3fc5a3b7377535e8d2983b822f3f8788cb596",
+    "kotlin/io/github/chenming0v0/oreach/domain/RouteDiscovery.kt": "8636ee154118b799b17c01a5a9f37de0a8fe6b1807bb25241a7b0c0f777170cf",
+    "kotlin/io/github/chenming0v0/oreach/domain/Routes.kt": "850bbd3dc8054c5d1eeba8859682b773b60731d28cf309643c5b1416afd550df",
+    "kotlin/io/github/chenming0v0/oreach/domain/ServerProfiles.kt": "f1e1b031d3619199dfb7a946170c3849b21a14fe7555f9f509df38c3d9a84309",
+    "kotlin/io/github/chenming0v0/oreach/domain/TailnetApprovalStore.kt": "e57a4de44cae566a38084d32390f5f0f38ee7b52880240f04fb53427aaad1713",
+    "kotlin/io/github/chenming0v0/oreach/domain/TailnetMediaSession.kt": "dc2c6873a004df145a63b62ca4b2b21e2ad65406e2013fdb470ce7e7eeab08b2",
+    "kotlin/io/github/chenming0v0/oreach/domain/TailscaleState.kt": "2b15024313f7b7d700dcc6c07af61968c470a6b61dde1166fe526b7896a12ad3",
+    "kotlin/io/github/chenming0v0/oreach/domain/TailscaleStore.kt": "e550dbaa8a32a62b90e9a1902b1ea90c678fabd7be75501b05b0284a7943c0fa",
+    "kotlin/io/github/chenming0v0/oreach/EnginePort.kt": "c6f336557f5818c0f04bba18aab6f42c48b5b9b129c8a1d1c3db476ec3b3aa81",
+    "kotlin/io/github/chenming0v0/oreach/ui/AccountScreen.kt": "398b23463bc67d3e46436e6eac5b42767170f3616e27808f71e64a9ca6f454b9",
+    "kotlin/io/github/chenming0v0/oreach/ui/Components.kt": "30622d9ea1965a4ed6ce5c189360e7bf03e8aa558d3d398f971678ad5dea407a",
+    "kotlin/io/github/chenming0v0/oreach/ui/ConnectionScreens.kt": "3719abd48ec8b25525943cea95cf6e1a0ba2d6bb3f524397f0b526050d8f5076",
+    "kotlin/io/github/chenming0v0/oreach/ui/ControlSessionsPanel.kt": "99174f068bbb8c06afb9895f6131b04f657f7e5df8e3d3052c915025e942f1e3",
+    "kotlin/io/github/chenming0v0/oreach/ui/DevicesScreen.kt": "0e59e4188aa601d144e5da311c690d83da362cafbe7cfc8aeea5bf1ac9ba86cf",
+    "kotlin/io/github/chenming0v0/oreach/ui/FeatureCard.kt": "0aef0417ec3ec7d1bf8162e1db1b9dd9fd5c6bee85d29c88b460360c3fa4e416",
+    "kotlin/io/github/chenming0v0/oreach/ui/MediaControls.kt": "1f57aaadf4339fc35b7eae1e6931db42af770b5e874c81924c44ba50c159f065",
+    "kotlin/io/github/chenming0v0/oreach/ui/MineScreen.kt": "21def493d38dc48b382441a7b15ead3982f153e3e553715454a9162feba1d679",
+    "kotlin/io/github/chenming0v0/oreach/ui/Navigation.kt": "af68425cd6a5ae45171d695b752e998980aea896e6a13d4fa91318d63095f447",
+    "kotlin/io/github/chenming0v0/oreach/ui/PasswordVisibilityState.kt": "0b15de94e628b1dbede0fef49840c947964d2b20466ebe7eb75f5ff384820b6b",
+    "kotlin/io/github/chenming0v0/oreach/ui/RouteCard.kt": "8161cf8f70950ebef85dfdf8b96f3ce1d7e51f7b1e8e11933a7f999aeed75479",
+    "kotlin/io/github/chenming0v0/oreach/ui/SavedDevices.kt": "c973681f02a50688dd35c548db4443e0831e71f172951cce7ba53825db68e710",
+    "kotlin/io/github/chenming0v0/oreach/ui/SettingsScreen.kt": "f793a86d0e1636c3783d7ed8bb8eb3aee39e18765291b9ff6acb1e72540b0ad9",
+    "kotlin/io/github/chenming0v0/oreach/ui/TailnetMediaPanel.kt": "43361fa79b052f933e86e92ed72debcfeb81e56fc8723361357c930a8aea39c6",
+    "kotlin/io/github/chenming0v0/oreach/ui/TailscalePanel.kt": "9394b69172a1c886cbb448452f226b5aedddf31d5dee6748e49ae2daacc5a5ef",
+    "kotlin/io/github/chenming0v0/oreach/ui/Theme.kt": "31807642de4c6e1cd0b250e168f22d9a88d3caa9f3a9baf1c3033adc1de4d006"
+  },
+  "follow_up": "已同步报告85的Tailnet媒体授权、审批store和UI入口；原型仅演示真实DTO形状与明确操作，media.snapshot帧数/音频帧数保持0，所有交互记录标记real_media_evidence=false。",
+  "interaction_review": {
+    "task": 80,
+    "run": 46259483299,
+    "oreach_base": "c5c6fb20c95819d09ade7f231068b61bd6214fe1",
+    "files": [
+      "kotlin/io/github/chenming0v0/oreach/ui/ConnectionScreens.kt",
+      "kotlin/io/github/chenming0v0/oreach/ui/MineScreen.kt"
+    ],
+    "reason": "仅增加身份列表同步/可选状态及诊断左右列contentDescription；布局、点击回调、媒体与DTO合同保持原逻辑。"
+  },
+  "tailnet_media_sync": {
+    "source_report": "control2/reports/85-shared-tailnet-media-ui.md",
+    "common_main_files": 45,
+    "changed_contract_files": [
+      "kotlin/io/github/chenming0v0/oreach/App.kt",
+      "kotlin/io/github/chenming0v0/oreach/domain/ConnectionState.kt",
+      "kotlin/io/github/chenming0v0/oreach/domain/ConnectionStore.kt",
+      "kotlin/io/github/chenming0v0/oreach/domain/EngineJson.kt",
+      "kotlin/io/github/chenming0v0/oreach/domain/MediaPlatformPort.kt",
+      "kotlin/io/github/chenming0v0/oreach/domain/MediaStore.kt",
+      "kotlin/io/github/chenming0v0/oreach/domain/RouteDiscovery.kt",
+      "kotlin/io/github/chenming0v0/oreach/domain/TailnetApprovalStore.kt",
+      "kotlin/io/github/chenming0v0/oreach/domain/TailnetMediaSession.kt",
+      "kotlin/io/github/chenming0v0/oreach/ui/ConnectionScreens.kt",
+      "kotlin/io/github/chenming0v0/oreach/ui/DevicesScreen.kt",
+      "kotlin/io/github/chenming0v0/oreach/ui/MediaControls.kt",
+      "kotlin/io/github/chenming0v0/oreach/ui/TailnetMediaPanel.kt"
+    ],
+    "request_contract": {
+      "route_grant": "media_session",
+      "tailscale_network": "tcp",
+      "default_port": 46980,
+      "route_lifetime_seconds": 30,
+      "explicit_connect_confirmation": true,
+      "profile_id": "",
+      "peer_public_key": ""
+    },
+    "prototype_evidence": {
+      "evidence_kind": "prototype_demo",
+      "real_media_evidence": false,
+      "frames_presented": 0,
+      "audio_frames_played": 0
+    }
+  },
+  "shared_source": {
+    "common_main_files": 45,
+    "aggregate_sha256": "1bf791b4de873a2ca276e765ce127888b0a026a18b3dfdbd1fefe26496fcf980",
+    "aggregate_method": "SHA-256 over sorted commonMain/kotlin-relative paths followed by each file byte stream"
+  },
+  "password_display_sync": {
+    "source_report": "control2/reports/123-secure-profile-password-display.md",
+    "common_main_files": 45,
+    "changed_contract_files": [
+      "kotlin/io/github/chenming0v0/oreach/domain/AccountState.kt",
+      "kotlin/io/github/chenming0v0/oreach/domain/AccountStore.kt",
+      "kotlin/io/github/chenming0v0/oreach/domain/PasswordDisplayResult.kt",
+      "kotlin/io/github/chenming0v0/oreach/domain/ServerProfiles.kt",
+      "kotlin/io/github/chenming0v0/oreach/ui/AccountScreen.kt",
+      "kotlin/io/github/chenming0v0/oreach/ui/MineScreen.kt",
+      "kotlin/io/github/chenming0v0/oreach/ui/PasswordVisibilityState.kt"
+    ],
+    "secret_store_key_format": "profile-<id>-password",
+    "rules": {
+      "server_password_default": "hidden",
+      "server_password_reveal": "explicit_current_profile_read",
+      "hide_or_identity_change": "clear_in_memory_value",
+      "legacy_token_only": "password_not_saved",
+      "tailscale": "identity_name_without_server_password",
+      "profile_isolation": true,
+      "saved_result_string": "[redacted]"
+    },
+    "prototype_fixture": {
+      "credential_values": "synthetic_only",
+      "storage": "per_view_in_memory_secret_store",
+      "dto_password_fields": "[redacted]",
+      "screenshot_state": "hidden",
+      "real_login_or_network_evidence": false,
+      "trace_while_password_revealed": "disabled",
+      "automatic_screenshot_while_password_revealed": "disabled",
+      "scenario": "password-visibility"
+    }
+  }
+}

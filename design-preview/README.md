@@ -1,91 +1,80 @@
 # 辰夕易达双平台共源预览
 
-工程直接编入 `../Chenova-Oreach/app/src/commonMain/kotlin` 的全部共享源码，通过 `OreachApp(engine, secrets, officialServer, localDevice)` 使用正式页面、状态管理与主题。当前适配共享 UI 提交 `3594987`及工作区后续媒体与密码显隐入口；`shared-ui-contract.json` 记录全部45个共享文件的 SHA-256 和聚合摘要，preflight 在界面或合同变化时要求先同步完整原型合同。
+预览直接编译 Oreach 的全部 `commonMain`、Compose 原图资源和 `commonTest`。`platform=android` 调用正式 `PhoneApp`，`platform=windows` 调用正式 `DesktopRoot`；账号、设备、线路、偏好和连接继续走同一 UiRuntime/store。演示响应仅由 EnginePort、SecretStore、MediaPlatformPort 适配器提供，外框及截图持续标明“演示”。
 
-## 体验入口
+## 入口与参数
 
-下载 `Control2 shared UI prototype` 成功产物中的 `oreach-prototype-0.1.0-control2.1.zip`，在允许运行的云端环境解压并执行：
+在允许应用运行的云端环境，通过 HTTP 打开成功制品中的 `index.html`。首页提供双平台外框，单视口入口为 `app.html`。本机 hei1491 只做源码、Python 静态检查与 Git 操作，不启动预览、Gradle、Node 或 Playwright。
 
-```bash
-python -m http.server 4173 --bind 127.0.0.1
-```
-
-通过该云端环境的浏览器访问 `http://127.0.0.1:4173/`。Wasm需要HTTP加载。本任务的 hei1491 电脑只做源码编辑及静态检查，禁止启动应用、浏览器、Gradle或Playwright。
-
-Windows应用视口1440×900，Android 390×844；平台参数显式注入「演示 Windows 电脑」/「演示 Android 手机」及windows/android，不按屏宽猜测系统。四导航为我的设备、远程协助、服务器、我的。默认深色、渐变磨砂卡片和主题偏好来自同一共享UI。切换展示平台保留操作；刷新或切换场景恢复各自独立的内存演示数据。
-
-每个视口永久显示「演示数据 · 模拟连接」，独立入口另有顶部演示横幅；应用截图也包含水印。6.25ms服务器耗时、18.42ms诊断RTT、24.75ms TS测量均为演示值。所有接口在内存内响应，不访问演示域名。账号显隐流程只使用合成演示凭据，暂存在每视口独立的内存 SecretStore；默认隐藏、显式查看后可再次隐藏，刷新即清空。Tailscale只显示演示身份名，不提供服务器密码。Auth Key不持久化；DTO及QA证据中的凭据字段脱敏，截图保存前会检查密码仍处于隐藏态。
-
-## 演示场景与操作
-
-| 参数 | 初始状态与操作 |
+| 参数 | 值与作用 |
 | --- | --- |
-| `success`（默认） | 官方/自建已登录并经正式UI自动注册；官方优先，自建登录时间更新。2在线、2离线，其中1台为租约过期；官方分页再显示平板。 |
-| `password-visibility` | 双身份都有独立合成凭据；“我的”默认遮蔽，显式查看后可隐藏并清空，切换身份不串值。 |
-| `signed-out` | 两服务已配置但未登录；任意非空演示用户名、密码可登录并注册本机。 |
-| `self-only` | 仅自建有效；可在协助页开启两分钟窗口，核对并批准或拒绝演示伙伴请求。 |
-| `stale-identity` | 置顶官方令牌验证失败，自动回退到自建。 |
-| `devices-empty` | 两账号已注册，但设备列表为空。 |
-| `empty` | 无自建配置，保留官方演示登录入口。 |
-| `slow` / `timeout` / `expired` / `identity` | 手动邀请分别演示12秒可取消握手、超时、邀请过期、身份不一致。 |
-| `connected` | 预置演示诊断连接，可探测、断开。 |
-| `account-error` | 登录返回 `invalid_credentials`。 |
-| `tailscale-only` | 两账号未登录；手动初始化TS、输入演示Auth Key登录并展示TS身份。 |
-| `tailscale-stale` / `tailscale-unreachable` | TS登录后分别展示过期测量、点击测速失败；失败保留登录身份。 |
+| `platform` | `android` / `windows`，缺省 windows；明确注入对应本机名和平台，不按宽度猜系统 |
+| `scenario` | 默认 `signed-out`；下表列出正式根验收使用的夹具 |
+| `theme` | `Dark` / `Light` / `System`；缺省深色。每个视口独立内存存储，刷新恢复选定场景 |
+| `entry` | 默认 `app`；`glyphs` 调正式 `PrototypeGlyphGallery`；`images` 展示原图组件 |
+| `glyphPage` | 0–12；每页最多6项，覆盖73个Glyph及Android遮罩，各有3 API × 14/24/40dp |
+| `guide` | `fresh` 启动首次引导专项；普通手机fixture通过正式SecretStore合同预置已读 |
+| `motion` | `still` 使用公共减少动态设置，云端截图默认开启；可移除此值观察正常动效 |
+| `framed` | `1` 隐藏外层顶部提示条，水印仍存在，应用逻辑视口尺寸不变 |
 
-可分享 `?view=both&scenario=success&theme=Dark`。官方来源 `https://official.preview.example.invalid`；自建来源 `https://home.preview.example.invalid`。未知服务器可保存配置，其接口返回不可用。账号、注册、会话和退出按profile隔离。
+示例：`app.html?platform=android&scenario=signed-out&theme=Dark&framed=1`；图集为 `app.html?platform=android&entry=glyphs&glyphPage=0&theme=Light&framed=1`。
 
-点击设备进入正式远控入口；媒体平台未装配时请求按钮不可用。通过「设备详情 / 收藏 / 撤销」查看详情。点击「高级 · 邀请与通路诊断」后，可查询诊断线路并连接；创建邀请需点击「高级 · 创建诊断邀请」。引擎返回30秒有效的不透明`route_id`，UI选择后发送同一ID与目标。刷新后原显式选择失效，需重新选择；连接时演示伙伴在4.5秒后批准诊断请求。只在已连接时探测设备RTT，线路中的服务器HTTPS耗时单独标注。切换展示身份不改变线路。
+## 夹具合同
 
-协助页「开启两分钟协助窗口」会收到该profile的演示诊断请求。「核对并批准」显示正式确认弹层，点击确认后才发出包含revision、公钥、expected_grant、user_confirmed和幂等键的accept；拒绝/关闭只处理该会话的profile。账号退出清除对应注册与会话，显示服务器撤销处理中。
+| 场景 | 数据与可验操作 |
+| --- | --- |
+| `signed-out` | 官方和家庭服务已配置但未登录；任意非空合成账号密码经过真实登录、校验和注册路径 |
+| `success` | 官方+家庭已登录，自动注册本机；首次设备页2在线2离线，家庭过期租约归离线；官方另有分页设备 |
+| `multi-identity` | 官方+两个独立自建profile；可再登录TS。不同profile相同设备ID仍隔离 |
+| `self-only` / `stale-identity` | 仅家庭有效 / 官方验证失败后从置顶回退家庭 |
+| `devices-empty` / `empty` | 账号有效但设备空 / 无自建配置，官方仍可登录 |
+| `account-error` / `account-recovery` | 登录持续失败 / 第一次失败、用户重新提交后成功 |
+| `password-visibility` | 两profile各有合成密码，主动显示、隐藏、切换身份与离页清理 |
+| `tailscale-only` / `tailnet-media` | TS初态未登录；Auth Key请求产生演示身份，远控申请保持等待伙伴批准，用户可取消 |
+| `tailnet-media-expired` | 明确发起申请后12秒过期；不产生首帧 |
 
-服务器页初始化内置TS后，「使用浏览器授权登录」只显示演示URL，保持未登录。使用任意非空演示Auth Key才能得到演示Running身份和peer。选择peer后展开高级诊断并查询线路，先检查缺端口不可选，再手动填写演示端口`47998`、选择UDP/TCP、刷新线路并连接。结果为`transport_ready`、`media_ready=false`。正式UI仍提示媒体入口待装配。官方 > 自建 > TS优先级、手动置顶与退出回退均由共享store处理。
+适配器只识别官方、家庭和工作室的 `.preview.example.invalid` 来源。未知服务器配置可保存，网络请求明确不可用。TS浏览器授权只返回演示HTTPS URL，保持未登录；Auth Key只使用合成值。令牌、密码、邀请码和批准密钥从DTO/日志脱敏，密码显示期间关闭自动截图、trace及录像。
 
-手动邀请为 `ornova://demo-only/not-a-real-invitation`。保留邀请展示、监听、取消、诊断、最近连接、收藏及错误流程。
+真实设备选择进入 `Discover`；返回的不透明 `route_id`、目标及 `requested_grant=media_session` 原样进入连接请求，并检查 `user_confirmed=true`。Tailnet使用TCP 46980、30秒候选有效期；服务器fixture对媒体请求明确返回unsupported，不模拟服务已提供媒体。媒体快照恒为零帧、零音频、空事件流，`real_media_evidence=false`。原生窗口动作返回明确的浏览器演示不可用结果。
 
-## 云端构建
+## 云端执行与来源绑定
 
-主仓 `.github/workflows/prototype-control2.yml` 使用提交固定的Oreach gitlink。主集成方先提交本轮文件及对应共享源码，再更新gitlink并触发；不能重跑仍引用旧DTO的提交。本轮不执行Git写入或触发旧提交。
+主集成方先提交并合入UI工作树，更新主仓Oreach gitlink，再统一推送/调度 `prototype-control2.yml`。旧gitlink会被preflight拒绝，不能作为新根通过证据。本任务不推送、不调度CI。
 
-固定Kotlin 2.4.21、Compose 1.12.2、miuix 0.9.4、Gradle 9.7.0、JDK21、Node22.14.0。Wasm使用setup-node提供的Node/npm；保留 `FAIL_ON_PROJECT_REPOS` 和限定Binaryen仓库。发布源码依据见 `dependency-evidence.json`。
-
-以下命令只在GitHub Actions执行：
+依赖继续取仓库版本目录，Node22.14.0、JDK21、Gradle9.7.0；无源文件排除。Compose资源包固定为 `io.github.chenming0v0.oreach.resources`，customDirectory指向正式资源。全部业务测试由 `wasmJsNodeTest` 在云端执行。
 
 ```bash
 python3 -B scripts/preflight.py --require-clean-source
 python3 -B scripts/prepare.py
-bash ./gradlew --no-daemon --stacktrace wasmJsBrowserDistribution collectPreviewDependencies
+bash ./gradlew --no-daemon --stacktrace wasmJsBrowserDistribution wasmJsNodeTest collectPreviewDependencies
 python3 -B scripts/package_preview.py stage
-cd qa
-npm ci --no-audit --no-fund
-npx --no-install playwright install --with-deps chromium
-npm test
-cd ..
+(cd qa && npm ci --no-audit --no-fund && npx --no-install playwright install --with-deps chromium && npm test)
 python3 -B scripts/package_preview.py finish
 ```
 
-## 验收与证据
+preflight核对UI基础提交祖先、clean gitlink、全部commonMain文件逐字节与Git一致。构建前后记录全树SHA-256，BUILD-INFO绑定主仓SHA、Oreach SHA、run/attempt、源码ZIP、资源及参考素材。finish再次核对源码和实际共享测试XML。没有运行/截图不能生成通过制品。
 
-保留原31组交互及每平台47张截图，新增双平台各5组 Tailnet 媒体流程和每平台1组官方线路正向流程，共43组交互、每平台58张指定场景图。完整文件名门禁见 `scripts/package_preview.py` 的 `REQUIRED_SCREENSHOTS`。测试覆盖：
+## 用例与截图
 
-- 四导航、在线/离线/过期租约、分页、详情、收藏/最近、主题持久化与空态。
-- 双账号自动优先级/置顶/退出隔离，登录注册、刷新复用注册、本机平台字段；密码默认隐藏，显式查看后可隐藏，legacy token-only 与 Tailscale 无密码状态分别显示。
-- 手动邀请、显式直连、超时/取消、错误、探测、目标变更清除旧RTT。
-- 当前控制面监听、审批确认及取消、批准/关闭、跨profile拒绝、自建线路选线拨号、审批等待、测量绑定、刷新/过期后禁止静默回退；官方演示线路在服务器页选中后沿同一 route_id 拨号，状态从等待批准推进到已连接，服务器 HTTPS 演示耗时与设备待测速状态分开验证。
-- TS授权URL未登录、Auth Key、peer/端口/网络选择、三身份优先级与置顶回退、transport_ready、过期/失败测量；服务器页共源线路卡可选 Tailnet 路线并保留待测速状态。
-- Tailnet 媒体 sessions 空列表、登录不自动监听/批准、TCP 46980 route、client 明确申请与 pending/active/reject/cancel/expiry、host 明确监听与 stable peer 核对/批准/拒绝、route 消费后刷新并再次确认。
-- 媒体授权只推进至等待首帧或等待系统权限；演示快照固定0帧、0音频帧、空事件流，并以 `real_media_evidence=false` 隔离真实媒体证据。
+当前计划 **148项 Playwright用例**，精确每套数量及 **111张业务命名截图** 由 `qa/acceptance-manifest.json` 门禁约束；不得用总数量掩盖整套缺失。C01–C11的浏览器、共享域和外部待验范围记录在 `qa/coverage-plan.json`。
 
-所有应用动作都使用任务64的真实Canvas点击/滚轮和键盘输入。Web语义缺少输入标签时按当前正式表单顺序定位，并核对表单、backing field焦点/原生值/共享语义值。每次操作重新读取稳定bbox、检查穿透Shadow DOM后实际命中Canvas，不直接调用语义click或写应用状态。
+- 设备、协助、服务器、我的四场景：390×844、844×390、1440×900、960×640；深浅色 × 未登录/双身份，共64组应用/参考/差异图。
+- 图集：深浅色各13页，完整覆盖73个Glyph及Android遮罩；图片入口：两平台×两主题，共4张。
+- 登录空值、错误恢复、真实注册参数、profile退出隔离、自建输入/指纹/返回、TS授权/取消/Auth Key、三服务器与TS共存。
+- 候选目标和来源绑定、route_id确认、过期禁止拨号、Control/View申请取消、批准过期零帧、协助按指定账号查伙伴、密码显隐与清理、正式引导跨弹窗、Wasm窗口动作不可用。
 
-Compose 1.12.2会将离屏边界裁成零矩形，语义同步最长1000ms。滚动按目标所属诊断/状态列限定可见邻居和轮点；整列离屏时参考列外页面区块，排除另一列。身份选择按列表与完整选项名定位，等账号可选、弹层关闭和首页置顶结果；TS跳转等待折叠状态出现后再展开。长面板上限48次滚轮，连续3次无移动即失败。单组上限360秒，retries=0；workflow上限90分钟。
+所有应用点击/滚轮/键盘输入由浏览器真实派发，并核对Canvas命中、语义几何、输入焦点和遮蔽结果。设备控制入口按实际画面卡几何定位；桌面标题栏图标按源码顺序和唯一几何核对。普通业务用例通过真实“跳过”按钮关闭桌面首次引导，`guide=fresh`专项保留步骤。没有直接调用Compose语义动作或写入业务状态。
 
-`interactions.jsonl`包含定位、实际点击/滚轮坐标、Canvas命中和浏览器isTrusted事件；`demo-dto.json`为脱敏请求/响应副本。截图附ARIA，失败保留trace。打包门禁递归检查结果、报告、trace、截图侧车与最终嵌套ZIP中的凭据脱敏，并拒绝失败/跳过/flaky、缺图、缺任一组真实Canvas点击、已记录输入缺少真实键盘事件或演示媒体出现非零帧/音频/事件。颜色检查拦截空白画布，字体、磨砂渐变及两种布局仍需云端截图人工验收。
+每张应用截图附ARIA及metadata，包含尺寸、theme/platform/scenario/entry/root、主仓/Oreach SHA、共享摘要和run/attempt。对照JSON关联应用、参考及差异图，输出绝对RGB差异统计；始终 `pixel_pass=false`、`review-required`，由主集成方审图。颜色门禁仅用于拦截空白画布。
 
-证据含义：DTO和连接/网络状态为演示数据；Canvas/键盘与正式共源UI状态变化是云端实际交互证据；真实HTTPS、tsnet、Ornova网络握手及音视频/输入控制由其他集成验收提供。
+`reference/prototype`保存原型index实际依赖的36份原文件（HTML、CSS、JS、PNG），逐字节hash在source-manifest。复制来源是用户指定的MoFo-Remote(3)。基地址、逻辑视口、数据适配在外层文件；原型文件内容保持原样。参考页与应用使用同一视口、主题、身份和设备场景，原型字体栈、自建身份名称规则及未实现功能文案的差异记入对照JSON。
 
-`dist/`包含站点ZIP、sources.zip、BUILD-INFO.json、visual-qa.zip和SHA256SUMS。BUILD-INFO记录根仓/Oreach提交、run/attempt、合同快照及全部源码/站点/QA摘要。三个ZIP保留隐藏文件并含逐文件SHA256SUMS。
+## 仍需外部验收的内容
 
-最新已取证run `46259483299` 为21通过/10失败。任务80根据完整artifact的10份trace、截图、ARIA及真实动作修复身份弹层同步、跨列滚动方向和TS展开时序；保留原31组并新增10组Tailnet媒体交互后的41组结果与每平台57张截图（含服务器页选线场景），待主集成方整合后云端验证。原始索引为 `qa/cloud-evidence-46259483299.json`，报告为 `control2/reports/80-prototype-real-interaction-repair.md`。旧run `46247583329` 的14项索引继续保留。
+完整会话默认挂载已由UI任务252接入；本预览没有真实媒体或摄像头，不能证明120fps、首帧、音频、远端键鼠、扫码识别或原生窗口行为。View禁输入由共享UiContract/RemoteInput合同测试覆盖；浏览器目前验证View请求取消，不冒充已播放观看会话。横屏矩阵覆盖正式页面，横屏远控舞台需要真实授权/媒体夹具或原生云端环境。
 
-workflow在真实Playwright验收前执行 `node --test qa/geometry.test.mjs`，用run46259483299的四份几何快照检验左右列方向、整列离屏和边缘按钮；该数据回归仅在GitHub运行，不计入43组交互通过数。交付门禁同时核对Canvas指针、滚轮和真实键盘事件。
+桌面引导仍使用进程内DesktopGuideSeen；跨重启已读需要UI所有者补接。手机已读与完整根按实际共享实现运行。DPI125%/150%、完整会话引导、动效录屏、四条协助转交/访问密钥分支及原生安全存储恢复留给对应集成验收。
+
+旧OreachApp的QA原文及摘要保留在 `qa/legacy`、`historical-shared-ui-contract.json`。旧诊断邀请入口、自动批准与演示伙伴控制面板不再作为正式新根浏览器入口；其有效域逻辑仍运行全部commonTest，旧浏览器通过不能替代新根缺失路径。历史cloud-evidence文件仅为旧运行记录。
+
+成功制品包含站点ZIP、sources.zip、visual-qa.zip、shared-tests.zip、BUILD-INFO和SHA256SUMS；失败上传构建日志、源码快照、测试报告及脱敏ARIA/DTO。没有自动截图或trace泄露密码显示态。所有ZIP保留隐藏文件并含逐文件摘要。

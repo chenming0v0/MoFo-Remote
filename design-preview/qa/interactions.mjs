@@ -19,27 +19,40 @@ const screenshotCredentialMarkers = [
   ['demo-only', 'auth-key'].join('-'),
 ];
 
-export async function boot(page, { width, height, platform }, scenario = 'success', theme) {
+export async function boot(page, { width, height, platform }, scenario = 'signed-out', theme = 'Dark', extra = {}) {
   await page.setViewportSize({ width, height });
-  const params = new URLSearchParams({ platform, scenario });
-  if (theme) params.set('theme', theme);
+  const params = new URLSearchParams({ platform, scenario, theme, framed: '1', motion: 'still', ...extra });
   await page.goto(`/app.html?${params}`);
   await expect(page.locator('body')).toHaveAttribute('data-preview-ready', 'true', { timeout: 60_000 });
   await expect(page.locator('canvas').first()).toBeVisible();
   expect(await page.locator('#app').evaluate(el => [el.clientWidth, el.clientHeight])).toEqual([width, height]);
   await expect(page.locator('#demo-watermark')).toBeVisible();
-  await expect(page.locator('body')).toHaveAttribute('data-demo-status', scenario === 'connected' ? 'connected' : 'idle');
-  // 等待共享层完成全部账户恢复，避免点击落在 busy 门禁中。
-  if (!['signed-out', 'empty', 'account-error', 'tailscale-only', 'tailnet-media', 'tailnet-media-expired'].includes(scenario)) {
-    const last = scenario === 'self-only' ? '1' : 'demo-official';
-    if (scenario === 'stale-identity') {
-      await expect.poll(() => backendEvents(page).then(events => events.some(e => e.profile === last && e.path === '/v0/account' && e.outcome === 'rejected'))).toBe(true);
-    } else {
-      await expect.poll(() => dtoCalls(page).then(events => events.some(e => e.operation === 'control_plane' && e.request.op === 'sessions' && e.request.profile_id === last && e.response))).toBe(true);
-    }
+  await expect(page.locator('body')).toHaveAttribute('data-preview-root', extra.entry ? 'PrototypeAssets' : platform === 'android' ? 'PhoneApp' : 'DesktopRoot');
+  if (!extra.entry) {
+    await expect.poll(() => dtoCalls(page).then(c => c.some(e => e.operation === 'info'))).toBe(true);
+    await expect.poll(() => dtoCalls(page).then(c => c.some(e => e.operation === 'tailscale' && e.request.op === 'initialize'))).toBe(true);
+    const expected = ['signed-out', 'empty', 'account-error', 'account-recovery', 'tailscale-only', 'tailnet-media', 'tailnet-media-expired'].includes(scenario) ? []
+      : scenario === 'self-only' || scenario === 'stale-identity' ? ['1'] : scenario === 'multi-identity' ? ['1', '2', 'demo-official'] : ['1', 'demo-official'];
+    for (const id of expected) await expect.poll(() => dtoCalls(page).then(c => c.some(e => e.operation === 'control_plane' && e.request.op === 'list' && e.request.profile_id === id && e.response))).toBe(true);
   }
-  await expect(page.getByRole('button', { name: '刷新设备', exact: true })).toBeAttached();
-  await page.waitForTimeout(250);
+  await settleSemantics(page);
+  await dismissGuides(page);
+}
+
+// 桌面现有引导使用进程内已读；业务用例通过真实“跳过”按钮关闭，fresh 用例保留全部步骤。
+export async function dismissGuides(page) {
+  if (new URL(page.url()).searchParams.get("guide") === "fresh") return;
+  for (let i = 0; i < 8; i++) {
+    const skip = control(page, "跳过");
+    if (await skip.count() === 0) return;
+    await expect(skip).toHaveCount(1);
+    const geometry = await skip.evaluate(inspectGeometry);
+    expect(geometry.ready, "引导跳过按钮应在当前视口内").toBe(true);
+    await record(page, "click", { geometry, purpose: "dismiss-guide" });
+    await page.mouse.click(geometry.point.x, geometry.point.y);
+    await settleSemantics(page);
+  }
+  throw new Error("引导连续关闭后仍覆盖业务页面");
 }
 
 export async function backendEvents(page) {
@@ -71,6 +84,8 @@ export async function reveal(page, locator) {
 }
 
 export async function clickSemantic(page, locator, scroll = true, ready, waitEnabled = false) {
+  await settleSemantics(page);
+  await dismissGuides(page);
   let geometry;
   if (scroll) geometry = await reveal(page, locator);
   else {
@@ -91,60 +106,59 @@ export async function clickSemantic(page, locator, scroll = true, ready, waitEna
   await page.mouse.click(geometry.point.x, geometry.point.y);
 }
 
+// 只读取合并后的语义名称，优先最近可点击节点；不调用语义 click。
+export function control(page, label) {
+  // 精确文本先定位，随后取最近可点击祖先；多段 BasicText 的 textContent 不一定含分隔空格。
+  return page.getByText(label, { exact: true }).locator('xpath=ancestor-or-self::*[@role="button" or @role="tab" or @role="radio"][1]');
+}
 export async function clickAction(page, label, waitEnabled = false) {
-  await clickSemantic(page, page.getByRole('button', { name: label, exact: true }), true, undefined, waitEnabled);
+  await clickSemantic(page, control(page, label), true, undefined, waitEnabled);
 }
-
-export function card(page, text) {
-  return page.getByRole('button').filter({ hasText: text });
-}
-
-export async function clickText(page, label) {
-  // 可点击卡片合并子文本，整块卡片的button语义保留全部文案。
-  await clickSemantic(page, card(page, label));
-}
-
-export function navItem(page, label) {
-  // 固定版Compose将有OnClick的Tab映射为button，兼容保留tab的语义实现。
-  return page.getByRole('button', { name: label, exact: true }).or(page.getByRole('tab', { name: label, exact: true }));
-}
+export const card = control;
+export const clickText = clickAction;
+export const navItem = control;
 
 export async function navigate(page, label) {
   expect(navigation).toContain(label);
-  await clickSemantic(page, navItem(page, label), false);
-  await page.waitForTimeout(200);
+  const platform = await page.locator('body').getAttribute('data-preview-platform');
+  const desktop = { '我的设备': '全部设备', '远程协助': '开始协助', '服务器': '线路与登录', '我的': '设置' };
+  const target = platform === 'windows' ? desktop[label] : label;
+  await settleSemantics(page);
+  await dismissGuides(page);
+  // 侧栏可能与页标题同名，仅最近 button 祖先参与去重。
+  // 设置页面正文也有“线路与登录”按钮；导航限定到实际侧栏范围。
+  let locator = control(page, target);
+  if (platform === 'windows') {
+    const indices = [];
+    for (let i = 0; i < await locator.count(); i++) {
+      const box = await locator.nth(i).boundingBox();
+      if (box && box.x < 240) indices.push(i);
+    }
+    expect(indices, '侧栏导航必须唯一').toHaveLength(1);
+    locator = locator.nth(indices[0]);
+  }
+  await clickSemantic(page, locator, false);
+  await settleSemantics(page);
 }
 
-function textboxes(page) {
-  // 排除Compose用于真实键盘输入的临时原生input/textarea。
-  return page.getByRole('textbox').and(page.locator('div[contenteditable="true"]'));
+const forms = new WeakMap();
+export async function useForm(page, title, labels) {
+  await expect(page.getByText(title, { exact: true }).first()).toBeAttached();
+  const boxes = page.getByRole('textbox').and(page.locator('div[contenteditable="true"]'));
+  await expect(boxes).toHaveCount(labels.length);
+  forms.set(page, { title, labels });
 }
-
 export function field(page, label) {
-  // 固定版Web映射用EditableText覆盖合并标签，字段没有可用的aria-label。
-  // 此处只映射已核对的共享表单顺序；填入前由enterText检查当前表单。
-  const positions = {
-    // 85将远控申请放到诊断表单之前；两张卡共享设备ID，但各自有端口输入。
-    '伙伴的设备 ID': 0, 'TS 目标服务端口（使用 TS 时必填）': 3, '连接凭据 · ornova:// 邀请': 4,
-    '本机名称': 0, '此服务器的用户名': 1, '密码': 2,
-  };
-  if (label === '一次性 Auth Key') return textboxes(page).last();
-  expect(Object.hasOwn(positions, label)).toBe(true);
-  return textboxes(page).nth(positions[label]);
+  const form = forms.get(page);
+  expect(form?.labels, '必须先核对当前正式表单及完整字段顺序').toContain(label);
+  return page.getByRole('textbox').and(page.locator('div[contenteditable="true"]')).nth(form.labels.indexOf(label));
 }
 
 export async function enterText(page, label, value) {
-  if (['TS 目标服务端口（使用 TS 时必填）', '连接凭据 · ornova:// 邀请'].includes(label)) await openDiagnostics(page);
-  const account = ['本机名称', '此服务器的用户名', '密码'].includes(label);
-  const tailscale = label === '一次性 Auth Key';
-  await expect(page.getByText(tailscale ? '内置 Tailscale' : account ? '本机设备注册' : '远程控制伙伴设备', { exact: true })).toBeAttached();
-  // 服务器表单多了本机名称；TS初始化后Auth Key位于最后。高级编辑器另有字段，禁止误定位。
-  if (account || tailscale) await expect(page.getByText('高级服务器配置', { exact: true })).toHaveCount(0);
-  if (['此服务器的用户名', '密码'].includes(label)) {
-    await expect(page.getByRole('button', { name: '登录此服务器', exact: true })).toBeAttached();
-    expect(await textboxes(page).count()).toBeGreaterThanOrEqual(3);
-  } else if (!account && !tailscale) expect(await textboxes(page).count()).toBeGreaterThanOrEqual(label === '伙伴的设备 ID' ? 1 : 4);
-
+  const form = forms.get(page);
+  await expect(page.getByText(form.title, { exact: true }).first()).toBeAttached();
+  await expect(page.getByRole('textbox').and(page.locator('div[contenteditable="true"]'))).toHaveCount(form.labels.length);
+  await expect(field(page, label)).toHaveCount(1);
   await clickSemantic(page, field(page, label));
   const backing = page.locator('.compose-backing-field');
   await expect(backing).toHaveCount(1);
@@ -154,7 +168,7 @@ export async function enterText(page, label, value) {
   await expect.poll(() => backing.evaluate(el => [el.selectionStart, el.selectionEnd]))
     .toEqual([0, previousLength]);
   await page.keyboard.insertText(value);
-  const masked = ['密码', '连接凭据 · ornova:// 邀请', '一次性 Auth Key'].includes(label);
+  const masked = ['密码', '账号密码', 'Auth Key', '访问密钥'].includes(label);
   if (masked) {
     // 只比较布尔结果，避免断言失败时把输入凭据写入 Playwright 报告。
     await expect.poll(async () => (await backing.inputValue()) === value,
@@ -177,6 +191,8 @@ export async function enterText(page, label, value) {
 }
 
 export async function capture(page, testInfo, name) {
+  await settleSemantics(page);
+  await dismissGuides(page);
   await page.waitForTimeout(350);
   await expect(page.locator('#demo-watermark')).toBeVisible();
   const visibleText = await page.locator('#app').ariaSnapshot();
@@ -185,7 +201,7 @@ export async function capture(page, testInfo, name) {
   }
   const bytes = await page.locator('#app').screenshot({ path: testInfo.outputPath(`${name}.png`) });
   const png = PNG.sync.read(bytes);
-  const size = sizes.find(s => name.startsWith(s.platform + '-'));
+  const size = page.viewportSize();
   expect([png.width, png.height]).toEqual([size.width, size.height]);
   const colors = new Set();
   for (let y = 100; y < png.height - 40; y += 3) {
@@ -194,23 +210,21 @@ export async function capture(page, testInfo, name) {
       colors.add(`${png.data[i] >> 4},${png.data[i + 1] >> 4},${png.data[i + 2] >> 4}`);
     }
   }
-  expect(colors.size, '应用画布应具有文字与组件，而非空白').toBeGreaterThan(16);
+  const assets = await page.locator('body').getAttribute('data-preview-entry') === 'glyphs';
+  expect(colors.size, '应用画布应具有文字与组件，而非空白').toBeGreaterThan(assets ? 2 : 16);
   await testInfo.attach(name, { body: bytes, contentType: 'image/png' });
   await fs.writeFile(testInfo.outputPath(`${name}.aria.yml`), await page.locator('body').ariaSnapshot());
+  const build = await page.request.get('/BUILD-INFO.json').then(r => r.json());
+  const data = await page.locator('body').evaluate(el => ({ ...el.dataset }));
+  await fs.writeFile(testInfo.outputPath(`${name}.metadata.json`), JSON.stringify({
+    name, kind: 'app', platform: data.previewPlatform, scenario: data.previewScenario,
+    theme: data.demoTheme, entry: data.previewEntry, root: data.previewRoot, viewport: size,
+    url: page.url(), root_commit: build.root_commit, oreach_commit: build.oreach_commit,
+    shared_sources_sha256: build.shared_source_snapshot.sha256, run_id: build.run_id, run_attempt: build.run_attempt,
+  }, null, 2));
   return png;
 }
 
 export async function dtoCalls(page) {
   return JSON.parse(await page.locator('body').getAttribute('data-demo-calls') || '[]');
-}
-
-export async function openDiagnostics(page) {
-  const open = page.getByRole('button', { name: '高级 · 邀请与通路诊断', exact: true });
-  const close = page.getByRole('button', { name: '收起高级诊断', exact: true });
-  // routes 的响应可早于页面语义树；必须等真实折叠状态出现后再作分支。
-  await expect(open.or(close)).toHaveCount(1);
-  await settleSemantics(page);
-  if (await open.count()) await clickSemantic(page, open);
-  await expect(close).toBeAttached();
-  await expect(page.getByText('高级 · 诊断连接', { exact: true })).toBeAttached();
 }

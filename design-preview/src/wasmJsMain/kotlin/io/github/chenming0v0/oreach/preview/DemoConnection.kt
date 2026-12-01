@@ -2,7 +2,7 @@
 package io.github.chenming0v0.oreach.preview
 
 import io.github.chenming0v0.oreach.domain.InputFailure
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
@@ -17,25 +17,22 @@ internal class DemoConnection(private val scenario: String, private val control:
     private var sessionId = demoId()
     private var peer = DemoFixtures.peerId
     private var profileId = ""
-    private var approvedAt = 0L
     private var generation = 0
 
     suspend fun request(operation: String, input: JsonObject): JsonObject = when (operation) {
         "status" -> {
             input.fields(emptySet())
             if (status == "listening" && demoSeconds() >= deadline) { status = "error"; failure = "invitation_expired" }
-            if (approvedAt != 0L && demoMillis() >= approvedAt && status == "connecting") { status = "connected"; approvedAt = 0 }
             state()
         }
         "listen" -> {
             input.fields(setOf("bind_addr"), setOf("advertise_addr", "expected_peer_public_key"))
-            delay(650); clear(); status = "listening"; deadline = demoSeconds() + 300
+            clear(); status = "listening"; deadline = demoSeconds() + 300
             buildJsonObject { put("status", status); put("invite", DemoFixtures.invite); put("address", "192.0.2.24:48210"); put("expires_at", deadline) }
         }
         "connect" -> connect(input)
         "probe" -> {
             input.fields(setOf("message")); requireDemo(status == "connected", "invalid_state")
-            delay(550)
             buildJsonObject {
                 put("message", input.text("message")); put("rtt_ms", 18.42)
                 put("session_id", sessionId); put("peer_device_id", peer); put("target", "device"); put("measured_at", demoMillis())
@@ -73,16 +70,16 @@ internal class DemoConnection(private val scenario: String, private val control:
         }
         status = if (pending != null) "awaiting_approval" else "connecting"
         publishEngine("connect", status)
-        delay(if (scenario == "slow") 12_000 else if (pending != null) 4_500 else 2_400)
+        if (scenario == "slow") awaitCancellation()
         requireDemo(ticket == generation, "cancelled")
         failure = when (scenario) { "timeout" -> "timeout"; "expired" -> "invitation_expired"; "identity" -> "identity_changed"; else -> null }
         failure?.let { status = "error"; throw InputFailure(it) }
         if (selected != null) {
             // 等待审批期间退出来源会使本次连接失败，不能使用旧注册完成连接。
             if (profileId.isNotEmpty()) requireDemo(control.get(profileId).epoch == selected.epoch, "route_unavailable")
-            if (pending != null) control.get(profileId).sessions.update(pending.transition("accepted"))
+
         }
-        status = if (selected?.source == "tailscale") "transport_ready" else "connected"
+        status = if (selected?.source == "tailscale") "transport_ready" else if (pending != null) "awaiting_approval" else "connecting"
         return state()
     }
     fun controlResult(input: JsonObject, result: JsonObject) {
@@ -95,7 +92,7 @@ internal class DemoConnection(private val scenario: String, private val control:
                     put("route_id", demoId()); put("target_device_id", peer); put("profile_id", id)
                     put("source", DemoFixtures.source(registered.profile)); put("path", "direct-quic")
                 }, registered.epoch)
-                status = "connecting"; approvedAt = demoMillis() + 1_500
+                status = "connecting"
             }
             "close" -> if (id == profileId && input.text("session_id") == sessionId) { generation++; clear() }
             "logout" -> if (id == profileId) { generation++; clear() }
@@ -118,5 +115,5 @@ internal class DemoConnection(private val scenario: String, private val control:
         if (status == "transport_ready") { put("peer_id", peer); put("transport", "tailscale"); put("media_ready", false) }
         failure?.let { put("error", buildJsonObject { put("code", it) }) }
     }
-    fun clear() { generation++; status = "idle"; failure = null; route = null; profileId = ""; approvedAt = 0 }
+    fun clear() { generation++; status = "idle"; failure = null; route = null; profileId = "" }
 }

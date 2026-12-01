@@ -30,3 +30,9 @@ external fun publishFontFailure()
 
 @JsFun("(entry) => { const entries = JSON.parse(document.body.dataset.demoCalls || '[]'); entries.push(JSON.parse(entry)); document.body.dataset.demoCalls = JSON.stringify(entries.slice(-500)); }")
 external fun publishDto(entry: String)
+
+@JsFun("(platform, scenario, entry, root) => { Object.assign(document.body.dataset, { previewPlatform: platform, previewScenario: scenario, previewEntry: entry, previewRoot: root }); }")
+external fun publishContext(platform: String, scenario: String, entry: String, root: String)
+
+@JsFun("(action) => { document.body.dataset.previewWindowAction = action; }")
+external fun publishWindow(action: String)

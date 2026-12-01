@@ -16,7 +16,7 @@ function redactFailureEvidence(value) {
 }
 export async function record(page, action, details) {
   const journal = journals.get(page);
-  if (journal) await fs.appendFile(journal, JSON.stringify({ time: new Date().toISOString(), action, ...details }) + '\n');
+  if (journal) await fs.appendFile(journal, redactFailureEvidence(JSON.stringify({ time: new Date().toISOString(), action, ...details })) + '\n');
 }
 
 export const test = base.extend({

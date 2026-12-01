@@ -1,0 +1,437 @@
+/* 通用组件：对应 miuix Card / SuperArrow / SuperSwitch / TextField / Button / SmallTitle */
+
+/* 大标题（UU 式页面标题） */
+.large-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 4px 16px;
+}
+
+.large-title h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.desktop .large-title {
+  padding-top: 22px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.small-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 8px 9px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--on-surface-2);
+}
+
+/* 卡片 + 下沉按压反馈（miuix PressFeedbackType.Sink） */
+.card {
+  border-radius: var(--r-card);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.sink {
+  transition: transform .28s var(--ease-sink), filter .28s;
+}
+
+.sink:active {
+  transform: scale(.965);
+  filter: brightness(.97);
+}
+
+/* 列表行（SuperArrow） */
+.row {
+  position: relative;
+  width: 100%;
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px 14px 18px;
+  text-align: left;
+  transition: background .15s;
+}
+
+.row:active {
+  background: var(--surface-pressed);
+}
+
+.row + .row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 62px;
+  right: 0;
+  height: 1px;
+  background: var(--divider);
+}
+
+.row.plain + .row::before,
+.row.plain::before {
+  left: 18px;
+}
+
+.row-ic {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--on-surface);
+}
+
+.src-sq {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--c, var(--off));
+}
+
+.src-sq.sm {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+}
+
+.row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 按钮里的标题/说明用 span 写，需要独占一行才能省略号截断 */
+.row-title,
+.row-sub,
+.opt-title,
+.opt-sub,
+.me-name {
+  display: block;
+}
+
+.row-title {
+  font-size: 16px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-sub {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--on-surface-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-end {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--on-surface-2);
+}
+
+.chev {
+  color: var(--on-surface-3);
+}
+
+/* 标签 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--c, var(--on-surface-2));
+  background: color-mix(in srgb, var(--c, var(--on-surface-2)) 15%, transparent);
+}
+
+.c-official { --c: var(--src-official); }
+.c-server { --c: var(--src-server); }
+.c-ts { --c: var(--src-ts); }
+.c-off { --c: var(--off); }
+
+/* 按钮 */
+.btn {
+  width: 100%;
+  height: 50px;
+  border-radius: var(--r-btn);
+  font-size: 16px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform .25s var(--ease-sink), background .15s, opacity .15s;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(.97);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.btn-primary:disabled {
+  background: var(--primary-disabled);
+  color: rgba(255, 255, 255, .72);
+  cursor: default;
+}
+
+.btn-secondary {
+  background: var(--surface-3);
+}
+
+.card .btn-secondary,
+.page > .page-inner > .btn-secondary {
+  background: var(--surface-2);
+}
+
+.btn-danger {
+  background: color-mix(in srgb, var(--poor) 14%, transparent);
+  color: var(--poor);
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px 0;
+}
+
+.link {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.mini-btn {
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 15px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--primary-weak);
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  color: var(--on-surface-2);
+}
+
+.icon-btn:active {
+  background: var(--surface-pressed);
+}
+
+/* 输入框（TextField） */
+.field {
+  padding: 0 24px 14px;
+}
+
+.card .field {
+  padding: 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--on-surface-2);
+}
+
+.input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: var(--r-input);
+  border: 1.5px solid transparent;
+  outline: none;
+  background: var(--surface-2);
+  font-size: 16px;
+  transition: border-color .15s;
+}
+
+.dialog .input {
+  background: var(--surface-3);
+}
+
+[data-theme="light"] .dialog .input {
+  background: var(--surface-2);
+}
+
+.input::placeholder {
+  color: var(--on-surface-3);
+}
+
+.input:focus {
+  border-color: var(--primary);
+}
+
+.input.mono {
+  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 13.5px;
+}
+
+.field-err {
+  margin-top: 7px;
+  font-size: 12.5px;
+  color: var(--poor);
+}
+
+.field-hint {
+  margin-top: 7px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--on-surface-2);
+}
+
+/* 开关（SuperSwitch） */
+.switch {
+  position: relative;
+  width: 50px;
+  height: 30px;
+  flex: none;
+  border-radius: 15px;
+  background: var(--surface-3);
+  transition: background .2s;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  transition: transform .25s var(--ease-sink);
+}
+
+.switch.on {
+  background: var(--primary);
+}
+
+.switch.on::after {
+  transform: translateX(20px);
+}
+
+/* 弹窗标题与说明 */
+.dlg-title {
+  padding: 0 24px 6px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.dlg-desc {
+  padding: 4px 28px 16px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--on-surface-2);
+}
+
+.dlg-section {
+  padding: 14px 24px 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--on-surface-2);
+}
+
+.dlg-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 24px;
+  font-size: 15px;
+}
+
+.dlg-row .k {
+  flex: none;
+  width: 72px;
+  color: var(--on-surface-2);
+  font-size: 14px;
+}
+
+.dlg-row .v {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 提示条 */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 100px;
+  z-index: 30;
+  max-width: calc(100% - 48px);
+  padding: 11px 18px;
+  border-radius: 20px;
+  background: rgba(36, 36, 36, .94);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+  transform: translateX(-50%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+  animation: toast-in .25s var(--ease-rise);
+  pointer-events: none;
+}
+
+.desktop .toast {
+  bottom: 36px;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+}
+
+.footnote {
+  padding: 12px 10px 4px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--on-surface-2);
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

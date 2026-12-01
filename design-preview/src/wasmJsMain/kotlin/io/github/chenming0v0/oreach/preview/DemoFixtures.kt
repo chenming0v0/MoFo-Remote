@@ -8,7 +8,8 @@ import io.github.chenming0v0.oreach.domain.ServerProfile
 object DemoFixtures {
     val official = ServerProfile("demo-official", "官方演示服务", "https://official.preview.example.invalid", source = IdentitySource.Official)
     val selfHosted = ServerProfile("1", "演示家庭服务器", "https://home.preview.example.invalid")
-    val profiles = listOf(official, selfHosted)
+    val secondHome = ServerProfile("2", "演示工作室服务器", "https://studio.preview.example.invalid")
+    val profiles = listOf(official, selfHosted, secondHome)
     const val peerId = "01065ac0f622c3a31da586dbf53494b86ba0164be87db947b0eb35e8710cebdd"
     const val homeId = "476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7"
     const val phoneId = "5ac72a73c8d2ce81ffc27bfdc724225d443bb3476c41b6fb1cc24fcce25b91a7"
@@ -38,13 +39,14 @@ object DemoFixtures {
     fun fingerprint(id: String) = identities.getValue(id).second
     fun localId(platform: String) = if (platform == "android") androidId else windowsId
     fun source(profile: ServerProfile) = if (profile == official) "official" else "self_hosted"
-    fun accountId(profile: ServerProfile) = (if (profile == official) "31" else "32").repeat(16)
-    fun instanceId(profile: ServerProfile) = (if (profile == official) "41" else "42").repeat(16)
-    fun username(profile: ServerProfile) = if (profile == official) "官方演示账号" else "家庭演示账号"
-    fun token(profile: ServerProfile) = "a1_" + (if (profile == official) "A" else "B").repeat(42) + "A"
+    fun accountId(profile: ServerProfile) = (if (profile == official) "31" else if (profile == selfHosted) "32" else "33").repeat(16)
+    fun instanceId(profile: ServerProfile) = (if (profile == official) "41" else if (profile == selfHosted) "42" else "43").repeat(16)
+    fun username(profile: ServerProfile) = if (profile == official) "官方演示账号" else if (profile == selfHosted) "家庭演示账号" else "工作室演示账号"
+    fun token(profile: ServerProfile) = "a1_" + (if (profile == official) "A" else if (profile == selfHosted) "B" else "C").repeat(42) + "A"
     fun signedIn(scenario: String): List<ServerProfile> = when (scenario) {
-        "signed-out", "empty", "account-error", "tailscale-only", "tailnet-media", "tailnet-media-expired" -> emptyList()
+        "signed-out", "empty", "account-error", "account-recovery", "tailscale-only", "tailnet-media", "tailnet-media-expired" -> emptyList()
         "self-only" -> listOf(selfHosted)
-        else -> profiles
+        "multi-identity" -> profiles
+        else -> listOf(official, selfHosted)
     }
 }

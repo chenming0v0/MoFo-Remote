@@ -2,26 +2,29 @@
 package io.github.chenming0v0.oreach.preview
 
 import io.github.chenming0v0.oreach.SecretStore
+import io.github.chenming0v0.oreach.ui.guide.GuideScreen
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlin.time.Clock
 
-/** 每个视口独立的内存存储；刷新时恢复所选场景，不保存密码。 */
-class DemoSecretStore(theme: String?, scenario: String) : SecretStore {
+/** 每个视口独立的内存存储；刷新时恢复所选场景；合成密码仅存在此内存实例。 */
+class DemoSecretStore(theme: String?, scenario: String, freshGuide: Boolean = false) : SecretStore {
     private val values = mutableMapOf<String, String>()
 
     init {
         theme?.let { values["theme"] = it }
+        // 通过正式存储合同设置已读，fresh 用例仍走真实引导首次流程。
+        if (!freshGuide) values["ui-guide-seen-v1"] = GuideScreen.entries.joinToString(",") { it.key }
         if (scenario != "empty") {
-            val profile = DemoFixtures.selfHosted
+            val profiles = if (scenario == "multi-identity") listOf(DemoFixtures.selfHosted, DemoFixtures.secondHome) else listOf(DemoFixtures.selfHosted)
             values["server-profiles"] = buildJsonObject {
-                put("profiles", JsonArray(listOf(buildJsonObject {
+                put("profiles", JsonArray(profiles.map { profile -> buildJsonObject {
                     put("id", profile.id); put("name", profile.name); put("url", profile.url)
                     put("fingerprint", ""); put("certificate_pem", "")
-                })))
+                } }))
             }.toString()
-            values["profile-sequence"] = "1"
+            values["profile-sequence"] = profiles.size.toString()
         }
         values["selected-profile"] = DemoFixtures.official.id
         val now = Clock.System.now()

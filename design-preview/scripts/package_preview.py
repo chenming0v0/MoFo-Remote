@@ -12,27 +12,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from verify_qa import verify_interactions, verify_password_redaction
+from verify_contract import source_snapshot, verify_clean_tree
+from verify_matrix import verify_matrix, verify_domain_results
+from verify_suite import verify_suite
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE = ROOT.parent
 WEB = ROOT / 'build/dist/wasmJs/productionExecutable'
 DIST = ROOT / 'dist'
 EXCLUDED = {'build', 'dist', '.gradle', '.kotlin', 'node_modules', '__pycache__', 'test-results', 'playwright-report'}
-REQUIRED_SCREENSHOTS = (
-    'dark-devices', 'offline-devices', 'device-details', 'dark-mine', 'identity-dialog',
-    'identity-fallback', 'route-dialog', 'route-disabled-official', 'route-disabled-self',
-    'route-disabled-tailscale', 'signed-out', 'account-login', 'stale-identity', 'empty-devices',
-    'light-devices', 'theme-dark-devices', 'empty-config', 'dark-assistance', 'invitation',
-    'connecting', 'diagnostics', 'latency-cleared', 'timeout', 'cancelled', 'expired', 'identity', 'account-error',
-    'self-only', 'preconnected',
-    'control-pending', 'control-confirmation', 'control-accepted', 'control-closed', 'control-rejected',
-    'route-selected', 'official-route-selected', 'route-awaiting', 'route-probe', 'route-expired',
-    'tailscale-login-url', 'tailscale-pinned', 'tailscale-fallback', 'tailscale-only',
-    'tailscale-peer', 'tailscale-port-required', 'tailscale-server-route-selected', 'tailscale-transport', 'tailscale-stale', 'tailscale-unreachable',
-    'tailnet-media-client-pending', 'tailnet-media-client-cancelled', 'tailnet-media-route-refresh',
-    'tailnet-media-client-approved', 'tailnet-media-client-rejected', 'tailnet-media-client-expired',
-    'tailnet-media-host-confirmation', 'tailnet-media-host-approved', 'tailnet-media-host-rejected',
-)
 
 
 def sha(path):
@@ -86,10 +74,14 @@ def stage():
     evidence = ROOT / 'build/dependency-evidence'
     assert (evidence / 'runtime-modules.tsv').is_file(), '缺少实际运行时依赖清单'
     shutil.copytree(evidence, WEB / 'dependency-evidence', dirs_exist_ok=True)
+    shutil.copytree(ROOT / 'reference', WEB / 'reference', dirs_exist_ok=True)
+    before = json.loads((ROOT / 'build/diagnostics/shared-source-before.json').read_text())
+    verify_clean_tree(WORKSPACE / 'Chenova-Oreach')
+    assert before == source_snapshot(WORKSPACE / 'Chenova-Oreach'), '编译前后共享源码发生变化'
     shutil.copytree(ROOT / 'legal', WEB / 'legal', dirs_exist_ok=True)
     shutil.copyfile(ROOT / 'README.md', WEB / 'README.md')
     shared = WORKSPACE / 'Chenova-Oreach/app/src/commonMain'
-    paths = files_under(shared)
+    paths = files_under(shared) + files_under(WORKSPACE / 'Chenova-Oreach/app/src/commonTest')
     paths += [WORKSPACE / 'Chenova-Oreach/LICENSE', WORKSPACE / 'Chenova-Oreach/gradle/libs.versions.toml',
               WORKSPACE / '.github/workflows/prototype-control2.yml']
     paths += [p for p in files_under(ROOT) if not EXCLUDED.intersection(p.relative_to(ROOT).parts)]
@@ -108,6 +100,10 @@ def stage():
         'gradle': '9.7.0', 'node': '22.14.0', 'package_manager': 'npm (kotlin.js.yarn=false)',
         'shared_sources_sha256': hashes(files_under(shared), WORKSPACE),
         'source_files_sha256': source_hashes, 'wasm_sha256': hashes(wasm, WEB),
+        'shared_source_snapshot': before,
+        'entrypoints': {'android': 'PhoneApp', 'windows': 'DesktopRoot'},
+        'reference_manifest': json.loads((ROOT / 'reference/source-manifest.json').read_text(encoding='utf-8')),
+        'coverage_plan': json.loads((ROOT / 'qa/coverage-plan.json').read_text(encoding='utf-8')),
         'shared_ui_contract': json.loads((ROOT / 'shared-ui-contract.json').read_text(encoding='utf-8')),
         'qa': '尚待 Playwright 验收',
     }
@@ -118,25 +114,27 @@ def stage():
 
 def finish():
     require_ci()
-    subprocess.check_call([sys.executable, '-B', str(ROOT / 'scripts/test_verify_qa.py')], cwd=ROOT)
+    # 包括 scripts/test_verify_qa.py 与保留的凭据安全回归。
+    subprocess.check_call([sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'scripts', '-p', 'test_*.py'], cwd=ROOT)
     data = json.loads((ROOT / 'qa/test-results/results.json').read_text())
     stats = data['stats']
-    assert stats['expected'] >= 41 and all(stats.get(key, 0) == 0 for key in ('unexpected', 'skipped', 'flaky')), stats
+    suite = verify_suite(data, ROOT / 'qa/test-results')
     verify_interactions(ROOT / 'qa/test-results')
     screenshots = sorted((ROOT / 'qa/test-results').rglob('*.png'))
-    for platform in ('windows', 'android'):
-        for scene in REQUIRED_SCREENSHOTS:
-            assert any(p.name == f'{platform}-{scene}.png' for p in screenshots), f'缺少验收截图 {platform}-{scene}'
     info = json.loads((WEB / 'BUILD-INFO.json').read_text())
     assert info['run_id'] == os.environ['GITHUB_RUN_ID'] and info['run_attempt'] == int(os.environ['GITHUB_RUN_ATTEMPT']), 'stage/finish运行来源不一致'
+    matrix = verify_matrix(ROOT / 'qa/test-results', info)
+    domain = verify_domain_results()
+    verify_clean_tree(WORKSPACE / 'Chenova-Oreach')
+    assert info['shared_source_snapshot'] == source_snapshot(WORKSPACE / 'Chenova-Oreach')
     qa_paths = files_under(ROOT / 'qa/test-results') + files_under(ROOT / 'qa/playwright-report')
-    info['qa'] = {'runner': 'Playwright 1.58.2 Chromium', 'stats': stats,
+    info['qa'] = {'suite': suite, 'matrix': matrix, 'shared_tests': domain, 'runner': 'Playwright 1.58.2 Chromium', 'stats': stats,
                   'screenshots': [p.relative_to(ROOT / 'qa').as_posix() for p in screenshots],
                   'evidence': {'data': '演示DTO', 'interaction': '正式共源UI的真实Canvas与键盘输入',
                               'network_media': '未执行真实网络或媒体',
-                              'prototype_media': '演示批准与平台生命周期；等待首帧且画面/音频帧计数为0',
+                              'prototype_media': '演示申请、取消与过期；画面/音频帧计数为0',
                               'real_media_evidence': False},
-                  'viewport': {'windows': [1440, 900], 'android': [390, 844]}, 'demo_watermark': True}
+                  'viewport': {'windows': [1440, 900], 'android': [390, 844], 'landscape': [844, 390], 'compact': [960, 640]}, 'demo_watermark': True}
     info['qa_files_sha256'] = hashes(qa_paths, ROOT / 'qa')
     # BUILD-INFO自身由站点ZIP内SHA256SUMS覆盖，避免自引用摘要。
     info['web_payload_sha256'] = hashes([p for p in files_under(WEB) if p.name != 'BUILD-INFO.json'], WEB)
@@ -146,6 +144,7 @@ def finish():
     shutil.copyfile(WEB / 'BUILD-INFO.json', DIST / 'BUILD-INFO.json')
     shutil.copyfile(WEB / 'sources.zip', DIST / 'sources.zip')
     zip_files(DIST / 'visual-qa.zip', qa_paths, ROOT / 'qa')
+    zip_files(DIST / 'shared-tests.zip', files_under(ROOT / 'build/test-results/wasmJsNodeTest'), ROOT / 'build/test-results')
     verify_password_redaction(ROOT / 'qa/test-results', [ROOT / 'qa/playwright-report', WEB / 'BUILD-INFO.json', DIST])
     outputs = [p for p in files_under(DIST) if p != DIST / 'SHA256SUMS']
     (DIST / 'SHA256SUMS').write_text(checksum_text(hashes(outputs, DIST)), encoding='utf-8')

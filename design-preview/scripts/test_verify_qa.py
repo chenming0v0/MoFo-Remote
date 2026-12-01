@@ -1,141 +1,63 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""验证预览失败证据的敏感值扫描和 QA 最低门槛。"""
+"""回归证据门禁的实际拒绝行为：凭据、伪媒体、旧入口和缺矩阵。"""
 import json
-import struct
 import tempfile
 import unittest
-import zlib
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
-
-import package_preview
-from verify_qa import MIN_APP_GROUPS, MIN_INTERACTIONS, verify_password_redaction
-
-ROOT = Path(__file__).resolve().parents[1]
-QA = ROOT / 'qa'
-SYNTHETIC_AUTH_KEY = 'demo-only-' + 'auth-key'
+from verify_qa import MIN_APP_GROUPS, MIN_INTERACTIONS, verify_password_redaction, check_demo_evidence, check_redacted
+from verify_matrix import verify_binding, verify_matrix
 
 
-def write_results(directory):
-    directory.mkdir(parents=True, exist_ok=True)
-    (directory / 'results.json').write_text('{"stats":{"unexpected":1}}\n', encoding='utf-8')
-
-
-def png_chunk(kind, payload):
-    return (struct.pack('>I', len(payload)) + kind + payload
-            + struct.pack('>I', zlib.crc32(kind + payload) & 0xffffffff))
-
-
-def one_pixel_png():
-    header = struct.pack('>IIBBBBB', 1, 1, 8, 6, 0, 0, 0)
-    pixels = zlib.compress(b'\0\x24\x38\x50\xff')
-    return (b'\x89PNG\r\n\x1a\n' + png_chunk(b'IHDR', header)
-            + png_chunk(b'IDAT', pixels) + png_chunk(b'IEND', b''))
-
-
-class VerifyQARedactionTests(unittest.TestCase):
-    def test_rejects_auth_key_in_nested_failure_trace_zip(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            write_results(root)
-            trace_line = json.dumps({
-                'type': 'before', 'input': {'value': SYNTHETIC_AUTH_KEY}
-            }, separators=(',', ':')).encode('utf-8') + b'\n'
-            trace_zip = root / 'failure' / 'trace.zip'
-            trace_zip.parent.mkdir()
-            with ZipFile(trace_zip, 'w', ZIP_DEFLATED) as archive:
-                archive.writestr('trace.trace', trace_line)
-            self.assertNotIn(SYNTHETIC_AUTH_KEY.encode('utf-8'), trace_zip.read_bytes())
+class EvidenceGateTests(unittest.TestCase):
+    def test_nested_zip_cannot_hide_sensitive_value(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'results.json').write_text('{"stats":{"unexpected":1}}')
+            secret = 'demo-only-' + 'auth-key'
+            with ZipFile(root / 'trace.zip', 'w', ZIP_DEFLATED) as archive:
+                archive.writestr('trace.trace', json.dumps({'input': secret}))
             with self.assertRaisesRegex(AssertionError, '合成口令或Auth Key'):
                 verify_password_redaction(root)
 
-    def test_rejects_auth_key_in_interaction_record(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            write_results(root)
-            entry = {'action': 'input-accepted', 'input': {'value': SYNTHETIC_AUTH_KEY}}
-            (root / 'interactions.jsonl').write_text(
-                json.dumps(entry, ensure_ascii=False) + '\n', encoding='utf-8'
-            )
-            with self.assertRaisesRegex(AssertionError, '合成口令或Auth Key'):
-                verify_password_redaction(root)
+    def test_sensitive_dto_fields_require_redaction(self):
+        for key in ('token', 'password', 'auth_key', 'invite'):
+            with self.subTest(key=key):
+                with self.assertRaises(AssertionError): check_redacted({'request': {key: 'visible'}})
+                check_redacted({'request': {key: '[redacted]'}})
 
-    def test_accepts_redacted_failure_screenshot_and_log_without_trace(self):
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            write_results(root)
-            (root / 'failure.aria.yml').write_text('输入框：••••••\n凭据：[redacted]\n', encoding='utf-8')
-            (root / 'failure.log').write_text('登录失败：invalid_credentials\n', encoding='utf-8')
-            (root / 'failure.png').write_bytes(one_pixel_png())
-            entry = {'action': 'input-accepted', 'label': '一次性 Auth Key', 'length': len(SYNTHETIC_AUTH_KEY), 'masked': True}
-            (root / 'interactions.jsonl').write_text(
-                json.dumps(entry, ensure_ascii=False) + '\n', encoding='utf-8'
-            )
+    def test_redacted_failure_without_trace_is_accepted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'results.json').write_text('{"stats":{"unexpected":1}}')
+            (root / 'demo-dto.json').write_text('[{"password":"[redacted]"}]')
+            (root / 'interactions.jsonl').write_text('{"action":"input-accepted","masked":true}\n')
             verify_password_redaction(root)
 
-    def test_failure_dto_and_aria_attachments_apply_redaction(self):
-        source = (QA / 'evidence.mjs').read_text(encoding='utf-8')
-        self.assertIn('function redactFailureEvidence(value)', source)
-        self.assertIn("'demo-only', 'auth-key'", source)
-        self.assertIn("'SYNTHETIC', '127', 'OFFICIAL'", source)
-        self.assertIn("'SYNTHETIC', '127', 'SELF_HOSTED'", source)
-        self.assertIn("'SYNTHETIC', '127', 'LOGIN'", source)
-        self.assertIn("'demo', 'password'", source)
-        self.assertIn("'demo-dto.json'), redactFailureEvidence(calls || '[]')", source)
-        self.assertIn("'failure.aria.yml'), redactFailureEvidence(snapshot)", source)
+    def test_media_cannot_invent_frames_or_events(self):
+        base = {'evidence_kind': 'prototype_demo', 'demo': True, 'real_media_evidence': False}
+        valid = {**base, 'operation': 'media.snapshot', 'response': {'phase':'waiting_for_frame',
+                 'statistics': {'frames_presented':0,'audio_frames_played':0,'last_presented_monotonic_us':None}}}
+        check_demo_evidence(valid)
+        for field, bad in [('frames_presented',1),('audio_frames_played',1),('last_presented_monotonic_us',2)]:
+            value = json.loads(json.dumps(valid));value['response']['statistics'][field]=bad
+            with self.subTest(field=field), self.assertRaises(AssertionError): check_demo_evidence(value)
+        with self.assertRaises(AssertionError): check_demo_evidence({**base, 'operation':'media.events','response':{'events':[{}],'latest_seq':1}})
+        with self.assertRaises(AssertionError): check_demo_evidence({**base, 'real_media_evidence':True})
 
-    def test_sensitive_suites_disable_automatic_trace_video_and_screenshot(self):
-        expected = {
-            'tailscale.spec.mjs': 1,
-            'tailnet-media.spec.mjs': 1,
-            'accounts.spec.mjs': 0,
-            'preview.spec.mjs': 0,
-        }
-        setting = "test.use({ trace: 'off', video: 'off', screenshot: 'off' });"
-        for filename, count in expected.items():
-            source = (QA / filename).read_text(encoding='utf-8')
-            self.assertEqual(source.count(setting), count, filename)
-            self.assertNotIn(SYNTHETIC_AUTH_KEY, source, filename)
-        config = (QA / 'playwright.config.mjs').read_text(encoding='utf-8')
-        self.assertIn("trace: 'off', video: 'off', screenshot: 'off'", config)
-        interactions = (QA / 'interactions.mjs').read_text(encoding='utf-8')
-        self.assertIn("['demo-only', 'auth-key'].join('-')", interactions)
-        self.assertIn('await expect.poll(async () => (await backing.inputValue()) === value,', interactions)
-        self.assertIn('await expect.poll(async () => (await field(page, label).textContent()) === hidden,', interactions)
-        package_source = (ROOT / 'scripts/package_preview.py').read_text(encoding='utf-8')
-        self.assertIn('scripts/test_verify_qa.py', package_source)
+    def test_build_identity_cannot_be_reused(self):
+        info = {'root_commit':'root','oreach_commit':'ui','run_id':'1','run_attempt':2,'shared_source_snapshot':{'sha256':'hash'}}
+        valid = {k:v for k,v in info.items() if k!='shared_source_snapshot'} | {'shared_sources_sha256':'hash'}
+        verify_binding(valid,info)
+        for key in ('root_commit','oreach_commit','run_id','run_attempt','shared_sources_sha256'):
+            with self.subTest(key=key), self.assertRaises(AssertionError): verify_binding(valid | {key:'wrong'}, info)
 
-    def test_every_tailscale_auth_key_login_waits_for_the_button_to_enable(self):
-        expected = "await clickAction(page, '使用 Auth Key 登录', true);"
-        for filename in ('tailscale.spec.mjs', 'tailnet-media.spec.mjs'):
-            source = (QA / filename).read_text(encoding='utf-8')
-            self.assertEqual(source.count(expected), 1, filename)
-            self.assertNotIn("await clickAction(page, '使用 Auth Key 登录');", source, filename)
+    def test_no_screenshots_cannot_pass_matrix(self):
+        with tempfile.TemporaryDirectory() as directory, self.assertRaisesRegex(AssertionError,'侧车'):
+            verify_matrix(Path(directory), {})
 
-    def test_interaction_geometry_and_screenshot_minimums_remain(self):
-        self.assertEqual(MIN_INTERACTIONS, 41)
-        self.assertEqual(MIN_APP_GROUPS, 40)
-        self.assertEqual(len(package_preview.REQUIRED_SCREENSHOTS), 58)
-        self.assertIn('official-route-selected', package_preview.REQUIRED_SCREENSHOTS)
-        fixture = json.loads((QA / 'fixtures/geometry-46259483299.json').read_text(encoding='utf-8'))
-        geometry = (QA / 'geometry.test.mjs').read_text(encoding='utf-8')
-        self.assertEqual(len(fixture['cases']) + geometry.count("\ntest('"), 8)
-
-    def test_official_route_positive_path_has_canvas_selection_and_demo_boundaries(self):
-        source = (QA / 'control-plane.spec.mjs').read_text(encoding='utf-8')
-        self.assertIn('for (const size of sizes)', source)
-        marker = 'test(`${size.platform}：官方线路在服务器页选中并沿同一route_id拨号`'
-        start = source.index(marker)
-        end = source.index('\n  test(`', start + len(marker))
-        scenario = source[start:end]
-        for token in (
-            "'demo-official'", "await navigate(page, '服务器')", 'await clickSemantic(page, option)',
-            'official-route-selected', "'awaiting_approval'", "'connected'", 'route_id: route.route_id',
-            "source: 'official'", "target: 'server'", 'rtt_ms: 6.25',
-            '到服务器 · HTTPS 请求：6.25 ms', '到设备 · 待测速', 'real_media_evidence: false',
-        ):
-            self.assertIn(token, scenario)
+    def test_original_interaction_floor_remains(self):
+        self.assertEqual((MIN_INTERACTIONS, MIN_APP_GROUPS), (41,40))
 
 
-if __name__ == '__main__':
-    unittest.main(verbosity=2)
+if __name__ == '__main__': unittest.main(verbosity=2)
