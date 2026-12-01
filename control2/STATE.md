@@ -195,3 +195,12 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 活动代理：226 Windows解码（01a230fb-3ffd-7743-8c5a-1963a08a19db）；227原型全面对照（01a230fe-0b81-75c2-8501-abdf6fb7a860）；231原样vendor许可/打包（01a23120-e61b-75a1-b17d-eea76b08d961）；233 JCodec来源（01a2312e-ccc4-7720-9cb1-bd70be54f1eb）；234 Android双端云端失败（复用01a230f9-9253-7d41-9c5c-24eba1d5e59c）。所有详细任务先落盘，不给运行代理消息、不嵌套。
 - 主代理当前scratch：C:/Users/HEI/.fastctx/world/conversations/codex-074a2d7f/scratch。232-check.py为APK临时验证；232-backend-rust.log、232-windows-native.log、232-android-client.log、232-android-host-pair.log为云端失败原始证据。
 - 下一步：读取231/233完整报告并close，验证来源门禁后推Oreach；后端Rust新SHA绿色后更新Oreach三处workflow与run_cloud后端pin；Windows226完成后审阅合入；查看新media-control2结果修到真实解码/呈现成功；原型227完成后按差异任务补齐UI并云端截图验收。Android release/R8仍需同SHA producer成功后android-control2正式构建。
+
+### 双平台已推送（19:15左右）
+
+- 226已完整审阅并关闭，原提交a2830f0合入为68682bf；Windows旧9自研文件退出构建，36份上游/5shader原字节、未知fps上限移除。43个UI摘要仍一致。
+- 231来源校验554f0cb、233 JCodec293a4b5已完整读取报告并关闭，统一包含在Oreach dev推送；44份vendor及50项来源回归通过，JCodec7项和基础归档17项通过。
+- 9718838适配engine通用检查器到精确vendor hash，Windows源检查接CI，真实夹具GOP60/bf0；be08814接入JCodec门禁；d6a972e修双轮音频证据路径。源包云端首次因35/74旧计数失败，6a9db6d按真实36包/78许可修复并已推。
+- 当前正式媒体新run46634068043，SHA6a9db6da5e24bb4b289f57901190b2ba160a7726，排队/运行；来源run46634067334已通过静态回归在打包。此前46633681471因新提交取消，不作运行结果。
+- Onexus9c4bc8d的新Rust run46631863509：Windows完整成功，Linux正跑最后标准TURN独立客户端；CF成功。Oreach旧后端pin仍需等Linux结果后更新。
+- 227审计、234 Android系统测试修复仍运行，不能联系或修改独占文件。完成报告后再接UI实施及双端测试修复。

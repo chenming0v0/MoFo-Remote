@@ -16,3 +16,7 @@
 - 增加独立 moonlight-source-check job，执行225现有语法/JNI/原样vendor/生产AnnexB夹具校验；android-dependencies依赖此门禁。依赖固定 tree-sitter wheel，不在本机安装编译。
 - 新 scripts/media/check_moonlight_apk.py 读取 apkanalyzer 导出的最终APK清单与 release R8 mapping，验证Provider及debug两个测试Activity保留，release反射依赖的真实字段和上游类均保持名称。android_app.sh 与 android-control2.yml 在实际构建后调用，同步归档检查JSON和清单。
 - 本机临时文件夹具验证正常清单/mapping通过、Provider缺失/导出/authority错和R8字段改名失败；只Python。已有媒体运行门槛保持。
+
+## Windows最终集成方案
+
+226完整报告与bridge/video/wrapper关键实现已审阅并关闭代理，a2830f0合入为68682bf；43个UI摘要仍一致。通用engine静态检查先调用231逐文件hash校验，仅对已核验的44份原样上游实体跳过UTF-8/LF，自有源码保持原约束。moonlight-source-check增加Windows模块静态检查。实际cloud_checks夹具改为GOP60/bf0以符合新smoke的IDR/P帧要求，保留30秒/两轮/呈现音频门槛。
