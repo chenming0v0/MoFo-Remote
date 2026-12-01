@@ -33,15 +33,16 @@ class DemoPreconnectApprovalTest {
         try {
             binding.ready()
             binding.editor.saveFps(120)
-            binding.await { binding.config.nextPreference.fps == 120 && !binding.editor.busy }
+            binding.await("保存120偏好") { binding.config.nextPreference.fps == 120 && !binding.editor.busy }
+            assertEquals(0, binding.connectCount()); assertTrue(binding.starts.isEmpty())
             binding.discover()
             binding.connect()
-            binding.await { binding.demo.demoPeerRequest.value != null }
+            binding.await("首次待批准会话") { binding.demo.demoPeerRequest.value != null }
             val firstId = assertNotNull(binding.demo.demoPeerRequest.value)
             assertTrue(binding.starts.isEmpty()); assertNull(binding.config.submittedPreference)
             binding.demo.decideAsDemoPeer(firstId, true)
-            binding.await { binding.config.phase == StreamConfigurationPhase.Closed && !binding.runtime.state.value.media.retainsResources }
-            binding.await { binding.failed() }
+            binding.await("首次能力拒绝并释放") { binding.config.phase == StreamConfigurationPhase.Closed && !binding.runtime.state.value.media.retainsResources }
+            binding.await("首次失败投影到模型") { binding.failed() }
             val first = binding.starts.single()
             assertEquals(firstId, first.sessionId)
             assertEquals("unsupported", binding.runtime.state.value.media.notice?.code)
@@ -51,28 +52,34 @@ class DemoPreconnectApprovalTest {
             assertNull(binding.runtime.state.value.media.target)
             val frozen = binding.config
             binding.editor.restoreDefaults()
-            binding.await { binding.config.nextPreference == StreamPreference(revision = 2) && !binding.editor.busy }
+            binding.await("恢复30/8000偏好") { binding.config.nextPreference == StreamPreference(revision = 2) && !binding.editor.busy }
+            assertEquals("unsupported", binding.runtime.state.value.media.notice?.code)
+            assertEquals(frozen.error, binding.config.error)
+            assertEquals(listOf(first), binding.starts)
             assertEquals(frozen.submittedPreference, binding.config.submittedPreference)
             assertEquals(frozen.attempt, binding.config.attempt)
             assertEquals(1, binding.connectCount())
             assertEquals("stale_generation", assertFailsWith<InputFailure> { binding.demo.decideAsDemoPeer(firstId, true) }.code)
             binding.reconnect()
-            binding.await { binding.reconnectResult != null && binding.runtime.state.value.connection.canStart && !binding.runtime.state.value.connection.routesBusy }
+            binding.await("重新选线完成") { binding.reconnectResult != null && binding.runtime.state.value.connection.canStart && !binding.runtime.state.value.connection.routesBusy }
             assertIs<UiResult.Accepted>(binding.reconnectResult)
             binding.discover()
+            assertEquals("unsupported", binding.runtime.state.value.media.notice?.code)
             assertEquals(1, binding.connectCount())
             binding.connect()
-            binding.await { binding.demo.demoPeerRequest.value != null }
+            binding.await("第二次待批准会话") { binding.demo.demoPeerRequest.value != null }
             val secondId = assertNotNull(binding.demo.demoPeerRequest.value)
             assertNotEquals(firstId, secondId)
-            binding.await { binding.getCount(secondId) >= 2 }
+            binding.await("第二次会话至少两次真实查询") { binding.getCount(secondId) >= 2 }
+            binding.await("第二次显式连接清理旧错误") { binding.runtime.state.value.media.notice == null && !binding.failed() }
+            assertEquals(frozen.error, binding.config.error)
             assertEquals(1, binding.starts.size)
             assertEquals(frozen.attempt, binding.config.attempt)
             assertEquals(frozen.submittedPreference, binding.config.submittedPreference)
             assertEquals("stale_generation", assertFailsWith<InputFailure> { binding.demo.decideAsDemoPeer(firstId, true) }.code)
             assertEquals(secondId, binding.demo.demoPeerRequest.value)
             binding.demo.decideAsDemoPeer(secondId, true)
-            binding.await { binding.runtime.state.value.media.phase == MediaPhase.WaitingForFrame }
+            binding.await("第二次批准后等待首帧") { binding.runtime.state.value.media.phase == MediaPhase.WaitingForFrame }
             val second = binding.starts.last()
             assertEquals(2, binding.starts.size)
             assertEquals(secondId, second.sessionId); assertTrue(second.generation > first.generation)
@@ -90,7 +97,7 @@ class DemoPreconnectApprovalTest {
             binding.applySnapshot()
             val secondFailed = binding.failed()
             binding.runtime.dispatch(UiAction.Stop)
-            binding.await { !binding.runtime.state.value.media.retainsResources && binding.config.phase == StreamConfigurationPhase.Closed }
+            binding.await("停止第二次会话并释放") { !binding.runtime.state.value.media.retainsResources && binding.config.phase == StreamConfigurationPhase.Closed }
             assertEquals(listOf(first, second), binding.releases)
             assertTrue(binding.actions.filterIsInstance<UiAction.Connect>().all { it.userConfirmed })
             assertEquals(2, binding.actions.filterIsInstance<UiAction.Connect>().size)
@@ -155,7 +162,7 @@ class DemoPreconnectApprovalTest {
     }
 
     /** 只记录委托调用；连接、批准、能力拒绝和回收均使用真实模型、运行时和演示端口。 */
-    private class Binding(scope: CoroutineScope, platform: String) {
+    private class Binding(scope: CoroutineScope, private val platform: String) {
         val demo = DemoEnginePort("preconnect-approval", platform)
         val starts = mutableListOf<MediaAuthorization>()
         val interrupts = mutableListOf<MediaAuthorization>()
@@ -200,16 +207,28 @@ class DemoPreconnectApprovalTest {
             ?: requireNotNull(desktop).preconnectStreamConfiguration(target, inspectCurrentAttempt = true)
         val config get() = demo.mediaPlatform.streamConfigurationPort.streamConfiguration.value
         private val observer = scope.launch { runtime.state.collect { phone?.applySnapshot(it); desktop?.applySnapshot(it) } }
-        suspend fun await(predicate: () -> Boolean) = withTimeout(15_000) { while (!predicate()) delay(20) }
+        suspend fun await(stage: String, predicate: () -> Boolean) {
+            try {
+                withTimeout(15_000) { while (!predicate()) delay(20) }
+            } catch (error: TimeoutCancellationException) {
+                val value = runtime.state.value
+                throw AssertionError("$platform 等待[$stage]超时：connection=${value.connection.phase}, " +
+                    "canStart=${value.connection.canStart}, connectionNotice=${value.connection.notice?.code}, " +
+                    "media=${value.media.phase}, mediaNotice=${value.media.notice?.code}, config=${config.phase}, " +
+                    "pending=${demo.demoPeerRequest.value}, connects=${connectCount()}, starts=${starts.size}, releases=${releases.size}", error)
+            }
+        }
         suspend fun ready() {
             runtime.start()
-            await { runtime.state.value.account.loaded && runtime.state.value.tailscale.initialized && runtime.state.value.connection.info != null }
+            await("运行时初始化") { runtime.state.value.account.loaded && runtime.state.value.tailscale.initialized && runtime.state.value.connection.info != null }
             assertIs<UiResult.Completed>(runtime.dispatch(UiAction.LoginTailscaleKey("demo-only-test")))
-            await { runtime.state.value.projectDevices().any { it.key == target.trustKey } }
+            await("登录后投影目标设备") { runtime.state.value.projectDevices().any { it.key == target.trustKey } }
         }
         suspend fun discover() {
             assertIs<UiResult.Accepted>(runtime.dispatch(UiAction.Discover(target)))
-            await { !runtime.state.value.connection.routesBusy && runtime.state.value.connection.routes.routes.any { it.source == RouteSource.Tailscale && it.available } }
+            await("查询可用Tailnet线路") { !runtime.state.value.connection.routesBusy && runtime.state.value.connection.routes.routes.any { it.source == RouteSource.Tailscale && it.available } }
+            assertTrue(runtime.state.value.connection.canStart,
+                "显式批准场景必须通过正式 canStart 门槛：direct_udp=${runtime.state.value.connection.info?.capabilities?.get("direct_udp")}")
             applySnapshot()
         }
         fun applySnapshot() {

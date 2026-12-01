@@ -10,7 +10,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 /** 正式共源UI的演示端口；各模块严格使用当前控制面字段。 */
-class DemoEnginePort(scenario: String, private val platform: String) : EnginePort {
+class DemoEnginePort(private val scenario: String, private val platform: String) : EnginePort {
     private val backend = DemoBackend(scenario)
     private val control = DemoControlPlane(backend, platform, scenario)
     private val tunnel = DemoTailscale(scenario)
@@ -52,8 +52,9 @@ class DemoEnginePort(scenario: String, private val platform: String) : EnginePor
         put("device_id", id); put("public_key", DemoFixtures.publicKey(id)); put("status", connection.status)
         put("capabilities", buildJsonObject {
             for (key in listOf("backend_api", "route_selection", "control_plane", "device_connect", "tailscale", "tailscale_identity")) put(key, true)
-            // 正式浏览器预览只提供目标发现的演示候选，没有手动 UDP 邀请入口。
-            put("direct_udp", false); put("stun", false); put("media_host", false); put("media_client", false)
+            // 正式 canStart 仍以 direct_udp 作为通用连接门槛；仅为显式批准场景开放演示连接。
+            put("direct_udp", scenario == "preconnect-approval")
+            put("stun", false); put("media_host", false); put("media_client", false)
         })
     }
     override fun shutdown() { tailnet.identityChanged(); connection.clear(); control.clear(); backend.clear() }
