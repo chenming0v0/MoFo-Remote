@@ -1,0 +1,5 @@
+# 345：云端格式回填
+
+run46734162476/attempt1/sourcefdd9536成功，artifact15533798038的160604bytes、SHA2569da3ced0b94ceeb2c59911ae24eefa9d2eb105aa336aee627b09e61f82d19239、CRC及BUILD-INFO全部核验。Cargo.lock.diff为空且锁字节相同。
+
+仅应用原始rustfmt.diff的三文件五处排版，检查只有换行、缩进和可选尾逗号变化；整合提交`2a8e08d39add44903695c4d3972fc7696613a2d0`已推dev。20项携票与8项编码器Python检查在云端格式下通过，未运行本机Rust工具。类型/链接、真实编码和完整协议仍待新候选云端。

@@ -360,3 +360,7 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 引擎与根prototype并发取消改false，和media一致保留运行中结果，新候选排队。根gitlink同步上述已远端存在的两个SHA。当前8d37981的Engine/run46730362289/46730371835和root7dfa21a的prototype/run46729564900需继续拿终态；新推送不得据此直接算成功。
 - 手动启动新来源的云端锁/格式收集46734162476，检查新增Rust的实际rustfmt.diff；本机不运行cargo/rustfmt，不因格式刷新擅自升级依赖。
 - 339仍在独立root-temp工作树接Compose正负对照；未修改其新workflow/脚本。四仓PR保持草稿；120FPS仍受720p30协商与硬件实测缺口限制，VDD合规设备及最终原型视觉未完成。
+
+- 345云端rustfmt仅三文件五处排版，已精确回填并推Oreach `2a8e08d39add44903695c4d3972fc7696613a2d0`；锁字节未变。根下一候选固定此来源。339正负对照workflow已整合，62项预览Python回归通过；真实两绿/两红结果待新workflow执行。
+- Onexus012538b的CF→UDP run46732595196已success，精确artifact15535295098/ZIP SHA4153763032c0a957a06ff4de35570a37909f8c7f4f9599dc88eab1d2f9b24395核验通过，19阶段均passed并复核源码hash，见341-cf-udp-current-success.json。当前Engine客户端E2E尚待新候选，不从服务单项推导。
+- 344已在新的temp工作树跟进root7dfa21a/run46729564900实际原型终态和后续新候选；可按精确证据修复preview/phone/desktop/theme，主代理不覆盖其写集。旧原型仍未取得最终新图，不能报告视觉100%。
