@@ -9,3 +9,5 @@ Cargo.lock与本地逐字一致，SHA256 14caf93efa31bd2446d6c1c13ea4f457975b00b
 402文件引擎静态检查、35项下载/来源文件回归、传输静态检查通过；完整Rust单测、Clippy、真实Tailnet/媒体继续以c46候选的云端终态为准。此次没有Clippy失败日志，提交说明将参数门槛修复与实际运行证据分别记录。
 
 后续313校正：Engine46717163990实际fmt检查发现tests/media/transport/approved_udp.rs有9处排版差异。上面空rustfmt.diff来自engine目录相对路径，只覆盖engine子树；它不能证明目录外测试源码的格式通过。任务313将产物diff改为仓库根路径，按真实云端输出修测试排版。锁字节及artifact来源核验结论保持成立，完整格式以新Engine检查为准。
+
+313后续验收：修复后的全仓格式产物来自16424e0、run46718540790/attempt1、artifact15525696769。ZIP SHA256 9112564841861d09bee5bb70711d7645cb2726d113e1a007305fa1d68af9046f，CRC与BUILD-INFO/hash通过；此时git -C ..收集的rustfmt.diff和锁diff均为空，Cargo.lock逐字未变。新Engine46718540661已越过Static checks进入真实后端构建/集成，313原格式阻断已解除。

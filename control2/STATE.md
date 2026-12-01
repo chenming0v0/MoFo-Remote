@@ -315,3 +315,5 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - Android会话音量302已全文审阅并整合ed2ec9e，9fa2777把3类10项独立instrumentation纳入云端名单；生产链校验当前Surface/批准/mediaId/generation/客户端活lease，操作真实AudioTrack局部增益，停止/旧代次不回填。连同313格式修复16424e0已推Oreach dev，仍待实际平台运行。302报告已从隔离实现树复制到父仓统一保存；原报告提交保留。
 - 当前并行执行310原型云端修复、311独立审阅303的CF签票→RustUDP集成、312真实双端音量的控制/观看/无音频三场景CI接线。均先有持久任务文件与独占.temp工作树，主代理没有修改其运行中的写集。303实现e7a5109尚未整合推送，features.punch保持false。
 - 这轮仍未完成当前同SHA完整Android/Windows媒体、120FPS硬件、合规VDD设备与原型视觉验收，四个草稿PR保持开放。所有编译、应用、浏览器和媒体运行继续仅在云端。
+
+- 311独立复核完成，无需修复；303已整合为Onexus e17a398c04ed538367dda65026a3f7c054254f2a并推dev，新增CF→UDP push46719186210/PR46719198568进入队列。后端生产字节未变，Oreach仍固定已验证7620932，待本轮Onexus成功后统一来源。314独立工作树开始接通Windows自启动/防休眠，限定desktop平台写集，其他运行代理范围不受影响。
