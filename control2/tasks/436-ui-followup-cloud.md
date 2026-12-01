@@ -1,0 +1,5 @@
+# 436：修复当前实际编译阻断并继续UI云端验收
+
+父阶段：已全文读取432报告/两个修复补丁，核2706b05/015d5da上的实际云端错误。先合根7c96c0f、Oreach公共输入兼容f85a5f8（新增2协程测试），在RemoteOperationPanel.kt把旧私有CurrentStreamControls及其唯一fallback调用改为LegacyStreamControls，保留全部旧函数体；确认diff/LF与preflight/static，再依序推Oreach与根gitlink的新固定SHA。旧261/265报告WIP不纳入提交。
+
+子阶段将在父固定新SHA和独占工作树后补全；不能据旧失败或源码计数宣告通过。CLOUD-ONLY仍有效，本机仅Git/Python源码文件静态/hash/归档与已有云端PNG查看；不编译/浏览器/应用/媒体/OCR。保持原168交互、157业务图、64组三联与全部阈值；实际XML计数必须含新增首流输入回归。

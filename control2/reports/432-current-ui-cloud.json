@@ -1,0 +1,265 @@
+{
+  "task": 432,
+  "status": "patch_committed_cloud_acceptance_pending",
+  "recorded_at": "2026-12-01T23:49:14.008838+00:00",
+  "candidate": {
+    "root": "2706b056aea4b4ba037626bf45482db5fb75c2c7",
+    "oreach": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5"
+  },
+  "commit_receipt": {
+    "commit": "7c96c0f7f1ec887a529249cb49e5314aca207cbe",
+    "parent": "2706b056aea4b4ba037626bf45482db5fb75c2c7",
+    "branch": "codex/ui-current-cloud",
+    "worktree": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/root-432-ui-cloud",
+    "status": "clean",
+    "files": {
+      "design-preview/build.gradle.kts": {
+        "sha256": "8ba05da461b9e8650d193a810071c82a6039948b250cfc4206e78d1d73f1d334",
+        "lines": 91,
+        "git_blob": "70358dd662f05a69be0f1d5f4bf5eb12b13c2e7d"
+      },
+      "design-preview/compose-web-verification.gradle.kts": {
+        "sha256": "a1628a526f4db6eaafd526ff388ac03f7548a1061f414750589c8a6f2cfc9bcc",
+        "lines": 70,
+        "git_blob": "9b912b0be603e5824f5ac5d2318c713273fcc802"
+      }
+    },
+    "patch": "C:/Users/HEI/.fastctx/world/conversations/codex-66e53e06/scratch/432-root-ui-cloud.patch",
+    "patch_sha256": "c8de4629f672b6759865df5e01e9add3520aaea6da1b931711a2c460ed3451d3",
+    "patch_size": 4343,
+    "patch_tree": "7e23ecbabe836ab95999cd43faa434287ab412d9",
+    "patch_verified_from_baseline": true,
+    "oreach_commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+    "oreach_status": "clean",
+    "oreach_new_commits": [],
+    "gitlink": "160000 commit 015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5\tChenova-Oreach",
+    "pushed": false,
+    "cloud_verified": false
+  },
+  "cloud_runs": [
+    {
+      "repository": "chenming0v0/MoFo-Remote",
+      "run_id": 46771721890,
+      "run_attempt": 1,
+      "api_head_sha": "2706b056aea4b4ba037626bf45482db5fb75c2c7",
+      "checkout_sha": "2706b056aea4b4ba037626bf45482db5fb75c2c7",
+      "event": "push",
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46771721890/attempts/1",
+      "use": "primary",
+      "oreach_checkout": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+      "artifact": {
+        "artifact_id": 15552502326,
+        "run_id": 46771721890,
+        "api_head_sha": "2706b056aea4b4ba037626bf45482db5fb75c2c7",
+        "api_size": 15087,
+        "actual_size": 15087,
+        "api_digest": "sha256:0df5bd0cec68dc13d6036dbab7ab244bd44cda33ac9f4022deea121631e6cb36",
+        "actual_sha256": "0df5bd0cec68dc13d6036dbab7ab244bd44cda33ac9f4022deea121631e6cb36",
+        "zip_crc": "passed",
+        "entries": [
+          {
+            "path": "build/diagnostics/failure.json",
+            "size": 186,
+            "crc": "b13d3eee",
+            "sha256": "9b04801ad0878e5cdc6a1ab130df0a5abb38ac2c0215ba1fdb4db8807996db61"
+          },
+          {
+            "path": "build/diagnostics/gradle.log",
+            "size": 49157,
+            "crc": "5b8eb435",
+            "sha256": "5ce788684b181e6b29206a0dde36fb8e0d4f304c83fa1b4447f61d70fb2505ad"
+          },
+          {
+            "path": "build/diagnostics/shared-source-before.json",
+            "size": 25323,
+            "crc": "94c74442",
+            "sha256": "3925fdce4139762e43f0867c617cf7bef88ad7314d0bdf4077691f85055beb34"
+          }
+        ]
+      },
+      "shared_source_files": 178,
+      "shared_source_sha256": "e29588d63224c0446a9b5447175da35cbb28ab4fb35ffb5a826840940279d6e7",
+      "failure": "applied_kotlin_script_missing_plugin_compile_classpath",
+      "xml_files": 0,
+      "png_files": 0,
+      "playwright_results": 0,
+      "build_info": false
+    },
+    {
+      "repository": "chenming0v0/MoFo-Remote",
+      "run_id": 46771729009,
+      "run_attempt": 1,
+      "api_head_sha": "2706b056aea4b4ba037626bf45482db5fb75c2c7",
+      "checkout_sha": "4159202a3b9e7816393c2c42fdbd8412cc1ee457",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46771729009/attempts/1",
+      "use": "supplemental_merge_commit",
+      "oreach_checkout": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+      "artifact": {
+        "artifact_id": 15553080713,
+        "run_id": 46771729009,
+        "api_head_sha": "2706b056aea4b4ba037626bf45482db5fb75c2c7",
+        "api_size": 15087,
+        "actual_size": 15087,
+        "api_digest": "sha256:3ddba4bcc97e0f6a7253bfe6ed10dcbe838fcc732b504fcfb6052eef2c76cfc8",
+        "actual_sha256": "3ddba4bcc97e0f6a7253bfe6ed10dcbe838fcc732b504fcfb6052eef2c76cfc8",
+        "zip_crc": "passed",
+        "entries": [
+          {
+            "path": "build/diagnostics/failure.json",
+            "size": 186,
+            "crc": "1513607d",
+            "sha256": "f44f1251312b8b218c6149f54f77168738e85c2ba80e5c09768e28ca4b825345"
+          },
+          {
+            "path": "build/diagnostics/gradle.log",
+            "size": 49173,
+            "crc": "4635125b",
+            "sha256": "f7376cc2829ea9879a734ed774922d6b98940cc07298fa26f154e849773f9d27"
+          },
+          {
+            "path": "build/diagnostics/shared-source-before.json",
+            "size": 25323,
+            "crc": "94c74442",
+            "sha256": "3925fdce4139762e43f0867c617cf7bef88ad7314d0bdf4077691f85055beb34"
+          }
+        ]
+      },
+      "shared_source_files": 178,
+      "shared_source_sha256": "e29588d63224c0446a9b5447175da35cbb28ab4fb35ffb5a826840940279d6e7",
+      "failure": "applied_kotlin_script_missing_plugin_compile_classpath",
+      "xml_files": 0,
+      "png_files": 0,
+      "playwright_results": 0,
+      "build_info": false
+    },
+    {
+      "repository": "chenming0v0/Chenova-Oreach",
+      "run_id": 46771411883,
+      "run_attempt": 1,
+      "api_head_sha": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+      "checkout_sha": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+      "event": "push",
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46771411883/attempts/1",
+      "use": "primary",
+      "failure": "ndk_28.2.13676358_archive_invalid_during_androidApp_configuration",
+      "artifact_count": 0,
+      "xml_files": 0
+    },
+    {
+      "repository": "chenming0v0/Chenova-Oreach",
+      "run_id": 46771419460,
+      "run_attempt": 1,
+      "api_head_sha": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+      "checkout_sha": "de028a2a7fb683b8ba7530583cd76e1bba1ab1f7",
+      "event": "pull_request",
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46771419460/attempts/1",
+      "use": "supplemental_merge_commit",
+      "failure": "CurrentStreamControls_conflicting_overloads_in_same_package",
+      "source_binding": {
+        "repository": "chenming0v0/Chenova-Oreach",
+        "pr_checkout": "de028a2a7fb683b8ba7530583cd76e1bba1ab1f7",
+        "api_tree": "558c5d94cdf08c591abb0c7fff44a6cc6876c1a0",
+        "fixed_head": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "fixed_tree": "558c5d94cdf08c591abb0c7fff44a6cc6876c1a0",
+        "trees_identical": true,
+        "parents": [
+          "79cebcf1763058a877c4a862f7e2fc867ead072e",
+          "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5"
+        ]
+      },
+      "artifact_count": 0,
+      "xml_files": 0
+    }
+  ],
+  "actual_cloud_passes": {
+    "root_geometry_tests": 31,
+    "root_python_tests": 65,
+    "oreach_asset_tests": 14
+  },
+  "local_verification": {
+    "repair_checks": 7,
+    "cloud_evidence_checks": 46,
+    "preflight": "passed",
+    "static_qa": "passed",
+    "regression_before_repair_expected_failures": 2,
+    "kotlin_gradle_browser_executed_locally": false
+  },
+  "source_expected": {
+    "classes": 61,
+    "shared_test_methods": 363,
+    "preview_test_methods": 27,
+    "total_test_methods": 390,
+    "actual_xml_test_count": null
+  },
+  "acceptance_targets": {
+    "interactions": 168,
+    "business_screenshots": 157,
+    "comparison_triplets": 64
+  },
+  "source_snapshot_sha256": "e29588d63224c0446a9b5447175da35cbb28ab4fb35ffb5a826840940279d6e7",
+  "remaining_failures": [
+    {
+      "kind": "shared_ui_symbol_conflict",
+      "status": "owner_delta_prepared_not_applied",
+      "detail": {
+        "kind": "proposed_delta_only_not_applied",
+        "file": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteOperationPanel.kt",
+        "baseline": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "cloud_run": 46771419460,
+        "attempt": 1,
+        "checkout": "de028a2a7fb683b8ba7530583cd76e1bba1ab1f7",
+        "same_git_tree": "558c5d94cdf08c591abb0c7fff44a6cc6876c1a0",
+        "conflicting_source_lines": [
+          362,
+          398
+        ],
+        "other_definition": "RemoteCurrentStreamControls.kt:16",
+        "source_sha256": "f761b057ef03a8b866511d07a62339a5aa4051f77bec9a65a25da763c8bf8d1e",
+        "original_same_signature_definitions": 2,
+        "proposed_same_signature_definitions": 1,
+        "changes": "Only rename the private fallback definition and its same-file call to LegacyStreamControls",
+        "patch_path": "C:/Users/HEI/.fastctx/world/conversations/codex-66e53e06/scratch/432-owner-session-minimal.patch",
+        "patch_sha256": "e950022d02c38baededa9f7c7a4b0a787dd13e6cd6467bf0ecc329b437adefae",
+        "git_apply_check": "passed",
+        "production_sources_modified": false,
+        "real_compilation_of_proposal": "pending_cloud"
+      }
+    },
+    {
+      "kind": "ndk_corrupt_archive_push_run",
+      "status": "cloud_environment_pending",
+      "http_evidence": "C:/Users/HEI/.fastctx/world/conversations/codex-66e53e06/scratch/432-ndk-http.json",
+      "pr_same_version_install": "succeeded",
+      "historical_http_response_saved": false
+    }
+  ],
+  "images": {
+    "current_candidate_png_count": 0,
+    "visual_review": "not_reached",
+    "pixel_pass": false
+  },
+  "pending": [
+    "Integrate root commit and owner session rename into a new fixed root/Oreach pair.",
+    "Run exact push SHA in real GitHub hosted workflows and bind checkout/gitlink/attempt.",
+    "Pass Compose 1.13.0 provenance gate, Kotlin/Wasm and desktop compilation, all required XML cases including 6 accessibility regressions.",
+    "Pass unchanged 168 interaction cases, 157 business screenshots and 64 comparison triplets; inspect every produced PNG and scrolling states."
+  ],
+  "required_test_classes_delta": [],
+  "parent_writes": [
+    "control2/reports/432-current-ui-cloud.md",
+    "control2/reports/432-current-ui-cloud.json"
+  ],
+  "constraints": {
+    "push": false,
+    "dispatch": false,
+    "rerun": false,
+    "cancel": false,
+    "agents_contacted_or_derived": false,
+    "local_compilation_or_browser": false
+  }
+}

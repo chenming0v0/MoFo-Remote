@@ -1,0 +1,1203 @@
+{
+  "task": 430,
+  "status": "complete_core_cloud",
+  "base_sha": "c54f1f50214a627b6411c2516042206b0f4b41a7",
+  "final_sha": "eb996027f0a52bdbb93ed67e6cf6c96e714c9294",
+  "remote_sha": "eb996027f0a52bdbb93ed67e6cf6c96e714c9294",
+  "branch": "codex/stream-core-cloud",
+  "worktree": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-430-core-cloud",
+  "scratch": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch",
+  "commits": [
+    {
+      "sha": "bbfee549cbca63499b2c4edf2aedcbb9679059b3",
+      "subject": "style: 回填核心流切换云端格式",
+      "files": [
+        "engine/core/src/control_plane/transport.rs",
+        "engine/core/src/coordination.rs",
+        "engine/core/src/media_manager/cancellation.rs",
+        "engine/core/src/media_manager/control.rs",
+        "engine/core/src/media_manager/control_reader.rs",
+        "engine/core/src/media_manager/events.rs",
+        "engine/core/src/media_manager/mod.rs",
+        "engine/core/src/media_manager/operations.rs",
+        "engine/core/src/media_manager/requests.rs",
+        "engine/core/src/media_manager/state.rs",
+        "engine/core/src/media_manager/stream_change.rs",
+        "engine/core/src/media_manager/stream_client.rs",
+        "engine/core/src/media_manager/stream_events.rs",
+        "engine/core/src/media_manager/stream_features.rs",
+        "engine/core/src/media_manager/stream_host.rs",
+        "engine/core/src/media_manager/stream_job.rs",
+        "engine/core/src/media_manager/stream_receipts.rs",
+        "engine/core/src/media_manager/stream_state.rs",
+        "engine/core/src/media_manager/stream_wire.rs",
+        "engine/core/src/media_manager/worker.rs",
+        "engine/core/src/tailnet_media/bootstrap.rs",
+        "engine/core/src/tailnet_media/handshake.rs",
+        "engine/core/src/tailnet_media/mod.rs",
+        "engine/core/src/tailnet_media/service.rs",
+        "engine/media-api/src/stream_validation.rs",
+        "tests/media/manager/stream_change.rs",
+        "tests/media/manager/stream_support.rs",
+        "tests/media/manager/stream_wire.rs"
+      ]
+    },
+    {
+      "sha": "eb996027f0a52bdbb93ed67e6cf6c96e714c9294",
+      "subject": "test: 修正流选项拒绝夹具并覆盖原管理链",
+      "files": [
+        ".github/workflows/stream-manager-control2.yml",
+        "tests/media/manager/cloud_stream_evidence.py",
+        "tests/media/manager/stream_change.rs"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/stream-manager-control2.yml",
+      "sha256": "ac598e54ae18df5f75884c08e7225f12790c65b88f3b1198935d321a45282c89",
+      "size": 3587
+    },
+    {
+      "path": "engine/core/src/control_plane/transport.rs",
+      "sha256": "922ab8ae10350b0f4279ee0531e472fced230a29e047f9852705c5ab75c9ad4b",
+      "size": 19428
+    },
+    {
+      "path": "engine/core/src/coordination.rs",
+      "sha256": "f50e84b5afb88f56ca3a352427da4802740cc49179d7f871048047c40fbbcf2e",
+      "size": 5796
+    },
+    {
+      "path": "engine/core/src/media_manager/cancellation.rs",
+      "sha256": "4cea16e9696e25afb0aa434a495d75cc4f553052fa0be2a4753bcb07e0eb1711",
+      "size": 1321
+    },
+    {
+      "path": "engine/core/src/media_manager/control.rs",
+      "sha256": "36474565e053395489e73dee335a9ed30948127791aa7e497791e04b71e66a05",
+      "size": 9177
+    },
+    {
+      "path": "engine/core/src/media_manager/control_reader.rs",
+      "sha256": "e0dd68e456f9c5306e6488af407f1a80248ea2078973e5630a0e7bbb7f433945",
+      "size": 3437
+    },
+    {
+      "path": "engine/core/src/media_manager/events.rs",
+      "sha256": "254a7ea723dcfe9aaa108478c6c20d8745f3ab1326a456eab389e7e8326d4d10",
+      "size": 11005
+    },
+    {
+      "path": "engine/core/src/media_manager/mod.rs",
+      "sha256": "6133c28d9d8265b80c86698de453152a19037cc7c6c7b30a87e52eeb32d90f6e",
+      "size": 2016
+    },
+    {
+      "path": "engine/core/src/media_manager/operations.rs",
+      "sha256": "cd70d05df127aa624e6d51c57926c46c6ff7bd29df215d86d2d30d57940328c6",
+      "size": 10561
+    },
+    {
+      "path": "engine/core/src/media_manager/requests.rs",
+      "sha256": "bd94837004293bd668de447df5b94a9115e7776ff6ddd45de599b95e7d4f47ad",
+      "size": 10820
+    },
+    {
+      "path": "engine/core/src/media_manager/state.rs",
+      "sha256": "930b02d1d3d38548a188d0708e319aba605bf2f29a24d30626c2adcf001b7d0a",
+      "size": 17655
+    },
+    {
+      "path": "engine/core/src/media_manager/stream_change.rs",
+      "sha256": "aa33d1d6c06391d2fc446791ab33b432b8acd765a274695dd6f9dc8f2dd16e79",
+      "size": 12972
+    },
+    {
+      "path": "engine/core/src/media_manager/stream_client.rs",
+      "sha256": "ad6b925008770b0e98746395a1a9f2768b8af6f8e84a890cedff72b52a077bca",
+      "size": 13000
+    },
+    {
+      "path": "engine/core/src/media_manager/stream_events.rs",
+      "sha256": "863e4a3a1ca849f826c1122678f2222b47bf264c66e9f36d119fd035761151e3",
+      "size": 6526
+    },
+    {
+      "path": "engine/core/src/media_manager/stream_features.rs",
+      "sha256": "40ba01e6bf801652756418e1fcb0ec8f235c2164b56e71effeba24f0b84b4630",
+      "size": 4624
+    },
+    {
+      "path": "engine/core/src/media_manager/stream_host.rs",
+      "sha256": "fe20f41faecc261ea7470bfa849ae09c8a545e66b3af3218caf6d45ee944f27f",
+      "size": 18810
+    },
+    {
+      "path": "engine/core/src/media_manager/stream_job.rs",
+      "sha256": "755b7a9ea4acaa00bf6f6e823746db78e3b63d255cc0fdf288ed81f29480dd1c",
+      "size": 11971
+    },
+    {
+      "path": "engine/core/src/media_manager/stream_receipts.rs",
+      "sha256": "d40f3f298fbdef0c1d1fea64d3b5fe8edc91e63867b40396e282382b8d5b1c4f",
+      "size": 7338
+    },
+    {
+      "path": "engine/core/src/media_manager/stream_state.rs",
+      "sha256": "04b3cd3bc0d0c161c8e0c92bda473bd38f9683ccea1bd25cab067df22fbd98c1",
+      "size": 4748
+    },
+    {
+      "path": "engine/core/src/media_manager/stream_wire.rs",
+      "sha256": "0b6fb8dd0449cb416cd5b6c512822a525617099a1ca9d2c22590f144518bf7e4",
+      "size": 5941
+    },
+    {
+      "path": "engine/core/src/media_manager/worker.rs",
+      "sha256": "cf97173624e317fa8c3055fd20a53191a985ffd4e2d22c11bca2256f8caec316",
+      "size": 18789
+    },
+    {
+      "path": "engine/core/src/tailnet_media/bootstrap.rs",
+      "sha256": "543a818283a7c1cadc6d3b6c7e6c21e55e1b15b5b3d30055600b7b6c65be920e",
+      "size": 4562
+    },
+    {
+      "path": "engine/core/src/tailnet_media/handshake.rs",
+      "sha256": "438a4808db30da581f3ca84166faa3a95347481c9849fdd482ddf541046f728c",
+      "size": 11299
+    },
+    {
+      "path": "engine/core/src/tailnet_media/mod.rs",
+      "sha256": "83539669ccda863cc5984ad0744a6b62261a8187bf972ad3841dad6417f1bb29",
+      "size": 5181
+    },
+    {
+      "path": "engine/core/src/tailnet_media/service.rs",
+      "sha256": "60d0c243d7c279ca2a672c31207049f075c9e54cf53a9b9ace51de1fc689770c",
+      "size": 17613
+    },
+    {
+      "path": "engine/media-api/src/stream_validation.rs",
+      "sha256": "ab269458a001cdd23e2fafdd92007715962da1dd569dca52c9135bb16351821d",
+      "size": 8044
+    },
+    {
+      "path": "tests/media/manager/cloud_stream_evidence.py",
+      "sha256": "2df7ae4cd0564483c016af1157e1f5f8b65936c2881442712c100bc8c3e2ce15",
+      "size": 4018
+    },
+    {
+      "path": "tests/media/manager/stream_change.rs",
+      "sha256": "1a5640f4586f0a77050553fe9e0bb5af6e91bbc245d24a3b9b69053137d08a6a",
+      "size": 18147
+    },
+    {
+      "path": "tests/media/manager/stream_support.rs",
+      "sha256": "77b41f0feb0fdbe6006db00341e855e75fc6fd062a12943673fffb74b12411dc",
+      "size": 24275
+    },
+    {
+      "path": "tests/media/manager/stream_wire.rs",
+      "sha256": "412765585baa3ef18be706b1756b9c65d80f3e6e580273f94f1844d7a4ec31b4",
+      "size": 18186
+    }
+  ],
+  "runs": [
+    {
+      "source_sha": "c54f1f50214a627b6411c2516042206b0f4b41a7",
+      "run_id": 46771351377,
+      "run_attempt": 1,
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46771351377",
+      "logs": {
+        "sha256": "9f5c7055e00a7a43ef06134d0357d596432260e8124e1c5667cc73b21ffef57e",
+        "size": 179605,
+        "entries": [
+          {
+            "name": "0_manager.txt",
+            "size": 508551,
+            "crc32": "0d487ff4",
+            "sha256": "ad961979b34e02b74c88e08015918baf0512ba90d9247aad99eef7c8002b0de6"
+          },
+          {
+            "name": "manager/system.txt",
+            "size": 616,
+            "crc32": "2175b7ff",
+            "sha256": "f928226d5f192f0070dfe0b5d6614c7f82d9f5f63b687ff35767b52ea61de5e2"
+          },
+          {
+            "name": "manager/1_Set up job.txt",
+            "size": 2266,
+            "crc32": "aee69930",
+            "sha256": "bef2243b2a23b45c910c7d3a7125942c0b7629e26fd8b913149de9639c89f7b9"
+          },
+          {
+            "name": "manager/2_Require approved source branch.txt",
+            "size": 392,
+            "crc32": "5eaf44ab",
+            "sha256": "1f275d1d2225e9e431da0819da18fce1db8b1906ffbca0d6c4425aa904d91a6f"
+          },
+          {
+            "name": "manager/3_Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 6668,
+            "crc32": "0ab8c770",
+            "sha256": "c6c8dc0aa4bcca388e5ceea75a850a344f5f326288558111becee7f22cbb087d"
+          },
+          {
+            "name": "manager/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+            "size": 913,
+            "crc32": "61d06a16",
+            "sha256": "39e45a9ff7fff5d4ad9c256a972147791aeb2672352aeba9cb3002558d82197a"
+          },
+          {
+            "name": "manager/5_Install fixed Rust.txt",
+            "size": 1342,
+            "crc32": "0444a77d",
+            "sha256": "0c8023c0548c6429a981dad6dd795d8dfc4854cc8f88a229e7046cf88782e58d"
+          },
+          {
+            "name": "manager/6_Verify committed format and source.txt",
+            "size": 491107,
+            "crc32": "3f1babd1",
+            "sha256": "e0f916b1059a1b844b1de64fc2689bab5547652632718b30ead92b74c7c09af7"
+          },
+          {
+            "name": "manager/8_Bind source and exact executed methods.txt",
+            "size": 1332,
+            "crc32": "58c327df",
+            "sha256": "5825c279424e16bd0a2cfbf26d3a27bb6260be0ba85f21be65ec26e1c69cfbc2"
+          },
+          {
+            "name": "manager/9_Upload actual results and failure diagnostics.txt",
+            "size": 2769,
+            "crc32": "73909151",
+            "sha256": "66c5c3eb465bd94d865009e3efb6c7b47d1959ff799dba5c2925c94eb8144e0f"
+          },
+          {
+            "name": "manager/18_Post Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 1274,
+            "crc32": "270d14b6",
+            "sha256": "7435dcf866680869b64d11c53ebd8659baf366dc84fbd31f87dc039647142b09"
+          },
+          {
+            "name": "manager/19_Complete job.txt",
+            "size": 515,
+            "crc32": "226b582b",
+            "sha256": "2f475b147a3682c02ac1576c664a3e0c35202a599560f208f3cb76dbd79d3d94"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 15551767762,
+          "name": "stream-manager-c54f1f50214a627b6411c2516042206b0f4b41a7-46771351377-1",
+          "size_in_bytes": 93935,
+          "digest": "sha256:bd560fa7696e0b2f504c8ca027cf85498ae4fa4954574e1415e2157c7c8840f6",
+          "size_digest_crc_verified": true,
+          "entries": [
+            {
+              "name": "evidence.json",
+              "size": 312,
+              "crc32": "20b277c4",
+              "sha256": "2f7688d49b4163f5a438bd58cfff286436c277ae17cf047206ab93882f8e33ad"
+            },
+            {
+              "name": "format.log",
+              "size": 304477,
+              "crc32": "4915502a",
+              "sha256": "8e94b3d9b4f3dad0e08b272c2bf38f092c980c2c7d346175f573b486fbe0b90f"
+            },
+            {
+              "name": "format-review.json",
+              "size": 219,
+              "crc32": "1189d140",
+              "sha256": "4c526b6c310934a9e7273a68408e727dd93a8a718c151837332c4c8a76cf236d"
+            },
+            {
+              "name": "rustfmt.diff",
+              "size": 253052,
+              "crc32": "6332070e",
+              "sha256": "7c48b843d6eefb00bb6316c5dc1426c36af8b86429ea6f2e807789fdb77fc142"
+            }
+          ],
+          "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-1bae51ec\\scratch\\run-46771351377-attempt-1\\artifact-15551767762.zip",
+          "format": {
+            "sha256": "7c48b843d6eefb00bb6316c5dc1426c36af8b86429ea6f2e807789fdb77fc142",
+            "allowed_paths": [
+              "engine/core/src/control_plane/transport.rs",
+              "engine/core/src/coordination.rs",
+              "engine/core/src/media_manager/cancellation.rs",
+              "engine/core/src/media_manager/control.rs",
+              "engine/core/src/media_manager/control_reader.rs",
+              "engine/core/src/media_manager/events.rs",
+              "engine/core/src/media_manager/mod.rs",
+              "engine/core/src/media_manager/operations.rs",
+              "engine/core/src/media_manager/requests.rs",
+              "engine/core/src/media_manager/state.rs",
+              "engine/core/src/media_manager/stream_change.rs",
+              "engine/core/src/media_manager/stream_client.rs",
+              "engine/core/src/media_manager/stream_events.rs",
+              "engine/core/src/media_manager/stream_features.rs",
+              "engine/core/src/media_manager/stream_host.rs",
+              "engine/core/src/media_manager/stream_job.rs",
+              "engine/core/src/media_manager/stream_receipts.rs",
+              "engine/core/src/media_manager/stream_state.rs",
+              "engine/core/src/media_manager/stream_wire.rs",
+              "engine/core/src/media_manager/worker.rs",
+              "engine/core/src/tailnet_media/bootstrap.rs",
+              "engine/core/src/tailnet_media/handshake.rs",
+              "engine/core/src/tailnet_media/mod.rs",
+              "engine/core/src/tailnet_media/service.rs",
+              "engine/media-api/src/stream_validation.rs",
+              "tests/media/manager/stream_change.rs",
+              "tests/media/manager/stream_support.rs",
+              "tests/media/manager/stream_wire.rs"
+            ],
+            "protected_paths": []
+          },
+          "evidence_status": "failed"
+        }
+      ],
+      "verification_path": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch/run-46771351377-attempt-1/verification.json",
+      "verification_sha256": "797d652a4cd68c28d04083841636c7a3e548a81fc0cd84cfd92e17f7a4ce55ec",
+      "jobs": [
+        {
+          "id": 143085390569,
+          "run_id": 46771351377,
+          "workflow_name": "Current stream manager control2",
+          "head_branch": "codex/stream-core-cloud",
+          "run_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/runs/46771351377",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOV_Yep88AAAAhUI3K6Q",
+          "head_sha": "c54f1f50214a627b6411c2516042206b0f4b41a7",
+          "url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/jobs/143085390569",
+          "html_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46771351377/job/143085390569",
+          "status": "completed",
+          "conclusion": "failure",
+          "created_at": "2026-12-01T23:36:19Z",
+          "started_at": "2026-12-01T23:36:26Z",
+          "completed_at": "2026-12-01T23:36:50Z",
+          "name": "manager",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-01T23:36:27Z",
+              "completed_at": "2026-12-01T23:36:30Z"
+            },
+            {
+              "name": "Require approved source branch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-01T23:36:30Z",
+              "completed_at": "2026-12-01T23:36:30Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-01T23:36:30Z",
+              "completed_at": "2026-12-01T23:36:35Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-01T23:36:35Z",
+              "completed_at": "2026-12-01T23:36:35Z"
+            },
+            {
+              "name": "Install fixed Rust",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-01T23:36:35Z",
+              "completed_at": "2026-12-01T23:36:43Z"
+            },
+            {
+              "name": "Verify committed format and source",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 6,
+              "started_at": "2026-12-01T23:36:43Z",
+              "completed_at": "2026-12-01T23:36:46Z"
+            },
+            {
+              "name": "Run actual stream contract and manager tests",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7,
+              "started_at": "2026-12-01T23:36:46Z",
+              "completed_at": "2026-12-01T23:36:46Z"
+            },
+            {
+              "name": "Bind source and exact executed methods",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 8,
+              "started_at": "2026-12-01T23:36:46Z",
+              "completed_at": "2026-12-01T23:36:46Z"
+            },
+            {
+              "name": "Upload actual results and failure diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-12-01T23:36:46Z",
+              "completed_at": "2026-12-01T23:36:48Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17,
+              "started_at": "2026-12-01T23:36:48Z",
+              "completed_at": "2026-12-01T23:36:48Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-12-01T23:36:48Z",
+              "completed_at": "2026-12-01T23:36:48Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-12-01T23:36:48Z",
+              "completed_at": "2026-12-01T23:36:48Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/check-runs/143085390569",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000023984,
+          "runner_name": "GitHub Actions 1000023984",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ]
+    },
+    {
+      "source_sha": "bbfee549cbca63499b2c4edf2aedcbb9679059b3",
+      "run_id": 46771726041,
+      "run_attempt": 1,
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46771726041",
+      "logs": {
+        "sha256": "f6ddf512b8978804258c8cfe97c60d587c4f05c6f9547acb05458d1fd515ec4e",
+        "size": 33361,
+        "entries": [
+          {
+            "name": "0_manager.txt",
+            "size": 59056,
+            "crc32": "07366dee",
+            "sha256": "a21318ecffac7785866e0a2fc943aaa9cb533c9831419fa163d30741151b9b84"
+          },
+          {
+            "name": "manager/system.txt",
+            "size": 770,
+            "crc32": "73c7103d",
+            "sha256": "0d61732ce629d1b29e7f5bd6ece0e2a81468316aa4fedd024308acc65195a5c7"
+          },
+          {
+            "name": "manager/1_Set up job.txt",
+            "size": 2266,
+            "crc32": "d8680338",
+            "sha256": "e920081a5bc9e9a22e3ab946721330d133c9cb37c1535157271c49ccf42300ee"
+          },
+          {
+            "name": "manager/2_Require approved source branch.txt",
+            "size": 392,
+            "crc32": "780ef6ab",
+            "sha256": "f185216cdb906c6ef19b9063dbcd969a0c521de04ee0157aa0ba47bd9911680f"
+          },
+          {
+            "name": "manager/3_Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 6668,
+            "crc32": "722ac8dd",
+            "sha256": "c7c4d73bc3e51518a59d4baa8455cd8d2fa4c8e33c45bb2b907b868b601b1ee3"
+          },
+          {
+            "name": "manager/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+            "size": 913,
+            "crc32": "d0b597ac",
+            "sha256": "e122eaf1a3fe56a0a1a7cfeebbdf3f5825fa1e8a9809d363075dee1672cb5781"
+          },
+          {
+            "name": "manager/5_Install fixed Rust.txt",
+            "size": 1342,
+            "crc32": "454324ce",
+            "sha256": "851ff54de7dd182612b804459fc34145ab008f867b2f2536d0b93f1f49464f7d"
+          },
+          {
+            "name": "manager/6_Verify committed format and source.txt",
+            "size": 2841,
+            "crc32": "dde7152f",
+            "sha256": "781cded9e5bfbfe6fe8dfa76be915df42d47524156f6c3a022f34cc323ce762e"
+          },
+          {
+            "name": "manager/7_Run actual stream contract and manager tests.txt",
+            "size": 38763,
+            "crc32": "e3bd8570",
+            "sha256": "17e0835b88bff3da788e4b6951d365a2a250a4e03b41c9dd9346ce1018e49abc"
+          },
+          {
+            "name": "manager/8_Bind source and exact executed methods.txt",
+            "size": 1343,
+            "crc32": "4a110c94",
+            "sha256": "290a4cf550ecf2b29e85922030ffba03d664c26e331772bf4e17db5191b6ee7d"
+          },
+          {
+            "name": "manager/9_Upload actual results and failure diagnostics.txt",
+            "size": 2769,
+            "crc32": "6291749d",
+            "sha256": "ab2051297a333fe4e458d148add593238fdb96ca96bcf6b9bc91289c76bc25a8"
+          },
+          {
+            "name": "manager/18_Post Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 1274,
+            "crc32": "f04bd97c",
+            "sha256": "e37fa82893a6534e328155a7d285a3f0c8330b07e720d156e4e6dbe90084ff47"
+          },
+          {
+            "name": "manager/19_Complete job.txt",
+            "size": 515,
+            "crc32": "c5e1d45d",
+            "sha256": "a94a4082e3074da02a58f98e49d3534b96fc2389469c407eb9ecd9f1531b8880"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 15552292446,
+          "name": "stream-manager-bbfee549cbca63499b2c4edf2aedcbb9679059b3-46771726041-1",
+          "size_in_bytes": 10359,
+          "digest": "sha256:4acab20e0ae913215f7d96dd70fb8cfdcb1bc19694fc5e7198bf69b187eb55a6",
+          "size_digest_crc_verified": true,
+          "entries": [
+            {
+              "name": "contract.log",
+              "size": 2472,
+              "crc32": "5cf1c579",
+              "sha256": "5ac534225597cb547fbb72c8f3e7b19a2dd0d8051e1eef0a3b476af822594e71"
+            },
+            {
+              "name": "manager.log",
+              "size": 18883,
+              "crc32": "9b2cc957",
+              "sha256": "564a8a2630557ed5fe9c8003ea9d89bba2eed09ac5c4a72fb19dddd788c3f593"
+            },
+            {
+              "name": "evidence.json",
+              "size": 10691,
+              "crc32": "32221af1",
+              "sha256": "f8d5ca97395aff0d976aa12c9a4652e91486ce86b46450e87dcbe85fdfb0855a"
+            },
+            {
+              "name": "format.log",
+              "size": 0,
+              "crc32": "00000000",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-1bae51ec\\scratch\\run-46771726041-attempt-1\\artifact-15552292446.zip",
+          "evidence_status": "failed"
+        }
+      ],
+      "verification_path": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch/run-46771726041-attempt-1/verification.json",
+      "verification_sha256": "f439af9a8897e806cba04943e48cb744f2bca8411896729d04fb8c2c06fcfdf8",
+      "jobs": [
+        {
+          "id": 143086696800,
+          "run_id": 46771726041,
+          "workflow_name": "Current stream manager control2",
+          "head_branch": "codex/stream-core-cloud",
+          "run_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/runs/46771726041",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOV_Yep88AAAAhUKG5YA",
+          "head_sha": "bbfee549cbca63499b2c4edf2aedcbb9679059b3",
+          "url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/jobs/143086696800",
+          "html_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46771726041/job/143086696800",
+          "status": "completed",
+          "conclusion": "failure",
+          "created_at": "2026-12-01T23:38:44Z",
+          "started_at": "2026-12-01T23:38:49Z",
+          "completed_at": "2026-12-01T23:40:12Z",
+          "name": "manager",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-01T23:38:50Z",
+              "completed_at": "2026-12-01T23:38:52Z"
+            },
+            {
+              "name": "Require approved source branch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-01T23:38:52Z",
+              "completed_at": "2026-12-01T23:38:53Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-01T23:38:53Z",
+              "completed_at": "2026-12-01T23:38:57Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-01T23:38:57Z",
+              "completed_at": "2026-12-01T23:38:57Z"
+            },
+            {
+              "name": "Install fixed Rust",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-01T23:38:57Z",
+              "completed_at": "2026-12-01T23:39:05Z"
+            },
+            {
+              "name": "Verify committed format and source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-01T23:39:05Z",
+              "completed_at": "2026-12-01T23:39:06Z"
+            },
+            {
+              "name": "Run actual stream contract and manager tests",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 7,
+              "started_at": "2026-12-01T23:39:06Z",
+              "completed_at": "2026-12-01T23:40:08Z"
+            },
+            {
+              "name": "Bind source and exact executed methods",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 8,
+              "started_at": "2026-12-01T23:40:08Z",
+              "completed_at": "2026-12-01T23:40:08Z"
+            },
+            {
+              "name": "Upload actual results and failure diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-12-01T23:40:08Z",
+              "completed_at": "2026-12-01T23:40:10Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17,
+              "started_at": "2026-12-01T23:40:10Z",
+              "completed_at": "2026-12-01T23:40:10Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-12-01T23:40:10Z",
+              "completed_at": "2026-12-01T23:40:10Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-12-01T23:40:10Z",
+              "completed_at": "2026-12-01T23:40:10Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/check-runs/143086696800",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000024017,
+          "runner_name": "GitHub Actions 1000024017",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ]
+    },
+    {
+      "source_sha": "eb996027f0a52bdbb93ed67e6cf6c96e714c9294",
+      "run_id": 46772167426,
+      "run_attempt": 1,
+      "conclusion": "success",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46772167426",
+      "logs": {
+        "sha256": "461c6cb50fec2cf24e8a9d44e9887a21889e9c61c0c1dffd74563c8513c318c1",
+        "size": 33800,
+        "entries": [
+          {
+            "name": "0_manager.txt",
+            "size": 57715,
+            "crc32": "5f1d22fe",
+            "sha256": "18733cee6b5fe86ed405b39a15c091c42bfd02fcf8d201032696db41fd5975b3"
+          },
+          {
+            "name": "manager/system.txt",
+            "size": 616,
+            "crc32": "70a6a088",
+            "sha256": "0adaef1582a74eddd682955238604cb1eebc6217538a128b0053603dfb13ed4e"
+          },
+          {
+            "name": "manager/1_Set up job.txt",
+            "size": 2266,
+            "crc32": "21951cbc",
+            "sha256": "4fdb1cfa2330683b2ca80ccc206a5380ee6c9fece344a943f7d9f8a145788c2f"
+          },
+          {
+            "name": "manager/2_Require approved source branch.txt",
+            "size": 392,
+            "crc32": "c73991ba",
+            "sha256": "aabd0fd5256f94a998c8005ae6f74134e5aabf0cdb0dabaa003c7cc7b7ba98f3"
+          },
+          {
+            "name": "manager/3_Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 6668,
+            "crc32": "eabcf551",
+            "sha256": "c6e6a00bff6847856ef9d3c205ec684bce9d1699cea0e52ba2bf6b68ae210de3"
+          },
+          {
+            "name": "manager/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+            "size": 913,
+            "crc32": "951da33d",
+            "sha256": "808e5995f2b764d13d31081421f83a0814715289dbff251e68356140cda6db33"
+          },
+          {
+            "name": "manager/5_Install fixed Rust.txt",
+            "size": 1342,
+            "crc32": "5f310abd",
+            "sha256": "3be6ba979b79bdadb171b0368bcb2d11458bb0f189f44cb1f18002e30f7c83a5"
+          },
+          {
+            "name": "manager/6_Verify committed format and source.txt",
+            "size": 2841,
+            "crc32": "4b642e84",
+            "sha256": "c1f83c9f76ab05d163403223aa8f638b7254a91488f601d0a3ad03c68de9af14"
+          },
+          {
+            "name": "manager/7_Run actual stream contract and manager tests.txt",
+            "size": 36857,
+            "crc32": "66db1f34",
+            "sha256": "d17e6f8903f61d1c86bb823134f69f34c464bb446d27f67795b0a1da4b92e0ba"
+          },
+          {
+            "name": "manager/8_Bind source and exact executed methods.txt",
+            "size": 1606,
+            "crc32": "ce7b97d2",
+            "sha256": "67b830c335e114d620576e68b6017806aa80c62b7447dd83294903dd6c758196"
+          },
+          {
+            "name": "manager/9_Upload actual results and failure diagnostics.txt",
+            "size": 2769,
+            "crc32": "15a94488",
+            "sha256": "e582bfbb43d90fb6a4eceac179433c64765f1b782035fad3064504feb55237da"
+          },
+          {
+            "name": "manager/17_Post Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+            "size": 305,
+            "crc32": "8755f7db",
+            "sha256": "d042daa52f2fb06bfd8526b892aa51eddda3cb7f6630f140db5c57fa9c7bcea6"
+          },
+          {
+            "name": "manager/18_Post Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 1274,
+            "crc32": "281e0eba",
+            "sha256": "8abbd36350f671603a5212eedd333b1873d7056c08296c798ee1bdbc4e2e611f"
+          },
+          {
+            "name": "manager/19_Complete job.txt",
+            "size": 515,
+            "crc32": "510db00a",
+            "sha256": "262cd3808897381e3d8e0d03b4345dd0e3a0f83da5c27d1b034042305376b4a0"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 15553621278,
+          "name": "stream-manager-eb996027f0a52bdbb93ed67e6cf6c96e714c9294-46772167426-1",
+          "size_in_bytes": 11814,
+          "digest": "sha256:7e40fb7cdd5e32484966fc37a4eb64ba5c928b03bfa6f096e6efe036503f8c12",
+          "size_digest_crc_verified": true,
+          "entries": [
+            {
+              "name": "contract.log",
+              "size": 2472,
+              "crc32": "53e13604",
+              "sha256": "99b398322d852880768dc1511803d2d4d3345a0383e9586aeb250733a989cb3a"
+            },
+            {
+              "name": "evidence.json",
+              "size": 13144,
+              "crc32": "14792b48",
+              "sha256": "e36a23ca785203e0211cfc137247f0c2de4ad824811f68610577008daf3fbf5d"
+            },
+            {
+              "name": "format.log",
+              "size": 0,
+              "crc32": "00000000",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "name": "legacy-manager.log",
+              "size": 1648,
+              "crc32": "a4d6e9c5",
+              "sha256": "4cc917f6091f7e5c665ae33eb089c42e73624e495f55039fffa5b40620c1d747"
+            },
+            {
+              "name": "manager.log",
+              "size": 15466,
+              "crc32": "c4617378",
+              "sha256": "645441316f5ec85bf9c3a4deb984a148948f44f47d0aff42921df5a56b239fd8"
+            }
+          ],
+          "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-1bae51ec\\scratch\\run-46772167426-attempt-1\\artifact-15553621278.zip",
+          "evidence_status": "passed",
+          "source_blobs_verified": 91,
+          "actual_tests": {
+            "contract": {
+              "passed": 8,
+              "methods": [
+                "independent_v2_examples_match_rust_and_semantic_contract",
+                "missing_actual_output_or_same_frame_never_becomes_applied",
+                "pending_and_late_measured_values_cannot_claim_success",
+                "rational_fps_and_large_frame_identity_are_preserved",
+                "route_join_proof_binds_resource_identity_and_new_revision",
+                "stopped_without_change_preserves_pending_cleanup_and_closed_identity",
+                "unsupported_options_do_not_change_the_original_start_contract",
+                "versions_ids_unknown_fields_and_required_nulls_stay_strict"
+              ],
+              "sha256": "99b398322d852880768dc1511803d2d4d3345a0383e9586aeb250733a989cb3a"
+            },
+            "manager": {
+              "passed": 18,
+              "methods": [
+                "accepted_stop_and_awaiting_receipts_revocation_cannot_publish_applied",
+                "after_drain_restart_failure_closes_session_and_preserves_error",
+                "attempts_are_bounded_without_evicting_old_request_ids",
+                "changed_path_mtu_rejects_before_drain_on_either_endpoint",
+                "final_ack_is_required_and_decoder_recovery_invalidates_collected_frame",
+                "missing_each_receipt_cannot_apply_and_receipt_timeout_stops",
+                "ordinary_stop_without_change_returns_a_valid_stopped_snapshot",
+                "prepare_rejection_syntax_identity_busy_and_stale_are_non_destructive",
+                "prepare_timeout_joins_late_work_and_aborts_without_draining",
+                "route_epoch_errors_ignore_retiring_key_but_stop_current_stream",
+                "stop_retains_hold_and_cleanup_pending_until_real_join_completes",
+                "stop_surface_capture_and_transport_revoke_win_at_each_long_stage",
+                "two_changes_preserve_approval_route_hold_and_retire_old_callbacks",
+                "unconfirmed_prepare_abort_stops_instead_of_reopening_input",
+                "unexpected_host_disconnect_remains_a_session_stop",
+                "features_are_frozen_and_changed_hello_closes_authenticated_session",
+                "legacy_change_sends_zero_bytes_and_missing_adapters_keep_stream",
+                "strict_envelopes_ignore_stale_identity_phase_and_reject_invalid_fields"
+              ],
+              "sha256": "645441316f5ec85bf9c3a4deb984a148948f44f47d0aff42921df5a56b239fd8"
+            },
+            "legacy_manager": {
+              "passed": 4,
+              "methods": [
+                "cancellation_first_frame_generation_and_retry_keep_ownership",
+                "no_media_consent_and_diagnostic_grant_are_rejected",
+                "revoked_idle_authorization_retains_dispatcher_until_cleanup_retry",
+                "real_authenticated_control_arms_before_pin_wait_and_rejects_completed_replay"
+              ],
+              "sha256": "4cc917f6091f7e5c665ae33eb089c42e73624e495f55039fffa5b40620c1d747"
+            }
+          }
+        }
+      ],
+      "verification_path": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch/run-46772167426-attempt-1/verification.json",
+      "verification_sha256": "e2f213d0cc842a0c5872a824bb1a5b6c75d89f864e4399adc64ff33bd7c23717",
+      "jobs": [
+        {
+          "id": 143088219431,
+          "run_id": 46772167426,
+          "workflow_name": "Current stream manager control2",
+          "head_branch": "codex/stream-core-cloud",
+          "run_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/runs/46772167426",
+          "run_attempt": 1,
+          "node_id": "CR_kwDOV_Yep88AAAAhULj1Jw",
+          "head_sha": "eb996027f0a52bdbb93ed67e6cf6c96e714c9294",
+          "url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/jobs/143088219431",
+          "html_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46772167426/job/143088219431",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-01T23:41:34Z",
+          "started_at": "2026-12-01T23:41:37Z",
+          "completed_at": "2026-12-01T23:43:54Z",
+          "name": "manager",
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-01T23:41:38Z",
+              "completed_at": "2026-12-01T23:41:41Z"
+            },
+            {
+              "name": "Require approved source branch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-01T23:41:41Z",
+              "completed_at": "2026-12-01T23:41:42Z"
+            },
+            {
+              "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-01T23:41:42Z",
+              "completed_at": "2026-12-01T23:41:47Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-01T23:41:47Z",
+              "completed_at": "2026-12-01T23:41:48Z"
+            },
+            {
+              "name": "Install fixed Rust",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-01T23:41:48Z",
+              "completed_at": "2026-12-01T23:41:57Z"
+            },
+            {
+              "name": "Verify committed format and source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-01T23:41:57Z",
+              "completed_at": "2026-12-01T23:41:59Z"
+            },
+            {
+              "name": "Run actual stream contract and manager tests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-12-01T23:41:59Z",
+              "completed_at": "2026-12-01T23:43:48Z"
+            },
+            {
+              "name": "Bind source and exact executed methods",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-12-01T23:43:48Z",
+              "completed_at": "2026-12-01T23:43:48Z"
+            },
+            {
+              "name": "Upload actual results and failure diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-12-01T23:43:48Z",
+              "completed_at": "2026-12-01T23:43:50Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17,
+              "started_at": "2026-12-01T23:43:50Z",
+              "completed_at": "2026-12-01T23:43:50Z"
+            },
+            {
+              "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-12-01T23:43:50Z",
+              "completed_at": "2026-12-01T23:43:50Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-12-01T23:43:50Z",
+              "completed_at": "2026-12-01T23:43:50Z"
+            }
+          ],
+          "check_run_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/check-runs/143088219431",
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "runner_id": 1000024028,
+          "runner_name": "GitHub Actions 1000024028",
+          "runner_group_id": 0,
+          "runner_group_name": "GitHub Actions"
+        }
+      ]
+    }
+  ],
+  "final_cloud_tests": {
+    "contract": {
+      "passed": 8,
+      "methods": [
+        "independent_v2_examples_match_rust_and_semantic_contract",
+        "missing_actual_output_or_same_frame_never_becomes_applied",
+        "pending_and_late_measured_values_cannot_claim_success",
+        "rational_fps_and_large_frame_identity_are_preserved",
+        "route_join_proof_binds_resource_identity_and_new_revision",
+        "stopped_without_change_preserves_pending_cleanup_and_closed_identity",
+        "unsupported_options_do_not_change_the_original_start_contract",
+        "versions_ids_unknown_fields_and_required_nulls_stay_strict"
+      ],
+      "sha256": "99b398322d852880768dc1511803d2d4d3345a0383e9586aeb250733a989cb3a"
+    },
+    "manager": {
+      "passed": 18,
+      "methods": [
+        "accepted_stop_and_awaiting_receipts_revocation_cannot_publish_applied",
+        "after_drain_restart_failure_closes_session_and_preserves_error",
+        "attempts_are_bounded_without_evicting_old_request_ids",
+        "changed_path_mtu_rejects_before_drain_on_either_endpoint",
+        "final_ack_is_required_and_decoder_recovery_invalidates_collected_frame",
+        "missing_each_receipt_cannot_apply_and_receipt_timeout_stops",
+        "ordinary_stop_without_change_returns_a_valid_stopped_snapshot",
+        "prepare_rejection_syntax_identity_busy_and_stale_are_non_destructive",
+        "prepare_timeout_joins_late_work_and_aborts_without_draining",
+        "route_epoch_errors_ignore_retiring_key_but_stop_current_stream",
+        "stop_retains_hold_and_cleanup_pending_until_real_join_completes",
+        "stop_surface_capture_and_transport_revoke_win_at_each_long_stage",
+        "two_changes_preserve_approval_route_hold_and_retire_old_callbacks",
+        "unconfirmed_prepare_abort_stops_instead_of_reopening_input",
+        "unexpected_host_disconnect_remains_a_session_stop",
+        "features_are_frozen_and_changed_hello_closes_authenticated_session",
+        "legacy_change_sends_zero_bytes_and_missing_adapters_keep_stream",
+        "strict_envelopes_ignore_stale_identity_phase_and_reject_invalid_fields"
+      ],
+      "sha256": "645441316f5ec85bf9c3a4deb984a148948f44f47d0aff42921df5a56b239fd8"
+    },
+    "legacy_manager": {
+      "passed": 4,
+      "methods": [
+        "cancellation_first_frame_generation_and_retry_keep_ownership",
+        "no_media_consent_and_diagnostic_grant_are_rejected",
+        "revoked_idle_authorization_retains_dispatcher_until_cleanup_retry",
+        "real_authenticated_control_arms_before_pin_wait_and_rejects_completed_replay"
+      ],
+      "sha256": "4cc917f6091f7e5c665ae33eb089c42e73624e495f55039fffa5b40620c1d747"
+    }
+  },
+  "original_395_methods": {
+    "tests/media/manager/stream_change.rs": {
+      "preserved": [
+        "two_changes_preserve_approval_route_hold_and_retire_old_callbacks",
+        "prepare_rejection_syntax_identity_busy_and_stale_are_non_destructive",
+        "stop_surface_capture_and_transport_revoke_win_at_each_long_stage",
+        "after_drain_restart_failure_closes_session_and_preserves_error",
+        "missing_each_receipt_cannot_apply_and_receipt_timeout_stops",
+        "prepare_timeout_joins_late_work_and_aborts_without_draining",
+        "attempts_are_bounded_without_evicting_old_request_ids",
+        "accepted_stop_and_awaiting_receipts_revocation_cannot_publish_applied",
+        "final_ack_is_required_and_decoder_recovery_invalidates_collected_frame",
+        "stop_retains_hold_and_cleanup_pending_until_real_join_completes",
+        "unexpected_host_disconnect_remains_a_session_stop",
+        "changed_path_mtu_rejects_before_drain_on_either_endpoint",
+        "route_epoch_errors_ignore_retiring_key_but_stop_current_stream"
+      ],
+      "added": [
+        "ordinary_stop_without_change_returns_a_valid_stopped_snapshot",
+        "unconfirmed_prepare_abort_stops_instead_of_reopening_input"
+      ]
+    },
+    "tests/media/manager/stream_wire.rs": {
+      "preserved": [
+        "legacy_change_sends_zero_bytes_and_missing_adapters_keep_stream",
+        "strict_envelopes_ignore_stale_identity_phase_and_reject_invalid_fields",
+        "features_are_frozen_and_changed_hello_closes_authenticated_session",
+        "tailnet_server_first_profile_and_revocation_at_stream_stages"
+      ],
+      "added": []
+    }
+  },
+  "local_evidence": {
+    "cloud_evidence_430.py": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch/cloud_evidence_430.py",
+      "sha256": "83aa41b0d39db55f3f938b3613a9c53904088595411e821e296f08bf31436eab"
+    },
+    "deliver_430.py": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch/deliver_430.py",
+      "sha256": "a7e360a4c2410ace993e49ced22ae3aba48ad131f603058300875991e54388e0"
+    },
+    "verify_logic_430.py": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch/verify_logic_430.py",
+      "sha256": "c92c01f3be61b8a6515ae129872ee24b19b1c6d85d53b5aca9261de06f1a0edf"
+    },
+    "verify_log_parser_430.py": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch/verify_log_parser_430.py",
+      "sha256": "67185fb193c8deca74c6864ace1f79ce8fdc94c0ad6a9218a535775cdd62d4a9"
+    },
+    "format-source-validation.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch/format-source-validation.json",
+      "sha256": "c3038a694f0c82ef94dc9234692f19e0d0474cb3b37daae56bde81b3a69fb10e"
+    },
+    "logic-validation.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch/logic-validation.json",
+      "sha256": "6623a03e3d8382004df288ba353edcf035ed74a0485d9fb2d00af8dd15adca6d"
+    },
+    "packet-fixture-validation.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch/packet-fixture-validation.json",
+      "sha256": "2b82e2d91dc4b857fe32b7b17f05f243737cf6b312e4ee6e0ff07fce68b7f1f8"
+    },
+    "log-parser-validation.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-1bae51ec/scratch/log-parser-validation.json",
+      "sha256": "8d6e8d89e3af52c6408fd2be7257cbae93ac88d0e197de6374251bcfd613a761"
+    }
+  },
+  "fixed_public_api_delta": null,
+  "parent_ffi_delta": null,
+  "protected_files_unchanged": [
+    "engine/media-api/src/stream_backend.rs",
+    "engine/media-api/src/stream_primitives.rs",
+    "engine/media-api/src/stream_v2.rs",
+    "engine/Cargo.lock"
+  ],
+  "local_rust_format_compile_media_or_socket_executed": false,
+  "agents_spawned_or_contacted": false,
+  "pending_media": [
+    "tailnet_server_first_profile_and_revocation_at_stream_stages：需另一条真实双tsnet/testcontrol环境，当前明确过滤1项，不计通过或ignored成功",
+    "父FFI同实例四adapter装配、平台真实编码/解码/同帧呈现及输入恢复",
+    "424 route/client实际资源和396/429平台设备接线在父最终整合候选上的验收"
+  ],
+  "classification": {
+    "cloud": "真实GitHub-hosted；Rust合同与真实认证QUIC manager/wire，媒体和route使用受控后端",
+    "local": "Git与Python源码/内存逻辑、归档/hash/CRC及原日志校验"
+  }
+}
