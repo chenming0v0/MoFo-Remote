@@ -183,3 +183,15 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - .local/wt/and 与 win 已从 1c697a8 快进到 419a941；任务 225/226 独占各平台范围，完成后整合，旧 md 分支不合入。
 - 活动任务：224 只读 punch 复审；225 Android 上游解码；226 Windows 上游解码；227 对照 MoFo-Remote(3) 高保真原型全面核对 UI。全部任务先写文件再派发，代理不嵌套。
 - 接续顺序：后端复审及云端修复 → 固定 Oreach 后端 SHA → Onexus/Oreach/Ornova/主仓依次推 dev → 重建四仓 draft PR → 解码集成与 media-control2 实测 → 按 UI 差异清单补齐并云端截图对照。
+
+## 2026-12-01 第三轮继续：解码集成与云端阻塞
+
+- 四仓草稿PR已建立并附在当前会话：主仓#9、Oreach#8、Onexus#8、Ornova#10；找回标签已推。第7行“待重建PR”已完成，以此为准。
+- Android任务225完成：原提交47abfa4已cherry-pick为Oreach dev的ac5f370。原样Moonlight renderer/helper的8份vendor文件与固定归档逐字节一致；旧三个自研解码文件已删除，ABI保持。集成时43个UI WIP文件摘要完全一致（reports/232-ui-preservation.json）。
+- 主代理269bb60添加月光源码云端门禁及最终APK Provider/R8检查；Python校验51源文件、17 JNI、9分包夹具通过，APK检查器2正常/6拒绝夹具通过。本机未编译/运行媒体。
+- Onexus任务229完成8f1cb78并已推送：CF control2的46630702978和46630694596成功；Rust因fmt阻止，已按云端输出调整为9c4bc8d并推送，等待新云端结果。客户端携票尚未接入，features.punch保持false。
+- Oreach旧SHA39978b0的media run46625200749已结束：Sunshine构建/审计/包、NDK双ABI、Android ABI、Kotlin、WASAPI及MTU成功；旧Android sink为decoded=1/presented=0/33次recovery。Windows host测试窗口std::min宏冲突，已b5848ea修NOMINMAX。Android host-pair七项系统场景失败交任务234。此run不含新Moonlight解码。
+- Oreach本轮ac5f370/269bb60/b5848ea尚未推送，等待231来源校验和233 JCodec来源实体完成后一起进入云端；不要遗漏现有UI WIP。
+- 活动代理：226 Windows解码（01a230fb-3ffd-7743-8c5a-1963a08a19db）；227原型全面对照（01a230fe-0b81-75c2-8501-abdf6fb7a860）；231原样vendor许可/打包（01a23120-e61b-75a1-b17d-eea76b08d961）；233 JCodec来源（01a2312e-ccc4-7720-9cb1-bd70be54f1eb）；234 Android双端云端失败（复用01a230f9-9253-7d41-9c5c-24eba1d5e59c）。所有详细任务先落盘，不给运行代理消息、不嵌套。
+- 主代理当前scratch：C:/Users/HEI/.fastctx/world/conversations/codex-074a2d7f/scratch。232-check.py为APK临时验证；232-backend-rust.log、232-windows-native.log、232-android-client.log、232-android-host-pair.log为云端失败原始证据。
+- 下一步：读取231/233完整报告并close，验证来源门禁后推Oreach；后端Rust新SHA绿色后更新Oreach三处workflow与run_cloud后端pin；Windows226完成后审阅合入；查看新media-control2结果修到真实解码/呈现成功；原型227完成后按差异任务补齐UI并云端截图验收。Android release/R8仍需同SHA producer成功后android-control2正式构建。
