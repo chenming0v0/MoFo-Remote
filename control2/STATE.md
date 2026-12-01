@@ -334,3 +334,13 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 
 - Oreach完整当前批次已推0561414d736f252a50c813006ba241bf9d294000：含312双端音量三场景、314Windows设置、320原生测试开关、322后端e17a398五处pin、323测试冗余trait导入修复及324媒体排队策略。media-native同ref不再取消正在运行轮次，新候选排队；推后确认16424e0/run46718540953仍in_progress。
 - 根仓下一候选gitlink同步Onexus e17a398、Oreach0561414、Ornova1c2c613，并纳入DesktopSystemSettingsTest必需类。先本地保存和preflight，等待310当前原型fa46381完整证据/补丁后再推root，保留正在取证的prototype run。
+
+
+## 2026-12-02 根状态阻断修复与解码实际证据（325–334）
+
+- Oreach325类型推断修复4e87e8d已推。Shared UI push46725823958精确artifact15530466550/ZIP SHA1356360f182475e839283764c6c703ebc3aa5b42f25da086538885ddad34589d核验通过：42类259项全过，含DesktopSystemSettingsTest7项；报告332。PR46725838712失败于Maven依赖解析，新候选将重新执行。
+- 326独立核验16424e0 Android client：8类32项全部实际执行，0失败/忽略/假设跳过。两轮生产JNI sink各146解码/146呈现/191040音频播放帧；会话音量两轮0/37/100回填，播放头持续增长。精确artifact15529097228、来源锁/54构建脚本与APK归档hash均核验，详326两份报告；此轮不包含312双端音量，也没有120FPS证明。
+- 完整媒体46718540953终态failure：Windows原两轮no-B成功，新增多参考B帧在完整Moonlight SPS fixup下于frame104失败；真实B桥接48提交47解码24呈现接点通过。327隔离提交59fec22保留B桥接门槛，完整DLL独立验证Sunshine低延迟合同，交330复审；vendor/ABI/生产decoder不改。Android host-pair8场景失败，6项协助按钮定位、2项无障碍设置定位，331继续实际取证；interactive因依赖失败跳过。
+- 310已完成两轮root fa46381精确取证：43类259共享浏览器测试全过，148交互31过117败，0/111业务图和0/64三联。234份观测证明运行态更新而正式页面模型停滞16–21秒。证据提交已整合f5ddbed；333在两处正式根立即读取State.value，Oreach `0d2521723432a8b215d7d31fcf81f1d227b0beda`已推dev；根gitlink同步此候选后重新执行完整门禁。334独立temp工作树补实际Compose根重组回归。
+- 321系统PiP实现97bed0b已交付，未整合dev；328从最新基线拣选后复审并接同Surface真实PiP云端控制/观看测试。329独立工作树补Oreach双方携票STUN到QUIC授权的E2E；features.punch保持false。328/329/330/334均有持久任务文件和各自temp工作树，未联系运行代理。
+- 同SHA完整媒体、原型视觉、120FPS硬件与合规VDD设备仍待验收，四个dev→main PR保持草稿。本机仅编辑/Git/Python静态归档；所有编译、浏览器和媒体执行在云端。
