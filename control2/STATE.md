@@ -364,3 +364,6 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 345云端rustfmt仅三文件五处排版，已精确回填并推Oreach `2a8e08d39add44903695c4d3972fc7696613a2d0`；锁字节未变。根下一候选固定此来源。339正负对照workflow已整合，62项预览Python回归通过；真实两绿/两红结果待新workflow执行。
 - Onexus012538b的CF→UDP run46732595196已success，精确artifact15535295098/ZIP SHA4153763032c0a957a06ff4de35570a37909f8c7f4f9599dc88eab1d2f9b24395核验通过，19阶段均passed并复核源码hash，见341-cf-udp-current-success.json。当前Engine客户端E2E尚待新候选，不从服务单项推导。
 - 344已在新的temp工作树跟进root7dfa21a/run46729564900实际原型终态和后续新候选；可按精确证据修复preview/phone/desktop/theme，主代理不覆盖其写集。旧原型仍未取得最终新图，不能报告视觉100%。
+
+- 346依据实际4e87/run46725919702来源检查失败补齐Android独立onexus-pin-lock及对应测试，Oreach `71a4df200c0598da40a419c9f1cc0418111d10b6`已推，11项标准库与Git/manifest/锁只读校验通过；早期source-check纳入该回归，后端来源总九处一致。
+- 339独立对照首次run46735077642因setup-java无法解析21.0.6+7失败，347改为与主prototype一致的Temurin21并保留实际版本日志，测试未执行、不能记为两红成功。根下一候选同时更新71a4df2 gitlink并重跑。
