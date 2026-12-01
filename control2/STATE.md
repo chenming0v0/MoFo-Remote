@@ -442,3 +442,13 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 391新增明确preconnect-approval两次Canvas批准路径，已本地整合b4ca85c；根计划168交互/157业务图/64三联，14项Python门禁及165共享文件静态通过。源码复现旧媒体notice锁住第二连接、手机取消遮住媒体原错，402独占修正式生命周期与相关回归。根此批等待修复一起推，不记录真实UI通过。
 - 470f563/run46747375765终态失败：Windows native构建后package仍用旧catalog，377已修。56cbaae/run46753400524实际source-license成功，Windows native/Sunshine与Android双ABI正在构建；36ef872/run46755392137排队。保留运行中轮次，不取消以抢队列。
 - 当前六线：375完整原型云端验收、394同批准流内切换具体合同、398 Android冷启动独立复审、400修复后HTTPS九场景真实证据、401 Windows返回画面可读性、402正式连接失败恢复。每项均先写任务再派发，工作树在.temp/agent-worktrees，原261/265报告WIP保留。S1实现及实际参数回执、当前完整媒体、原型视觉、120FPS硬件和合规VDD仍待完成。
+
+- 398已完成独立复审并关闭，修复采样前Launcher ANR在dump期间消失会被忽略的真实逻辑漏洞；原389与后续修正合为0e84fd2/63238f8ff1d4d76fdcfa0412581b7ca5af6b1a70，已推Oreach dev。集成77项纯Python回归、AST/LF/YAML通过，Windows probe和所有其他job保持。新增设备结果仍待同SHA云端；后续实现等待394合同与402界面修复交付，其他运行owner不受干扰。
+
+
+## 2026-12-02 返回画面与重连修复、S1公共合同（401–408）
+
+- Oreach已推58104cb6b7c4966450ef1fe819a3751012935355，包含401/e0ebe46真实远端字体/窗口几何与402/bfc165a重连错误生命周期修复。原图7/8像素文字源已核，两种OCR均失败；新夹具保持原图完整随机字符串要求和两轮30秒媒体门槛。33项live Python回归与静态通过，新实际OCR待同SHA云端。402新增7项Kotlin回归，沿用既有类；静态共源摘要013b2cd725fa3fe1f762052eba3ff9afe42f84bf964c6b56ae23704997793ddd，真实301项结果待云端。
+- 根81983ef新prototype push46753908563/PR46753919859在Python preflight失败：test_verify_domain成功XML漏381两个必需类。当前391再加第三类，405已在scratch复现旧6项中1失败/候选6项全过，保持每个preview类缺失拒绝；等375交还实际scripts后应用单文件补丁。
+- 394最终572行合同与47项proposed model已交付/复审/关闭，接受ALPN显式profile+Tailnet46981、route epoch与18字节封套、最小paired-revalidation及严格实际回执Applied。403 Rust公共类型独立提交db481c1并接CI58104cb，6份完整样例与130Schema拒绝例、19份旧v1文件摘要通过；默认Legacy/空适配器，不等于S1运行完成。云端格式审阅46760320219已触发。
+- 六条独占工作：375原型最终证据/修复，400当前HTTPS证据，404 Ornova媒体profile，406共享Kotlin C0，407 Windows真实decoder观察，408 Android真实decoder观察。父代理负责403公共Rust及整合。395–397完整平台/manager任务等待精确CONTRACT_SHA后派发；不得使用浮动dev或占用他人写集。
