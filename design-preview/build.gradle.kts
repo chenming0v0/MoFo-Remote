@@ -65,6 +65,11 @@ kotlin {
         wasmJsMain {
             resources.srcDir(layout.buildDirectory.dir("generated/preview-resources"))
         }
+        wasmJsTest {
+            dependencies {
+                implementation("org.jetbrains.compose.ui:ui-test:${libs.versions.compose.get()}")
+            }
+        }
     }
 }
 
