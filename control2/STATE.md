@@ -457,3 +457,11 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 400真实HTTPS取证已完成/关闭：807d3ba/run46753006355/attempt1整轮success；artifact15545750724，53911 bytes，SHA cf2512bd19610cf1bf424eb78b65873c149a3407c5e87798243899f06aa04462。九场景每项1pass/0fail/0ignored/0panic，859条HTTPS请求核取消/撤销/同代重放/单方不可续租/到期/清理；96个直接断言位置，非每场景32。该精确HTTPS任务无剩余待验，不能当画面结果。
 - 56cbaae完整媒体Sunshine实际编译失败为encoder.name的string_view传给const string&（video.cpp:2721/oreach_stream_modes.h:80），410独占最小补丁与来源hash/catalog修复；本次与377旧catalog问题不同。该批Windows在真实WASAPI音视频回归，Android双ABI和ABI运行已success，client在执行。
 - 403 Rust公共合同已通过独立真实云端09c4ea7/run46761200839/attempt1，artifact15547797118（5033bytes，SHA2653888a7cf61ff32df148ed6c5a364d5d00d3b8f3b0a1b6151a033c3dd849c8），11项Rust合同实际全过。409入口隔离长媒体队列，旧/新Schema及格式门槛保留；默认未装配，不计S1媒体完成。完整根65项Python门禁已用405候选内存fixture全过，待375交还后实际应用。
+
+
+## 2026-12-02 公共合同汇合、两端观察与正式六线实施（413–418）
+
+- Oreach已推3fe448a0ac2fbef4ee32a7c67818c4ab6b8cf0a7，组合CONTRACT_SHA=dc900a0（Rust/Kotlin C0、两端native真实观察及云端名单）。Windows原getter导出门禁补齐，Android15类66方法保留原59及双端13+3；KotlinPTS统一u64并允许零frame，C0新增33回归，实际共享334方法等待精确产物核验。当前平台controller默认Unsupported，不能计S1运行完成。
+- Ornova新profile已推73d5bd3，Linux真实Tests/Clippy通过，Windows/Android/TURN继续；Oreach manifest/lock已固定该SHA，云端回填来源run46764091226/artifact15549155585精确核验，仅Ornova source一行变更。Onexus保持012538b。
+- 375最终根781b489两轮：push116/148、PR117/148交互通过，业务图69/111与70/111，64/64三联但64像素均未过；289共享浏览器和21JS全部实际通过。根修复7f1fe8已整合46cd394、证据26dbdc3整合72df4aa；新31JS及14滚动操作待新云端。405实际补成功fixture三类与逐类缺失，完整65Python全过；根当前计划168/157/64保留。
+- 416独占正式UI按375原图修Tailnet canStart、disabled语义、手机行宽、横屏边距与桌面布局等明确差异，原型P只读。六线现在为395 core/tailnet、396 Windows同批准流切换、397 Android同VD切换、411 route epoch、412公共client缓存配对restart、416正式原型差异修复；每项先写文件、固定基线和互斥temp树，不联系运行owner。

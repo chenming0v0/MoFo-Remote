@@ -1,10 +1,10 @@
-# 396：Windows 同批准流切换与真实回执实施草案（未派发）
+# 396：Windows 同批准流切换与真实回执实施
 
-状态：DRAFT。父集成复审并固定公共合同SHA后才可执行。不得派发、联系或派生其他代理。
+状态：ACTIVE，父集成已授权执行。CONTRACT_SHA=dc900a0e5c7e79733f580f946cfe52a2ec3be6d4。只执行本任务，不派发、联系或派生其他代理。
 
 ## 前置与边界
 
-`R=C:/Users/HEI/Desktop/MoFo-Remote(2)`，`O=R/Chenova-Oreach`，只读`P=C:/Users/HEI/Desktop/MoFo-Remote(3)`；394取证基线`56cbaae80a43895fd6259bc86fea5be226d44dd7`。`CONTRACT_SHA=待父集成填完整SHA`，实际媒体验收还需395 `RUNTIME_SHA`和`ORNOVA_PROFILE_SHA`。不能从浮动dev猜合同。
+`R=C:/Users/HEI/Desktop/MoFo-Remote(2)`，`O=R/Chenova-Oreach`，只读`P=C:/Users/HEI/Desktop/MoFo-Remote(3)`；394取证基线`56cbaae80a43895fd6259bc86fea5be226d44dd7`。`CONTRACT_SHA=dc900a0e5c7e79733f580f946cfe52a2ec3be6d4`，实际媒体验收还需395 `RUNTIME_SHA`和`ORNOVA_PROFILE_SHA`。不能从浮动dev猜合同。
 
 全文读`R/control2/design/stream-change-v2.md`及394报告、CLOUD-ONLY、350第5–8节、351/360/379报告和任务384。压缩后重读。先在执行报告写方案/基线/写集，确认实际源码及CRLF/diff，再在独立固定树实施。
 
@@ -43,3 +43,16 @@
 现入口`run_lifecycle.py/run_exact_modes.py/run_protocol_os.py`及正式Windows live继续；新run_stream_change和Rust私有单测需父集成实际注册，0skip且同候选产物。非默认FPS需实际能力，持续120/144另验；Python/static不算媒体通过。
 
 按W1/W2/W3小提交，交完整SHA/精确路径、patch before/after/integration3 hash delta、可选导出/CMake/FFI装配delta、模型与云端结果分层、未关闭阻断。不得修改公共合同、派发397或推送/触发运行来结束任务。
+
+
+## 父集成执行补充（优先于上文历史基线）
+
+用户已明确授权持续实现与temp工作树，父集成已全文复审394/406/407/408/410并完成接线。当前CONTRACT_SHA固定dc900a0e5c7e79733f580f946cfe52a2ec3be6d4，含Rust v2（09c4ea7真实云端11项全过）、Kotlin C0（新增33项待云端）、两端原生观察getter及完整构建/测试名单、Sunshine string_view最小修复。379/387非testOnly目标配置已合，不能按旧56c基线重做或降回sample。
+
+先全文读413/415任务和406/407/408/410最终报告，再读实际C0文件：Rust stream_backend/stream_v2/stream_primitives及Kotlin CurrentStream*。草案签名以已提交实际类型为准（StreamRequestId强类型、HostQuiescent::after_join、RouteQuiescent::consume_for、ObservationTicket::reserved、owner.bindCurrentOptions、独立CurrentStreamChangeResult）。Kotlin/controller目前默认Unsupported，完整公共controller/输入barrier由父I1实现，平台只做生命周期与同owner委托，不自行重写共享状态机。
+
+原生实际输出观察已由407/408实现并整合；重点新增Rust factory预约/ticket→owner绑定及私有getter读取，保留现getter JSON与恢复/帧身份，不重复写native观察算法；只有发现有复现实证的必要修复才改原native小范围并在报告先写依据。当前Windows新观察C++已接现renderer_smoke，Android已15类66方法，原双端13+3完整；不删/改名冒充新S1验收。
+
+411独占media-transport、412独占media-client，395后续core/tailnet独占；你不修改它们，不联系运行owner。实际同批准联验依赖这些RUNTIME_SHA和Ornova profile（已推73d5bd3d1b03d756addfb58aeb238d81abfdf8dd，CI中；Oreach依赖pin/lock归父集成），本任务先完成公共接口实现、平台真实生命周期与新测试源码，不因父级运行装配尚未合就只写报告。所有文件/补丁/hash delta精确交父集成；公共来源锁/catalog严格只读。
+
+独占树R/.temp/agent-worktrees/oreach-396-stream-change，分支codex/windows-current-stream-change，从上述完整CONTRACT_SHA创建。父仓仅R/control2/reports/396-stream-change-windows.md，先写方案/owner/写集/LF再编辑；不得提交父仓。写集沿W1/W2/W3但W2已有native观察只读消费为主。来源补丁必须以410修后e18dac03616342a55b98ee6ba817469ce625b0649fa065d8698f2044dc50c518为起点做integration3，不能覆盖string_view修复；固定上游归档仍738edb6。只在自己scratch解包/应用补丁，生产/测试构建delta交父集成。

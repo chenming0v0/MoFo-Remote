@@ -1,0 +1,9 @@
+# 418：Ornova新协商API依赖与云端锁回填
+
+Ornova73d5bd3d1b03d756addfb58aeb238d81abfdf8dd已推dev，其Linux实际format/tests/clippy成功后，主集成更新Oreach manifest为cdb3e4a8ebb59b209cc81587c6f7e7953847a504。旧公开API默认Legacy，尚未装配的新reader不因依赖升级自动启用。
+
+该候选触发lock-refresh run46764091226/attempt1 success，artifact15549155585，159807 bytes，ZIP SHA256 f119b94bc7a21682e04947bc8c4d8fb9513e2064e753bcaebb8260c2ce4d3ac0。主集成核API/ZIP CRC/内部source-run-attempt、lock和fmt摘要，Cargo.lock恰好只替换Ornova source旧SHA→新SHA一行，其他字节全同，rustfmt.diff为空。
+
+精确回填并运行纯文件check_transport_lock通过，提交3fe448a0ac2fbef4ee32a7c67818c4ab6b8cf0a7已推Oreach dev。本机未运行Cargo或rustfmt。395以cdb3e4a固定基线写core，不拥有锁；未来整合其commit保留此已提交锁。
+
+原ZIP与核验信息在主scratch/418-lock-15549155585.zip及418-lock-info.json。完整新Ornova跨平台/TURN实际验证继续跟进，未将Linux成功当所有平台完成。

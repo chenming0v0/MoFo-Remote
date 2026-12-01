@@ -88,6 +88,8 @@
     "TailnetMediaDtoTest",
     "TailscaleControlTest",
     "UiContractTest",
-    "UiInputSenderTest"
+    "UiInputSenderTest",
+    "CurrentStreamConfigurationContractTest",
+    "CurrentStreamConfigurationOwnerTest"
   ]
 }

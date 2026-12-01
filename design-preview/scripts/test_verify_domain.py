@@ -25,7 +25,7 @@ class DomainResultGateTests(unittest.TestCase):
         directory = self.root / 'build/test-results' / runner
         directory.mkdir(parents=True, exist_ok=True)
         names = names if names is not None else [
-            'AccountStoreTest', 'UiContractTest', 'PreviewFinalStateTest', 'PreviewObservationTest']
+            'AccountStoreTest', 'UiContractTest', 'PreviewFinalStateTest', 'PreviewObservationTest', 'DemoPreconnectRuntimeTest', 'DemoPreconnectConfigurationTest', 'DemoPreconnectApprovalTest']
         cases = ''.join(f'<testcase classname="example.{name}" name="contract">{result}</testcase>'
                         for name in names)
         (directory / 'TEST-contract.xml').write_text(f'<testsuite>{cases}</testsuite>', encoding='utf-8')
@@ -34,7 +34,7 @@ class DomainResultGateTests(unittest.TestCase):
         self.report()
         result = verify_matrix.verify_domain_results()
         self.assertEqual(result['runner'], 'wasmJsBrowserTest')
-        self.assertEqual(result['testcases'], 4)
+        self.assertEqual(result['testcases'], 7)
 
     def test_node_results_cannot_substitute_for_browser(self):
         self.report(runner='wasmJsNodeTest')
@@ -47,8 +47,8 @@ class DomainResultGateTests(unittest.TestCase):
             verify_matrix.verify_domain_results()
 
     def test_each_preview_class_is_required(self):
-        required = ['AccountStoreTest', 'UiContractTest', 'PreviewFinalStateTest', 'PreviewObservationTest']
-        for missing in ['PreviewFinalStateTest', 'PreviewObservationTest']:
+        required = ['AccountStoreTest', 'UiContractTest', 'PreviewFinalStateTest', 'PreviewObservationTest', 'DemoPreconnectRuntimeTest', 'DemoPreconnectConfigurationTest', 'DemoPreconnectApprovalTest']
+        for missing in ['PreviewFinalStateTest', 'PreviewObservationTest', 'DemoPreconnectRuntimeTest', 'DemoPreconnectConfigurationTest', 'DemoPreconnectApprovalTest']:
             with self.subTest(missing=missing):
                 self.report(names=[name for name in required if name != missing])
                 with self.assertRaisesRegex(AssertionError, missing):

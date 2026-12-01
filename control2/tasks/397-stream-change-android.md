@@ -1,10 +1,10 @@
-# 397：Android 同批准流切换、同VD重配与实际输出回执草案（未派发）
+# 397：Android 同批准流切换、同VD重配与实际输出回执实施
 
-状态：DRAFT。父集成固定公共合同SHA后才能执行；不得派发、联系或派生其他代理。
+状态：ACTIVE，父集成已授权执行。CONTRACT_SHA=dc900a0e5c7e79733f580f946cfe52a2ec3be6d4。只执行本任务，不派发、联系或派生其他代理。
 
 ## 前置与边界
 
-`R=C:/Users/HEI/Desktop/MoFo-Remote(2)`，`O=R/Chenova-Oreach`，只读原型`P=C:/Users/HEI/Desktop/MoFo-Remote(3)`；394取证固定`56cbaae80a43895fd6259bc86fea5be226d44dd7`。`CONTRACT_SHA=待父集成填完整40位SHA`；媒体联验依赖395的`RUNTIME_SHA`及v2 bootstrap。禁止以浮动dev替代。
+`R=C:/Users/HEI/Desktop/MoFo-Remote(2)`，`O=R/Chenova-Oreach`，只读原型`P=C:/Users/HEI/Desktop/MoFo-Remote(3)`；394取证固定`56cbaae80a43895fd6259bc86fea5be226d44dd7`。`CONTRACT_SHA=dc900a0e5c7e79733f580f946cfe52a2ec3be6d4`；媒体联验依赖395的`RUNTIME_SHA`及v2 bootstrap。禁止以浮动dev替代。
 
 全文读取`R/control2/design/stream-change-v2.md`、394报告、CLOUD-ONLY、350第5–8节、352/359/374报告及任务384。压缩后重读。先写方案/基线/写集，核实际源码、初始diff与LF，再建独立执行树。
 
@@ -45,3 +45,16 @@
 父集成注册新instrumentation方法与pair runner；0skip并核实际方法/同SHA产物。静态/Python/mock与Kotlin/Java/C++类型、双ABI/R8/JNI及媒体结果分别记录。
 
 按A1/A2/A3/A4小提交，交完整SHA、精确路径、来源/patch hash delta、私有导出/JNI/keep/FFI装配delta、实际测试与待验清单。不得改共享合同来适配本平台、派发后续任务或自行触发云端运行。
+
+
+## 父集成执行补充（优先于上文历史基线）
+
+用户已明确授权持续实现与temp工作树，父集成已全文复审394/406/407/408/410并完成接线。当前CONTRACT_SHA固定dc900a0e5c7e79733f580f946cfe52a2ec3be6d4，含Rust v2（09c4ea7真实云端11项全过）、Kotlin C0（新增33项待云端）、两端原生观察getter及完整构建/测试名单、Sunshine string_view最小修复。379/387非testOnly目标配置已合，不能按旧56c基线重做或降回sample。
+
+先全文读413/415任务和406/407/408/410最终报告，再读实际C0文件：Rust stream_backend/stream_v2/stream_primitives及Kotlin CurrentStream*。草案签名以已提交实际类型为准（StreamRequestId强类型、HostQuiescent::after_join、RouteQuiescent::consume_for、ObservationTicket::reserved、owner.bindCurrentOptions、独立CurrentStreamChangeResult）。Kotlin/controller目前默认Unsupported，完整公共controller/输入barrier由父I1实现，平台只做生命周期与同owner委托，不自行重写共享状态机。
+
+原生实际输出观察已由407/408实现并整合；重点新增Rust factory预约/ticket→owner绑定及私有getter读取，保留现getter JSON与恢复/帧身份，不重复写native观察算法；只有发现有复现实证的必要修复才改原native小范围并在报告先写依据。当前Windows新观察C++已接现renderer_smoke，Android已15类66方法，原双端13+3完整；不删/改名冒充新S1验收。
+
+411独占media-transport、412独占media-client，395后续core/tailnet独占；你不修改它们，不联系运行owner。实际同批准联验依赖这些RUNTIME_SHA和Ornova profile（已推73d5bd3d1b03d756addfb58aeb238d81abfdf8dd，CI中；Oreach依赖pin/lock归父集成），本任务先完成公共接口实现、平台真实生命周期与新测试源码，不因父级运行装配尚未合就只写报告。所有文件/补丁/hash delta精确交父集成；公共来源锁/catalog严格只读。
+
+独占树R/.temp/agent-worktrees/oreach-397-stream-change，分支codex/android-current-stream-change，从上述完整CONTRACT_SHA创建。父仓仅R/control2/reports/397-stream-change-android.md，先写方案/owner/写集/LF再编辑；不得提交父仓。A3已有Java/JNI观察只读消费为主；Rust ticket登记与getter可选loader由你实现。完整同Projection/VD permit与真实session join仍须实际实现，缺真实output fps/bitrate保持null，不用setParameters成功补值。原15类66项和13+3保持，新增S1用例名单交父集成精确追加。
