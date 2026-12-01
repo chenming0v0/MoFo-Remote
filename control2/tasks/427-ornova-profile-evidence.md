@@ -1,0 +1,9 @@
+# 427：Ornova实际协商版本的全平台与TURN完成证据
+
+独立子代理接续取证，状态ACTIVE。固定Ornova73d5bd3d1b03d756addfb58aeb238d81abfdf8dd、run46763051127/attempt1。API已确认所有job及gate success。先查实际artifact元数据与workflow，复用父已下载Linux/Windows验证和TURN证据原ZIP，核API size/digest/CRC、精确manifest/run/head/attempt/source快照及新profile相关真实测试日志，不把构建成功当端到端媒体。
+本机只Git/GitHub/Python归档/hash/源码和已有日志，禁止编译/应用/媒体/网络测试。临时在父fastctx scratch，最终仅写同名报告/JSON。保留旧265证据WIP，不覆盖旧报告。确认后更新Ornova草稿PR描述，不能merge/main/publish。
+
+父补充交接（优先）：R=C:/Users/HEI/Desktop/MoFo-Remote(2)，N=R/Chenova-Ornova，P=C:/Users/HEI/Desktop/MoFo-Remote(3)只读。先全文读CLOUD-ONLY、404/414/418报告和本任务，先写报告方案/基线/LF，再继续。压缩后重读。不得派生/联系代理、不push/dispatch/cancel，不改源码或其他报告；最终只写R/control2/reports/427-ornova-profile-evidence.md/.json，父统一提交和更新PR（你不编辑PR）。
+父scratch S=C:/Users/HEI/.fastctx/world/conversations/codex-074a2d7f/scratch，427-ornova-artifacts.json为API元数据，427-inventories.json为全部归档成员。原ZIP S/427-15549407558.zip（TURN，564931bytes，85da41fd4ac42f66dd99ed4f8678bdd97c18ffe76699fa9f935f292c5f46f209）、427-15548507401.zip（Windows验证113022bytes，07b8f22b4e5048838380b932cb82e1d9440c9605c0b9bd738960136e9088472c）、427-15547364497.zip（Linux验证113049bytes，c5e161d334879b0f611bcab8a50e96ee34db8163e05eed3d0e81c2e8db411c26）。父已核size/digest/CRC。对应解压目录同前缀但无.zip，其中JSON被父pretty print过，做hash必须从原ZIP取原字节，不拿pretty副本做原始hash。
+父已读TURN results/hosted-evidence并确认9场景passed，需继续精确源码hash及每场景日志/回收绑定。transport-tests两端实际可见4个media_auth profile方法和media_profile.rs 5方法通过（共9项新profile相关）；原unit总28passed/1ignored，ignored为专用hosted_turn_socket_boundary_probe，在独立TURN job执行，不得声称普通全部零ignored。完整日志有62项passed迹象，实际枚举核对后再报告。metadata.json是lock任务Linux cargo metadata，两个artifact相同的Linux workspace_root不代表Windows未跑；Windows真实transport log有x86_64-pc-windows-msvc exe，需用当次job checkout/步骤日志确认真实环境与来源。不要把metadata当runner运行证明。
+报告必须核真实来源固定commit、所有新profile语义（legacy/default/v2组合、诊断/授权/取消和TURN），记录普通与专用TURN测试分别的完整计数。写临时Python归档/hash/日志和精确源码方法绑定复验、必要缺项/错误来源/跳过反例，务实不凑数量；编译或网络/媒体测试本机禁止。临时放自己的scratch，保持原ZIP不改；最终报告专业中文UTF-8/LF和精确链接，未验项目明确列出，不声称完整媒体/120FPS通过。

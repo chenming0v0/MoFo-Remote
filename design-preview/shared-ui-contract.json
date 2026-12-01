@@ -93,6 +93,8 @@
     "CurrentStreamConfigurationOwnerTest",
     "CurrentStreamControllerTest",
     "CurrentStreamInputBarrierTest",
-    "CurrentStreamInputQueueTest"
+    "CurrentStreamInputQueueTest",
+    "ComposeWebDisabledRegressionTest",
+    "ComposeWebInputRegressionTest"
   ]
 }

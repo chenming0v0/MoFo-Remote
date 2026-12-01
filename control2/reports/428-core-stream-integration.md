@@ -1,0 +1,9 @@
+# 428：核心流切换复审与云端接线
+
+父从d44b203建独占树oreach-428-core-integration，整合395为cb835af/b7247c1/996df19。复审真实stream_*和Kotlin/Rust合同，修正未曾切换的普通停止null-query、停止中cleanup_pending合同、stale_revision原请求from绑定，以及无法确认准备撤销时仍返回旧流可用的问题。
+
+新增Rust合同1项、实际manager2项、Kotlin合同1项，保留原回归。当前独立云端必需Rust为合同8项、普通manager/wire18项；额外真实双tsnet1项需后续加入424环境，不能按默认ignored计成功。临时verify_428.py基于39个源码文件解析/hash、实际旧Git锚点与日志4类反例通过，原manager72文件静态、engine435文件静态通过。本机未运行Rust或Kotlin。
+
+engine-control2的两处core target清单已追加新两个目标；新增stream-manager-control2独立真实hosted入口，精确核所有方法/零失败/零忽略、source/run/attempt与日志。只允许dev及本任务批准的codex/stream-core-cloud分支。格式不符时仅归档受信云端rustfmt.diff与来源摘要，当前任务仍失败，应用后必须重新运行干净候选。
+
+FFI四adapter和平台输入启用仍待最终整合；本报告不称实际S1媒体完成。
