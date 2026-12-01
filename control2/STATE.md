@@ -390,3 +390,7 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 357已全文复审/关闭，348与357整合为4681b93/34e2fbd，主代理46c3819补android-scan到最终汇总needs，完整候选已推。14项Python与工作流静态通过；23项扫码真实设备用例尚待新候选。
 - fdd/run46734165393现已整体failure：Windows原生/Sunshine构建成功，interactive在run_protocol_os真实键盘文本/up等待超时，365独立工作树修复；361仍只读取证原生成功，范围互斥。344跟进的root7dfa完整原型也已终态failure，代理继续精确图像/日志取证。
 - 364确认7ac Shared UI失败是Maven Central HEAD429，尚未进入编译/测试，46c当前候选继续验证。354复核旧ABI定向rerun存在同attempt产物名不匹配，优先取新候选同批实际ABI；没有把环境失败改绿。
+
+- 366修复46c media工作流在job.env层引用runner.temp导致尚未生成job即失败的问题：835d2dc改首步骤env/GITHUB_ENV，新media46743573358已正常pending。现835 Shared UI push46743573406/PR46743591855均success；369核artifact15539416141/ZIP SHA69dfefc7e3221194ecbeea89b07227959abc02b4b16319f6b699057605e7e139，45类280项全过，新增公共配置12+UI7均实际通过，364的429等待已由新候选成功替代。
+- 351已全文复审/关闭，71849b4整合为cdb6975；Windows开始消费真实冻结偏好并使用AUTO，仍保留软件回退、音量0与输入关闭默认。367/b0ebf9d把15项配置用例加入Windows必需验收及局部过滤，纯文件复核69项源码及四种拒绝路径，已推dev；实际平台/媒体仍待当前候选。
+- 368在新temp工作树实现Windows Moonlight客户端精确模式probe，与360的Sunshine host范围互斥；旧INT_MAX和软件60自检不能用于放开120。当前继续六条代理：344、352、360、361、365、368，全部持久任务文件，主代理不联系运行代理。

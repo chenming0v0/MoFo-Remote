@@ -1,0 +1,3 @@
+# 366：修正扫码工作流变量可用层级
+
+主代理执行。46c3819 media push46743117050在创建任何job之前failure，total_count=0；workflow级无可读check-run注解。复核357新增内容发现job.env使用runner.temp，而runner上下文只在分配runner后的steps中可用。把SCAN_EVIDENCE移到首个步骤env，写入GITHUB_ENV供后续步骤沿用，仍保留失败前证据与always上传路径。仅修该处工作流，不改23项验收或来源门槛；推新候选确认真正jobs生成。YAML/bash静态无法替代GitHub表达式校验，报告保持这一实际原因判断与远端验证结果。

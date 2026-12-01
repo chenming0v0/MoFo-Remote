@@ -1,0 +1,3 @@
+# 366：扫码证据路径上下文已修复
+
+46c3819 media46743117050在生成job之前失败（jobs=0，check-runs无注解）。新增job.env使用runner.temp不在该层可用上下文内。835d2dc移到首步骤env并写GITHUB_ENV，其他步骤/always上传路径与23项门槛不变；对应新media46743573358已被GitHub正确识别并正常pending。YAML/bash静态通过；待运行时确认完整扫码证据。

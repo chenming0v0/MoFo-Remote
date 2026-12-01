@@ -1,0 +1,834 @@
+{
+  "run_id": 46743573406,
+  "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+  "artifact_id": 15539416141,
+  "artifact_bytes": 117346,
+  "artifact_sha256": "69dfefc7e3221194ecbeea89b07227959abc02b4b16319f6b699057605e7e139",
+  "classes": 45,
+  "tests": 280,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "records": [
+    {
+      "class": "io.github.chenming0v0.oreach.domain.AccountDeviceLibraryTest",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "libraryRenameAndRecentRemovalKeepProfileAndFavoriteIdentity[desktop]",
+        "registrationUsesLivePolicyAndDoesNotCreateLoginOrStoreSecrets[desktop]",
+        "deviceRenameUsesTheMatchingProfileTokenAndUpdatesOnlyThatProfile[desktop]",
+        "storageReadOrWriteFailureNeverReplacesExistingLibraryData[desktop]"
+      ],
+      "xml_sha256": "1d888b1504b7a7ad91497f08e069a65493153e70a7ac1609ea7cbff750fe6671"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.AccountLogoutTest",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "cancellationBeforeTokenReadStillClearsSelectedProfile[desktop]",
+        "passwordDeleteFailureContinuesLogoutCleanupAndKeepsBothDiagnostics[desktop]",
+        "lateRemoteSuccessAfterCancellationStillClearsSelectedProfile[desktop]",
+        "cancellationDuringLogoutClearsSelectedProfile[desktop]"
+      ],
+      "xml_sha256": "975523d750c0d9b106bb76a4b30b505cf6afecfe7e20d23e97402259102df1e0"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.AccountPasswordTest",
+      "counts": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "failedRetireStillRemovesOnlyTheSelectedProfileAndKeepsStableNotice[desktop]",
+        "cancellingImmediatelyAfterRemoveSelectedStillClearsLocalProfile[desktop]",
+        "removeSelectedProfileClearsOnlyItsSavedPassword[desktop]",
+        "editingAnUnauthenticatedProfileDoesNotAttemptSessionRevocation[desktop]",
+        "tailscaleAndLegacyTokenOnlyProfilesHaveExplicitPasswordStates[desktop]",
+        "failedRetireRemovesOnlySelectedProfileFromPopulatedControlAndServerMaps[desktop]",
+        "displayReadsOnlyTheCurrentlyPinnedProfilePassword[desktop]",
+        "editingServerAddressClearsItsCredentialsAndPreservesOtherProfiles[desktop]",
+        "changingTrustClearsOnlyThatProfilePassword[desktop]"
+      ],
+      "xml_sha256": "eb5f3b1058bd87d49c990de8bd925e79778c4a6a03659c39ac203c09df00161d"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.AccountRemovalNoticeTest",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "pendingRemoteRevocationAndPasswordDeleteFailureRemainVisibleTogether[desktop]",
+        "remoteTimeoutAndPasswordDeleteFailureKeepBothStableCodes[desktop]",
+        "localPasswordDeleteFailureUsesItsCodeWithoutRemoteFailure[desktop]"
+      ],
+      "xml_sha256": "45be57cbbf8359bbf4ab7087c6970edfa8778426acbb0c5ebffad436583d0ae8"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.AccountStoreTest",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "originsRejectPlaintextCredentialsAndPaths[desktop]",
+        "profileSwitchIsBlockedDuringSlowLogin[desktop]",
+        "pinChangeRequiresConfirmationAndClearsExistingToken[desktop]",
+        "invalidLoginDoesNotSaveOrOverwriteProfilePassword[desktop]",
+        "unsupportedBackendDoesNotAuthenticateAndFailedLogoutClearsLocalToken[desktop]",
+        "loginStoresEncryptedProfileCredentialsAndProfilesRemainIsolated[desktop]"
+      ],
+      "xml_sha256": "cc8e48f41262b918eab788d9ee564bbf08cc758165288b748335b015a0fd4495"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.ConnectionStoreTest",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "staleRefreshCannotOverwriteStoppingState[desktop]",
+        "incomingSessionAndExpiryComeFromEngineStatus[desktop]",
+        "handshakeFailureDoesNotClaimConnected[desktop]",
+        "disconnectWaitsForLateNativeResultAndNeverRevivesSession[desktop]",
+        "probeRequiresMatchingEchoAndMeasuredRtt[desktop]"
+      ],
+      "xml_sha256": "c55b6803295de3f74142ee9cbfec911be33a274d6f21d5ac120296e078fe8221"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.ControlAccountTest",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "loginRegistersDeviceUsingIsolatedTokenAndReadsControlSnapshots[desktop]",
+        "cancellationBeforeStorageReadStillLogsOutCoreProfile[desktop]",
+        "logoutCancelsOnlyItsProfileAndReportsPendingRevocation[desktop]",
+        "revokingLocalDeviceDoesNotAutoRegisterOnRefreshOrRestore[desktop]",
+        "pageRestorationUsesExistingCoreRegistrationWithoutRotatingDevice[desktop]",
+        "missingPlatformOrTrustedOfficialConfigurationCannotInventRegistration[desktop]"
+      ],
+      "xml_sha256": "24484146b2b914f5912f6f346be2e53fd8fa98c4ffabfd91d8195f8c3acbc45c"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.ControlApprovalTest",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "acceptedRequestCannotAuthenticateAnotherSessionOrProfile[desktop]",
+        "rememberedChangedKeyBlocksApprovalBeforeCoreAccept[desktop]",
+        "changedRevisionOrLoggedOutProfileInvalidatesOpenConfirmation[desktop]",
+        "foreignProfileMediaGrantAndClosedListeningWindowCannotBeApproved[desktop]",
+        "confirmationBindsProfileRevisionPeerAndDiagnosticPermission[desktop]",
+        "rejectAndCloseUseSessionProfileEvenWhenAnotherAccountIsSelected[desktop]"
+      ],
+      "xml_sha256": "ab7902a79affca3c9909cb432d690bfc74f96b70fefd72b1f40fd5ac081ddeba"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.IdentitySelectionTest",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "accountStateUsesPriorityAndValidManualOverrideForMineDisplay[desktop]",
+        "mostRecentLoginWinsWithinSource[desktop]",
+        "priorityIsOfficialThenSelfHostedThenTailscale[desktop]",
+        "signedOutOrUnverifiedIdentityNeverAppearsAsLoggedIn[desktop]",
+        "manualPinExpiresAndDoesNotReturnAfterReauthentication[desktop]"
+      ],
+      "xml_sha256": "bf845c09042295ef8c52d168122143ef43043e0aeda6fa54ced4e01ca0f4684e"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.LatencyTest",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "changedPeerOrSessionCannotInheritOldRtt[desktop]",
+        "expiredLeaseDoesNotRemainOnline[desktop]",
+        "latencySeparatesServerAndDeviceAndExpires[desktop]"
+      ],
+      "xml_sha256": "3243e6de7ad703067978a4490c3c500aaf8a833a53f2e5e6a1713de2b47a82b1"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.MediaLifecycleTest",
+      "counts": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "oldContextOrWrongPeerSessionDoesNotPresent[desktop]",
+        "uiDetachDelegatesCleanupToApplicationOwner[desktop]",
+        "platformReleaseBusyDoesNotDropOwnershipAfterClosed[desktop]",
+        "stopInterruptsPermissionWaitAndReclaimsLateAcceptedOperation[desktop]",
+        "unsignedIdsNeverRoundThroughFloatingPoint[desktop]",
+        "logoutRevokesOnlyTheOwningProfileAndStopsMedia[desktop]",
+        "hostActiveIsSharingAndNeverClientStreaming[desktop]",
+        "eventPaginationUsesNextCursorAndGapRefreshesSnapshot[desktop]",
+        "stopBusyKeepsTargetAndPlatformUntilSuccessfulRetry[desktop]",
+        "connectionStartedDecodedStatisticsAndPhaseAreNotFirstFrame[desktop]"
+      ],
+      "xml_sha256": "928cd2989e113c940a836f8f117a33bd8657e5aad30309096c364840e4b45ec1"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.MediaAuthorizationTest",
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "routesAndConnectRequireExplicitMediaConsent[desktop]",
+        "unexpectedAuthorizedStatusWithoutLocalConsentIsRejected[desktop]",
+        "mediaApprovalBindsActualPeerRevisionAndExpectedGrant[desktop]",
+        "tailnetSocketCannotBePromotedToMedia[desktop]",
+        "changedConfirmedRouteDoesNotSendConnect[desktop]",
+        "approvalReplyCannotChangeGrantedPurposeOrPeer[desktop]",
+        "wrongGrantPeerOrRoleNeverStartsPlatform[desktop]",
+        "pendingConnectCancellationInterruptsBeforeJoining[desktop]"
+      ],
+      "xml_sha256": "572820be7ca5f0022bc67708805b037a5d5a86a9ffea2dd4c2cea0aeb6844af2"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.MultiAccountTest",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "switchingProfilesKeepsIdentitiesAndRealDevicesIsolated[desktop]",
+        "onlyTrustedInjectedProfileBecomesOfficial[desktop]",
+        "restoredTokensRequireVerificationAndInvalidPinFallsBack[desktop]",
+        "tokenExpiryClearsPinnedDisplayAndDeviceListWithoutNetwork[desktop]"
+      ],
+      "xml_sha256": "eccee8616874bc5c50a16e6947e85d857b5542235554b9ad50e981e0b8bb8cad"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.PeerTrustFailureTest",
+      "counts": {
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "pollingNewlyRememberedSessionKeepsPinAndRejectsChangedIdentity[desktop]",
+        "repairNeedsConfirmationAndFreshAuthenticationBeforeExplicitReplacement[desktop]",
+        "failedOrCancelledRepairKeepsOldTrustAndOrdinaryRetryStillPins[desktop]",
+        "incompleteOrOldProtocolResponsesAreClosedAndCannotBeRemembered[desktop]",
+        "unverifiedIncomingStatusCannotOfferAnIdentityToRemember[desktop]",
+        "cancellingQueuedRememberDoesNotWrite[desktop]",
+        "changingNextTargetDoesNotRebindAuthenticatedSessionOrStoredTrust[desktop]",
+        "lateCancelledHandshakeCannotPublishOrPersistTrust[desktop]",
+        "malformedStoredTrustFailsClosedBeforeDialing[desktop]",
+        "pageRecreationKeepsApplicationSessionAndOriginalProfileContext[desktop]"
+      ],
+      "xml_sha256": "dc335a2cbf82578bf632ab791d467d54ad6dd2dc1cc6336f423a13182ad8abbd"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.PreferencesAndLibraryTest",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "firstInstallIsDarkAndExplicitPreferenceSurvivesReload[desktop]",
+        "favoritesAndRealConnectionHistoryPersistWithoutCredentials[desktop]",
+        "navigationHasTheRequiredOrder[desktop]"
+      ],
+      "xml_sha256": "66c63a0326aa9c44ddb9fe3c96555bcb96bdb7371c6f96a21297ca31bdae24fc"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.PeerTrustTest",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "changedInviteDeviceIdCannotEscapeSelectedRecordPin[desktop]",
+        "selectedHistoryPreservesProfileAndDifferentSameIdRecordsRequireSelection[desktop]",
+        "profilesAndManualNamespaceNeverReuseEachOthersPin[desktop]",
+        "explicitRememberSurvivesStoreRecreationAndPinsActualConnectAndListen[desktop]",
+        "incomingAuthenticatedIdentityCanBeRememberedAndMismatchesAreRejected[desktop]",
+        "invitationLimitMatchesTwentyFourKiBWireContract[desktop]",
+        "firstAuthenticatedConnectionDoesNotRememberWithoutConsent[desktop]"
+      ],
+      "xml_sha256": "6db95ead9de94da8757c77b55afc46739609e4a585b4daafdc5ff323e8b01976"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.RealRoutesTest",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "sourceTargetAndUnexpectedGrantAreRejected[desktop]",
+        "rememberedPinIsLoadedFromRouteProfileRatherThanAnotherSelectedRecord[desktop]",
+        "expiredExplicitSelectionNeverFallsBackAfterRefresh[desktop]",
+        "changedTargetOrLogoutDiscardsLateRoutes[desktop]",
+        "discoveryKeepsOpaqueIdAndServerLatencyAndConnectUsesOnlySelectedRoute[desktop]",
+        "mismatchedConnectSourceClosesNativeConnection[desktop]"
+      ],
+      "xml_sha256": "96dc94e71babd9147bb737048e014169e3e22b3e91e590cf36c477a3931915a6"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.RouteSelectionTest",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "selectedDirectRouteCallsRealEngineContractAndOnlyChangesNextConnection[desktop]",
+        "negotiatedTransportComesFromEngineInfo[desktop]",
+        "configuredOrEvenLoggedInServerDoesNotFabricateADialableRoute[desktop]",
+        "explicitPathDoesNotSilentlyFallBackWhenUnavailable[desktop]",
+        "deviceBoundRouteCannotBeUsedForADifferentTarget[desktop]",
+        "changingTargetWhileProbeIsRunningDiscardsLateMeasurement[desktop]",
+        "mismatchedDeviceIdDisconnectsBeforeReportingSuccess[desktop]"
+      ],
+      "xml_sha256": "e07f576d37d112e731ca38bb9c381ce9fd64942d7f338085f37807df39765dbf"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.StreamConfigurationTest",
+      "counts": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "oldAttemptWrongGenerationAndWrongTargetCannotReanimateStream[desktop]",
+        "defaultOptionsKeepExistingV1PayloadAndAudioPolicy[desktop]",
+        "savingDuringStartOnlyChangesNextConnection[desktop]",
+        "unsupportedCurrentChangeKeepsMediaAuthorizationAndDoesNotStop[desktop]",
+        "acceptedOperationAndFirstFrameDoNotConfirmEncoderParameters[desktop]",
+        "allCandidateRatesRequireBothExactRoleTuples[desktop]",
+        "platformBudgetCanNarrowProductPolicyWithoutFakingSupport[desktop]",
+        "stalePreferenceCannotOverwriteNewerUserSelection[desktop]",
+        "absentPlatformAndSaveFailureStayOutsideMediaFailurePath[desktop]",
+        "failedAttemptRequiresActualReleaseBeforeNextStart[desktop]",
+        "qualityAndBitrateHaveOneConversionWithoutSilentClamping[desktop]",
+        "differentResolutionAndRateClaimsCannotBeCombined[desktop]"
+      ],
+      "xml_sha256": "f2e3576add5d2296c83ae954de8074da9a918e7544206dfe178436b03891f193"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.TailnetApprovalTest",
+      "counts": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "changedRevisionAndTerminalRefreshCloseOldConfirmation[desktop]",
+        "missingHostPlatformCannotOpenListenerOrApprove[desktop]",
+        "oldInboxReadAfterLogoutCannotRestoreListenerOrConfirmation[desktop]",
+        "loginAndInboxQueryNeverListenOrApproveAutomatically[desktop]",
+        "explicitListenAndHostConsentBindPeerRevisionAndLocalRoute[desktop]",
+        "rejectUsesRealTailnetFieldsAndRemainsTerminal[desktop]",
+        "stopBusyKeepsListenerOwnerStateUntilRetry[desktop]",
+        "expiredConfirmationCannotSubmitAccept[desktop]"
+      ],
+      "xml_sha256": "5b02cfc77530bb6e6c2d4f4de5f0c5c88eb1978efb35bc92f7550f1283bd35e1"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.TailnetMediaConnectionTest",
+      "counts": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "cancelBusyRetainsOwnerForCleanupRetry[desktop]",
+        "unknownSessionConnectIsInterruptedBeforeWaitingForReply[desktop]",
+        "getRatherThanLegacyIdleStatusAdvancesPendingAndStartsOnceAcrossRenewal[desktop]",
+        "realRoutesRequireExplicitConsentAndNeverSendQuicIdentity[desktop]",
+        "lateAuthorizedGetCannotReviveCancelledAttempt[desktop]",
+        "wrongInitialPeerAndRoleNeverReachPlatform[desktop]",
+        "everyTerminalStateIsVisibleAndStopsApprovedOwner[desktop]",
+        "failedGetRevokesSessionAndReleasesExistingMediaOwner[desktop]",
+        "pendingCancelUsesExactSessionAndCannotStartMedia[desktop]",
+        "unrelatedAccountLogoutDoesNotStopTailnetButTsLogoutDoes[desktop]",
+        "consumedRouteRequiresFreshDiscoveryAndNewConfirmation[desktop]",
+        "thirtySecondRouteExpiryAndReplacedConfirmationPreventConnect[desktop]",
+        "oldSessionReplyDoesNotBindToNewRoute[desktop]",
+        "failedPendingCancellationRevokesLocalConsentBeforeLateApproval[desktop]"
+      ],
+      "xml_sha256": "cafe0793cbd6b156e0724ee58638d581ee04176e802937a1d1a337c396a1d6c6"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.TailnetMediaDtoTest",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "activeWithoutInstalledLeaseStaysPendingAndTerminalCannotRevive[desktop]",
+        "approvalBindsExactUlongRevisionAndRequiresHostPending[desktop]",
+        "fullAuthorizationUsesStableIdentityAndEmptyLegacyFields[desktop]",
+        "forgedFieldsOrWrongProtocolAndGrantCannotAuthorize[desktop]",
+        "changedSessionRouteRoleAndLoginGenerationAreRejected[desktop]",
+        "tailnetApprovalCannotDeclareFirstFrame[desktop]",
+        "initialConnectingAndEarlyFailureUseRealSparseDto[desktop]"
+      ],
+      "xml_sha256": "bfb9dee928897ce773e763ff8be7110de1bae9e34418c8761d6f18b1793b910d"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.domain.TailscaleControlTest",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "nativeMeasurementStaleStateIsPreservedAndLogoutFallsBackFromPinnedTsIdentity[desktop]",
+        "authKeyPingAndLogoutFollowNativeFieldContract[desktop]",
+        "missingPlatformConfigurationShowsSpecificFailureWithoutInventedIdentity[desktop]",
+        "restoredPinnedIdentityWaitsForRealTailscaleSnapshot[desktop]",
+        "initializeUsesTrustedConfigurationAndLoginUrlDoesNotCountAsLogin[desktop]",
+        "failedPeerPingKeepsVerifiedIdentityAndMarksOnlyPeerUnreachable[desktop]",
+        "tailscaleTransportReadyNeverBecomesAuthenticatedDiagnosticOrStreaming[desktop]"
+      ],
+      "xml_sha256": "182d848473e553af61c46968bb7bc4761985db82623d66e3663441a4bc79b7db"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.PasswordVisibilityStateTest",
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "identityChangeResetsVisibilityAndRejectsLateResult[desktop]",
+        "passwordIsHiddenUntilRequestedAndHideDropsTheRevealedValue[desktop]"
+      ],
+      "xml_sha256": "31c7f433be910528ed3149afdb614ba6269219d653f94b3c9240c9a6f45fa4b5"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.assets.PrototypeAssetsTest",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "springReturnsToRestAfterOvershoot[desktop]",
+        "serverPreservesHolesAndTransformOrder[desktop]",
+        "routeFilterPreservesAlphaAndNeutralGray[desktop]",
+        "everyOriginalIconBuildsAtThreeStrokeWidths[desktop]",
+        "miuixThemeUsesPrototypeTokensInBothModes[desktop]",
+        "mixedFillAndStrokeArePerElement[desktop]"
+      ],
+      "xml_sha256": "62337ff66a261894a9e6d2438f350c97f91ee37c8ebdf59701a5ac73fc369f7a"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.desktop.DesktopSystemSettingsTest",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "returnedStateOverridesRequestedIntentAndRefreshDetectsExternalChange[desktop]",
+        "initialReadShowsBusyUntilActualPlatformValueArrives[desktop]",
+        "platformSettingWaitDoesNotBlockBusinessActionsOrOtherSetting[desktop]",
+        "defaultPortAndPreviewStayUnavailable[desktop]",
+        "exceptionAndCancellationAllowRefreshWithoutInventingAnActualState[desktop]",
+        "cancelledScopeDoesNotLeaveAnUndispatchedRequestBusy[desktop]",
+        "writesKeepOldValueRejectDuplicateAndRecoverFromActualFailure[desktop]"
+      ],
+      "xml_sha256": "c6fd3b86d50895f3613c9eb4b3c3559ec4d7bf38b6246c4a15ea79689f486240"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.desktopbusiness.DesktopBusinessTest",
+      "counts": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "formChangesAreObservableAndFailureKeepsInput[desktop]",
+        "selectedRouteIsNotReplacedWhenItExpires[desktop]",
+        "mediaMountsAtAuthorizationAndProgressWaitsForMatchingFirstFrame[desktop]",
+        "menuTracksButtonAndStaysInsideViewport[desktop]",
+        "registrationPasswordsAndInvitesClearWhenDialogCloses[desktop]",
+        "sameDeviceInAnotherProfileAndExpiredRouteCannotConnect[desktop]",
+        "realRouteAndProfileAreForwardedOnceWithViewMode[desktop]",
+        "outgoingSessionIsNotAnIncomingController[desktop]",
+        "cancellingRouteDiscoverySendsStopAndKeepsExitUntilHidden[desktop]",
+        "lateLoginCompletionDoesNotDismissANewDialog[desktop]",
+        "clipboardUsesSharedCredentialParserAndDoesNotTrustPlainHttp[desktop]",
+        "reconnectRequiresFreshChoiceWithoutAutomaticConnect[desktop]"
+      ],
+      "xml_sha256": "1d0e32beb2e152b21f9ab53a75295e55839a906b678167b00f217bcc29cfccb4"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.guide.GuideLifecycleTest",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "desktopRecreationKeepsSeenPagesAndReplayClearsPersistedState[desktop]",
+        "aNewPopoverWithTheSameValueBelongsToTheUser[desktop]",
+        "userDialogSurvivesGuideCleanup[desktop]",
+        "phoneUserDialogSurvivesGuideCleanup[desktop]",
+        "guideRouteDoesNotStartDiscoveryOrStopTheSession[desktop]"
+      ],
+      "xml_sha256": "fd97c83f0eef6f8a96b79e0e6f0b691048ee6d0596852177a542cb66647b4e5b"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.inputbinding.UiInputSenderTest",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "standardAndNumpadEnterRemainDistinct[desktop]",
+        "releasesHeldKeysAfterInputIsDisabled[desktop]",
+        "partialAcceptanceReleasesThenStops[desktop]",
+        "refusesWatchAndStaleGenerationWithoutSending[desktop]",
+        "sendsChordWithCurrentTargetAndModifierBits[desktop]",
+        "unicodeTextUsesCompleteCodePointsAndBoundedBatches[desktop]"
+      ],
+      "xml_sha256": "b85904725ab03960265c19211a527b975540b75f476f5669676a3b815b1df222"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.integration.RegistrationDraftTest",
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "submittingRegistrationClearsSecretsAndKeepsUsernameForLogin[desktop]",
+        "retryAfterFailureKeepsNormalizedUsernameAndClearsNewSecrets[desktop]"
+      ],
+      "xml_sha256": "af14fa3436162eaee8fa9ea49191fd74ad9b0cb9959a2cbf3ad40a4c47c4dd7e"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.integration.UiContractTest",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "ticksCannotCreateAConnectedSessionAndSwitchingDoesNotRewriteActiveRoute[desktop]",
+        "viewModeKeepsRealFirstFrameButBlocksNativeInputAndPhoneRetainsMode[desktop]",
+        "loginUsesExistingStoreAndPasswordRemainsInProfileSecretStorage[desktop]",
+        "sameDeviceIdInTwoProfilesRetainsDistinctIdentityAndRouteIds[desktop]",
+        "serverLatencyIsLabeledAndExpiredOrOtherDeviceSamplesAreNotReused[desktop]",
+        "freshModelsContainNoInventedAccountDeviceOrRoute[desktop]",
+        "desktopFormEditsParticipateInComposeSnapshots[desktop]"
+      ],
+      "xml_sha256": "bf5c9dac39134765675104318422dd90e718ab8a327a756bb8c97713b64c193e"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.phonebusiness.PhoneBusinessContractTest",
+      "counts": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "sourceAndTargetIsolationBusyAndExpiryAllGateConnecting[desktop]",
+        "selectedExpiredRouteIsNotSilentlyReplacedOnSnapshotUpdate[desktop]",
+        "identityActionsAndNavigationInvalidatePagePasswordReads[desktop]",
+        "clipboardImportOnlyPrefillsAndHostCopyUsesActualRegistration[desktop]",
+        "explicitReconnectWaitsForPreparationThenRequiresNewConfirmation[desktop]",
+        "firstFrameClosesThePickerStackWithoutStoppingTheSession[desktop]",
+        "viewConnectPassesTheOpaqueRouteAndSavedDeviceWithoutRewriting[desktop]",
+        "registrationPasswordsAndInvitesClearOnSubmitAndLeave[desktop]",
+        "lateCompletionCannotDismissANewModalAndExitClearsPassword[desktop]",
+        "cancelWaitsForResourceReleaseAndStopFailureRemainsVisible[desktop]",
+        "acceptedLoginAndFailedLoginKeepFormAndNeverAnnounceSuccess[desktop]",
+        "assistDiscoversExplicitSourceAndNeverSendsTheUiKeyAsDeviceId[desktop]"
+      ],
+      "xml_sha256": "564b08b073ad43715bf466f8d4548b19e414c306c331f3ef14f7facf6c084080"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.remotemount.RemoteKeymapStorageTest",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "readFailureRetriesWithoutOverwritingStoredProfile[desktop]",
+        "guideWriteMergesExistingPagesAndUsesRemoteKey[desktop]",
+        "persistsWholeProfileAndLoadsBeforeStateConstruction[desktop]",
+        "failedWriteKeepsEditingAndCancelRestoresLoadedRecord[desktop]"
+      ],
+      "xml_sha256": "4840e36d2983bb107de8d33775c68e0ec2473a757751f6df20bc7d36636713e4"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.remotemount.RemoteMountInputTest",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "pendingTargetCallbackCannotStopNewAuthorizationGeneration[desktop]",
+        "replacementDuringReleaseCannotReceiveQueuedStop[desktop]",
+        "stableSinkSendsInOrderAndReleasesBeforeDisabling[desktop]",
+        "queuedOldTargetAndOldReleaseNeverReachReplacementSession[desktop]",
+        "lateFailureCannotStopNewTarget[desktop]",
+        "mapsAllPhysicalKeysAndOnlyMeasuredRelativeDimensions[desktop]",
+        "viewAuthorizationBlocksUiEventsAtActualSender[desktop]"
+      ],
+      "xml_sha256": "3fec6d82e83feb3a9962bd99121b4009f7c2a75c015d60b39f55cd9dfd57636a"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.remotemount.RemoteMountProjectionTest",
+      "counts": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "independentSurfaceUsesOwnFocusButRespectsPanelAndWatchGate[desktop]",
+        "currentRouteDoesNotFollowNextConnectionSelection[desktop]",
+        "latencyKeepsMeasurementTargetAndExpiration[desktop]",
+        "missingSamplingAndDimensionsStayUnavailable[desktop]",
+        "watchAndStoppingCannotReopenControlOrLoseOwner[desktop]"
+      ],
+      "xml_sha256": "005fbda9ff84fcd3d37306f92104d2e2b954cebd99a05c369ca946e1cbe42d3a"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.remotemount.RemotePipPresentationTest",
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "pipAndEntrySuspendAllInputWithoutChangingWatchOrFullscreenPreference[desktop]",
+        "activePipRemainsNonInteractiveEvenWithoutFocusSuspensionProjection[desktop]"
+      ],
+      "xml_sha256": "0c26b32de048252ab6b56f98e502db5f36ec72cd18807cbaaa430c32c6de12e1"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.remotemount.RemotePresentedFrameRateTest",
+      "counts": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "viewingKeepsRealStatisticsAndHostSharingDoesNotReportClientFps[desktop]",
+        "missingOrNonNumericPresentationTimeRequiresANewBaseline[desktop]",
+        "snapshotsFromAnotherContextAreRejectedBeforeSampling[desktop]",
+        "stoppingErrorsAndNonStreamingSnapshotsHideAndClearTheRate[desktop]",
+        "storeRefreshStopAndReconnectReachTheFormalProjection[desktop]",
+        "changedSessionTargetGenerationOrWireCannotReuseOldSamples[desktop]",
+        "duplicateSnapshotsExpireWithoutExtendingTheLastProgress[desktop]",
+        "actualPresentedSamplesReachUiAt30And120And144Fps[desktop]",
+        "rolledBackOrNonIncreasingPairsClearThePreviousRate[desktop]",
+        "pollingIntervalsAndWallClockDoNotSupplyTheRate[desktop]",
+        "decodedCountsAndFirstFrameEventsCannotInventAFpsSample[desktop]"
+      ],
+      "xml_sha256": "9316e75603ebbd5864ce7a9733c4a1a8218a66d6c6ac88fb6792f89c594af866"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.revocation.DeviceRevocationModelsTest",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "phoneCancelDoesNotDispatchAndFailureCanRetryWithoutHidingDevices[desktop]",
+        "sourceChangeBeforeConfirmationAndTailnetCannotDispatch[desktop]",
+        "acceptedRequestDoesNotCloseEitherConfirmation[desktop]",
+        "desktopCancelDoesNotDispatchAndFailureCanRetryWithoutHidingDevices[desktop]",
+        "desktopLateResponseCannotDismissANewConfirmation[desktop]",
+        "phoneLateResponseCannotDismissANewConfirmation[desktop]"
+      ],
+      "xml_sha256": "258ad38ec9ecc7067de4f57dab3fdda36f57ea5f83f9eb58b32151967a800582"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.revocation.DeviceRevocationTest",
+      "counts": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "onlyMatchingBackendRegistrationGrantsRevocation[desktop]",
+        "runtimeUsesTheChosenProfileAndKeepsFailureRetryAndPendingLocalResult[desktop]",
+        "completionRequiresTheRealUpdatedListOrPausedLocalRegistration[desktop]"
+      ],
+      "xml_sha256": "69954dc92fc140b61686b8dbeb3b01fe1f4d87280d28b1d6ba231bd62072a24e"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.scan.ScanPayloadTest",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "rejectsUnknownOrIncompleteCodesWithoutAuthorization[desktop]",
+        "readsActualOnexusCredentialsOutput[desktop]",
+        "publicJsonKeepsNameAndNormalizesCertificateFingerprint[desktop]",
+        "rejectsHttpPathAndCredentialsInUrl[desktop]"
+      ],
+      "xml_sha256": "781b2374748624a845f1b09d12221e825409e03610c3508217af3a6549e68bc0"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.session.KeymapPersistenceTest",
+      "counts": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "saveAwaitsPersistenceAndCanBeLoadedByNextSession[desktop]",
+        "cancelRestoresKeysAndEverySettingWithoutWriting[desktop]",
+        "failureKeepsDraftAndCancelStillRestoresOriginal[desktop]",
+        "missingStorageCannotReportSaved[desktop]"
+      ],
+      "xml_sha256": "34794ec1092638f4c0a6d7576faff2078aee1b553af62df461d1e2b331ca9425"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.session.RemoteInputContractTest",
+      "counts": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "sharedModifierStaysDownUntilLastTouchReleases[desktop]",
+        "watchOnlyBlocksEveryInputKindButStillReleasesHeldKeys[desktop]",
+        "cancelledChordAndMouseReleaseInReverseOrder[desktop]",
+        "joystickChangesDirectionWithoutRepeatingHeldKey[desktop]",
+        "editingMovesDraftWithoutSendingControl[desktop]",
+        "committedTextAndWheelHaveUnambiguousUnits[desktop]"
+      ],
+      "xml_sha256": "cf449a4f5193c13adb8b0b1f48dc9ae628f8efd56aff4bf161aec96b15c8cc2c"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.session.RemoteMediaSlotTest",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "slotPassesOptionsAndKeepsOwnerWhenInputIsDisabled[desktop]"
+      ],
+      "xml_sha256": "a32ce4b80dcfd959d00a562482bd8f82c6bf1740e23f49a77931174e6e111238"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.session.RemoteSessionStateTest",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "watchRequestClosesGateBeforeHostAcknowledges[desktop]",
+        "logarithmicBitrateKeepsPrototypeEndpointsAndUsefulMiddleRange[desktop]",
+        "surfaceGateHandlesWatchEditFocusMinimizeWithoutChangingContentIdentity[desktop]",
+        "settingsRequestDoesNotOptimisticallyRewriteConfirmedState[desktop]",
+        "statisticsNeverInventMeasurementsFromConfiguration[desktop]",
+        "nextRouteSelectionKeepsCurrentRouteAndRejectsOffline[desktop]",
+        "stopRequestsOwnerCleanupAndRetainsSessionUntilConfirmation[desktop]"
+      ],
+      "xml_sha256": "67dd9f7b65c9b68313100cdf5308ecf5ab2df8c226878ed63665f0fb50ae6e50"
+    },
+    {
+      "class": "io.github.chenming0v0.oreach.ui.session.RemoteStreamConfigurationTest",
+      "counts": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "methods": [
+        "phoneAndDesktopUseSameFiveCandidatesWithExactEligibility[desktop]",
+        "confirmedStoreProjectionIsRequiredBeforeCheckmarkChanges[desktop]",
+        "nextPreferenceLabelsNeverBecomeMeasuredStatistics[desktop]",
+        "unavailableModesAndOutOfRangeBudgetDoNotStopOrSubmit[desktop]",
+        "selectionsSaveNextPreferenceWithoutChangingCurrentOrInventingConfirmation[desktop]",
+        "missingPlatformCannotReportSavedSettings[desktop]",
+        "originalQualityIsUnavailableInsteadOfClampedTo20Mbps[desktop]"
+      ],
+      "xml_sha256": "9045e761e4306fb139a6a8b15c706e55b6029c1a145acb983d72da11cdffd245"
+    }
+  ]
+}
