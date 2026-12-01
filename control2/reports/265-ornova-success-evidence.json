@@ -1,0 +1,142 @@
+{
+  "run_id": "46659098264",
+  "attempt": 1,
+  "source_sha": "a57d94953f84a1b611dbf810f34b018cd3fe8e2b",
+  "artifact_id": 15495401412,
+  "file_hashes_verified": [
+    {
+      "file": "results.json",
+      "sha256": "9babb1dd16ddec595e23f149bc51cbec0d9a0384d765135d428578c9c7f8b5c3"
+    },
+    {
+      "file": "config-summary.json",
+      "sha256": "aa92ad50704261dba0f1b688c8b718542faac055c38b558f050a4eaff419dff6"
+    },
+    {
+      "file": "turn_two_mtls_identities_bidirectional_stream_and_1400_media.log",
+      "sha256": "b3f3f9055d0d27ec4f3837fe270358d5c7f93f0d20bfcc94a2d887f69f642571"
+    },
+    {
+      "file": "turn_relay_socket_boundary_1452_1453_bidirectional.log",
+      "sha256": "6b80db76528f21cdddea085fa1402330743801157764580d17676f3bb97af0be"
+    },
+    {
+      "file": "turn_rejects_insufficient_peer_mtu_and_fragmenting_relay.log",
+      "sha256": "2736c99800f65fcd91c6ea7fd97f8e3dfc262386f8b17de49d7fa5c80a6cdc0e"
+    },
+    {
+      "file": "turn_credentials_and_business_deadlines_fail_closed.log",
+      "sha256": "53ab91cf75ecbf387a79e4549b45fda3d9db0de3d9f556cb3fc36027591abb68"
+    },
+    {
+      "file": "turn_cancellation_and_drop_release_allocation.log",
+      "sha256": "ecf45807fc4b6bd54dcd02a3a22bdfebc2e00c1071ef8ca5a66f7a210bf0ddd1"
+    },
+    {
+      "file": "turn_wrong_peer_cannot_enter_quic_even_with_same_identity.log",
+      "sha256": "7df23cce320049264677c6ee477538315e77ac001ad85bcdaaec19c39f884d93"
+    },
+    {
+      "file": "turn_allocation_permission_channel_refresh_keeps_media_lease_independent.log",
+      "sha256": "927aaf331bac202a8e5390ae788d4625baa4d132860a7e33a1e691ba140944e2"
+    },
+    {
+      "file": "turn_server_loss_closes_quic_and_bridge.log",
+      "sha256": "242f2541df56f6372367471026831b19a4ef20ceb838c5928228094f658eb518"
+    },
+    {
+      "file": "direct_media_regression_still_uses_native_udp.log",
+      "sha256": "01d8ac7d07083f5e372ccab216727379e30df181af749d5308dc67e7a669185d"
+    },
+    {
+      "file": "turn_two_mtls_identities_bidirectional_stream_and_1400_media.coturn.log",
+      "sha256": "11749e33ba94789b94b566e69c14c8381f52b1929d414c5968e31449201a4f2a"
+    },
+    {
+      "file": "turn_relay_socket_boundary_1452_1453_bidirectional.coturn.log",
+      "sha256": "1b968b646349d056a09f5c5c63410d287ba6353338dd34dc9963e4ea446ad369"
+    },
+    {
+      "file": "turn_rejects_insufficient_peer_mtu_and_fragmenting_relay.coturn.log",
+      "sha256": "470cee3a88843765c97dd42794145087f26d68179a6062528f0db35f68827417"
+    },
+    {
+      "file": "turn_credentials_and_business_deadlines_fail_closed.coturn.log",
+      "sha256": "24097c75afddfbdadfbf8b50374fe231fb952c94f63e9dc82a26c70c28effeea"
+    },
+    {
+      "file": "turn_cancellation_and_drop_release_allocation.coturn.log",
+      "sha256": "531afb5c750bf73db59a66908410919ea1c5d2da311f913bfdf5b75e3b8fdda5"
+    },
+    {
+      "file": "turn_wrong_peer_cannot_enter_quic_even_with_same_identity.coturn.log",
+      "sha256": "8983b2273464e398312de215a3313e26bd43f9f382689ad12fc7af410303bec5"
+    },
+    {
+      "file": "turn_allocation_permission_channel_refresh_keeps_media_lease_independent.coturn.log",
+      "sha256": "531b49174f3e0f18d27eccfa14ff47e636de83fb0e6bdbefa4e44da5ae791cf0"
+    },
+    {
+      "file": "turn_server_loss_closes_quic_and_bridge.coturn.log",
+      "sha256": "1ab2c515b6073c53de91a93adb9bebb86285245b7d44b0312d2ef0a8046a66f7"
+    },
+    {
+      "file": "direct_media_regression_still_uses_native_udp.coturn.log",
+      "sha256": "4bee7ddb1c65a1b594b68cb48f5d4b2b1a3e2622ba5c05fd0996ae4ac0dad8ec"
+    },
+    {
+      "file": "coturn-source.tar.gz",
+      "sha256": "b527fe65d8da7c862bd1148184dc53e45d65a675ca7625b633d9d522334e3397"
+    },
+    {
+      "file": "impl/tests/relay/upstream-sources.json",
+      "sha256": "6eac4ba4b831dbd5daf6d86d23647d3a7175f006147173456eea5f2785c78ae9"
+    },
+    {
+      "file": "impl/tests/relay/turn.rs",
+      "sha256": "94b4a35b6015a41648b91dc4da8e44e0a46be559fa2d6bddb4068f8ffd6454bf"
+    },
+    {
+      "file": "impl/src/transport/relay/queue.rs",
+      "sha256": "904b73600f497b1b4e1e197a1c5e624c863dd0e7cdb196dc19d7085e3c238e5c"
+    },
+    {
+      "file": "impl/tests/relay/run_cloud.py",
+      "sha256": "547154f49825c7afc4f50f230b168ca76daec51e9ca73001b852171b33b7502b"
+    },
+    {
+      "file": "impl/tests/relay/loss.rs",
+      "sha256": "a82e1372eb044af7830ae6ad91e40a83a307095dbcb305b380c22304147c390b"
+    }
+  ],
+  "scenarios_passed": 9,
+  "loss_evidence": {
+    "budget_ms": 75000,
+    "client_cancel_ms": 64357,
+    "client_media_closed": true,
+    "client_probe": "queued",
+    "client_probe_submissions": 60,
+    "client_send_rejected": true,
+    "host_cancel_ms": 64357,
+    "host_media_closed": true,
+    "host_probe": "queued",
+    "host_probe_submissions": 60,
+    "host_send_rejected": true,
+    "pid": 6916,
+    "probes_submitted_ms": 4352,
+    "process_exit_ms": 4351,
+    "process_state_after_signal": "Z",
+    "result": "passed",
+    "run_sha": "a57d94953f84a1b611dbf810f34b018cd3fe8e2b",
+    "schema": "ornova-turn-loss-v1",
+    "signal": "SIGTERM"
+  },
+  "coturn_process": {
+    "pid": 6916,
+    "returncode_before_cleanup": 0,
+    "cleanup_sigterm_sent": false,
+    "cleanup_sigkill_sent": false,
+    "returncode_after_cleanup": 0
+  },
+  "oreach_dependency_decision": "保留b48125b：到a57仅文档、CI、测试变更，生产代码相同；无需为文案一致重新解析Cargo.lock。"
+}

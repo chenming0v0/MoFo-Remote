@@ -1,0 +1,5 @@
+# 261：整合后真实云端编译修复
+
+主代理执行。Oreach已推f852fbe，主仓7c78506。最新engine46659841026的cargo fmt检查给出两段确切格式差异，按原始输出修改tests/media/transport/approved_transport_evidence.rs与tailnet_media_consent.rs，仅空白/折行，不本机运行rustfmt。shared46659840922首轮失败是Maven Central HTTP429，先看同SHA PR运行/媒体Kotlin结果，只有具体编译错误才改业务源码。所有编译/测试仍只云端。
+
+不得修改运行260代理持有的设备撤销接口、确认入口或model范围。收到其最终报告全文审阅并关闭后才能动范围内文件。预览262独占design-preview及prototype workflow；不抢写。其他本轮失败先读源码、记录实际根因再修，LF/diff及必要文件检查完成后显式提交，不降低门禁。

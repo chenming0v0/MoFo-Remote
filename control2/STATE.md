@@ -241,3 +241,11 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 媒体run46650942639：Windows native、Android client、双ABI/Kotlin、WASAPI、Sunshine构建/来源成功；Android双端和interactive失败。253已修填字返回键误退，增加两轮注册/六通道诊断；259的60e6690显式绑定英语模型并保留OCR输出。二者已随整合推送，等待新run。
 - 后端pin统一7620932，官方真实smoke46639632324成功。Ornova测试修复a57d949已推；新protocol46659098264/46659109377进行中，Oreach依赖仍固定生产实现相同且曾完整验收的b48125b，待新protocol成功再审是否统一pin。
 - 260已写任务并派代理接通现有domain的设备撤销确认入口。所有编译/应用/媒体/截图均云端，本机没有运行。VDD合规环境与硬件120fps仍缺真实验收条件。
+
+## 2026-12-01 云端收尾（261–266）
+
+- Oreach f3c2d59 的共享UI run46663207453：38类、233项全部通过且零跳过，已下载XML逐项核对。新增撤销9项、引导5项与远控挂载均包含在内，证据261-shared-ui-success.json。
+- f3包含测试夹具修复与260的15文件，原因及hash核对见261/260报告。后续限定路径commit，避免共享index并发误收录。
+- Ornova a57d949 的push46659098264、PR46659109377均成功；26项来源/结果/日志hash核对，真实TURN九场景全过。中继退出4351ms、双端cancel64357ms，媒体关闭/拒绝发送成立且无runner补清理。Oreach原b48125b与a57生产代码一致，保留已审核锁文件，见265成功证据。
+- 264 f68c7bc修复Skiko在Node初始化失败，改用真实云端Chromium，148交互用例/111业务图/64对照门槛保留。推本次主仓后再执行；实际图像尚未产出，不能称像素验收完成。
+- 媒体run46660930296（71ee673）仍在运行；263补正式PhoneApp入口双轮媒体，266补正式Windows平台测试门禁。所有编译/媒体/截图仍只云端；合规VDD设备和120fps硬件证据未具备。
