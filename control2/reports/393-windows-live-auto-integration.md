@@ -1,0 +1,13 @@
+# 393：Windows完整live AUTO及中继导入修复整合
+
+Oreach dev/origin已推 `56cbaae80a43895fd6259bc86fea5be226d44dd7`。383报告与实际collector/runner/原生音频/协议helper/cloud_audio调用链已复审，代理关闭后将83e360f43cea58ea4e8362a738abaa5764496cce拣选为56cbaae。
+
+完整live现在实际调用AUTO、关闭native input、初始音量0并在首帧后显式恢复100；同轮source/context/handles、原始64位帧、event8 decoder/最后统计、输入释放、窗口/进程退出和白名单hash共同校验。整合后21项Python/mock与Windows来源/ABI静态通过。原30秒/60帧/10秒首帧、WASAPI/OCR/输入/两轮门槛保持；当前OCR旧失败仍待388的固定原图云端诊断，新AUTO未实跑，不报告硬件性能。
+
+392同时修复实际f0e76a1 PR Engine run46751462164/linux143016239881的ModuleNotFoundError。relay/run_cloud.py通过spec_from_file_location加载control_plane_e2e.py，缺少ci路径导致配套证据模块不可见；807d3ba将配套模块从__file__目录解析。临时392-import-replay.py在干净sys.path精确复现修改前失败，修改后动态/直接加载及正例、非零退出、零项拒绝均通过；未运行服务/网络E2E。该次失败在relay步骤，后续独立HTTPS九场景skipped，不能写为修复后HTTPS已通过。
+
+385精确核71dbb8f的Shared UI push46749693379/PR46749708512：48类294项、0失败/错误/跳过，370新增7+5+2项和原280全部保留；主artifact15542860017 ZIP SHA `999a9614250cf68ba97b968eb64a63cdb91bcf12c2d39a8555ea43d05b56d007`。完整报告已全文读并关闭代理。新f0候选Shared UI亦API成功，未重复下载。
+
+旧470f563的media46747375765仍在构建Windows，其Android双ABI在对应源码归档阶段因旧catalog失效失败，native构建已完成；该错误已由377/71dbb8f修复，当前完整media pending为56cbaae/run46753400524。不能把旧失败改绿或以新静态检查代替新运行。根801a701的正式根正负对照run46752544126成功，完整原型781仍运行，375负责。
+
+当前六线：375旧原型结果、387 Moonlight真实配置复审/接线、388固定原图OCR、389 Android冷启动/封存、391显式伙伴批准后能力拒绝UI路径、394同批准流级切换具体合同。任务均先写文件、独立执行且不联系运行代理。本机仅源码/Git/Python文件静态和GitHub编排，原261/265WIP保留。

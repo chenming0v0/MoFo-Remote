@@ -423,3 +423,12 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 同71a Windows交互失败位于OCR：精确artifact15541757614的原图可见nonce/text，OCR exit0/空stdout；真实按钮/text/松键均已记录。388新独立云端对照入口复用固定OCR工具与原图，布局模式原因尚待实跑，不把读取图片当完整视频通过。
 - 381已全文复审/关闭并整合根99c6bed，9dba72f接入四处合同：166交互/147业务图/64三联，保留旧148/111集合；新增18/36与9项preview Kotlin待云端。14项Python门禁和共源165文件/53可发现类通过。批准过期恢复场景不等于完整能力拒绝浏览器路径，后续仍需显式伙伴批准入口。
 - 当前六线：375旧完整原型、383 Windows live AUTO、385共享UI精确新成功、387 Moonlight配置复审/接线、388固定图片OCR对照、389 Android冷启动/封存修复。原261/265报告WIP继续保留，S1/实际回执/120FPS硬件与VDD未完成。
+
+
+## 2026-12-02 新共享成功与完整AUTO闭环接线（385–394）
+
+- 385已全文复审/关闭：71dbb8f Shared UI push46749693379/PR46749708512均48类294项0fail/error/skip，370新增14及原280完整保留；主artifact15542860017 ZIP SHA999a9614250cf68ba97b968eb64a63cdb91bcf12c2d39a8555ea43d05b56d007。41类反例全部拒绝，精确源码/merge与实际Kotlin日志已核。
+- f0e76a1 PR Engine46751462164因relay动态import control_plane_e2e时缺配套模块路径失败；392/807d3ba已精确复现并修复推dev，后续HTTPS九场景当轮被跳过。普通输入计数与真实probe门槛未改。
+- 383已全文复审/关闭，83e360f整合56cbaae80a43895fd6259bc86fea5be226d44dd7并推dev，完整live实际AUTO+0→100音量、逐帧/context/decoder/final stats及清理白名单接线，21项Python/mock通过；真实同SHA两轮仍待云端及OCR修复。
+- 原470/run46747375765 Android双ABI在源码归档catalog绑定失败（native已构建），377已修；最新完整media pending56cbaae/run46753400524。根801a701正负对照run46752544126成功；完整原型781由375跟进。
+- 当前六线：375原型、387客户端配置复审/接线、388固定图片OCR云端对照、389 Android冷启动/退出封存、391显式伙伴批准后的配置拒绝/恢复浏览器路径、394 S1具体合同与时序模型。均文件先行，不联系运行代理。S1实现/完整当前媒体/120FPS硬件尚未完成。
