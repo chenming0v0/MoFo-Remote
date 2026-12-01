@@ -371,3 +371,11 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 349核验Oreach71a4df2 Shared UI push46735645567精确artifact15536570657，ZIP SHA43b8b9a8a0d149cc1ea2271c7cffe88a8e30f9251a3d0ed1f9de1f142b8f29d1：43类261项全部通过，包含RemotePipPresentationTest2项；不替代Android系统PiP实测。
 - 347修复后独立根对照run46736045831/e1ca10d完成编译并执行两项：Phone通过，Desktop已完成首轮双槽传播后因侧栏/列表两个同名设备而选择器失败。353按实际XML把桌面断言精确限定“设备名且在线”的正式列表行，root c656c81已推；不放宽双槽/两轮或负向语义门槛，新的两绿两红仍待验。
 - 348在独立temp工作树实现扫码手电筒/相册能力，限定scan和MainActivity必要接线，不能改344的phone/desktop/theme视觉范围；350只读高帧率边界与后续351/352实施任务，禁止把max_fps常量修改冒充120FPS。
+
+
+## 2026-12-02 正式根对照完成与下一轮隔离并行（354–358）
+
+- 355核验root c656c81 / Oreach71a4df2独立对照run46737389459：手机/桌面正向2项通过，恢复旧声明后2项均在运行态前进而页面模型槽停滞的指定断言失败，无错误/跳过。精确artifact15537460025/ZIP SHA143b3873a6508c0c6a0460799fb0eb9d22ed5e7dc5bc9c56e256ed6d380b22ad；全部产物hash、2046源码文件和源码恢复已核验。完整原型148/111/64继续由344验收。
+- 348已交付并关闭：ddaa169e98781aabb404bbfa10e26d2fe6fd02e0在独立工作树接入真实相机手电筒和系统单图选择；14文件、4个Android测试类21项，尚未整合dev。357在新的temp工作树独立复审并接云端扫码验收，不能改344视觉范围或媒体既有门槛。
+- 356在独立temp工作树处理当前71a客户端ticketed-punch失败：run46735645594/job142966103771，精确artifact15535684081；先核实际证据再修，默认/线上punch不自动开启。350继续高帧率合同与351/352任务，未联系运行代理。
+- fdd完整media/run46734165393的android-client已success，358正在核验精确artifact15537690122；host-pair来源检查因旧pin失败，71a已修。android-abi因模拟器安装归档损坏失败，运行中定向rerun被GitHub403拒绝；354在整轮终态或新候选等价实际成功后处理，不取消其余长任务。
