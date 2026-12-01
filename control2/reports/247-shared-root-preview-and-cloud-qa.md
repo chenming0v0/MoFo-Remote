@@ -122,6 +122,6 @@ workflow 保留 branch-policy、固定 Node、geometry 回归和 Gradle wrapper 
 
 - 首帧、120fps、音频、远端输入、摄像头扫码及原生窗口行为，需要真实媒体或原生云端环境。当前演示零帧合同不能提供这些证据。
 - View 禁输入的共享 UiContract/RemoteInput 测试已纳入云端；浏览器覆盖 View 请求与取消，播放后的禁输入仍需真实会话。横屏矩阵覆盖正式页面，横屏远控舞台需要真实授权/媒体数据。
-- 在本轮读取的 UI 快照中，桌面 DesktopGuideSeen 仍是进程内已读；手机已接 SecretGuideSeenStore。桌面跨重启已读与完整会话引导由相应 UI 集成任务继续验证。
+- 主集成复核：258提交f99be7b已将桌面接入SecretGuideSeenStore，252提交5788df1已接完整会话引导；跨重启行为继续由云端测试和真实平台验证。
 - DPI 125%/150%、动效录屏、协助四条转交/访问密钥分支及安全存储失败恢复，需要对应平台或后端数据。
 - 主集成方需先完成 UI 合入和 gitlink 更新，再运行云端流程并审阅原型对照图。本轮没有 push、CI 调度、公开部署或 gitlink 修改。

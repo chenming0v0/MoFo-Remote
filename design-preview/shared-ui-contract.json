@@ -6,7 +6,9 @@
   },
   "required_base_commits": [
     "4dd9306a74e225e2f4dfe842a4ec3e2804bcbabf",
-    "7d7b1db52b3d80a5c3aba7a766c7f4d4a598e69b"
+    "7d7b1db52b3d80a5c3aba7a766c7f4d4a598e69b",
+    "f99be7b894c512cb5e863f18b23201755adf839f",
+    "5788df18fa9a2ad7736d10d52b6c3ce24a2f93b4"
   ],
   "source_policy": "clean gitlink; compare every commonMain file byte to committed git tree; bind before/after build snapshot",
   "resource_package": "io.github.chenming0v0.oreach.resources",
@@ -42,6 +44,7 @@
     "ControlAccountTest",
     "ControlApprovalTest",
     "DesktopBusinessTest",
+    "GuideLifecycleTest",
     "IdentitySelectionTest",
     "KeymapPersistenceTest",
     "LatencyTest",
@@ -56,7 +59,10 @@
     "PrototypeAssetsTest",
     "RealRoutesTest",
     "RemoteInputContractTest",
+    "RemoteKeymapStorageTest",
     "RemoteMediaSlotTest",
+    "RemoteMountInputTest",
+    "RemoteMountProjectionTest",
     "RemoteSessionStateTest",
     "RouteSelectionTest",
     "ScanPayloadTest",
