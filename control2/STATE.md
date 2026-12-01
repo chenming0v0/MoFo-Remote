@@ -432,3 +432,13 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 383已全文复审/关闭，83e360f整合56cbaae80a43895fd6259bc86fea5be226d44dd7并推dev，完整live实际AUTO+0→100音量、逐帧/context/decoder/final stats及清理白名单接线，21项Python/mock通过；真实同SHA两轮仍待云端及OCR修复。
 - 原470/run46747375765 Android双ABI在源码归档catalog绑定失败（native已构建），377已修；最新完整media pending56cbaae/run46753400524。根801a701正负对照run46752544126成功；完整原型781由375跟进。
 - 当前六线：375原型、387客户端配置复审/接线、388固定图片OCR云端对照、389 Android冷启动/退出封存、391显式伙伴批准后的配置拒绝/恢复浏览器路径、394 S1具体合同与时序模型。均文件先行，不联系运行代理。S1实现/完整当前媒体/120FPS硬件尚未完成。
+
+
+## 2026-12-02 正式Moonlight配置接线与后续复审（387–402）
+
+- Oreach已推36ef872da9da655c0e5195670a6e2f0d42a6d76d：379/387整合为c6a1f8f/36ef872，采用合法既有bridge进入非testOnly Moonlight decoder/renderer/Pacer目标配置。生产DLL与独立验证EXE均接同源producer、运行/attempt及完整native哈希，180秒超时明确失败，保留失败日志。集成71项Python回归及源码静态通过；配置26项/desktop80项和真实C++/媒体运行待此SHA云端。配置接受仍不等于持续120FPS。
+- 388独立固定图OCR入口已按两次push接入。b4554d9/run46755017949/attempt1/artifact15543792986（ZIP SHA256 4c38d1003711c711f6a4c88e1534180f7572985deb690bde6c415666c12c0a92）真实执行默认PSM3与PSM11各一次，两者均未完整识别nonce和输入文本。原BMP和固定工具/模型hash保持；401依据实际窗口/编码/缩放/字体几何修复真实返回画面的可读性，不能猜参数或降低文字门槛。
+- 389首次冷启动null-root/本次XML缺失重采样与退出后封存已交付4469876；75项Python和7组原响应重放通过，398进行独立复审，尚未合dev。双端13+3和单端59项真实执行仍待新候选。
+- 391新增明确preconnect-approval两次Canvas批准路径，已本地整合b4ca85c；根计划168交互/157业务图/64三联，14项Python门禁及165共享文件静态通过。源码复现旧媒体notice锁住第二连接、手机取消遮住媒体原错，402独占修正式生命周期与相关回归。根此批等待修复一起推，不记录真实UI通过。
+- 470f563/run46747375765终态失败：Windows native构建后package仍用旧catalog，377已修。56cbaae/run46753400524实际source-license成功，Windows native/Sunshine与Android双ABI正在构建；36ef872/run46755392137排队。保留运行中轮次，不取消以抢队列。
+- 当前六线：375完整原型云端验收、394同批准流内切换具体合同、398 Android冷启动独立复审、400修复后HTTPS九场景真实证据、401 Windows返回画面可读性、402正式连接失败恢复。每项均先写任务再派发，工作树在.temp/agent-worktrees，原261/265报告WIP保留。S1实现及实际参数回执、当前完整媒体、原型视觉、120FPS硬件和合规VDD仍待完成。
