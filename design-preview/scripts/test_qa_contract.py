@@ -107,7 +107,10 @@ class VerifyQARedactionTests(unittest.TestCase):
 
     def test_every_tailscale_auth_key_login_waits_for_the_button_to_enable(self):
         flows = (QA / 'flows.mjs').read_text(encoding='utf-8')
-        self.assertIn("await clickAction(page, '登录', true)", flows)
+        self.assertIn("await clickDialogAction(page, '登录 Tailscale', '登录', true)", flows)
+        interactions = (QA / 'interactions.mjs').read_text(encoding='utf-8')
+        self.assertIn('await clickSemantic(page, control(page, label, panel), true, undefined, waitEnabled)', interactions)
+        self.assertIn('if (waitEnabled) await expect(locator).toBeEnabled()', interactions)
         self.assertIn("await enterText(page, 'Auth Key', authKey)", flows)
         for filename in ('tailscale.spec.mjs', 'tailnet-media.spec.mjs'):
             self.assertIn('await loginTailnet(page)', (QA / filename).read_text(encoding='utf-8'))

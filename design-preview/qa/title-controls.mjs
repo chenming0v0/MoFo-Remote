@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { expect, settleSemantics } from './evidence.mjs';
 import { clickSemantic, dismissGuides } from './interactions.mjs';
+import { dialogPanel, semanticText, accountPasswordToggle } from './semantic-locators.mjs';
 
 // 当前正式标题栏七个图标没有文本标签；按源码顺序核对其可见几何后点击。
 export async function titleControl(page, name) {
@@ -19,21 +20,19 @@ export async function titleControl(page, name) {
   await clickSemantic(page, buttons.nth(candidates[index].i), false);
 }
 
-// 手机密码眼睛没有文本语义；依据实际密码行的边界定位唯一相邻图标。
+// 密码行会合并到整段文本；使用实际账号面板内唯一的无名显隐图标。
 export async function passwordEye(page) {
   await settleSemantics(page);
   await dismissGuides(page);
-  const label = page.getByText('账号密码', { exact: true });
-  await expect(label).toHaveCount(1);
-  const row = await label.boundingBox(); expect(row).toBeTruthy();
-  const buttons = page.getByRole('button'); const matches = [];
-  for (let i = 0; i < await buttons.count(); i++) {
-    const node = buttons.nth(i); const box = await node.boundingBox();
-    if (box && box.width <= 50 && box.height <= 50 && box.x > row.x + row.width &&
-        Math.abs(box.y + box.height / 2 - row.y - row.height / 2) < 25 && !(await node.textContent()).trim()) matches.push(i);
-  }
-  expect(matches, '密码行必须有唯一相邻显隐图标').toHaveLength(1);
-  await clickSemantic(page, buttons.nth(matches[0]));
+  const panel = dialogPanel(page, '我的账号');
+  await expect(panel).toHaveCount(1);
+  await expect(semanticText(panel, '账号密码')).toHaveCount(1);
+  const button = accountPasswordToggle(page);
+  await expect(button).toHaveCount(1);
+  const box = await button.boundingBox(); expect(box).toBeTruthy();
+  expect(box.width).toBeGreaterThan(0); expect(box.width).toBeLessThanOrEqual(50);
+  expect(box.height).toBeGreaterThan(0); expect(box.height).toBeLessThanOrEqual(50);
+  await clickSemantic(page, button);
 }
 
 // 两端控制入口都是设备缩略图；手机仅有电源图标，桌面文案在 hover 后才出现。

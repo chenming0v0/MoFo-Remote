@@ -8,7 +8,7 @@ import { control, routeDialog, namePattern } from './semantic-locators.mjs';
 if (process.env.GITHUB_ACTIONS !== 'true') throw new Error('语义回归仅在 GitHub 云端执行');
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/semantics-46729564900.json', import.meta.url), 'utf8'));
 
-class RecordedLocator {
+export class RecordedLocator {
   constructor(nodes, selected = [null]) { this.nodes = nodes; this.selected = selected; }
   contains(parent, child) {
     for (let id = child.parent; id !== null; id = this.nodes[id].parent) if (id === parent.id) return true;
@@ -16,6 +16,11 @@ class RecordedLocator {
   }
   getByRole(role, { name }) {
     return new RecordedLocator(this.nodes, this.nodes.filter(node => node.role === role && name.test(node.name) &&
+      this.selected.some(parent => parent === null || this.contains(parent, node))));
+  }
+  getByText(text, { exact }) {
+    return new RecordedLocator(this.nodes, this.nodes.filter(node => node.role === 'text' &&
+      (exact ? node.name === text : node.name.includes(text)) &&
       this.selected.some(parent => parent === null || this.contains(parent, node))));
   }
   or(other) {

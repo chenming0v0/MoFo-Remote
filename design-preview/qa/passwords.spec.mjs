@@ -16,7 +16,7 @@ for (const size of sizes) test(`${size.platform} C04 密码显隐、身份隔离
   try { await expect.poll(() => contains(official), { message: '按需显示当前profile合成密码' }).toBe(true); }
   finally { await hide(); }
   await expect.poll(() => contains(official)).toBe(false);
-  await chooseIdentity(page, '自有服务器 · 家庭演示账号');
+  await chooseIdentity(page, '演示家庭服务器 · 家庭演示账号');
   await show();
   try {
     await expect.poll(() => contains(home), { message: '切换后仅显示对应profile合成密码' }).toBe(true);

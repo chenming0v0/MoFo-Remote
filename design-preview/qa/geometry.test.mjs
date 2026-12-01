@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { inspectGeometry } from './geometry.mjs';
 import './semantic-locators.test.mjs';
 import './reference-adapter.test.mjs';
+import './post-repair-semantics.test.mjs';
 
 if (process.env.GITHUB_ACTIONS !== 'true') throw new Error('几何回归仅在 GitHub 云端执行');
 const fixtures = JSON.parse(fs.readFileSync(new URL('./fixtures/geometry-46259483299.json', import.meta.url), 'utf8'));

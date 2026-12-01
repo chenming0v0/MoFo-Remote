@@ -18,8 +18,12 @@ export function control(page, label, scope = page) {
 
 export const semanticText = (scope, label) => scope.getByText(label, { exact: false });
 
-export function routeDialog(page, mode = '远程控制') {
-  const title = `${mode} · 选择线路`;
-  // PrototypeModal 的遮罩在前、面板在后；选择带完整标题的最内层实际面板。
+export function dialogPanel(page, title) {
+  // PrototypeModal 的遮罩在前、面板在后；完整标题限定实际前景面板。
   return page.getByRole('button', { name: namePattern(title) }).last();
 }
+
+export const routeDialog = (page, mode = '远程控制') => dialogPanel(page, `${mode} · 选择线路`);
+
+// 手机账号面板只有一个无名按钮，即密码显隐图标；背景扫码图标不在面板内。
+export const accountPasswordToggle = page => dialogPanel(page, '我的账号').getByRole('button', { name: /^$/ });

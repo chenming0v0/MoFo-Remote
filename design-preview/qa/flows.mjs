@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { deviceSurface } from './title-controls.mjs';
 import { expect } from './evidence.mjs';
-import { routeDialog } from './semantic-locators.mjs';
-import { clickAction, navigate, enterText, dtoCalls, control, clickSemantic, useForm } from './interactions.mjs';
+import { routeDialog, dialogPanel } from './semantic-locators.mjs';
+import { clickAction, clickDialogAction, navigate, enterText, dtoCalls, control, clickSemantic, useForm } from './interactions.mjs';
 
 export const password = ['SYNTHETIC', '127', 'LOGIN'].join('_');
 export const authKey = ['demo-only', 'auth-key'].join('-');
@@ -19,7 +19,7 @@ export async function openOfficial(page) {
 export async function submitOfficial(page, username = '演示访客') {
   await enterText(page, '账号', username);
   await enterText(page, '密码', password);
-  await clickAction(page, '登录', true);
+  await clickDialogAction(page, '登录官方服务器', '登录', true);
 }
 export async function loginTailnet(page) {
   await navigate(page, '服务器');
@@ -27,12 +27,12 @@ export async function loginTailnet(page) {
   await clickAction(page, '使用 Auth Key');
   await useForm(page, '登录 Tailscale', ['Auth Key']);
   await enterText(page, 'Auth Key', authKey);
-  await clickAction(page, '登录', true);
+  await clickDialogAction(page, '登录 Tailscale', '登录', true);
   const login = await lastCall(page, 'tailscale', 'login_auth_key');
   expect(login.request.auth_key === '[redacted]').toBe(true);
   expect(login.response).toMatchObject({ logged_in: true, backend_state: 'Running' });
-  await expect(page.getByText('登录 Tailscale', { exact: true })).toHaveCount(0);
-  await expect(page.getByText('等待授权', { exact: true })).toHaveCount(0);
+  await expect(dialogPanel(page, '登录 Tailscale')).toHaveCount(0);
+  await expect(dialogPanel(page, '等待授权')).toHaveCount(0);
 }
 export async function openDevice(page, name = '演示工作站') {
   await navigate(page, '我的设备');

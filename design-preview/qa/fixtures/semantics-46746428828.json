@@ -1,0 +1,1968 @@
+{
+  "run_id": 46746428828,
+  "run_attempt": 1,
+  "head_sha": "781b489d39410e4680f85d90c1e55626cb18534d",
+  "artifact_id": 15544812495,
+  "artifact_sha256": "58c349abc88f2a6e2663660a8218f1c20f5bc9e7309a6cc952d64aa9fc9d75d9",
+  "cases": [
+    {
+      "name": "windows C03 空表单不请求，真实登录注册后退出",
+      "archive_path": "qa/test-results/accounts-windows-C03-空表单不请求，真实登录注册后退出/failure.aria.yml",
+      "sha256": "18b950ac8aa97acfb1d1543f48443b8f95f796bbf390ec5000913bfba8552a47",
+      "aria": "- text: 辰夕易达\n- button\n- button\n- button\n- button\n- button\n- button\n- button\n- button \"我的设备\"\n- button \"全部设备\"\n- button \"远程协助\"\n- button \"开始协助\"\n- button \"收藏设备\"\n- button \"服务器\"\n- button \"线路与登录 未登录\"\n- button \"添加服务器\"\n- button \"设置\"\n- text: 服务器\n- button \"添加\"\n- button \"默认线路 暂无可用线路 登录官方账号、添加自己的服务器或登录 Tailscale 去登录\"\n- text: 登录\n- button \"官方服务器 未登录 · 使用官方账号登录 登录\"\n- button \"Tailscale 未登录 · 登录后数秒接入 Tailnet 登录\"\n- text: 我的服务器 1\n- button \"演示家庭服务器 home.preview.example.invalid · 未登录 登录\"\n- button \"添加服务器 粘贴服务器地址和证书指纹\"\n- button \"登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 请填写账号和密码 取消 登录 注册账号\":\n  - button \"登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 请填写账号和密码 取消 登录 注册账号\":\n    - text: 登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 请填写账号和密码\n    - textbox\n    - textbox\n    - button \"取消\"\n    - button \"登录\"\n    - button \"注册账号\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "辰夕易达"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "全部设备"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "开始协助"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "收藏设备"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "线路与登录 未登录"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "text",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "添加"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "button",
+          "name": "默认线路 暂无可用线路 登录官方账号、添加自己的服务器或登录 Tailscale 去登录"
+        },
+        {
+          "id": 20,
+          "parent": null,
+          "role": "text",
+          "name": "登录"
+        },
+        {
+          "id": 21,
+          "parent": null,
+          "role": "button",
+          "name": "官方服务器 未登录 · 使用官方账号登录 登录"
+        },
+        {
+          "id": 22,
+          "parent": null,
+          "role": "button",
+          "name": "Tailscale 未登录 · 登录后数秒接入 Tailnet 登录"
+        },
+        {
+          "id": 23,
+          "parent": null,
+          "role": "text",
+          "name": "我的服务器 1"
+        },
+        {
+          "id": 24,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭服务器 home.preview.example.invalid · 未登录 登录"
+        },
+        {
+          "id": 25,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器 粘贴服务器地址和证书指纹"
+        },
+        {
+          "id": 26,
+          "parent": null,
+          "role": "button",
+          "name": "登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 请填写账号和密码 取消 登录 注册账号"
+        },
+        {
+          "id": 27,
+          "parent": 26,
+          "role": "button",
+          "name": "登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 请填写账号和密码 取消 登录 注册账号"
+        },
+        {
+          "id": 28,
+          "parent": 27,
+          "role": "text",
+          "name": "登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 请填写账号和密码"
+        },
+        {
+          "id": 29,
+          "parent": 27,
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "id": 30,
+          "parent": 27,
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "id": 31,
+          "parent": 27,
+          "role": "button",
+          "name": "取消"
+        },
+        {
+          "id": 32,
+          "parent": 27,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 33,
+          "parent": 27,
+          "role": "button",
+          "name": "注册账号"
+        },
+        {
+          "id": 34,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "dialog": {
+        "title": "登录官方服务器",
+        "controls": {
+          "登录": 1,
+          "取消": 1
+        },
+        "merged_texts": {
+          "请填写账号和密码": 1
+        }
+      }
+    },
+    {
+      "name": "windows C03 account-error 错误反馈与重试",
+      "archive_path": "qa/test-results/accounts-windows-C03-account-error-错误反馈与重试/failure.aria.yml",
+      "sha256": "f1e92140c4d820db1f3be17ce01b2afba07f130784e788776bf53ac81b59404f",
+      "aria": "- text: 辰夕易达\n- button\n- button\n- button\n- button\n- button\n- button\n- button\n- button \"我的设备\"\n- button \"全部设备\"\n- button \"远程协助\"\n- button \"开始协助\"\n- button \"收藏设备\"\n- button \"服务器\"\n- button \"线路与登录 未登录\"\n- button \"添加服务器\"\n- button \"设置\"\n- text: 服务器\n- button \"添加\"\n- button \"默认线路 暂无可用线路 登录官方账号、添加自己的服务器或登录 Tailscale 去登录\"\n- text: 登录\n- button \"官方服务器 未登录 · 使用官方账号登录 登录\"\n- button \"Tailscale 未登录 · 登录后数秒接入 Tailnet 登录\"\n- text: 我的服务器 1\n- button \"演示家庭服务器 home.preview.example.invalid · 未登录 登录\"\n- button \"添加服务器 粘贴服务器地址和证书指纹\"\n- button \"登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 账号会话无效，请检查账号密码或重新登录。 演示访客 ••••••••••••••••••• 取消 登录 注册账号\":\n  - button \"登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 账号会话无效，请检查账号密码或重新登录。 演示访客 ••••••••••••••••••• 取消 登录 注册账号\":\n    - text: 登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 账号会话无效，请检查账号密码或重新登录。\n    - textbox\n    - textbox\n    - button \"取消\"\n    - button \"登录\"\n    - button \"注册账号\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "辰夕易达"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "全部设备"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "开始协助"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "收藏设备"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "线路与登录 未登录"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "text",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "添加"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "button",
+          "name": "默认线路 暂无可用线路 登录官方账号、添加自己的服务器或登录 Tailscale 去登录"
+        },
+        {
+          "id": 20,
+          "parent": null,
+          "role": "text",
+          "name": "登录"
+        },
+        {
+          "id": 21,
+          "parent": null,
+          "role": "button",
+          "name": "官方服务器 未登录 · 使用官方账号登录 登录"
+        },
+        {
+          "id": 22,
+          "parent": null,
+          "role": "button",
+          "name": "Tailscale 未登录 · 登录后数秒接入 Tailnet 登录"
+        },
+        {
+          "id": 23,
+          "parent": null,
+          "role": "text",
+          "name": "我的服务器 1"
+        },
+        {
+          "id": 24,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭服务器 home.preview.example.invalid · 未登录 登录"
+        },
+        {
+          "id": 25,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器 粘贴服务器地址和证书指纹"
+        },
+        {
+          "id": 26,
+          "parent": null,
+          "role": "button",
+          "name": "登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 账号会话无效，请检查账号密码或重新登录。 演示访客 ••••••••••••••••••• 取消 登录 注册账号"
+        },
+        {
+          "id": 27,
+          "parent": 26,
+          "role": "button",
+          "name": "登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 账号会话无效，请检查账号密码或重新登录。 演示访客 ••••••••••••••••••• 取消 登录 注册账号"
+        },
+        {
+          "id": 28,
+          "parent": 27,
+          "role": "text",
+          "name": "登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 账号会话无效，请检查账号密码或重新登录。"
+        },
+        {
+          "id": 29,
+          "parent": 27,
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "id": 30,
+          "parent": 27,
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "id": 31,
+          "parent": 27,
+          "role": "button",
+          "name": "取消"
+        },
+        {
+          "id": 32,
+          "parent": 27,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 33,
+          "parent": 27,
+          "role": "button",
+          "name": "注册账号"
+        },
+        {
+          "id": 34,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "dialog": {
+        "title": "登录官方服务器",
+        "controls": {
+          "登录": 1
+        },
+        "merged_texts": {
+          "登录官方服务器": 1
+        }
+      }
+    },
+    {
+      "name": "windows C03 自建表单输入错误修复与返回",
+      "archive_path": "qa/test-results/accounts-windows-C03-自建表单输入错误修复与返回/failure.aria.yml",
+      "sha256": "d1efc6e159e1a076bd8c930eb2ecfabb98c76be9a7ff74f28f8ee641237d75d8",
+      "aria": "- text: 辰夕易达\n- button\n- button\n- button\n- button\n- button\n- button\n- button\n- button \"我的设备\"\n- button \"全部设备\"\n- button \"远程协助\"\n- button \"开始协助\"\n- button \"收藏设备\"\n- button \"服务器\"\n- button \"线路与登录 未登录\"\n- button \"添加服务器\"\n- button \"设置\"\n- text: 服务器\n- button \"添加\"\n- button \"默认线路 暂无可用线路 登录官方账号、添加自己的服务器或登录 Tailscale 去登录\"\n- text: 登录\n- button \"官方服务器 未登录 · 使用官方账号登录 登录\"\n- button \"Tailscale 未登录 · 登录后数秒接入 Tailnet 登录\"\n- text: 我的服务器\n- button \"添加服务器 粘贴服务器地址和证书指纹\"\n- button \"核对证书指纹 请与服务器输出逐段核对，一致才信任。 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 地址 https://new.preview.example.invalid 我已核对指纹 返回 信任并继续\":\n  - button \"核对证书指纹 请与服务器输出逐段核对，一致才信任。 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 地址 https://new.preview.example.invalid 我已核对指纹 返回 信任并继续\":\n    - text: 核对证书指纹 请与服务器输出逐段核对，一致才信任。 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 地址 https://new.preview.example.invalid\n    - button \"我已核对指纹\"\n    - button \"返回\"\n    - button \"信任并继续\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "辰夕易达"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "全部设备"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "开始协助"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "收藏设备"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "线路与登录 未登录"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "text",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "添加"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "button",
+          "name": "默认线路 暂无可用线路 登录官方账号、添加自己的服务器或登录 Tailscale 去登录"
+        },
+        {
+          "id": 20,
+          "parent": null,
+          "role": "text",
+          "name": "登录"
+        },
+        {
+          "id": 21,
+          "parent": null,
+          "role": "button",
+          "name": "官方服务器 未登录 · 使用官方账号登录 登录"
+        },
+        {
+          "id": 22,
+          "parent": null,
+          "role": "button",
+          "name": "Tailscale 未登录 · 登录后数秒接入 Tailnet 登录"
+        },
+        {
+          "id": 23,
+          "parent": null,
+          "role": "text",
+          "name": "我的服务器"
+        },
+        {
+          "id": 24,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器 粘贴服务器地址和证书指纹"
+        },
+        {
+          "id": 25,
+          "parent": null,
+          "role": "button",
+          "name": "核对证书指纹 请与服务器输出逐段核对，一致才信任。 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 地址 https://new.preview.example.invalid 我已核对指纹 返回 信任并继续"
+        },
+        {
+          "id": 26,
+          "parent": 25,
+          "role": "button",
+          "name": "核对证书指纹 请与服务器输出逐段核对，一致才信任。 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 地址 https://new.preview.example.invalid 我已核对指纹 返回 信任并继续"
+        },
+        {
+          "id": 27,
+          "parent": 26,
+          "role": "text",
+          "name": "核对证书指纹 请与服务器输出逐段核对，一致才信任。 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 A1A1 地址 https://new.preview.example.invalid"
+        },
+        {
+          "id": 28,
+          "parent": 26,
+          "role": "button",
+          "name": "我已核对指纹"
+        },
+        {
+          "id": 29,
+          "parent": 26,
+          "role": "button",
+          "name": "返回"
+        },
+        {
+          "id": 30,
+          "parent": 26,
+          "role": "button",
+          "name": "信任并继续"
+        },
+        {
+          "id": 31,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "dialog": {
+        "title": "核对证书指纹",
+        "controls": {
+          "返回": 1,
+          "信任并继续": 1
+        },
+        "merged_texts": {
+          "核对证书指纹": 1
+        }
+      }
+    },
+    {
+      "name": "android C03 空表单不请求，真实登录注册后退出",
+      "archive_path": "qa/test-results/accounts-android-C03-空表单不请求，真实登录注册后退出/failure.aria.yml",
+      "sha256": "f6659c1c68163f9f626a8bece45b6cbc77c4663cb19878def69a7d55a2d28225",
+      "aria": "- text: 服务器\n- button \"添加\"\n- button \"默认线路 暂无可用线路 登录官方账号、自建服务器或 Tailscale 后选择目标 去登录\"\n- text: 登录\n- button \"官方服务器 未登录 · 使用官方账号登录 登录\":\n  - text: 官方服务器 未登录 · 使用官方账号登录\n  - button \"登录\"\n- button \"Tailscale 未登录 · 授权后接入 Tailnet 登录\":\n  - text: Tailscale 未登录 · 授权后接入 Tailnet\n  - button \"登录\"\n- text: 我的服务器 1\n- button \"演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速 登录\":\n  - text: 演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速\n  - button \"登录\"\n- button \"添加服务器 粘贴 TUI 输出的地址和证书指纹，或扫码\"\n- button \"我的设备\"\n- button \"远程协助\"\n- button \"服务器\"\n- button \"我的\"\n- button \"登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 取消 登录 注册账号\":\n  - button \"登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 取消 登录 注册账号\":\n    - text: 登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码\n    - textbox\n    - textbox\n    - button \"取消\"\n    - button \"登录\"\n    - button \"注册账号\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "服务器"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": "添加"
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": "默认线路 暂无可用线路 登录官方账号、自建服务器或 Tailscale 后选择目标 去登录"
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "text",
+          "name": "登录"
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": "官方服务器 未登录 · 使用官方账号登录 登录"
+        },
+        {
+          "id": 5,
+          "parent": 4,
+          "role": "text",
+          "name": "官方服务器 未登录 · 使用官方账号登录"
+        },
+        {
+          "id": 6,
+          "parent": 4,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": "Tailscale 未登录 · 授权后接入 Tailnet 登录"
+        },
+        {
+          "id": 8,
+          "parent": 7,
+          "role": "text",
+          "name": "Tailscale 未登录 · 授权后接入 Tailnet"
+        },
+        {
+          "id": 9,
+          "parent": 7,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "text",
+          "name": "我的服务器 1"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速 登录"
+        },
+        {
+          "id": 12,
+          "parent": 11,
+          "role": "text",
+          "name": "演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速"
+        },
+        {
+          "id": 13,
+          "parent": 11,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器 粘贴 TUI 输出的地址和证书指纹，或扫码"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "我的"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "button",
+          "name": "登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 取消 登录 注册账号"
+        },
+        {
+          "id": 20,
+          "parent": 19,
+          "role": "button",
+          "name": "登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码 取消 登录 注册账号"
+        },
+        {
+          "id": 21,
+          "parent": 20,
+          "role": "text",
+          "name": "登录官方服务器 公益 HTTPS 控制面，不承载媒体与中继。 账号 密码"
+        },
+        {
+          "id": 22,
+          "parent": 20,
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "id": 23,
+          "parent": 20,
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "id": 24,
+          "parent": 20,
+          "role": "button",
+          "name": "取消"
+        },
+        {
+          "id": 25,
+          "parent": 20,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 26,
+          "parent": 20,
+          "role": "button",
+          "name": "注册账号"
+        },
+        {
+          "id": 27,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "global_controls": {
+        "登录": 4
+      },
+      "dialog": {
+        "title": "登录官方服务器",
+        "controls": {
+          "登录": 1,
+          "取消": 1
+        }
+      }
+    },
+    {
+      "name": "android C04 双身份退出按profile隔离",
+      "archive_path": "qa/test-results/accounts-android-C04-双身份退出按profile隔离/failure.aria.yml",
+      "sha256": "49e7c7b207c553c16d7d8dce45b2bebbdb33955efab02443a22461e957061f1b",
+      "aria": "- text: 可控设备\n- button \"全部设备\"\n- button \"在线设备 1\"\n- button \"在线 演示工作站 官方\"\n- button \"离线设备 1\"\n- button \"演示手机 官方\"\n- button \"刷新设备\"\n- button \"加载更多 · 官方演示服务\"\n- button \"我的设备\"\n- button \"远程协助\"\n- button \"服务器\"\n- button \"我的\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "可控设备"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": "全部设备"
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": "在线设备 1"
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": "在线 演示工作站 官方"
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": "离线设备 1"
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": "演示手机 官方"
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": "刷新设备"
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": "加载更多 · 官方演示服务"
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "我的"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "global_controls": {
+        "演示工作站": 1,
+        "演示家庭主机": 0
+      }
+    },
+    {
+      "name": "android C05 Tailnet选线绑定目标、route_id和明确确认",
+      "archive_path": "qa/test-results/control-plane-android-C05-Tailnet选线绑定目标、route-id和明确确认/failure.aria.yml",
+      "sha256": "c22434f7b10d9c3454bef85084af9781b7f1177a5d2c18b5d90649011b19b52b",
+      "aria": "- text: 服务器\n- button \"添加\"\n- button \"默认线路 暂无可用线路 登录官方账号、自建服务器或 Tailscale 后选择目标 去登录\"\n- text: 登录\n- button \"官方服务器 未登录 · 使用官方账号登录 登录\":\n  - text: 官方服务器 未登录 · 使用官方账号登录\n  - button \"登录\"\n- button \"Tailscale 未登录 · 授权后接入 Tailnet 登录\":\n  - text: Tailscale 未登录 · 授权后接入 Tailnet\n  - button \"登录\"\n- text: 我的服务器 1\n- button \"演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速 登录\":\n  - text: 演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速\n  - button \"登录\"\n- button \"添加服务器 粘贴 TUI 输出的地址和证书指纹，或扫码\"\n- button \"我的设备\"\n- button \"远程协助\"\n- button \"服务器\"\n- button \"我的\"\n- button \"登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key 浏览器授权登录 打开实际授权页 使用 Auth Key 输入管理后台生成的密钥 •••••••••••••••••• 取消 登录\":\n  - button \"登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key 浏览器授权登录 打开实际授权页 使用 Auth Key 输入管理后台生成的密钥 •••••••••••••••••• 取消 登录\":\n    - text: 登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key\n    - button \"浏览器授权登录 打开实际授权页\"\n    - button \"使用 Auth Key 输入管理后台生成的密钥\"\n    - textbox\n    - button \"取消\"\n    - button \"登录\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "服务器"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": "添加"
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": "默认线路 暂无可用线路 登录官方账号、自建服务器或 Tailscale 后选择目标 去登录"
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "text",
+          "name": "登录"
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": "官方服务器 未登录 · 使用官方账号登录 登录"
+        },
+        {
+          "id": 5,
+          "parent": 4,
+          "role": "text",
+          "name": "官方服务器 未登录 · 使用官方账号登录"
+        },
+        {
+          "id": 6,
+          "parent": 4,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": "Tailscale 未登录 · 授权后接入 Tailnet 登录"
+        },
+        {
+          "id": 8,
+          "parent": 7,
+          "role": "text",
+          "name": "Tailscale 未登录 · 授权后接入 Tailnet"
+        },
+        {
+          "id": 9,
+          "parent": 7,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "text",
+          "name": "我的服务器 1"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速 登录"
+        },
+        {
+          "id": 12,
+          "parent": 11,
+          "role": "text",
+          "name": "演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速"
+        },
+        {
+          "id": 13,
+          "parent": 11,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器 粘贴 TUI 输出的地址和证书指纹，或扫码"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "我的"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "button",
+          "name": "登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key 浏览器授权登录 打开实际授权页 使用 Auth Key 输入管理后台生成的密钥 •••••••••••••••••• 取消 登录"
+        },
+        {
+          "id": 20,
+          "parent": 19,
+          "role": "button",
+          "name": "登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key 浏览器授权登录 打开实际授权页 使用 Auth Key 输入管理后台生成的密钥 •••••••••••••••••• 取消 登录"
+        },
+        {
+          "id": 21,
+          "parent": 20,
+          "role": "text",
+          "name": "登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key"
+        },
+        {
+          "id": 22,
+          "parent": 20,
+          "role": "button",
+          "name": "浏览器授权登录 打开实际授权页"
+        },
+        {
+          "id": 23,
+          "parent": 20,
+          "role": "button",
+          "name": "使用 Auth Key 输入管理后台生成的密钥"
+        },
+        {
+          "id": 24,
+          "parent": 20,
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "id": 25,
+          "parent": 20,
+          "role": "button",
+          "name": "取消"
+        },
+        {
+          "id": 26,
+          "parent": 20,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 27,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "global_controls": {
+        "登录": 4
+      },
+      "dialog": {
+        "title": "登录 Tailscale",
+        "controls": {
+          "登录": 1,
+          "取消": 1
+        }
+      }
+    },
+    {
+      "name": "windows C04 密码显隐、身份隔离和离页清理",
+      "archive_path": "qa/test-results/passwords-windows-C04-密码显隐、身份隔离和离页清理/failure.aria.yml",
+      "sha256": "c5da01711c1cf88671e470c0a58c68372285dde9337cb9f72b94e8f058ec11f6",
+      "aria": "- text: 辰夕易达\n- button\n- button\n- button\n- button\n- button\n- button\n- button\n- button \"我的设备\"\n- button \"演示家庭主机\"\n- button \"演示租约过期设备\"\n- button \"演示工作站\"\n- button \"演示手机\"\n- button \"全部设备\"\n- button \"远程协助\"\n- button \"开始协助\"\n- button \"收藏设备\"\n- button \"服务器\"\n- button \"线路与登录 待选设备\"\n- button \"添加服务器\"\n- button \"设置\"\n- text: 全部设备 添加你的其他设备 在另一台设备上安装辰夕易达并登录同一个账号，就能在这里远控它。\n- button \"如何添加设备\"\n- button\n- button \"电脑 4\"\n- text: 演示 Windows 电脑 本机 引擎已就绪\n- button \"演示家庭主机 演示家庭服务器 在线\":\n  - text: 演示家庭主机 演示家庭服务器 在线\n  - button\n- button \"演示租约过期设备 演示家庭服务器 离线\":\n  - text: 演示租约过期设备 演示家庭服务器 离线\n  - button\n- button \"演示工作站 官方 在线\":\n  - text: 演示工作站 官方 在线\n  - button\n- button \"手机与平板 1\"\n- button \"演示手机 官方 离线\":\n  - text: 演示手机 官方 离线\n  - button\n- button \"加载更多设备\"\n- button \"「我的」页显示 登录多个身份时，选择头部显示哪一个 自动 官方服务器 > 自有服务器 > Tailscale（现在是 官方演示账号） 官方演示服务 · 官方演示账号 演示家庭服务器 · 家庭演示账号 确定\":\n  - button \"「我的」页显示 登录多个身份时，选择头部显示哪一个 自动 官方服务器 > 自有服务器 > Tailscale（现在是 官方演示账号） 官方演示服务 · 官方演示账号 演示家庭服务器 · 家庭演示账号 确定\":\n    - text: 「我的」页显示 登录多个身份时，选择头部显示哪一个\n    - button \"自动 官方服务器 > 自有服务器 > Tailscale（现在是 官方演示账号）\"\n    - button \"官方演示服务 · 官方演示账号\"\n    - button \"演示家庭服务器 · 家庭演示账号\"\n    - button \"确定\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "辰夕易达"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭主机"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "演示租约过期设备"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "演示工作站"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "演示手机"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "全部设备"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "开始协助"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "收藏设备"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "线路与登录 待选设备"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器"
+        },
+        {
+          "id": 20,
+          "parent": null,
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "id": 21,
+          "parent": null,
+          "role": "text",
+          "name": "全部设备 添加你的其他设备 在另一台设备上安装辰夕易达并登录同一个账号，就能在这里远控它。"
+        },
+        {
+          "id": 22,
+          "parent": null,
+          "role": "button",
+          "name": "如何添加设备"
+        },
+        {
+          "id": 23,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 24,
+          "parent": null,
+          "role": "button",
+          "name": "电脑 4"
+        },
+        {
+          "id": 25,
+          "parent": null,
+          "role": "text",
+          "name": "演示 Windows 电脑 本机 引擎已就绪"
+        },
+        {
+          "id": 26,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭主机 演示家庭服务器 在线"
+        },
+        {
+          "id": 27,
+          "parent": 26,
+          "role": "text",
+          "name": "演示家庭主机 演示家庭服务器 在线"
+        },
+        {
+          "id": 28,
+          "parent": 26,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 29,
+          "parent": null,
+          "role": "button",
+          "name": "演示租约过期设备 演示家庭服务器 离线"
+        },
+        {
+          "id": 30,
+          "parent": 29,
+          "role": "text",
+          "name": "演示租约过期设备 演示家庭服务器 离线"
+        },
+        {
+          "id": 31,
+          "parent": 29,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 32,
+          "parent": null,
+          "role": "button",
+          "name": "演示工作站 官方 在线"
+        },
+        {
+          "id": 33,
+          "parent": 32,
+          "role": "text",
+          "name": "演示工作站 官方 在线"
+        },
+        {
+          "id": 34,
+          "parent": 32,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 35,
+          "parent": null,
+          "role": "button",
+          "name": "手机与平板 1"
+        },
+        {
+          "id": 36,
+          "parent": null,
+          "role": "button",
+          "name": "演示手机 官方 离线"
+        },
+        {
+          "id": 37,
+          "parent": 36,
+          "role": "text",
+          "name": "演示手机 官方 离线"
+        },
+        {
+          "id": 38,
+          "parent": 36,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 39,
+          "parent": null,
+          "role": "button",
+          "name": "加载更多设备"
+        },
+        {
+          "id": 40,
+          "parent": null,
+          "role": "button",
+          "name": "「我的」页显示 登录多个身份时，选择头部显示哪一个 自动 官方服务器 > 自有服务器 > Tailscale（现在是 官方演示账号） 官方演示服务 · 官方演示账号 演示家庭服务器 · 家庭演示账号 确定"
+        },
+        {
+          "id": 41,
+          "parent": 40,
+          "role": "button",
+          "name": "「我的」页显示 登录多个身份时，选择头部显示哪一个 自动 官方服务器 > 自有服务器 > Tailscale（现在是 官方演示账号） 官方演示服务 · 官方演示账号 演示家庭服务器 · 家庭演示账号 确定"
+        },
+        {
+          "id": 42,
+          "parent": 41,
+          "role": "text",
+          "name": "「我的」页显示 登录多个身份时，选择头部显示哪一个"
+        },
+        {
+          "id": 43,
+          "parent": 41,
+          "role": "button",
+          "name": "自动 官方服务器 > 自有服务器 > Tailscale（现在是 官方演示账号）"
+        },
+        {
+          "id": 44,
+          "parent": 41,
+          "role": "button",
+          "name": "官方演示服务 · 官方演示账号"
+        },
+        {
+          "id": 45,
+          "parent": 41,
+          "role": "button",
+          "name": "演示家庭服务器 · 家庭演示账号"
+        },
+        {
+          "id": 46,
+          "parent": 41,
+          "role": "button",
+          "name": "确定"
+        },
+        {
+          "id": 47,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "dialog": {
+        "title": "「我的」页显示",
+        "controls": {
+          "演示家庭服务器 · 家庭演示账号": 1,
+          "自有服务器 · 家庭演示账号": 0,
+          "确定": 1,
+          "完成": 0
+        }
+      }
+    },
+    {
+      "name": "android C04 密码显隐、身份隔离和离页清理",
+      "archive_path": "qa/test-results/passwords-android-C04-密码显隐、身份隔离和离页清理/failure.aria.yml",
+      "sha256": "75b1cb8222355ea26ef4b2c63139b16ecab6e6ba6db8a18dd29566e9a61cf1fd",
+      "aria": "- button \"官方演示账号 官方演示服务\"\n- button\n- button \"已接收文件\"\n- button \"消息中心\"\n- button \"帮助与反馈\"\n- button \"新手引导\"\n- button \"开源与许可\"\n- button \"设置\"\n- text: 辰夕易达 · 永久免费，永久开源（AGPL-3.0）\n- button \"我的设备\"\n- button \"远程协助\"\n- button \"服务器\"\n- button \"我的\"\n- button \"我的账号 「我的」页默认按 官方服务器 > 自有服务器 > Tailscale 显示 已登录 2 官方演示账号 官方演示服务 · 官方演示服务 显示中 家庭演示账号 演示家庭服务器 · 演示家庭服务器 账号密码 •••••••• 在「我的」页显示 自动 管理登录 完成 退出全部登录\":\n  - button \"我的账号 「我的」页默认按 官方服务器 > 自有服务器 > Tailscale 显示 已登录 2 官方演示账号 官方演示服务 · 官方演示服务 显示中 家庭演示账号 演示家庭服务器 · 演示家庭服务器 账号密码 •••••••• 在「我的」页显示 自动 管理登录 完成 退出全部登录\":\n    - text: 我的账号 「我的」页默认按 官方服务器 > 自有服务器 > Tailscale 显示 已登录 2 官方演示账号 官方演示服务 · 官方演示服务 显示中 家庭演示账号 演示家庭服务器 · 演示家庭服务器 账号密码 ••••••••\n    - button\n    - button \"在「我的」页显示 自动\"\n    - button \"管理登录\"\n    - button \"完成\"\n    - button \"退出全部登录\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "button",
+          "name": "官方演示账号 官方演示服务"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": "已接收文件"
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": "消息中心"
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": "帮助与反馈"
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": "新手引导"
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": "开源与许可"
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "text",
+          "name": "辰夕易达 · 永久免费，永久开源（AGPL-3.0）"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "我的"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "我的账号 「我的」页默认按 官方服务器 > 自有服务器 > Tailscale 显示 已登录 2 官方演示账号 官方演示服务 · 官方演示服务 显示中 家庭演示账号 演示家庭服务器 · 演示家庭服务器 账号密码 •••••••• 在「我的」页显示 自动 管理登录 完成 退出全部登录"
+        },
+        {
+          "id": 14,
+          "parent": 13,
+          "role": "button",
+          "name": "我的账号 「我的」页默认按 官方服务器 > 自有服务器 > Tailscale 显示 已登录 2 官方演示账号 官方演示服务 · 官方演示服务 显示中 家庭演示账号 演示家庭服务器 · 演示家庭服务器 账号密码 •••••••• 在「我的」页显示 自动 管理登录 完成 退出全部登录"
+        },
+        {
+          "id": 15,
+          "parent": 14,
+          "role": "text",
+          "name": "我的账号 「我的」页默认按 官方服务器 > 自有服务器 > Tailscale 显示 已登录 2 官方演示账号 官方演示服务 · 官方演示服务 显示中 家庭演示账号 演示家庭服务器 · 演示家庭服务器 账号密码 ••••••••"
+        },
+        {
+          "id": 16,
+          "parent": 14,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 17,
+          "parent": 14,
+          "role": "button",
+          "name": "在「我的」页显示 自动"
+        },
+        {
+          "id": 18,
+          "parent": 14,
+          "role": "button",
+          "name": "管理登录"
+        },
+        {
+          "id": 19,
+          "parent": 14,
+          "role": "button",
+          "name": "完成"
+        },
+        {
+          "id": 20,
+          "parent": 14,
+          "role": "button",
+          "name": "退出全部登录"
+        },
+        {
+          "id": 21,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "dialog": {
+        "title": "我的账号",
+        "controls": {
+          "完成": 1
+        },
+        "merged_texts": {
+          "账号密码": 1
+        }
+      },
+      "password_toggle": true
+    },
+    {
+      "name": "windows C03 TS授权URL保持未登录，取消不授权",
+      "archive_path": "qa/test-results/tailscale-windows-C03-TS授权URL保持未登录，取消不授权/failure.aria.yml",
+      "sha256": "4a554bcf07a370736310a1d246d2621eabf59a7f3ea91243263b4e4bdcaeb379",
+      "aria": "- text: 辰夕易达\n- button\n- button\n- button\n- button\n- button\n- button\n- button\n- button \"我的设备\"\n- button \"全部设备\"\n- button \"远程协助\"\n- button \"开始协助\"\n- button \"收藏设备\"\n- button \"服务器\"\n- button \"线路与登录 未登录\"\n- button \"添加服务器\"\n- button \"设置\"\n- text: 服务器\n- button \"添加\"\n- button \"默认线路 暂无可用线路 登录官方账号、添加自己的服务器或登录 Tailscale 去登录\"\n- text: 登录\n- button \"官方服务器 未登录 · 使用官方账号登录 登录\"\n- button \"Tailscale 未登录 · 登录后数秒接入 Tailnet 登录\"\n- text: 我的服务器 1\n- button \"演示家庭服务器 home.preview.example.invalid · 未登录 登录\"\n- button \"添加服务器 粘贴服务器地址和证书指纹\"\n- button \"等待授权 完成授权后会自动更新登录状态 NeedsLogin 授权地址 https://login.preview.example.invalid/demo-only 复制授权地址 取消\":\n  - button \"等待授权 完成授权后会自动更新登录状态 NeedsLogin 授权地址 https://login.preview.example.invalid/demo-only 复制授权地址 取消\":\n    - text: 等待授权 完成授权后会自动更新登录状态 NeedsLogin 授权地址 https://login.preview.example.invalid/demo-only\n    - button \"复制授权地址\"\n    - button \"取消\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "辰夕易达"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "全部设备"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "开始协助"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "收藏设备"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "线路与登录 未登录"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "text",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "添加"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "button",
+          "name": "默认线路 暂无可用线路 登录官方账号、添加自己的服务器或登录 Tailscale 去登录"
+        },
+        {
+          "id": 20,
+          "parent": null,
+          "role": "text",
+          "name": "登录"
+        },
+        {
+          "id": 21,
+          "parent": null,
+          "role": "button",
+          "name": "官方服务器 未登录 · 使用官方账号登录 登录"
+        },
+        {
+          "id": 22,
+          "parent": null,
+          "role": "button",
+          "name": "Tailscale 未登录 · 登录后数秒接入 Tailnet 登录"
+        },
+        {
+          "id": 23,
+          "parent": null,
+          "role": "text",
+          "name": "我的服务器 1"
+        },
+        {
+          "id": 24,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭服务器 home.preview.example.invalid · 未登录 登录"
+        },
+        {
+          "id": 25,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器 粘贴服务器地址和证书指纹"
+        },
+        {
+          "id": 26,
+          "parent": null,
+          "role": "button",
+          "name": "等待授权 完成授权后会自动更新登录状态 NeedsLogin 授权地址 https://login.preview.example.invalid/demo-only 复制授权地址 取消"
+        },
+        {
+          "id": 27,
+          "parent": 26,
+          "role": "button",
+          "name": "等待授权 完成授权后会自动更新登录状态 NeedsLogin 授权地址 https://login.preview.example.invalid/demo-only 复制授权地址 取消"
+        },
+        {
+          "id": 28,
+          "parent": 27,
+          "role": "text",
+          "name": "等待授权 完成授权后会自动更新登录状态 NeedsLogin 授权地址 https://login.preview.example.invalid/demo-only"
+        },
+        {
+          "id": 29,
+          "parent": 27,
+          "role": "button",
+          "name": "复制授权地址"
+        },
+        {
+          "id": 30,
+          "parent": 27,
+          "role": "button",
+          "name": "取消"
+        },
+        {
+          "id": 31,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "dialog": {
+        "title": "等待授权",
+        "controls": {
+          "取消": 1
+        },
+        "merged_texts": {
+          "等待授权": 1
+        }
+      }
+    },
+    {
+      "name": "android C04 三服务器与TS身份同时存在",
+      "archive_path": "qa/test-results/tailscale-android-C04-三服务器与TS身份同时存在/failure.aria.yml",
+      "sha256": "14395d7baf6c0d71210efc109125d86771f1137f564281ac63ab0e7336db1497",
+      "aria": "- text: 服务器\n- button \"添加\"\n- button \"默认线路 暂无可用线路 先在设备页选择目标，再查询真实候选线路 查看\"\n- text: 登录\n- button \"官方服务器 官方演示账号 · 公益后端，永不收费 已登录\"\n- button \"Tailscale 未登录 · 授权后接入 Tailnet 登录\":\n  - text: Tailscale 未登录 · 授权后接入 Tailnet\n  - button \"登录\"\n- text: 我的服务器 2\n- button \"演示家庭服务器 home.preview.example.invalid · 已登录 · 到服务器 · 待测速\"\n- button \"演示工作室服务器 studio.preview.example.invalid · 已登录 · 到服务器 · 待测速\"\n- button \"添加服务器 粘贴 TUI 输出的地址和证书指纹，或扫码\"\n- button \"我的设备\"\n- button \"远程协助\"\n- button \"服务器\"\n- button \"我的\"\n- button \"登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key 浏览器授权登录 打开实际授权页 使用 Auth Key 输入管理后台生成的密钥 •••••••••••••••••• 取消 登录\":\n  - button \"登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key 浏览器授权登录 打开实际授权页 使用 Auth Key 输入管理后台生成的密钥 •••••••••••••••••• 取消 登录\":\n    - text: 登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key\n    - button \"浏览器授权登录 打开实际授权页\"\n    - button \"使用 Auth Key 输入管理后台生成的密钥\"\n    - textbox\n    - button \"取消\"\n    - button \"登录\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "服务器"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": "添加"
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": "默认线路 暂无可用线路 先在设备页选择目标，再查询真实候选线路 查看"
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "text",
+          "name": "登录"
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": "官方服务器 官方演示账号 · 公益后端，永不收费 已登录"
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": "Tailscale 未登录 · 授权后接入 Tailnet 登录"
+        },
+        {
+          "id": 6,
+          "parent": 5,
+          "role": "text",
+          "name": "Tailscale 未登录 · 授权后接入 Tailnet"
+        },
+        {
+          "id": 7,
+          "parent": 5,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "text",
+          "name": "我的服务器 2"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭服务器 home.preview.example.invalid · 已登录 · 到服务器 · 待测速"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "演示工作室服务器 studio.preview.example.invalid · 已登录 · 到服务器 · 待测速"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器 粘贴 TUI 输出的地址和证书指纹，或扫码"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "我的"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key 浏览器授权登录 打开实际授权页 使用 Auth Key 输入管理后台生成的密钥 •••••••••••••••••• 取消 登录"
+        },
+        {
+          "id": 17,
+          "parent": 16,
+          "role": "button",
+          "name": "登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key 浏览器授权登录 打开实际授权页 使用 Auth Key 输入管理后台生成的密钥 •••••••••••••••••• 取消 登录"
+        },
+        {
+          "id": 18,
+          "parent": 17,
+          "role": "text",
+          "name": "登录 Tailscale 不用装 Tailscale 客户端，也不占系统 VPN。 Auth Key"
+        },
+        {
+          "id": 19,
+          "parent": 17,
+          "role": "button",
+          "name": "浏览器授权登录 打开实际授权页"
+        },
+        {
+          "id": 20,
+          "parent": 17,
+          "role": "button",
+          "name": "使用 Auth Key 输入管理后台生成的密钥"
+        },
+        {
+          "id": 21,
+          "parent": 17,
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "id": 22,
+          "parent": 17,
+          "role": "button",
+          "name": "取消"
+        },
+        {
+          "id": 23,
+          "parent": 17,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 24,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "global_controls": {
+        "登录": 2
+      },
+      "dialog": {
+        "title": "登录 Tailscale",
+        "controls": {
+          "登录": 1,
+          "取消": 1
+        }
+      }
+    }
+  ]
+}

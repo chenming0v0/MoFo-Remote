@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { test, expect } from './evidence.mjs';
-import { boot, sizes, clickAction, navigate, capture, dtoCalls } from './interactions.mjs';
+import { boot, sizes, clickAction, navigate, capture, dtoCalls, control } from './interactions.mjs';
 import { loginTailnet, lastCall, callsFor, assertZeroMedia } from './flows.mjs';
+import { dialogPanel } from './semantic-locators.mjs';
 
 test.use({ trace: 'off', video: 'off', screenshot: 'off' });
 for (const size of sizes) {
@@ -10,7 +11,7 @@ for (const size of sizes) {
     await clickAction(page, 'Tailscale'); await clickAction(page, '浏览器授权登录');
     const pending = await lastCall(page, 'tailscale', 'login_interactive');
     expect(pending.response).toMatchObject({ logged_in: false, backend_state: 'NeedsLogin', login_url: 'https://login.preview.example.invalid/demo-only' });
-    await expect(page.getByText('等待授权', { exact: true })).toBeAttached();
+    await expect(dialogPanel(page, '等待授权')).toBeAttached();
     await capture(page, info, `${size.platform}-tailscale-login-url`);
     await clickAction(page, '取消');
     expect(await callsFor(page, 'tailnet_media', 'accept')).toEqual([]);
@@ -25,7 +26,7 @@ for (const size of sizes) {
     await clickAction(page, 'Tailscale'); await clickAction(page, '退出登录', true);
     expect((await lastCall(page, 'tailscale', 'logout')).response.logged_in).toBe(false);
     await navigate(page, '我的设备');
-    await expect(page.getByText('演示 Tailnet 工作站', { exact: true })).toHaveCount(0);
+    await expect(control(page, '演示 Tailnet 工作站')).toHaveCount(0);
     await capture(page, info, `${size.platform}-tailscale-logout`);
   });
   test(`${size.platform} C04 三服务器与TS身份同时存在`, async ({ page }, info) => {
@@ -34,7 +35,7 @@ for (const size of sizes) {
     expect([...new Set(list.map(c => c.request.profile_id))].sort()).toEqual(['1', '2', 'demo-official']);
     expect((await lastCall(page, 'tailscale', 'login_auth_key')).response.display_name).toBe('Tailnet 演示账号');
     await navigate(page, '我的设备');
-    await expect(page.getByText('演示 Tailnet 工作站', { exact: true }).first()).toBeAttached();
+    await expect(control(page, '演示 Tailnet 工作站').first()).toBeAttached();
     await capture(page, info, `${size.platform}-multi-identity-tailnet`);
     assertZeroMedia(await dtoCalls(page));
   });

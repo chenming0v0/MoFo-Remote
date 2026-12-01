@@ -4,7 +4,7 @@ import { inspectGeometry } from './geometry.mjs';
 import { waitForFinalState, readFinalState, assertScenarioPage } from './final-state.mjs';
 import { PNG } from 'pngjs';
 import fs from 'node:fs/promises';
-import { control, semanticText } from './semantic-locators.mjs';
+import { control, semanticText, dialogPanel } from './semantic-locators.mjs';
 export { control } from './semantic-locators.mjs';
 
 export const sizes = [
@@ -110,6 +110,12 @@ export async function clickSemantic(page, locator, scroll = true, ready, waitEna
 // 定位使用合并后的可访问名称；实际操作仍通过 Canvas 的鼠标坐标执行。
 export async function clickAction(page, label, waitEnabled = false) {
   await clickSemantic(page, control(page, label), true, undefined, waitEnabled);
+}
+
+export async function clickDialogAction(page, title, label, waitEnabled = false) {
+  const panel = dialogPanel(page, title);
+  await expect(panel).toHaveCount(1);
+  await clickSemantic(page, control(page, label, panel), true, undefined, waitEnabled);
 }
 export const card = control;
 export const clickText = clickAction;
