@@ -166,3 +166,10 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - Tailnet pending 到期竞态：对端先关闭控制通道时，host 未到自身截止点会把会话记成 closed；`160263c` 将 pending 的通道关闭收敛为 expired。
 - Clippy 暴露的既有问题已修：`materials` 仅测试使用、`fetch_update` 改名、`abi.rs` 手写对齐判断；`bbb8f3c` 后原生装载测试包含 ffi 模块时允许未直接调用项。
 - 原型 Playwright 在 `46452986928` 出现 20 项失败（多为选择器 strict mode 与文案变更）；前端将由辰林替换，暂不在旧演示 UI 上继续修。虚拟显示仍因公共 runner TESTSIGNING 被安全策略拒绝，无合规真实设备路径（task223）。
+
+### 2026-12-01 接手轮次：Windows 原生链路与 Android 解码
+- Oreach `dev2` 依次修复：`da78600` WASAPI 断言格式、`9922e1f` 自我递归的 `e_fail` 与 `CoInitializeEx` 的 `HRESULT`、`33a18c0` WASAPI hosted 签名音频端点准备、`86dd7c2` 准备脚本漏加载 `InstalledCable.ps1`、`afdfee6` `IMMDeviceCollection` IID 错误（`CC5392387B5E`）、`4c461de` 准备证据 `git_sha` 字段对齐；WASAPI 440Hz 双声道回录在 `4c461de` 全绿。
+- `1c33a22` 修复 Android `MediaCoordinator.onInputMappingChanged` 缺少 `override` 及固定 Opus tarball 缺 `package_version` 导致 pkg-config 版本 0；`native_dependencies.py` 在构建副本补 1.6.1，Windows 客户端 configure 已识别 `opus 1.6.1`。
+- `eea9bad` 修复 Windows 虚拟副屏模块的 `pub(super)` 可见性、`Package` 方法误当自由函数、`ChildStdout`/`Receiver` 类型，以及 MSYS2 下 `SystemRoot` 与运行库 PATH；Engine Windows 与 Media Native 的新一轮 hosted 验证进行中。
+- Android 真实 MediaCodec 用例仍未通过：`dc30094` 已在首帧前把 SPS/PPS 写入 `csd-0/csd-1`，但 `c2.android.avc.decoder` 仍为 0 帧；`deaf69f` 的“csd + 原始 AU”曾解出并呈现 1 帧（PTS=1s），随后输入缓冲被反复 flush。下一步应围绕首帧后 drain/输入缓冲与 PTS 票据继续定位，不能把该用例标记为通过。
+- 原型几何回归 `82f63b4` 修正右栏节点被误当同列后继；仅本地提交，根 gitlink 仍待 Oreach 最终全绿 SHA 后统一更新。
