@@ -24,7 +24,8 @@ class DomainResultGateTests(unittest.TestCase):
     def report(self, runner='wasmJsBrowserTest', names=None, result=''):
         directory = self.root / 'build/test-results' / runner
         directory.mkdir(parents=True, exist_ok=True)
-        names = names if names is not None else ['AccountStoreTest', 'UiContractTest']
+        names = names if names is not None else [
+            'AccountStoreTest', 'UiContractTest', 'PreviewFinalStateTest', 'PreviewObservationTest']
         cases = ''.join(f'<testcase classname="example.{name}" name="contract">{result}</testcase>'
                         for name in names)
         (directory / 'TEST-contract.xml').write_text(f'<testsuite>{cases}</testsuite>', encoding='utf-8')
@@ -33,7 +34,7 @@ class DomainResultGateTests(unittest.TestCase):
         self.report()
         result = verify_matrix.verify_domain_results()
         self.assertEqual(result['runner'], 'wasmJsBrowserTest')
-        self.assertEqual(result['testcases'], 2)
+        self.assertEqual(result['testcases'], 4)
 
     def test_node_results_cannot_substitute_for_browser(self):
         self.report(runner='wasmJsNodeTest')
@@ -44,6 +45,14 @@ class DomainResultGateTests(unittest.TestCase):
         self.report(names=['AccountStoreTest'])
         with self.assertRaisesRegex(AssertionError, 'UiContractTest'):
             verify_matrix.verify_domain_results()
+
+    def test_each_preview_class_is_required(self):
+        required = ['AccountStoreTest', 'UiContractTest', 'PreviewFinalStateTest', 'PreviewObservationTest']
+        for missing in ['PreviewFinalStateTest', 'PreviewObservationTest']:
+            with self.subTest(missing=missing):
+                self.report(names=[name for name in required if name != missing])
+                with self.assertRaisesRegex(AssertionError, missing):
+                    verify_matrix.verify_domain_results()
 
     def test_failure_error_or_skipped_is_rejected(self):
         for tag in ['failure', 'error', 'skipped']:
