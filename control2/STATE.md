@@ -400,3 +400,16 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 344最终报告已全文复审/关闭：原7dfa run46729564900为266共享浏览器全过、34/148交互、18/111业务图、0/64三联；117份双槽观测证明根状态修复已生效。实际首失败40参考ready、73合并语义、1弹层重名。Oreach空态修复09e7整合并推eb4a2fc；root49284/02bf/798证据整合为5cd2d32/6d8dbba/4eb68c7。65项Python与静态入口通过，保留46必需类及148/111/64；根下一候选将统一推送新gitlink。
 - 352与365均已交付并关闭，主代理已全文读报告。352 Android27文件2926b3e尚未合dev，374独立temp从b0拣选并复审实际生命周期/JNI/输入几何及新增云端配置用例接线。365 aed3b63修真实输入夹具WM_CHAR重复次数和分阶段观察，主代理复审后整合。
 - 360已交付/关闭，fdd969f精确Sunshine720p五档probe与实际编码观察尚未整合，主代理继续复核22文件及补云端lib测试/真实模式入口。372独立取证835/run46743573371的完整携票客户端success；PR46743591612对应job也success，整轮其它Engine任务仍在执行。
+
+
+## 2026-12-02 Windows配置、携票成功与六线续接（368–381）
+
+- 360/365/376已整合并推Oreach470f563：Sunshine integration2逐档真实configure+IDR、实际编码观察、WM_CHAR重复次数修复及八场景云端接线。source-license真实暴露catalog锁哈希失效，377独立temp修复；不放宽来源门槛。
+- 368、371、370均全文复审/关闭：dev本地0be3bf7加入AUTO候选样本、86e4d61加入同sink隐藏恢复、dc0ab7a加入双端连接前偏好/失败显式恢复30/8000。样本探测仍只开放30，高档真实配置接缝由379继续。
+- 380/8c0bd8f补host --lib退出检查、Windows21必需/75完整测试门禁与hosted AUTO软件回退日志验证；精确lock-refresh46747373881/artifact15542156422仅回填五个Rust格式文件，Cargo.lock无变化。69项Python回归及静态通过，当前新增真实编译/运行待云端。
+- 根shared-ui-contract必需类46→49，370新增14项；共源静态165文件、51可发现类通过。381独立根temp补新配置实际用户路径，375独立跟root781b489完整原型；旧148交互/111业务图/64三联门槛保留。
+- 372完整核835 push46743573371/PR46743591612携票job：8检查点、4会话/3批准、两次正向携票STUN与同socket QUIC/TLS、重放回退/取消/关闭/撤销、exit0/panic0/进程清理0；主artifact15537704748 SHAdec68bd4f3f2d657ef4b24495483dcfdb5f3dad650fd302212fc831e60b074df。整轮push另因linux HTTPS用例失败，378独立修复。
+- 完整media71a4df2/run46735646567已取得Windows native、Sunshine、Android client、Android ABI的API成功终态；host-pair/interactive仍运行。ABI成功尚待精确产物核验，当前候选新增项仍待同SHA云端。
+- 当前六线：374 Android协商复审/接线、375原型、377来源清单、378 HTTPS、379客户端目标FPS配置、381连接前UI云端路径。新temp工作树均按任务文件创建并附加。原261/265报告WIP保留；S1同批准重启/回执、真实120FPS和VDD继续待完成。
+
+- 377已全文复审/关闭，fb46632整合为71dbb8f0887b1a86fa5605f520028d7176070e28并推dev；整合后17项来源许可文件验证通过。当前批次包含368/370/371/380全部提交，待新SHA云端。空出的名额已分派382，核71a精确Android ABI与双端系统结果，其他五线继续。
