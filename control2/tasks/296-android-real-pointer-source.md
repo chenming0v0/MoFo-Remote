@@ -7,3 +7,5 @@
 方案：按上游实际输入来源选择轴并累加历史位移；拒绝不匹配设备来源，保持当前session/focus/capture/权限闸门和释放；重命名内部辅助函数；将instrumentation改为真实SOURCE_MOUSE_RELATIVE，补touchpad/historical样本与普通鼠标拒绝测试；pinch断言核对绝对位置+按钮顺序。临时Python只复现常量位掩码和轴选择，与固定上游源码交叉验证；不在本机编译或运行Android。编译和这些instrumentation必须在下一cloud media run执行，主代理检查workflow是否包含新测试，不把未运行用例当完成。
 
 云端执行补充：确认 tests/media/android-client/cloud_instrumentation.sh:57 只选择旧Sink与Mapper两类，新增PointerCapture类未被执行。新增授权路径仅此脚本，加入 AndroidMediaViewPointerCaptureTest 并保留原有两类、退出码与原始证据收集门槛；本机只解析脚本，不执行adb。
+
+293新增CloudRegistrationDiagnosticsTest也纳入同一API34云端类名单，确保attempt编号回归实际运行；保留前三类和原始测试结果检查。

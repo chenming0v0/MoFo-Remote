@@ -71,6 +71,7 @@
     "RemoteMediaSlotTest",
     "RemoteMountInputTest",
     "RemoteMountProjectionTest",
+    "RemotePresentedFrameRateTest",
     "RemoteSessionStateTest",
     "RouteSelectionTest",
     "ScanPayloadTest",

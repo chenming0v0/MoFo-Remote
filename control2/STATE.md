@@ -295,3 +295,13 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 锁刷新run46710436597/attempt1/source42b4de3成功，精确artifact15522805902通过ZIP、hash、来源核验。382b433回填Cargo.lock和三份Rust格式；唯一锁变化是Ornova→1c2c613，其他依赖不变。402份Engine源码静态检查通过，完整Rust/媒体云端仍待结果。
 - 292已确认实际BMP的BI_BITFIELDS不被固定Leptonica接受；兼容BMP输出、OCR失败日志和隐藏源码封存已审阅整合为本地5661d09（尚未推送）。294核验硬件环境，295修预览最终设备/线路状态，293处理Android双端当前失败，298补Windows真实重排帧回归，299实现真实呈现FPS。每项都有持久任务书和独立路径。
 - 279确认多指不是简单开关：Android host丢触点ID且只有单stroke；Windows上游可用系统synthetic pointer但产品能力尚禁用。报告提供合同/host/客户端四阶段；当前tablet仍不可用。真实120FPS与合规VDD环境仍缺证据。当前验收以具体检查项和来源记录为准，不按源码行数估算完成率。
+
+## 2026-12-02 当前整合候选与并行工作（298–305）
+
+- Oreach dev已推送 `96e7760cf0fdaa7ebb9f19c7b8f14af79c9b2e2a`。相对382b433新增Windows兼容BMP/OCR诊断与隐藏源码封存5661d09、Android本轮注册/双端诊断8858a0f、DesktopAssist编译与Guide标准点击语义438770e、注册诊断云端类7edb476、真实呈现FPS818e458、Windows真实B-frame身份回归c31a8d0、Android协助按钮预算/滚动策略681f6d8、查找回归云端类96e7760。新增平台测试仍需本候选云端运行。
+- Windows回归已确实接入现有cloud_checks→renderer_smoke，包含原两轮no-B以及固定FFmpeg真实B帧、64位AU身份、真实Present、重复计数和释放回收。整合后13项Python证据反例与402文件静态检查通过；未本机编译或运行媒体。
+- 根仓1952b14/fa81d43修正预览direct_udp声明、正式Compose双快照观测、最终设备/线路状态与截图门禁；RemotePresentedFrameRateTest加入必需共享类。12项最终状态Python检查和静态QA通过，148交互、111业务图、64组三联和像素门槛保留。当前根gitlink更新到上述已推Oreach与Ornova1c2c613后触发新云端复拍。
+- 382b433的Shared UI push46710904311/PR46710916546已failure，确切DesktopAssist参数错误已由438770e修复；媒体46710904472的来源下载job142870155897遇到HTTP502，Sunshine后续构建因此跳过。此轮失败不能算解码回归失败；下载实际修复交304。
+- 382b433的传输push46710904161成功，但PR46710916821的tailnet-consent六通道失败，控制/音频recv_from超时。精确artifact15521893664已核验ZIP SHA256/CRC，修复交305；不把单个push绿色当整体验收完成。引擎46710904419在本次push前仍处于Real HTTPS registration步骤，需跟踪取消或最终日志与下一候选结果。
+- 活动工作全部先有任务文件并使用独立.temp/agent-worktrees：302 Android会话AudioTrack音量、303真实CF签票→Rust UDP验票、304上游固定源码下载瞬断修复、305 Tailnet六通道时序排查。代理不得互相改文件/联系/派生；主代理审阅后统一整合推送。302/303未交付，不计完成。
+- 更正历史统计：46690853822的Android host-pair是8次执行/7个case名（音频场景执行两次），非九次；Windows interactive顶层248条清单实际246文件通过，两个隐藏文件缺失，嵌套SHA256SUMS不属于顶层，见292/293。完整双端媒体仍待新SHA通过；同SHA原型视觉、120FPS硬件与合规VDD验收仍未完成，四个dev→main PR保持草稿。
