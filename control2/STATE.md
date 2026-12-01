@@ -452,3 +452,8 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 根81983ef新prototype push46753908563/PR46753919859在Python preflight失败：test_verify_domain成功XML漏381两个必需类。当前391再加第三类，405已在scratch复现旧6项中1失败/候选6项全过，保持每个preview类缺失拒绝；等375交还实际scripts后应用单文件补丁。
 - 394最终572行合同与47项proposed model已交付/复审/关闭，接受ALPN显式profile+Tailnet46981、route epoch与18字节封套、最小paired-revalidation及严格实际回执Applied。403 Rust公共类型独立提交db481c1并接CI58104cb，6份完整样例与130Schema拒绝例、19份旧v1文件摘要通过；默认Legacy/空适配器，不等于S1运行完成。云端格式审阅46760320219已触发。
 - 六条独占工作：375原型最终证据/修复，400当前HTTPS证据，404 Ornova媒体profile，406共享Kotlin C0，407 Windows真实decoder观察，408 Android真实decoder观察。父代理负责403公共Rust及整合。395–397完整平台/manager任务等待精确CONTRACT_SHA后派发；不得使用浮动dev或占用他人写集。
+
+
+- 400真实HTTPS取证已完成/关闭：807d3ba/run46753006355/attempt1整轮success；artifact15545750724，53911 bytes，SHA cf2512bd19610cf1bf424eb78b65873c149a3407c5e87798243899f06aa04462。九场景每项1pass/0fail/0ignored/0panic，859条HTTPS请求核取消/撤销/同代重放/单方不可续租/到期/清理；96个直接断言位置，非每场景32。该精确HTTPS任务无剩余待验，不能当画面结果。
+- 56cbaae完整媒体Sunshine实际编译失败为encoder.name的string_view传给const string&（video.cpp:2721/oreach_stream_modes.h:80），410独占最小补丁与来源hash/catalog修复；本次与377旧catalog问题不同。该批Windows在真实WASAPI音视频回归，Android双ABI和ABI运行已success，client在执行。
+- 403 Rust公共合同已通过独立真实云端09c4ea7/run46761200839/attempt1，artifact15547797118（5033bytes，SHA2653888a7cf61ff32df148ed6c5a364d5d00d3b8f3b0a1b6151a033c3dd849c8），11项Rust合同实际全过。409入口隔离长媒体队列，旧/新Schema及格式门槛保留；默认未装配，不计S1媒体完成。完整根65项Python门禁已用405候选内存fixture全过，待375交还后实际应用。
