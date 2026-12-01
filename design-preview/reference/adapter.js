@@ -32,6 +32,12 @@
   MF.setTab({ devices: 'devices', servers: 'servers', assist: 'assist', mine: 'me' }[scene] || 'devices');
   const marker = document.createElement('div');
   marker.id = 'reference-watermark'; marker.textContent = '参考原型 · 演示'; document.body.append(marker);
+  // 从实际参考夹具取值，供截图合同检查，不向应用写入任何设备。
+  document.body.dataset.referenceState = JSON.stringify({
+    scenario: signed ? 'success' : 'signed-out', platform, scene,
+    devices: MF.DEVICES.map(d => ({ id: d.did, profile_id: d.via[0] === 'official' ? 'demo-official' : d.via[0].slice(7), online: d.online })),
+    available_route_count: MF.lines().filter(line => line.ok).length,
+  });
   Object.assign(document.body.dataset, { referenceReady: 'true', previewPlatform: platform,
     previewScenario: signed ? 'success' : 'signed-out', previewEntry: 'reference', previewScene: scene });
 })();

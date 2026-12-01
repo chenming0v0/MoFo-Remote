@@ -51,8 +51,9 @@ class DemoEnginePort(scenario: String, private val platform: String) : EnginePor
         val id = DemoFixtures.localId(platform)
         put("device_id", id); put("public_key", DemoFixtures.publicKey(id)); put("status", connection.status)
         put("capabilities", buildJsonObject {
-            for (key in listOf("direct_udp", "backend_api", "route_selection", "control_plane", "device_connect", "tailscale", "tailscale_identity")) put(key, true)
-            put("stun", false); put("media_host", false); put("media_client", false)
+            for (key in listOf("backend_api", "route_selection", "control_plane", "device_connect", "tailscale", "tailscale_identity")) put(key, true)
+            // 正式浏览器预览只提供目标发现的演示候选，没有手动 UDP 邀请入口。
+            put("direct_udp", false); put("stun", false); put("media_host", false); put("media_client", false)
         })
     }
     override fun shutdown() { tailnet.identityChanged(); connection.clear(); control.clear(); backend.clear() }

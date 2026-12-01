@@ -2,6 +2,7 @@
 package io.github.chenming0v0.oreach.preview
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import io.github.chenming0v0.oreach.ui.theme.LocalPrototypeMotion
 import io.github.chenming0v0.oreach.ui.theme.PrototypeMotionSettings
 import androidx.compose.runtime.LaunchedEffect
@@ -39,6 +40,10 @@ fun main() {
     }
     publishTheme(theme ?: "Dark")
     ComposeViewport("app", configure = { isA11YEnabled = true }) {
+        if (entry == "app") DisposableEffect(engine) {
+            val observation = observePreviewSnapshots(platform, scenario, root)
+            onDispose { observation.dispose() }
+        }
         val resolver = LocalFontFamilyResolver.current
         var fontsReady by remember { mutableStateOf(false) }
         LaunchedEffect(resolver) {

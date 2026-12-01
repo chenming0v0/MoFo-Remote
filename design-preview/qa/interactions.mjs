@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { expect, record, settleSemantics } from './evidence.mjs';
 import { inspectGeometry } from './geometry.mjs';
+import { waitForFinalState, readFinalState, assertScenarioPage } from './final-state.mjs';
 import { PNG } from 'pngjs';
 import fs from 'node:fs/promises';
 
@@ -31,9 +32,7 @@ export async function boot(page, { width, height, platform }, scenario = 'signed
   if (!extra.entry) {
     await expect.poll(() => dtoCalls(page).then(c => c.some(e => e.operation === 'info'))).toBe(true);
     await expect.poll(() => dtoCalls(page).then(c => c.some(e => e.operation === 'tailscale' && e.request.op === 'initialize'))).toBe(true);
-    const expected = ['signed-out', 'empty', 'account-error', 'account-recovery', 'tailscale-only', 'tailnet-media', 'tailnet-media-expired'].includes(scenario) ? []
-      : scenario === 'self-only' || scenario === 'stale-identity' ? ['1'] : scenario === 'multi-identity' ? ['1', '2', 'demo-official'] : ['1', 'demo-official'];
-    for (const id of expected) await expect.poll(() => dtoCalls(page).then(c => c.some(e => e.operation === 'control_plane' && e.request.op === 'list' && e.request.profile_id === id && e.response))).toBe(true);
+    await waitForFinalState(page);
   }
   await settleSemantics(page);
   await dismissGuides(page);
@@ -192,7 +191,7 @@ export async function enterText(page, label, value) {
   await settleSemantics(page);
 }
 
-export async function capture(page, testInfo, name) {
+export async function capture(page, testInfo, name, scene = null) {
   await settleSemantics(page);
   await dismissGuides(page);
   await page.waitForTimeout(350);
@@ -201,6 +200,7 @@ export async function capture(page, testInfo, name) {
   if (screenshotCredentialMarkers.some(marker => visibleText.includes(marker))) {
     throw new Error('凭据仍以明文显示，拒绝保存演示截图');
   }
+  const stateEvidence = scene ? await assertScenarioPage(page, scene) : { final_state: await readFinalState(page) };
   const bytes = await page.locator('#app').screenshot({ path: testInfo.outputPath(`${name}.png`) });
   const png = PNG.sync.read(bytes);
   const size = page.viewportSize();
@@ -217,12 +217,16 @@ export async function capture(page, testInfo, name) {
   await testInfo.attach(name, { body: bytes, contentType: 'image/png' });
   await fs.writeFile(testInfo.outputPath(`${name}.aria.yml`), await page.locator('body').ariaSnapshot());
   const build = await page.request.get('/BUILD-INFO.json').then(r => r.json());
-  const data = await page.locator('body').evaluate(el => ({ ...el.dataset }));
+  const data = await page.locator('body').evaluate(el => {
+    const { previewPlatform, previewScenario, demoTheme, previewEntry, previewRoot } = el.dataset;
+    return { previewPlatform, previewScenario, demoTheme, previewEntry, previewRoot };
+  });
   await fs.writeFile(testInfo.outputPath(`${name}.metadata.json`), JSON.stringify({
     name, kind: 'app', platform: data.previewPlatform, scenario: data.previewScenario,
     theme: data.demoTheme, entry: data.previewEntry, root: data.previewRoot, viewport: size,
     url: page.url(), root_commit: build.root_commit, oreach_commit: build.oreach_commit,
     shared_sources_sha256: build.shared_source_snapshot.sha256, run_id: build.run_id, run_attempt: build.run_attempt,
+    ...stateEvidence,
   }, null, 2));
   return png;
 }

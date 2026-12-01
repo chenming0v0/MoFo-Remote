@@ -4,6 +4,7 @@ import json
 import struct
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from verify_final_state import BUSINESS_MATRIX, verify_observation, verify_page_state
 
 ROOT = Path(__file__).resolve().parents[1]
 SIZES = {'phone': ('android', 390, 844), 'landscape': ('android', 844, 390),
@@ -30,12 +31,17 @@ def verify_matrix(results, info):
         verify_binding(data, info)
         expected_root = 'PrototypeAssets' if data['entry'] in ('glyphs', 'images') else 'PhoneApp' if data['platform'] == 'android' else 'DesktopRoot'
         assert data['root'] == expected_root, '禁止旧根或其他入口充当正式截图'
+        if data['entry'] == 'app':
+            verify_observation(data['final_state'], data['platform'], data['scenario'])
+            if data['name'] in BUSINESS_MATRIX:
+                verify_page_state(data, BUSINESS_MATRIX[data['name']])
         assert png_size(path.with_name(data['name'] + '.png')) == (data['viewport']['width'], data['viewport']['height'])
     comparisons = {}
     source = json.loads((ROOT / 'reference/source-manifest.json').read_text(encoding='utf-8'))
     for path in results.rglob('*-comparison.json'):
         data = json.loads(path.read_text(encoding='utf-8')); verify_binding(data, info)
         assert data['reference_source'] == source, '参考素材来源不一致'
+        verify_page_state(data, data['scene'], data['reference_state'])
         assert data['verdict'] == 'review-required' and data['pixel_pass'] is False, '未人工审图不得标像素通过'
         key = path.name.removesuffix('-comparison.json')
         assert key not in comparisons, key
@@ -73,5 +79,6 @@ def verify_domain_results():
             assert case.find('failure') is None and case.find('error') is None and case.find('skipped') is None, path
             count += 1; classes.add(case.attrib.get('classname', '').split('.')[-1])
     required = set(json.loads((ROOT / 'shared-ui-contract.json').read_text())['required_test_classes'])
+    required |= {'PreviewFinalStateTest', 'PreviewObservationTest'}
     assert count > 0 and required <= classes, f'共享业务测试未完整执行：{required - classes}'
     return {'testcases': count, 'classes': sorted(classes), 'runner': 'wasmJsBrowserTest'}

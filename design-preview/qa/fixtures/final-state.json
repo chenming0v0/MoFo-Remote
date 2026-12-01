@@ -1,0 +1,14 @@
+{
+  "default_profiles": ["demo-official", "1"],
+  "unsigned_scenarios": ["signed-out", "empty", "account-error", "account-recovery", "tailscale-only", "tailnet-media", "tailnet-media-expired"],
+  "profile_scenarios": {"self-only": ["1"], "stale-identity": ["1"], "multi-identity": ["demo-official", "1", "2"]},
+  "empty_device_scenarios": ["devices-empty"],
+  "devices": [
+    {"profile_id": "demo-official", "id": "01065ac0f622c3a31da586dbf53494b86ba0164be87db947b0eb35e8710cebdd", "name": "演示工作站", "online": true, "platform": "windows"},
+    {"profile_id": "demo-official", "id": "5ac72a73c8d2ce81ffc27bfdc724225d443bb3476c41b6fb1cc24fcce25b91a7", "name": "演示手机", "online": false, "platform": "android"},
+    {"profile_id": "1", "id": "476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7", "name": "演示家庭主机", "online": true, "platform": "windows"},
+    {"profile_id": "1", "id": "235df67be1a03b6ab2e1a6c199258fa809f2fc0e8cf936f55d0d5982471cdc3c", "name": "演示租约过期设备", "online": false, "platform": "windows"},
+    {"profile_id": "2", "id": "476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7", "name": "演示家庭主机", "online": true, "platform": "windows"},
+    {"profile_id": "2", "id": "235df67be1a03b6ab2e1a6c199258fa809f2fc0e8cf936f55d0d5982471cdc3c", "name": "演示租约过期设备", "online": false, "platform": "windows"}
+  ]
+}

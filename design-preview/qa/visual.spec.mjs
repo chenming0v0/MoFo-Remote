@@ -4,12 +4,13 @@ import { PNG } from 'pngjs';
 import { test, expect } from './evidence.mjs';
 import { boot, navigate, capture } from './interactions.mjs';
 import { visualSizes, themes, scenes, visualScenarios } from './visual-matrix.mjs';
+import { deviceSignature, expectedState } from './final-state.mjs';
 
 for (const size of visualSizes) for (const theme of themes) for (const scenario of visualScenarios) {
   for (const [scene, label] of Object.entries(scenes)) test(`C10/C11 ${size.name} ${theme} ${scenario} ${scene} 原型对照`, async ({ page, context }, info) => {
     await boot(page, size, scenario, theme); await navigate(page, label);
     const name = `${size.name}-${theme}-${scenario}-${scene}`;
-    const app = await capture(page, info, `${name}-app`);
+    const app = await capture(page, info, `${name}-app`, scene);
     const reference = await context.newPage();
     try {
       await reference.setViewportSize({ width: size.width, height: size.height });
@@ -17,6 +18,9 @@ for (const size of visualSizes) for (const theme of themes) for (const scenario 
       await expect(reference.locator('body')).toHaveAttribute('data-reference-ready', 'true');
       await reference.evaluate(() => document.fonts.ready);
       await expect.poll(() => reference.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
+      const referenceState = JSON.parse(await reference.locator('body').getAttribute('data-reference-state'));
+      expect(referenceState).toMatchObject({ scenario, platform: size.platform, scene, available_route_count: 0 });
+      expect(deviceSignature(referenceState.devices)).toEqual(deviceSignature(expectedState(scenario).devices));
       const bytes = await reference.locator('.screen').screenshot({ path: info.outputPath(`${name}-reference.png`), animations: 'disabled' });
       const ref = PNG.sync.read(bytes);
       expect([ref.width, ref.height]).toEqual([app.width, app.height]);
@@ -31,7 +35,8 @@ for (const size of visualSizes) for (const theme of themes) for (const scenario 
       const metadata = JSON.parse(await fs.readFile(info.outputPath(`${name}-app.metadata.json`), 'utf8'));
       const source = await page.request.get('/reference/source-manifest.json').then(r => r.json());
       await fs.writeFile(info.outputPath(`${name}-comparison.json`), JSON.stringify({ ...metadata, scene, reference_entry: reference.url(),
-        reference_source: source, app_image: `${name}-app.png`, reference_image: `${name}-reference.png`, difference_image: `${name}-difference.png`,
+        reference_source: source, reference_state: referenceState,
+        app_image: `${name}-app.png`, reference_image: `${name}-reference.png`, difference_image: `${name}-difference.png`,
         changed_pixels: changed, mean_absolute_rgb_error: sum / (app.width * app.height * 3),
         verdict: 'review-required', pixel_pass: false,
         alignment: 'same logical viewport/theme/scenario; original shell chrome removed; independent fixture adapter',

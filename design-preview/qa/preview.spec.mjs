@@ -10,7 +10,7 @@ for (const size of sizes) {
     await boot(page, size, scenario);
     for (const [scene, label] of [['devices', '我的设备'], ['assist', '远程协助'], ['servers', '服务器'], ['mine', '我的']]) {
       await navigate(page, label);
-      await capture(page, info, `${size.platform}-${scenario}-${scene}`);
+      await capture(page, info, `${size.platform}-${scenario}-${scene}`, scene);
     }
     const calls = await dtoCalls(page);
     assertZeroMedia(calls);

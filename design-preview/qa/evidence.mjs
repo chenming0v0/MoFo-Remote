@@ -43,6 +43,10 @@ export const test = base.extend({
       if (!page.isClosed()) {
         const calls = await page.locator('body').getAttribute('data-demo-calls');
         await fs.writeFile(info.outputPath('demo-dto.json'), redactFailureEvidence(calls || '[]'));
+        const state = await page.locator('body').getAttribute('data-preview-state');
+        const history = await page.locator('body').getAttribute('data-preview-state-history');
+        await fs.writeFile(info.outputPath('preview-state.json'), redactFailureEvidence(state || 'null'));
+        await fs.writeFile(info.outputPath('preview-state-history.json'), redactFailureEvidence(history || '[]'));
       }
       await info.attach('真实交互坐标与命中证据', { path: journal, contentType: 'application/x-ndjson' });
       if (info.status !== info.expectedStatus && !page.isClosed()) {

@@ -36,3 +36,7 @@ external fun publishContext(platform: String, scenario: String, entry: String, r
 
 @JsFun("(action) => { document.body.dataset.previewWindowAction = action; }")
 external fun publishWindow(action: String)
+
+// 保留启动阶段40条及最近80条；失败时仍能定位 list、身份过滤与页面快照之间的接缝。
+@JsFun("(value) => { const entry = JSON.parse(value); const history = JSON.parse(document.body.dataset.previewStateHistory || '[]'); history.push(entry); if (history.length > 120) history.splice(40, history.length - 120); document.body.dataset.previewState = value; document.body.dataset.previewStateHistory = JSON.stringify(history); }")
+external fun publishPreviewState(value: String)
