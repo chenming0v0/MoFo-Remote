@@ -328,3 +328,6 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 314 Windows真实自启动/防休眠已审阅整合为本地0277f10，217b8da启用正式Windows平台的4项原生测试。新增7项common状态回归、18项Windows回归，全部真实执行待云端；主仓shared-ui-contract的DesktopSystemSettingsTest暂留待随新gitlink一起提交，不能先推缺少该类的旧gitlink。
 - 单独将318修复daa25d5推到Oreach dev（相对164仅candidates.rs一行），该路径不触发media-native；16424e0媒体46718540953保持运行，新的Engine46722620010/46722633105继续检查。Oreach本地HEAD217b8da还有312/314/320三提交待批量推送，避免中断当前长媒体构建。
 - 321任务已持久化并在新temp工作树开始Android系统PiP，明确保持同Surface、当前授权/目标、系统回调回填及输入释放；不处理自动PIP/悬浮窗。310仍负责当前原型实际run的完整取证与必要修复。已完成代理关闭，工作树及WIP均保留。
+
+- 322已将Oreach本地五处Onexus固定引用更新到e17a398，提交06c6a4d；7项后端来源/relay纯Python合同检查通过，403文件静态检查通过。Onexus完整Rust push/PR与CF/CF→UDP均成功，生产代码与旧762逐字无变。
+- 队列复核：当前活动Oreach仅daa25d5的Engine/transport/Media Source和16424e0的完整Media Native，根仓仅fa46381的prototype push/PR；没有可确认废弃的旧任务需要取消，保留所有活动验收。164媒体Sunshine已进入完整bundle上传，双ABI依赖已完成并开始Android ABI/client后续。
