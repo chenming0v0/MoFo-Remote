@@ -58,7 +58,7 @@ preflight核对UI基础提交祖先、clean gitlink、全部commonMain文件逐�
 
 ## 用例与截图
 
-当前计划 **148项 Playwright用例**，精确每套数量及 **111张业务命名截图** 由 `qa/acceptance-manifest.json` 门禁约束；不得用总数量掩盖整套缺失。C01–C11的浏览器、共享域和外部待验范围记录在 `qa/coverage-plan.json`。
+当前计划 **166项 Playwright用例**，精确每套数量及 **147张业务命名截图** 由 `qa/acceptance-manifest.json` 门禁约束；原64组三联图继续完整验收。连接前配置新增18项用户路径与36张命名截图，精确清单见 `qa/preconnect-plan.json`。C01–C11的浏览器、共享域和外部待验范围记录在 `qa/coverage-plan.json`。
 
 - 设备、协助、服务器、我的四场景：390×844、844×390、1440×900、960×640；深浅色 × 未登录/双身份，共64组应用/参考/差异图。
 - 图集：深浅色各13页，完整覆盖73个Glyph及Android遮罩；图片入口：两平台×两主题，共4张。

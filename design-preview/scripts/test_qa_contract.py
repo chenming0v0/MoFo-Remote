@@ -116,7 +116,7 @@ class VerifyQARedactionTests(unittest.TestCase):
         self.assertEqual(MIN_INTERACTIONS, 41)
         self.assertEqual(MIN_APP_GROUPS, 40)
         manifest = json.loads((QA / 'acceptance-manifest.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(manifest['required_app_screenshots']), 111)
+        self.assertEqual(len(manifest['required_app_screenshots']), 147)
         for platform in ('android', 'windows'):
             self.assertIn(platform + '-demo-official-unsupported-route', manifest['required_app_screenshots'])
             self.assertIn(platform + '-route-selected', manifest['required_app_screenshots'])

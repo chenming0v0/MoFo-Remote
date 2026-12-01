@@ -112,7 +112,7 @@ def verify_preview_adapter():
         'DemoEnginePort.kt': (
             '"tailnet_media" -> tailnet.request(input)',
             '"media.snapshot", "media.events", "media.stop" -> mediaPlatform.request(operation, input)',
-            'internal val mediaPlatform = DemoMediaPlatform(tailnet)',
+            'internal val mediaPlatform = DemoMediaPlatform(tailnet, DemoPreconnectConfiguration(scenario))',
         ),
         'DemoRoutes.kt': (
             'grant == "media_session" && input.text("tailscale_network") != "tcp"',
