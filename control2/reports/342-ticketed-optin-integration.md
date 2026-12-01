@@ -1,0 +1,7 @@
+# 342：真实携票能力整合
+
+Onexus固定来源`012538b12decc6b16ce09b2f1e9fbf7b61c7edfe`，CF85项实际workerd通过，默认部署关闭。Oreach329/337分别整合63bf808/1b79cd7；临时Worker vars设置PUNCH_ENABLED="true"，七处后端pin统一，保留真实Engine能力查询/申请票据与STUN→同socket QUIC路径。来源检查新增第二个独立checkout的准确一致性。
+
+整合提交`fdd9536b97dc97475e9ff99575ced00ec7916f7a`已推dev。20项携票Python回归和7项relay来源回归通过；新增mock实际执行start_cf配置生成，确认只有临时Worker开启、秘密不入公开vars、默认配置不被改写。405文件静态与工作流YAML/bash检查通过。Windows host旧软件专用说明同步为实际自动探测，仍准确保持720p30。
+
+生产feature未开启，未部署；真实客户端端到端、Rust格式/编译/Clippy等待本候选云端。原始抓包/票据不上传，schema2保留test_runtime_capabilities和production_feature_enabled=false。

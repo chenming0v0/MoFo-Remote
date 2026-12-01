@@ -351,3 +351,12 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 329客户端携票E2E入口已提交f2f70e8，暂未合入；337独立复审，336在Onexus补明确opt-in但默认关闭的真实配置。只在隔离云端实例开启验收，正式服务未部署变更。
 - 338独立Windows host工作树处理硬编码encoder=software和只接受[software]的问题，按固定Sunshine实际选中记录回填硬件属性。当前双方启动仍固定720p30，120FPS尚未实现/实测，不能以Moonlight替换完成推导性能完成。
 - 根7dfa21a的workspace push/PR已成功；prototype push46729564900已进入实际148交互/截图，PR46729580407两次均因Kotlin插件获取失败，固定Maven POM当前HTTP200但不继续无限重试。根下一批暂不推以保留push实际视觉取证。
+
+
+## 2026-12-02 完整新候选整合（335–343）
+
+- Onexus `012538b12decc6b16ce09b2f1e9fbf7b61c7edfe`已推dev，真实CF push46732594799通过13文件85项（含新增42项PUNCH_ENABLED配置用例），精确artifact15533747184/ZIP SHAad76b2fba38c8aa3b34b7d45ccc9e6afcbc8f8f7e2f112c888d0ecfc0d23c81e/XML已核验，报告341。默认及线上配置仍关闭，没有deploy。
+- Oreach `fdd9536b97dc97475e9ff99575ced00ec7916f7a`已推dev：含PiP752d5c4/016859b、设备就绪e4c01fd/75fd95e、Windows Sunshine实际自动编码器选择b0f54b3、携票客户端63bf808/1b79cd7及新后端配置接线fdd9536。七处后端来源统一012538b，临时真实Worker显式配置PUNCH_ENABLED=true；生产能力不自动开启。20携票+7后端来源+77设备/PiP/音量及8Windows选择Python验证通过，405文件引擎静态通过；实际新候选Rust/Android/Windows仍待云端。
+- 引擎与根prototype并发取消改false，和media一致保留运行中结果，新候选排队。根gitlink同步上述已远端存在的两个SHA。当前8d37981的Engine/run46730362289/46730371835和root7dfa21a的prototype/run46729564900需继续拿终态；新推送不得据此直接算成功。
+- 手动启动新来源的云端锁/格式收集46734162476，检查新增Rust的实际rustfmt.diff；本机不运行cargo/rustfmt，不因格式刷新擅自升级依赖。
+- 339仍在独立root-temp工作树接Compose正负对照；未修改其新workflow/脚本。四仓PR保持草稿；120FPS仍受720p30协商与硬件实测缺口限制，VDD合规设备及最终原型视觉未完成。
