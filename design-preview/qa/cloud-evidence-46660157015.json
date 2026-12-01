@@ -1,0 +1,146 @@
+{
+  "run_id": 46660157015,
+  "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46660157015",
+  "event": "push",
+  "run_attempt": 1,
+  "status": "completed",
+  "conclusion": "failure",
+  "head_sha": "7c7850637d975c0dd7a6b9639bb49c2c1b021028",
+  "tested_checkout_sha": "7c7850637d975c0dd7a6b9639bb49c2c1b021028",
+  "checkout_sha_source": "artifact build/diagnostics/failure.json commit (GITHUB_SHA)",
+  "job_id": 142687611591,
+  "job_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46660157015/job/142687611591",
+  "started_at": "2026-12-01T13:48:41Z",
+  "completed_at": "2026-12-01T13:50:10Z",
+  "failed_step": "Build shared Compose UI for Wasm",
+  "failed_task": ":compileKotlinWasmJs",
+  "compiler_errors": [
+    "e: file:///home/runner/work/MoFo-Remote/MoFo-Remote/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneComponents.kt:592:9 Unresolved reference 'rotate'.",
+    "e: file:///home/runner/work/MoFo-Remote/MoFo-Remote/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneShell.kt:90:23 Argument type mismatch: actual type is '() -> Any', but '(() -> Unit)?' was expected."
+  ],
+  "artifact": {
+    "id": 15493892999,
+    "name": "oreach-prototype-failure-7c7850637d975c0dd7a6b9639bb49c2c1b021028",
+    "size_bytes": 11770,
+    "sha256": "52a83a8bd889ad14f3f487c31e71a2a612350bc409e344de23d8e062fd31a4c8",
+    "expires_at": "2026-12-15T13:50:06Z",
+    "entries": [
+      {
+        "path": "build/diagnostics/failure.json",
+        "bytes": 186,
+        "sha256": "5f1b2b4ad36a13494140673d70d5c092031eb23ef1247c64123e0e38933b54f1"
+      },
+      {
+        "path": "build/diagnostics/gradle.log",
+        "bytes": 25436,
+        "sha256": "8def503a2447f8d09d5496849969ac998216054118c0669b77fadb4d5517bede"
+      },
+      {
+        "path": "build/diagnostics/shared-source-before.json",
+        "bytes": 20877,
+        "sha256": "4c9cbe2e2f0206b713b1ca89cc1cf58fd5c3c2f80d4f28354427a5ab2dd23214"
+      }
+    ]
+  },
+  "shared_source": {
+    "commit": "f852fbef3871677477193d1493c9c46c27ca9dd7",
+    "file_count": 148,
+    "sha256": "d8cc8aa51044c96d07e8af085b15ec9506d61579aa47b06eef0294ed1e7412ff",
+    "all_files_match_pinned_git": true
+  },
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-java@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify preinstalled Node and npm",
+      "conclusion": "success"
+    },
+    {
+      "name": "Regress recorded cloud interaction geometry",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run gradle/actions/wrapper-validation@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify pinned shared source and wrapper",
+      "conclusion": "success"
+    },
+    {
+      "name": "Prepare verified Chinese font",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build shared Compose UI for Wasm",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Assemble source and license notices",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Install pinned visual acceptance tools",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Exercise official roots, four sizes, assets and prototype references",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Package accepted preview and checksums",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Upload accepted preview",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Collect failure diagnostics",
+      "conclusion": "success"
+    },
+    {
+      "name": "Upload failure diagnostics",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Post Run actions/setup-java@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "failure_owner": "Chenova-Oreach commonMain",
+  "observed_shared_fix_sha": "71ee673701fd72922f9717b675285216ffd7ff57",
+  "observed_shared_fix_status": "source diff inspected; not built by this run",
+  "retry_performed": false,
+  "retry_reason": "确定的共享源码编译错误，不符合一次依赖网络故障重跑条件",
+  "browser_tests_executed": false,
+  "screenshots_available": false,
+  "visual_review_status": "blocked_before_render",
+  "report": "control2/reports/262-prototype-cloud-build-and-visual.md"
+}
