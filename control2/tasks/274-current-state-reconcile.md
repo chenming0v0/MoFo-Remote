@@ -1,0 +1,3 @@
+# 274：当前证据与打洞配置文档校正
+
+主代理只改STATE/DECISIONS及本轮任务报告。先核229报告、CF punch.ts/meta.ts与当前成功run，将D023旧public.stun_endpoints回退改成已实现的独立public.punch_endpoints；区分已实现HTTP签票和未接通的Oreach/Ornova携票客户端，features.punch仍false。更新46660930296最终失败和已复核原生成功、f3引擎与传输成功事实。保留历史记录、SHA与失败，不把计划或夹具写成云端验收。限定文档路径提交，不收录运行代理的267/270/272任务或源码。

@@ -249,3 +249,13 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - Ornova a57d949 的push46659098264、PR46659109377均成功；26项来源/结果/日志hash核对，真实TURN九场景全过。中继退出4351ms、双端cancel64357ms，媒体关闭/拒绝发送成立且无runner补清理。Oreach原b48125b与a57生产代码一致，保留已审核锁文件，见265成功证据。
 - 264 f68c7bc修复Skiko在Node初始化失败，改用真实云端Chromium，148交互用例/111业务图/64对照门槛保留。推本次主仓后再执行；实际图像尚未产出，不能称像素验收完成。
 - 媒体run46660930296（71ee673）仍在运行；263补正式PhoneApp入口双轮媒体，266补正式Windows平台测试门禁。所有编译/媒体/截图仍只云端；合规VDD设备和120fps硬件证据未具备。
+
+
+## 2026-12-01 最新云端证据与剩余工作（267–274）
+
+- 引擎 run46663207049 / Oreach f3c2d59 已完成成功，Linux、Android、Windows均通过。传输run46663207661也成功；QUIC13项、PMTU4项、Tailnet5项及批准/控制/撤销门禁通过，来源/日志/结果哈希已复核，见268。传输证据的media_presented/input_feedback_verified均false，不代替画面输入验收。
+- 媒体run46660930296 / 71ee673已结束failure。Windows native产物42文件、Android client产物23文件及各54个构建脚本hash逐项通过。Windows双轮各782呈现、首帧16/13ms、静音；Android引擎decoded142/136、presented141/136、各191040音频帧，API34 x86_64软件解码。详271，均证明frames_decoded或平台呈现实际大于零，尚无120fps性能证据。
+- 同run的Windows准备/OCR/独立protocol-os成功，live约29.91FPS但按钮文字反馈超时。273修测试的桌面→视频留黑坐标及连续点击反馈时序，Oreach dfd1359，20组Python往返校验通过；完整媒体需新SHA云端。Android七场景失败交272修真实UI查找与诊断。
+- Oreach本地新增正式Windows平台测试门禁0c381f2、官方文案fedc01b、正式PhoneApp双轮媒体021fbf2、Windows输入dfd1359。等待272交付审阅后统一推dev，避免反复取消长媒体构建。263/266不以静态验证冒充正式平台成功。
+- 原型预览0acf的46665203259/46665217540由267跟踪，148用例、111业务图、64组对照门槛保留；实际图像和逐项审图尚未完成。270复核剩余正式功能，报告完成后再安排实现。原型目录只读。
+- Onexus7620932的签票/验票和官方账号、设备、批准控制面已通过；Oreach/Ornova携票客户端仍缺，features.punch保持false。D023旧STUN回退已按229改正为独立public.punch_endpoints。VDD合规设备、120fps实测和同SHA正式发布构建仍待完成，草稿PR不合main。

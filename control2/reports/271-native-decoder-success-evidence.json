@@ -1,0 +1,103 @@
+{
+  "run_id": 46660930296,
+  "run_attempt": 1,
+  "source_sha": "71ee673701fd72922f9717b675285216ffd7ff57",
+  "run_conclusion": "failure",
+  "scope": "平台解码与呈现独立回归；完整应用媒体闭环仍失败",
+  "artifacts": [
+    {
+      "artifact_id": 15497191881,
+      "name": "media-hosted-evidence-46660930296-1",
+      "manifest_sha256": "9612734f9e6e767c0763e2839dd7481a55515b9370600d36714642a1b964520e",
+      "verified_files": 42,
+      "source_build_scripts_verified": 54,
+      "build_info_sha256": "12753b2e6bcb87bf2a55c51b0c07d68affb6a86d386bf6453f2f2a3089312160",
+      "rounds": [
+        {
+          "kind": "local_sink_regression",
+          "round": 1,
+          "presented_frames": 782,
+          "first_frame_ms": 16,
+          "audio_frames_played": 0,
+          "muted": true,
+          "hwnd_preserved": true,
+          "cleanup_completed": true
+        },
+        {
+          "kind": "local_sink_regression",
+          "round": 2,
+          "presented_frames": 782,
+          "first_frame_ms": 13,
+          "audio_frames_played": 0,
+          "muted": true,
+          "hwnd_preserved": true,
+          "cleanup_completed": true
+        }
+      ]
+    },
+    {
+      "artifact_id": 15496646642,
+      "name": "media-android-client-46660930296-1",
+      "manifest_sha256": "4b70cf609e0ef1bc456808ceeac086e44bcf40f5eeb0aab16dcb21d0d856d3c2",
+      "verified_files": 23,
+      "source_build_scripts_verified": 54,
+      "build_info_sha256": "92cc8df975da52733ec06cf6ef79f6e94a6b0e14a70121a253ba352aa10bdcc7",
+      "rounds": [
+        {
+          "pass": 0,
+          "decoded": 146,
+          "presented": 146,
+          "audio_played_frames": 191040,
+          "idr_requests": 1,
+          "last_pts_us": 10866658,
+          "sdk": 34,
+          "abi": "x86_64",
+          "statistics": {
+            "frames_received": 147,
+            "frames_decoded": 142,
+            "frames_presented": 141,
+            "last_presented_pts_us": 10699993,
+            "last_presented_monotonic_us": 83055167,
+            "audio_packets_received": 199,
+            "audio_frames_decoded": 191040,
+            "audio_frames_played": 191040,
+            "audio_frames_captured": 0,
+            "video_packets_dropped": 1,
+            "oversize_datagrams": 0,
+            "video_queue_age_us": 0,
+            "decoder_name": "c2.android.avc.decoder",
+            "encoder_name": null,
+            "audio_source": "remote_opus"
+          }
+        },
+        {
+          "pass": 1,
+          "decoded": 146,
+          "presented": 146,
+          "audio_played_frames": 191040,
+          "idr_requests": 1,
+          "last_pts_us": 10866658,
+          "sdk": 34,
+          "abi": "x86_64",
+          "statistics": {
+            "frames_received": 142,
+            "frames_decoded": 136,
+            "frames_presented": 136,
+            "last_presented_pts_us": 10533328,
+            "last_presented_monotonic_us": 93412008,
+            "audio_packets_received": 199,
+            "audio_frames_decoded": 191040,
+            "audio_frames_played": 191040,
+            "audio_frames_captured": 0,
+            "video_packets_dropped": 1,
+            "oversize_datagrams": 0,
+            "video_queue_age_us": 0,
+            "decoder_name": "c2.android.avc.decoder",
+            "encoder_name": null,
+            "audio_source": "remote_opus"
+          }
+        }
+      ]
+    }
+  ]
+}
