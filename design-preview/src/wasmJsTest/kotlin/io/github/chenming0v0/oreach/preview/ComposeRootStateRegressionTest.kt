@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import io.github.chenming0v0.oreach.domain.LocalDevice
@@ -74,7 +75,7 @@ class ComposeRootStateRegressionTest {
             val slots = observation.slots()
             assertEquals(listOf(0, 1), slots, "正式根必须有独立的收集槽和页面模型槽")
             assertTrue(engine.officialAccount.requested)
-            onNodeWithText("演示家庭主机").assertExists()
+            assertDeviceRow(platform, "演示家庭主机")
             onNodeWithText("演示工作站").assertDoesNotExist()
             onNodeWithText("还没有可控设备").assertDoesNotExist()
 
@@ -85,13 +86,19 @@ class ComposeRootStateRegressionTest {
                 initialized = true, busy = false)
             awaitStage(platform, "官方账号与初始化", second, observation)
             assertEquals(slots, observation.slots(), "第二轮必须更新同一对槽位，不能重建根掩盖停滞")
-            onNodeWithText("演示家庭主机").assertExists()
-            onNodeWithText("演示工作站").assertExists()
+            assertDeviceRow(platform, "演示家庭主机")
+            assertDeviceRow(platform, "演示工作站")
             onNodeWithText("还没有可控设备").assertDoesNotExist()
         } finally {
             observation.dispose()
             engine.shutdown()
         }
+    }
+
+    private fun ComposeUiTest.assertDeviceRow(platform: String, name: String) {
+        // 桌面侧栏也显示设备名；在线文字只属于正式设备行的合并语义。
+        val device = hasText(name)
+        onNode(if (platform == "windows") device and hasText("在线") else device).assertExists()
     }
 
     private suspend fun ComposeUiTest.awaitStage(platform: String, label: String,
