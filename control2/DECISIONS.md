@@ -82,3 +82,27 @@
 
 ## D021：采用已通过全平台门禁的 Ornova 依赖提交
 Ornova `dev2` 固定到 `b48125bf327183d352675bf034823ddd6eb9312f`；GitHub-hosted runs `46384486049`、`46384477850` attempt 1 的 Linux、Windows、Android arm64、真实 TURN relay、锁文件和最终 gate 全部成功。Onexus 与 Oreach 使用完整不可变 SHA，后续 Cargo.lock 仅接受对应 GitHub-hosted lock-refresh artifact 审核后回填。来源更新及 CF 官方健康/能力/OpenAPI 实测进度记于 Chenova-Onexus Issue #1；固定来源集成报告见 `control2/reports/178-onexus-ornova-pin.md` 与 `179-oreach-ornova-pin.md`。
+
+## D022：控制面引导与数据面打洞分离
+辰林确认采用「CF 只做引导、自建服务器执行真实打洞」的拓扑。该拓扑与 PLAN 第 2 节既有结论及 D014、D020 一致，本条将其固化为不可回退的实现边界：
+
+1. cf-edge（官方 `https://p2p.chenl.ing`）只承担 HTTPS 控制面：账号、设备、会话批准、候选交换（`/v0/sessions/{session_id}/candidates`）与 punch 票据签发（`/v0/sessions/{session_id}/punch_grants`）。它不接收、不转发任何 UDP，也不代理 STUN、TURN 或媒体流量。
+2. 真实打洞由独立自建 UDP 服务完成。端侧取得 `PunchGrant` 后直接向其中的 `udp_endpoints` 执行 Ornova UDP 探测与打洞；票据 30 秒有效、`relay_allowed` 恒为 false，且只授权本设备、本会话与指定 probe 公钥。
+3. 能力声明必须与实现一致。cf-edge 在 `/v0/capabilities` 上保持 `features.punch=false`、`features.relay=false`、`stun_endpoints=[]`，`/v0/sessions/{session_id}/relay_allocations` 返回 422 `RELAY_UNAVAILABLE`；数据面接入并通过验收前，不得把 `punch_grants` 标为已实现。
+4. 自建 all-in-one（Rust 单二进制）在同一进程内同时提供控制面、打洞与可选标准 TURN 中继（D014），对外仍只暴露与 cf-edge 对齐的 OpenAPI。
+5. 打洞失败不自动降级到中继；需要中继的用户使用自建后端，自建后端默认开启中继。
+6. 本条不新增 HTTP 端点。`openapi.planned.yaml` 已声明原始 UDP、STUN 报文、打洞、握手、媒体与 relay 转发不属于 HTTP OpenAPI，此处只固定职责划分。
+
+来源：辰林 2026-12-01 确认。
+
+## D023：punch 票据格式 v1
+cf-edge 的 `issue_punch_grant` 只签发短效授权令牌，不承载任何加密材料；实际打洞仍由 ornova/0.2 的标准 STUN Binding Indication 与 QUIC/TLS 认证完成。格式固定为：
+
+```text
+ticket = "p1." + b64url(canonical_payload) + "." + b64url(HMAC-SHA256(secret, "onexus/punch/v1\0" + canonical_payload))
+payload = {"v":1,"sid","dev","peer","probe","exp","eps"}
+```
+
+`canonical_payload` 为键排序、无空格的 JSON 文本，签名输入取其 UTF-8 字节。`secret` 来自 `PUNCH_TICKET_SECRET`（base64url，解码后至少 32 字节），由 cf-edge 与自建打洞服务共享；打洞服务离线验票，CF 不接收也不转发任何 UDP。`exp` 取 `min(下一个 30 秒窗口边界, session.expires_at, admission_expires_at)`，同一窗口内相同 `probe_public_key` 的重试产生逐字节相同的票据，因此无需幂等表。`relay_allowed` 恒为 `false`。
+
+打洞服务端点来自 `PUNCH_UDP_ENDPOINTS`（JSON 数组）或可陈旧的 KV `public.stun_endpoints`；两者都为空或密钥缺失时返回 `503 PUNCH_UNAVAILABLE`，`features.punch` 保持 `false`。该格式只使用标准 HMAC-SHA256，属于授权令牌而非新的加密协议。
