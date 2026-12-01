@@ -324,3 +324,7 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 16424e0的传输push46718540479/PR46718554356全部success。主代理核验tailnet-consent artifact15525788001、ZIP SHA256 707ffb3a3370deca0d08e80a52c3b8efab4c3fb26e344da55369689a6d32bc6a、全部成员/17项源码hash；6通道双端均passed，3路UDP ready与全部6种长度完成，本轮每阶段仅发1次。终态/批准/控制/故障/传输共18项通过，证据319-tailnet-six-channel-success.json；仍不代替画面与输入反馈验收。
 - Shared UI PR46718554305 attempt2已success，依赖获取首次失败已闭环。Engine46718540661通过真实relay与Rust测试后在Clippy explicit_auto_deref失败，318单行修复保存为本地daa25d5，待统一推；没有增加allow或修改密钥处理。
 - 312双端音量已交付并全文审阅，限定7文件整合为Oreach本地7de41ae，18项纯Python回归通过。原8次场景保留并新增控制/观看/无音频3次，共11次；同SHA实际双AVD验收仍待运行。当前不为这两项本地提交打断运行中的16424e0媒体构建，等待当前批次统一推送。
+
+- 314 Windows真实自启动/防休眠已审阅整合为本地0277f10，217b8da启用正式Windows平台的4项原生测试。新增7项common状态回归、18项Windows回归，全部真实执行待云端；主仓shared-ui-contract的DesktopSystemSettingsTest暂留待随新gitlink一起提交，不能先推缺少该类的旧gitlink。
+- 单独将318修复daa25d5推到Oreach dev（相对164仅candidates.rs一行），该路径不触发media-native；16424e0媒体46718540953保持运行，新的Engine46722620010/46722633105继续检查。Oreach本地HEAD217b8da还有312/314/320三提交待批量推送，避免中断当前长媒体构建。
+- 321任务已持久化并在新temp工作树开始Android系统PiP，明确保持同Surface、当前授权/目标、系统回调回填及输入释放；不处理自动PIP/悬浮窗。310仍负责当前原型实际run的完整取证与必要修复。已完成代理关闭，工作树及WIP均保留。
