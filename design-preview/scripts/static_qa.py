@@ -9,13 +9,22 @@ from verify_contract import verify_contract, PACKAGE
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def verify_test_classes(repo):
+    # 与 Wasm 的实际测试源码集一致，包含预览自身的真实 Compose 根回归。
+    roots = (repo / 'app/src/commonTest/kotlin', ROOT / 'src/commonTest/kotlin',
+             ROOT / 'src/wasmJsTest/kotlin')
+    contract = json.loads((ROOT / 'shared-ui-contract.json').read_text(encoding='utf-8'))
+    classes = {name for root in roots for p in root.rglob('*.kt')
+               for name in re.findall(r'\bclass\s+(\w+Test)\b', p.read_text(encoding='utf-8'))}
+    missing = set(contract['required_test_classes']) - classes
+    assert not missing, f'缺少共享测试：{missing}'
+    return classes
+
+
 def verify_static(repo):
     snapshot = verify_contract(repo)
     kotlin = repo / 'app/src/commonMain' / PACKAGE
-    tests = repo / 'app/src/commonTest/kotlin'
-    contract = json.loads((ROOT / 'shared-ui-contract.json').read_text(encoding='utf-8'))
-    classes = {name for p in tests.rglob('*.kt') for name in re.findall(r'\bclass\s+(\w+Test)\b', p.read_text(encoding='utf-8'))}
-    assert set(contract['required_test_classes']) <= classes, f'缺少共享测试：{set(contract["required_test_classes"]) - classes}'
+    classes = verify_test_classes(repo)
     # 定位器依据真实页面文案和入口核对；检查不代替浏览器的布局/输入验证。
     checks = {
         'ui/phone/PhoneShell.kt': ['fun PhoneApp(', 'PhoneGuideHost(', 'mounts.phoneSession('],
