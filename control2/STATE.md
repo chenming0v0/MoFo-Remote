@@ -4,7 +4,7 @@
 - 开发目录 C:/Users/HEI/Desktop/MoFo-Remote(2)；用户授权只读 C:/Users/HEI/Desktop/MoFo-Remote(3) 高保真原型。四仓 dev → main，main 为默认且受保护；poor-dev / poor-main、对照组标签及 Release 原样保留。
 - CLOUD-ONLY.md：本机禁止安装/启动/调试应用、Sunshine/Moonlight、模拟器/驱动/runner；所有编译/运行测试真正GitHub云端。只源码/静态/文件/hash/GitHub编排。
 - 不联系运行代理、不改其独占范围；最终全文读报告后close再整合。不能rm -rf、不能输出secret。
-- v0.1.0-control2.1 prerelease 非 latest；四仓恢复快照已推，main 保护已复核；改名关闭的四个草稿 PR 待重建，尚无最终 Release。
+- v0.1.0-control2.1 prerelease 非 latest；四仓恢复快照已推，main 保护已复核；四个 dev → main 草稿 PR 已重建：主仓#9、Oreach#8、Onexus#8、Ornova#10，尚无最终 Release。
 
 ## 最新整合
 - Ornova a4d54b7：标准QUIC/TLS1.3+PMTU，46260886154/46260889710三平台成功，依赖固定此rev。
@@ -204,3 +204,21 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 当前正式媒体新run46634068043，SHA6a9db6da5e24bb4b289f57901190b2ba160a7726，排队/运行；来源run46634067334已通过静态回归在打包。此前46633681471因新提交取消，不作运行结果。
 - Onexus9c4bc8d的新Rust run46631863509：Windows完整成功，Linux正跑最后标准TURN独立客户端；CF成功。Oreach旧后端pin仍需等Linux结果后更新。
 - 227审计、234 Android系统测试修复仍运行，不能联系或修改独占文件。完成报告后再接UI实施及双端测试修复。
+
+### 已验收后端同步与并行修复（19:35左右）
+
+- Onexus 9c4bc8d 的Rust push/PR run46631863509/46631856110完整成功，Linux真实标准TURN、Windows构建/HTTPS/UDP和打包通过；CF run46631863583/46631856218成功。PR#8已按实际结果更新，保持草稿。
+- Oreach本地51b9806修复双端测试UiScrollable事件超时后提前停止查找，234报告已全文审阅。后续237复用Faraday（01a230f9-9253-7d41-9c5c-24eba1d5e59c）追查两轮设备注册超时并保留脱敏失败诊断，独占androidTest相关文件，不改生产UI/decoder。
+- Oreach本地7d7339c同步relay与host-pair后端pin到9c4bc8d，包含JSON锁、workflow、合同测试；七轮证据按case/audio独立保存，汇总核对身份避免静音被有声覆盖。7+11项文件合同、5组真实汇总代码夹具通过；暂未推送，等待本轮首次媒体编译结果统一修复。
+- 新月光run46634068043已通过双ABI native依赖、Kotlin、源码vendor/许可/完整来源、WASAPI、MTU；Android模拟器ABI与client构建运行中，Windows native与Sunshine构建运行中，尚无新解码呈现结果。
+- 新PR transport run46634074440的Tailnet pending到期仍host=closed/client=expired（旧160263c未覆盖全部路径），确切日志在scratch/239-tailnet。239交Hegel（01a2315a-8462-7161-a4af-7891b9127231），仅tailnet_media源码/测试；不能放宽expired断言。
+- 238交Harvey（01a23158-3d37-7763-8d5c-0305d7062d91）按原181授权，用当前SHA成功CF artifact同步既有onexus-control2 Worker契约并运行官方smoke；保留D1/KV/绑定/数据，不本机构建或读取token。227原型审计仍在最终核验报告，未开始改UI。
+
+### 月光真实解码已取得首轮证据，UI原貌已保存
+
+- 46634068043/6a9db6d 的android-client job142601822951成功，3项真实instrumentation通过；20项产物哈希核验通过。两轮引擎decoded/presented分别143/143、141/141，每轮播放191040音频帧；已查看实际1280×720测试画面。不是120fps硬件性能验收，详reports/232-moonlight-cloud-results.md。
+- 同SHA来源run46634067334完整成功（含Sunshine构建/审计/来源包）；Windows新月光native编译已完成，正跑双轮renderer。host-pair仍用旧测试夹具在当前run跑，234/237修复待下一SHA。
+- 237诊断aed8308和239 Tailnet终态修复f572cb8已完整审阅并关闭；Oreach本地dev当前f572cb8，尚未推送。注册原因需下一轮新脱敏证据，Tailnet回归需新云端。
+- UI审计227完整报告已读。43原始WIP按232哈希逐字节保存到独立Oreach工作树 .local/wt/ui，分支codex/prototype-parity-20261201，基线提交53cd29d；主Oreach原件保持不变。快照自带两处既有EOF空行，未为备份改字节。
+- 240（Archimedes，01a230fe-0b81-75c2-8501-abdf6fb7a860）负责A组真实状态/动作/根；241（Hubble，01a23160-9cfd-77d1-aa9d-f12cbd8394a4）负责F组精确SVG/原型图片/主题；243（Faraday，01a230f9-9253-7d41-9c5c-24eba1d5e59c）负责D组完整会话/输入组件。全部仅写UI工作树互斥范围。238 CF部署仍活动。
+- 主代理242已提交UI工作树5fedbdc：引导先开场景再找目标、保持返回方向、提供SecretGuideSeenStore。正式根持久化接线待240完成后整合，详报告。UI B/C页面真实按钮、E扫码、G同入口云端预览尚待后续任务，不能宣称原型全部完成。
