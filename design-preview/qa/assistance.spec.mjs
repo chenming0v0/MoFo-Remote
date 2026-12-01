@@ -2,6 +2,7 @@
 import { test, expect } from './evidence.mjs';
 import { boot, sizes, navigate, useForm, enterText, clickAction, capture, control } from './interactions.mjs';
 import { callsFor, lastCall } from './flows.mjs';
+import { routeDialog } from './semantic-locators.mjs';
 
 for (const size of sizes) test(`${size.platform} C05 协助查询携带指定账号和伙伴ID`, async ({ page }, info) => {
   await boot(page, size, 'success'); await navigate(page, '远程协助');
@@ -17,6 +18,8 @@ for (const size of sizes) test(`${size.platform} C05 协助查询携带指定账
   expect(discovery.request.sources.some(s => s.profile_id === '1')).toBe(true);
   expect(discovery.response.routes.some(r => r.profile_id === '1' && !r.available && r.reason_code === 'unsupported')).toBe(true);
   expect(await callsFor(page, 'connect')).toEqual([]);
-  await expect(control(page, '连接')).toBeDisabled();
+  const dialog = routeDialog(page);
+  await expect(dialog).toBeAttached();
+  await expect(control(page, '连接', dialog)).toBeDisabled();
   await capture(page, info, `${size.platform}-assist-source-bound`);
 });

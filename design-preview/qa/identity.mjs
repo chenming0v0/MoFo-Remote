@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { titleControl } from './title-controls.mjs';
 import { expect } from './evidence.mjs';
+import { semanticText } from './semantic-locators.mjs';
 import { clickAction, navigate, control } from './interactions.mjs';
 
 export async function openAccount(page, size, username = '官方演示账号') {
@@ -11,7 +12,7 @@ export async function openAccount(page, size, username = '官方演示账号') {
     await titleControl(page, 'account');
     await clickAction(page, '我的账号');
   }
-  await expect(page.getByText('我的账号', { exact: true })).toBeAttached();
+  await expect(semanticText(page, '我的账号')).toBeAttached();
 }
 export const identityCard = control;
 export async function chooseIdentity(page, label) {

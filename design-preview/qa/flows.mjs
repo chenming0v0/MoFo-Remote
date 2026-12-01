@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { deviceSurface } from './title-controls.mjs';
 import { expect } from './evidence.mjs';
+import { routeDialog } from './semantic-locators.mjs';
 import { clickAction, navigate, enterText, dtoCalls, control, clickSemantic, useForm } from './interactions.mjs';
 
 export const password = ['SYNTHETIC', '127', 'LOGIN'].join('_');
@@ -41,7 +42,7 @@ export async function openDevice(page, name = '演示工作站') {
 export async function openRoute(page, mode = '远程控制') {
   if (mode === '远程控制') await deviceSurface(page);
   else await clickAction(page, mode);
-  await expect(page.getByText(`${mode} · 选择线路`, { exact: true })).toBeAttached();
+  await expect(routeDialog(page, mode)).toBeAttached();
 }
 export function assertZeroMedia(calls) {
   for (const call of calls) {

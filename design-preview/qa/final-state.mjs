@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import fs from 'node:fs/promises';
 import { expect, record } from './evidence.mjs';
+import { control, semanticText } from './semantic-locators.mjs';
 
 const fixture = JSON.parse(await fs.readFile(new URL('./fixtures/final-state.json', import.meta.url), 'utf8'));
 export function expectedState(scenario) {
@@ -74,10 +75,15 @@ export async function assertScenarioPage(page, scene) {
     const empty = page.getByText('还没有可控设备', { exact: true });
     await expect(empty).toHaveCount(expected.devices.length ? 0 : 1);
     result.empty_devices = expected.devices.length === 0;
+    if (result.empty_devices) {
+      const signedIn = expected.profiles.length > 0;
+      await expect(control(page, signedIn ? '刷新设备' : '去登录')).toHaveCount(1);
+      if (signedIn) await expect(control(page, '去登录')).toHaveCount(0);
+    }
     for (const name of [...new Set(expected.devices.map(d => d.name))]) {
       // 桌面侧栏也显示设备名，正文副本位于语义顺序末尾；数量按 profile 保留。
       const count = expected.devices.filter(d => d.name === name).length;
-      const nodes = page.getByText(name, { exact: true }).locator('xpath=ancestor-or-self::*[self::button or @role="button"][1]');
+      const nodes = control(page, name);
       await expect(nodes).toHaveCount(count * (platform === 'windows' ? 2 : 1));
       for (let i = 0; i < count; i++) {
         const card = nodes.nth((platform === 'windows' ? count : 0) + i);
@@ -98,8 +104,8 @@ export async function assertScenarioPage(page, scene) {
     }
   }
   if (scene === 'servers') {
-    await expect(page.getByText('暂无可用线路', { exact: true })).toHaveCount(1);
-    await expect(page.getByText('Ornova 直连', { exact: true })).toHaveCount(0);
+    await expect(semanticText(page, '暂无可用线路')).toHaveCount(1);
+    await expect(semanticText(page, 'Ornova 直连')).toHaveCount(0);
     result.empty_routes = true;
   }
   await record(page, 'final-page-state', { observation, page_state: result });

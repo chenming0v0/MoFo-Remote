@@ -4,6 +4,8 @@ import { inspectGeometry } from './geometry.mjs';
 import { waitForFinalState, readFinalState, assertScenarioPage } from './final-state.mjs';
 import { PNG } from 'pngjs';
 import fs from 'node:fs/promises';
+import { control, semanticText } from './semantic-locators.mjs';
+export { control } from './semantic-locators.mjs';
 
 export const sizes = [
   { platform: 'windows', width: 1440, height: 900 },
@@ -105,13 +107,7 @@ export async function clickSemantic(page, locator, scroll = true, ready, waitEna
   await page.mouse.click(geometry.point.x, geometry.point.y);
 }
 
-// 只读取合并后的语义名称，优先最近可点击节点；不调用语义 click。
-export function control(page, label) {
-  // 精确文本先定位，随后取最近可点击祖先；多段 BasicText 的 textContent 不一定含分隔空格。
-  return page.getByText(label, { exact: true }).locator(
-    'xpath=ancestor-or-self::*[self::button or self::a[@href] or @role="button" or @role="tab" or @role="radio"][1]',
-  );
-}
+// 定位使用合并后的可访问名称；实际操作仍通过 Canvas 的鼠标坐标执行。
 export async function clickAction(page, label, waitEnabled = false) {
   await clickSemantic(page, control(page, label), true, undefined, waitEnabled);
 }
@@ -144,7 +140,7 @@ export async function navigate(page, label) {
 
 const forms = new WeakMap();
 export async function useForm(page, title, labels) {
-  await expect(page.getByText(title, { exact: true }).first()).toBeAttached();
+  await expect(semanticText(page, title).first()).toBeAttached();
   const boxes = page.getByRole('textbox').and(page.locator('div[contenteditable="true"]'));
   await expect(boxes).toHaveCount(labels.length);
   forms.set(page, { title, labels });
@@ -157,7 +153,7 @@ export function field(page, label) {
 
 export async function enterText(page, label, value) {
   const form = forms.get(page);
-  await expect(page.getByText(form.title, { exact: true }).first()).toBeAttached();
+  await expect(semanticText(page, form.title).first()).toBeAttached();
   await expect(page.getByRole('textbox').and(page.locator('div[contenteditable="true"]'))).toHaveCount(form.labels.length);
   await expect(field(page, label)).toHaveCount(1);
   await clickSemantic(page, field(page, label));

@@ -11,7 +11,7 @@
   MF.officialLines = [];
   MF.tsLines = [];
   // 保留无候选的空线路卡，同时让服务器列表能展示尚未测速的服务器行。
-  MF.lines = () => S.auth.servers.map((server) => ({
+  MF.lines = () => MF.state.auth.servers.map((server) => ({
     id: 'srv-' + server.id, name: server.name, sub: '', base: null, src: 'server',
     srcKey: 'server:' + server.id, ok: false, offline: !server.online, server,
   }));
