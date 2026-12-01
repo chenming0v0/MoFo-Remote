@@ -1,0 +1,228 @@
+{
+  "run": {
+    "attempt": 1,
+    "conclusion": "success",
+    "databaseId": 46715097349,
+    "headSha": "96e7760cf0fdaa7ebb9f19c7b8f14af79c9b2e2a",
+    "status": "completed",
+    "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46715097349"
+  },
+  "artifact_id": 15524436657,
+  "archive_sha256": "eee193a03579c3929f03819461de0aeb06e80e6b18c9239a28184f2411520100",
+  "archive_crc": "passed",
+  "xml_count": 41,
+  "testcases": 252,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "classes": {
+    "AccountDeviceLibraryTest": 4,
+    "AccountLogoutTest": 4,
+    "AccountPasswordTest": 9,
+    "AccountRemovalNoticeTest": 3,
+    "AccountStoreTest": 6,
+    "ConnectionStoreTest": 5,
+    "ControlAccountTest": 6,
+    "ControlApprovalTest": 6,
+    "IdentitySelectionTest": 5,
+    "LatencyTest": 3,
+    "MediaAuthorizationTest": 8,
+    "MultiAccountTest": 4,
+    "MediaLifecycleTest": 10,
+    "PeerTrustFailureTest": 10,
+    "PeerTrustTest": 7,
+    "PreferencesAndLibraryTest": 3,
+    "RealRoutesTest": 6,
+    "RouteSelectionTest": 7,
+    "TailnetApprovalTest": 8,
+    "TailnetMediaConnectionTest": 14,
+    "TailnetMediaDtoTest": 7,
+    "TailscaleControlTest": 7,
+    "PasswordVisibilityStateTest": 2,
+    "PrototypeAssetsTest": 6,
+    "DesktopBusinessTest": 12,
+    "GuideLifecycleTest": 5,
+    "UiInputSenderTest": 6,
+    "RegistrationDraftTest": 2,
+    "UiContractTest": 7,
+    "PhoneBusinessContractTest": 12,
+    "RemoteKeymapStorageTest": 4,
+    "RemoteMountInputTest": 7,
+    "RemoteMountProjectionTest": 5,
+    "RemotePresentedFrameRateTest": 11,
+    "DeviceRevocationModelsTest": 6,
+    "DeviceRevocationTest": 3,
+    "ScanPayloadTest": 4,
+    "KeymapPersistenceTest": 4,
+    "RemoteInputContractTest": 6,
+    "RemoteMediaSlotTest": 1,
+    "RemoteSessionStateTest": 7
+  },
+  "files": {
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.AccountDeviceLibraryTest.xml": {
+      "sha256": "ff634a088d88c8ebf5d9b8b4c99f40a913fce2e6c1748371f781a793937ba583",
+      "testcases": 4
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.AccountLogoutTest.xml": {
+      "sha256": "1a0b89568140a5b63c03f8f9d5126cbf728b46376aa8323b252f996938da8ff4",
+      "testcases": 4
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.AccountPasswordTest.xml": {
+      "sha256": "ebbbc0db1c446fdb63a66c9a1d84a6063bf89e0d0c1684576dbfbf227bc2cb7b",
+      "testcases": 9
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.AccountRemovalNoticeTest.xml": {
+      "sha256": "0374b9e545e08ee64c884f54b1c376e0b7f60d2fca537b8a168f5cac0fa369b8",
+      "testcases": 3
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.AccountStoreTest.xml": {
+      "sha256": "f886cafab2da67125cc53b65f9b01e273670c5c40c6fbf56efe6663e6f688166",
+      "testcases": 6
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.ConnectionStoreTest.xml": {
+      "sha256": "2643d53c2e07921a1241730f39db4a16afd7bfadfd05be43fe3138aed0ccd544",
+      "testcases": 5
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.ControlAccountTest.xml": {
+      "sha256": "cfbf8d8fb429686ab728e3554987bf436016d7a01581b4533203101183a2379e",
+      "testcases": 6
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.ControlApprovalTest.xml": {
+      "sha256": "b07c54e827a5b4dbfd4f836c05ba7dcf5e1fd20232527c2501c038dc88f81b69",
+      "testcases": 6
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.IdentitySelectionTest.xml": {
+      "sha256": "2fbef4f09c50e5c6d470fde311cafe110c23bc80c740042dac59a38419723531",
+      "testcases": 5
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.LatencyTest.xml": {
+      "sha256": "d5235b3937579d269612ae92cecc386735984a83be4e2cd32f298df47ed4442b",
+      "testcases": 3
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.MediaAuthorizationTest.xml": {
+      "sha256": "53f4ad5cee076b241254fa1b141a4219f5b4a181789f7a028122a047aac6f02d",
+      "testcases": 8
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.MultiAccountTest.xml": {
+      "sha256": "d68add07386f6ddaf204761b5acd1ff9d34eb7643cb86e943436948bb05e6ef5",
+      "testcases": 4
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.MediaLifecycleTest.xml": {
+      "sha256": "1360343673bd27d2fcf2ecd43887c373fcd9db7bbe2bcef1a8f4ebd9017d7f84",
+      "testcases": 10
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.PeerTrustFailureTest.xml": {
+      "sha256": "20b98e9a31671e31c0707df28443e96853303451879de30a9cf9698508b1b8e3",
+      "testcases": 10
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.PeerTrustTest.xml": {
+      "sha256": "24029906507d78f9c8d105bd839d632cb5db6551ee6cdc67e4ad72f0da5e26aa",
+      "testcases": 7
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.PreferencesAndLibraryTest.xml": {
+      "sha256": "bf6ebddad57e0047dc337ca8578d95b8617622425c694c704306f12a469afa67",
+      "testcases": 3
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.RealRoutesTest.xml": {
+      "sha256": "89fe717e71e540efa00c978ba1182252c42c23afd141f0e8e9ddb932d2e2125f",
+      "testcases": 6
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.RouteSelectionTest.xml": {
+      "sha256": "48411dd31c65464daf916f8220fd5dd8f49290392fdedc7a9ca4a3bc8fa1a6a9",
+      "testcases": 7
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.TailnetApprovalTest.xml": {
+      "sha256": "9f5ae50e1a4da845c62197ab92e8e283e4ac3585a4e6739ad7b67fcf60338ed1",
+      "testcases": 8
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.TailnetMediaConnectionTest.xml": {
+      "sha256": "a141d3a0540d237e5c86d5dae87881f9a38738213d7c7db2a1cbc85d373fa103",
+      "testcases": 14
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.TailnetMediaDtoTest.xml": {
+      "sha256": "b337267314826724b89548777d49dfbf080216375f1fe4fcfd5e4fd11a0977c2",
+      "testcases": 7
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.domain.TailscaleControlTest.xml": {
+      "sha256": "9cd4eeb2a465fd3e72000c73a6f3e295208e009a56dd024bb504b9b5b4aee1a0",
+      "testcases": 7
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.PasswordVisibilityStateTest.xml": {
+      "sha256": "62b7c5031830d28c77c8cdf3a3f06719886036cb3757eafd5666c5d4c6312067",
+      "testcases": 2
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.assets.PrototypeAssetsTest.xml": {
+      "sha256": "ca8afcc39068520a7c248e71a7aad73adc671488a22628865a7f0c01e088d9f0",
+      "testcases": 6
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.desktopbusiness.DesktopBusinessTest.xml": {
+      "sha256": "e29bc277a2e06ba1d1c1992808609b8564ebc99301e8385a44fdf8778dc20f22",
+      "testcases": 12
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.guide.GuideLifecycleTest.xml": {
+      "sha256": "60b85d63d15dddcdd1455ce8a7f4060a65a9a6c4161c6ea0400933ad1e40212a",
+      "testcases": 5
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.inputbinding.UiInputSenderTest.xml": {
+      "sha256": "6fc85a855737d1dfbf8a627f00daccd0cb7228fa16c5def9de59a9eb7235ea42",
+      "testcases": 6
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.integration.RegistrationDraftTest.xml": {
+      "sha256": "3b8d38770a33a77f6b8fbd7280bd005b9a422a6b4f95d71126d726440ab6cdd6",
+      "testcases": 2
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.integration.UiContractTest.xml": {
+      "sha256": "8e3b0289e3d6d71d71ad157ee6dd1d2c2857cebe9361e68124c8470255cb05fb",
+      "testcases": 7
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.phonebusiness.PhoneBusinessContractTest.xml": {
+      "sha256": "7a73b83f76e3241abe3935494666e57d854e83ca97c5db970775f29e1177c25e",
+      "testcases": 12
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.remotemount.RemoteKeymapStorageTest.xml": {
+      "sha256": "7393ba15c955fdd8222a209f201c6d6db5cd42fc76a69cb8b1d74e06861516f7",
+      "testcases": 4
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.remotemount.RemoteMountInputTest.xml": {
+      "sha256": "93263b412181b2e1e6e87b38a44bed421ac0c4d5e1514eea95f0d405b56f9893",
+      "testcases": 7
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.remotemount.RemoteMountProjectionTest.xml": {
+      "sha256": "d6964a73d49f9431b3cbce403b86bd6157d0ec2824a2a561f65809b9e6f8d907",
+      "testcases": 5
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.remotemount.RemotePresentedFrameRateTest.xml": {
+      "sha256": "1f85b09896ed1c47e12e09a7dfc198de7292f037440431876fa83705606f3013",
+      "testcases": 11
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.revocation.DeviceRevocationModelsTest.xml": {
+      "sha256": "81edbbea02e35bdd167e5b6cdbeea300c174c315db281fa92811f9a741501eae",
+      "testcases": 6
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.revocation.DeviceRevocationTest.xml": {
+      "sha256": "8a450852208b441dfd2a42f48083e95e2eeb08b26bc71322dbd33aa58ae069d3",
+      "testcases": 3
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.scan.ScanPayloadTest.xml": {
+      "sha256": "799b262712fc1bf590e0608cd50bf58783fd78181ca6ae851787e7153750059c",
+      "testcases": 4
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.session.KeymapPersistenceTest.xml": {
+      "sha256": "c3f710e48005764c505cc023762eab4522db147d77e35aaa2ad9f97298daab28",
+      "testcases": 4
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.session.RemoteInputContractTest.xml": {
+      "sha256": "fabee588a72580c131fc00e684f9348890fe621440ed99c84306a967c15befad",
+      "testcases": 6
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.session.RemoteMediaSlotTest.xml": {
+      "sha256": "328341252482f38b73c0a194ee760a86a3fe67ff5a54fdcf44ac45b914d98704",
+      "testcases": 1
+    },
+    "test-results/desktopTest/TEST-io.github.chenming0v0.oreach.ui.session.RemoteSessionStateTest.xml": {
+      "sha256": "72480fad2ecba4a41d042825247583432156b54a228565e614103eebf138c907",
+      "testcases": 7
+    }
+  },
+  "validation": "原型预览和真实平台媒体仍需各自同来源结果"
+}

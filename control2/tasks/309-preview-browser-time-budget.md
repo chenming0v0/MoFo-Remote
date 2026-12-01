@@ -1,0 +1,7 @@
+# 309：对齐实际浏览器测试的外层截止时间
+
+主代理执行。root run46715850306 / a6ea43e已完成Wasm编译，259项浏览器测试中258通过，PreviewFinalStateTest.sameDeviceInDifferentProfilesRemainsDistinct被Mocha默认2000ms截断。artifact15526545506、ZIP SHA256 aad208916e1816bf31a3705f990f1a0d3766cb0c557243db43389ab352395cb3已核验CRC与失败XML，错误明确是外层timeout，不是已知断言失败。
+
+当前用例在实际Dispatchers.Default/真实适配器上顺序验证Android与Windows，每个平台有withTimeout(10000)，外层2000ms短于内部约定。方案：通过Karma官方配置片段将Mocha每用例上限定为25000ms，覆盖两平台各10秒及清理。保留内部10秒、profiles/设备数/身份/线路/两个平台的全部断言；不改生产代码、演示响应、148交互或截图门槛。新的实际结果才能说明是调度耗时还是内部等待条件未满足。
+
+写集仅design-preview/karma.config.d/mocha-timeout.js及本任务/报告。先核对现有build.gradle.kts的useKarma和目录默认接线，检查LF/diff，本机只做文件静态检查不运行Node/Gradle/浏览器。推root后用新云端run继续追踪精确失败；若出现内部超时必须定位，不再增加预算。

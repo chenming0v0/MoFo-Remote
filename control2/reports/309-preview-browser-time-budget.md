@@ -1,0 +1,7 @@
+# 309：原型浏览器用例的外层时限
+
+run46715850306/attempt1/root a6ea43e已完成Wasm生产与测试编译，浏览器259项中258通过。失败是PreviewFinalStateTest.sameDeviceInDifferentProfilesRemainsDistinct的Mocha默认2000ms时限；真实失败XML已从artifact15526545506读取，ZIP SHA256 aad208916e1816bf31a3705f990f1a0d3766cb0c557243db43389ab352395cb3与CRC通过。
+
+Karma配置片段将每用例外层时限定为25秒，覆盖用例中Android/Windows分别已有的10秒业务截止时间及清理。内部时限、实际适配器、全部身份/设备/线路断言与两个平台保留。若新run仍失败，继续读取内部超时/断言原因，不增加业务预算。
+
+本机39项纯Python门禁通过、LF/diff通过；没有本机运行Node、Gradle或浏览器。实际Mocha配置加载与测试结果由下一root SHA云端验证。此处不把258/259当成原型视觉通过，148交互与64组三联尚未进入执行。
