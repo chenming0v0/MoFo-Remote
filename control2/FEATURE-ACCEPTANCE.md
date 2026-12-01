@@ -4,8 +4,8 @@
 
 | 功能 | 当前证据 | 剩余动作 |
 |---|---|---|
-| 分支隔离与回退 | 四仓快照已推、main2保护、草稿PR | 最终dev2→main2、审核SHA发布 |
-| 标准QUIC/TLS1.3 | Ornova f1ba4df三平台CI全绿 | 最终main2重验与依赖SHA冻结 |
+| 分支隔离与回退 | 四仓快照已推、main保护、草稿PR | 最终dev→main、审核SHA发布 |
+| 标准QUIC/TLS1.3 | Ornova f1ba4df三平台CI全绿 | 最终main重验与依赖SHA冻结 |
 | OpenAPI、CF/Rust控制面 | 8629e79两套全部CI通过，明确media_session grant | 69续期合同、部署实测 |
 | 注册→审批→候选→安全连接 | 46247520464两HTTPS、两真实Engine诊断闭环通过 | 65媒体授权控制帧新测试待云端 |
 | 局域网/手动邀请与TOFU | 标准传输与诊断测试通过 | 平台媒体入口与真实两机体验 |
@@ -26,6 +26,6 @@
 | 手机副屏 | PLAN路线尚未实现 | 虚拟显示驱动/签名与真实扩展屏云端验证 |
 | 自建中继与注册表 | 当前capability=false | 成熟标准中继、独立授权配额、默认启用与注册表 |
 | TUI/WebUI部署 | 服务/CLI/WebUI可构建，两后端合同通过 | 真实安装、证书/管理与CF部署；资源接口尚未接入 |
-| Release与四组归档 | 13workflow固定门禁、18资产角色与50回归 | 补媒体/原型/TS/驱动角色；全绿main2发布和二次hash |
+| Release与四组归档 | 13workflow固定门禁、18资产角色与50回归 | 补媒体/原型/TS/驱动角色；全绿main发布和二次hash |
 
 所有应用、网络和媒体运行只GitHub云端。原始ZIP、日志、源码、许可证与run/attempt均保留。下载后也不在用户电脑启动APK/EXE。

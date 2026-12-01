@@ -22,12 +22,12 @@ internal static class Evidence
     {
         if (!OperatingSystem.IsWindows() || Env("GITHUB_ACTIONS") != "true" ||
             Env("RUNNER_ENVIRONMENT") != "github-hosted" || Env("RUNNER_OS") != "Windows" ||
-            Env("RUNNER_ARCH") != "X64" || Env("GITHUB_REF") != "refs/heads/dev2" ||
+            Env("RUNNER_ARCH") != "X64" || Env("GITHUB_REF") != "refs/heads/dev" ||
             Env("GITHUB_REPOSITORY") != "chenming0v0/MoFo-Remote" ||
             !Regex.IsMatch(Env("GITHUB_SHA"), "^[a-f0-9]{40}$") ||
             !Regex.IsMatch(Env("GITHUB_RUN_ID"), "^[0-9]+$") ||
             !Regex.IsMatch(Env("GITHUB_RUN_ATTEMPT"), "^[1-9][0-9]*$"))
-            throw new InvalidOperationException("Only authorized dev2 GitHub-hosted Windows execution is allowed.");
+            throw new InvalidOperationException("Only authorized dev GitHub-hosted Windows execution is allowed.");
     }
 
     internal static void Write(string directory, string name, object value) =>

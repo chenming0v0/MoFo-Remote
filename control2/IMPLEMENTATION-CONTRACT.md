@@ -3,7 +3,7 @@
 当前标准传输合同依据D008/D010、报告19和任务35；正在迁移，不能将合同内容当成全部已实现。界面遵循UI-REQUIREMENTS.md，完整验收跟踪FEATURE-ACCEPTANCE.md。
 
 ## 工作边界
-四仓 dev2，主代理统一 Git/Issues/合并。禁止切分支/提交/推送/调用子代理；不能改他人文件。源码写 UTF-8/LF。应用与 Rust 编译只在 GitHub Actions，本地只准静态检查和编排。当前根目录 C:/Users/HEI/Desktop/MoFo-Remote(2)。首版版本 v0.1.0-control2.1，展示 0.1.0-control2.1。
+四仓 dev → main，main 为默认且受保护，poor-dev / poor-main 及其历史保留。用户已授权主代理统一 Git/Issues/合并、提交推送和组织子代理；子代理只在持久化任务书规定的工作树及文件范围内操作，提交权限按任务书执行，不再嵌套子代理。不能覆盖其他活动任务的独占文件。源码写 UTF-8/LF。应用与 Rust 编译只在 GitHub Actions，本地只准静态检查和编排。当前根目录 C:/Users/HEI/Desktop/MoFo-Remote(2)。首版版本 v0.1.0-control2.1，展示 0.1.0-control2.1。
 
 ## 工具链和工程
 采用 Android 探索报告稳定组合：Gradle 9.7.0，AGP 9.3.1，Kotlin/Compose compiler 2.4.21，Compose Multiplatform 1.12.2，miuix-ui 0.9.4，JDK21，JVM bytecode 17，coroutines 1.11.0，serialization-json 1.13.0，JNA 5.19.1。Android min24/compile37.0/target37、NDK28.2.13676358。Rust1.100.1、UniFFI0.33.0。具体 API 以这些版本 sources.jar 为准。
@@ -73,7 +73,7 @@ Onexus不需要读取设备私钥；stun提供 encode_binding_request(transactio
 
 ## 依赖锁定与CI
 三仓serde统一1.0.229、serde_json1.0.154。Oreach engine / Onexus 的Ornova来源为git=https://github.com/chenming0v0/Chenova-Ornova，集成时主代理固定审核commit rev，并提交云端生成的Cargo.lock；正式发布不能使用浮动branch依赖。工作流禁止自动向任何分支推送。
-每个 workflow 触发 push:[dev2,main2]、pull_request:[main2]、workflow_dispatch；branch-policy job对PR验证head=dev2且同仓。构建upload-artifact必须 if-no-files-found:error。
+每个 workflow 触发 push:[dev,main]、pull_request:[main]、workflow_dispatch；branch-policy job对PR验证head=dev且同仓。构建upload-artifact必须 if-no-files-found:error。
 所有工作流将 dist/（真实二进制、SHA256SUMS、构建元信息）上传；主代理发布Release。build版本固定0.1.0-control2.1；jpackage版本必须为0.1.0，产品中展示完整版本。
 
 ## 当前文件owner

@@ -22,7 +22,7 @@
 
 MoFo 这个名字的由来，懂的人自然懂——献给那些把「远程」做成生意的人。
 
-> 对照组开发状态：`dev2 → main2` 正在实现并验证下列目标。当前功能与验收证据见 [功能验收清单](control2/FEATURE-ACCEPTANCE.md)。
+> 对照组开发状态：`dev → main` 正在实现并验证下列目标。当前功能与验收证据见 [功能验收清单](control2/FEATURE-ACCEPTANCE.md)。
 
 ## 项目组成
 

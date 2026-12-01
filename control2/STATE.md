@@ -1,10 +1,10 @@
-# 对照组恢复状态（原记录 2026-11-29；当前进度见文末 2026-11-30 接手波次）
+# 开发恢复状态（当前进度见文末 2026-12-01 第三轮接手）
 
 ## 绝对边界
-- 只C:/Users/HEI/Desktop/MoFo-Remote(2)，不读写另一组；四仓dev2→main2，禁止main/dev/default变更。
+- 开发目录 C:/Users/HEI/Desktop/MoFo-Remote(2)；用户授权只读 C:/Users/HEI/Desktop/MoFo-Remote(3) 高保真原型。四仓 dev → main，main 为默认且受保护；poor-dev / poor-main、对照组标签及 Release 原样保留。
 - CLOUD-ONLY.md：本机禁止安装/启动/调试应用、Sunshine/Moonlight、模拟器/驱动/runner；所有编译/运行测试真正GitHub云端。只源码/静态/文件/hash/GitHub编排。
 - 不联系运行代理、不改其独占范围；最终全文读报告后close再整合。不能rm -rf、不能输出secret。
-- v0.1.0-control2.1 prerelease非latest；快照已推、main2保护、四草稿PR；尚无最终Release。
+- v0.1.0-control2.1 prerelease 非 latest；四仓恢复快照已推，main 保护已复核；改名关闭的四个草稿 PR 待重建，尚无最终 Release。
 
 ## 最新整合
 - Ornova a4d54b7：标准QUIC/TLS1.3+PMTU，46260886154/46260889710三平台成功，依赖固定此rev。
@@ -39,7 +39,7 @@
 ## 发布
 artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Ornova/<版本>/杂项/构建记录/交付报告。产物ignored，放Release。所有门禁绑定reviewed SHA/run/attempt/原始ZIP/Release/tag。Android签名私钥.local/control2-signing禁止读取输出，公开cert SHA256 b899ca78accd28bbc7f6881a334fe13157819b472802266cf59f43ee342354bd。
 
-## 最新接手波次（2026-11-30）
+## 历史接手波次（2026-11-30；旧分支名以 D024 取代）
 
 ### 工作边界与 GitHub 基线
 - 本轮仅操作 `C:/Users/HEI/Desktop/MoFo-Remote(2)`；四仓都在 `dev2`，各自 PR 目标是 `main2`。没有切换或写入 `main`、`dev`、`main2`，未提交或推送。
@@ -173,3 +173,13 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - `eea9bad` 修复 Windows 虚拟副屏模块的 `pub(super)` 可见性、`Package` 方法误当自由函数、`ChildStdout`/`Receiver` 类型，以及 MSYS2 下 `SystemRoot` 与运行库 PATH；Engine Windows 与 Media Native 的新一轮 hosted 验证进行中。
 - Android 真实 MediaCodec 用例仍未通过：`dc30094` 已在首帧前把 SPS/PPS 写入 `csd-0/csd-1`，但 `c2.android.avc.decoder` 仍为 0 帧；`deaf69f` 的“csd + 原始 AU”曾解出并呈现 1 帧（PTS=1s），随后输入缓冲被反复 flush。下一步应围绕首帧后 drain/输入缓冲与 PTS 票据继续定位，不能把该用例标记为通过。
 - 原型几何回归 `82f63b4` 修正右栏节点被误当同列后继；仅本地提交，根 gitlink 仍待 Oreach 最终全绿 SHA 后统一更新。
+
+## 2026-12-01 第三轮接手
+
+- 已读取 HANDOFF-20261201.md 与前序聊天，四仓待提交范围和 LF 行尾核对完成。
+- Onexus punch WIP 已保存为 75c9931；Pages 生产分支引用修复为 17ec396。主仓 D022/D023 和任务书 180/181 已保存为 7269405。
+- 四仓 snapshot-pre-moonlight-decoder-20261201 均已推送；main 的默认分支、strict / branch-policy / enforce_admins / 禁强推删除已重新核实。
+- Oreach 43 个 UI WIP 文件保持原样，已保存内容哈希用于整合前后核对。
+- .local/wt/and 与 win 已从 1c697a8 快进到 419a941；任务 225/226 独占各平台范围，完成后整合，旧 md 分支不合入。
+- 活动任务：224 只读 punch 复审；225 Android 上游解码；226 Windows 上游解码；227 对照 MoFo-Remote(3) 高保真原型全面核对 UI。全部任务先写文件再派发，代理不嵌套。
+- 接续顺序：后端复审及云端修复 → 固定 Oreach 后端 SHA → Onexus/Oreach/Ornova/主仓依次推 dev → 重建四仓 draft PR → 解码集成与 media-control2 实测 → 按 UI 差异清单补齐并云端截图对照。

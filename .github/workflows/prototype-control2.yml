@@ -1,9 +1,9 @@
 name: Control2 shared UI prototype
 on:
   push:
-    branches: [dev2, main2]
+    branches: [dev, main]
   pull_request:
-    branches: [main2]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,13 +14,13 @@ jobs:
   branch-policy:
     runs-on: ubuntu-24.04
     steps:
-      - name: Require dev2 as main2 source
+      - name: Require dev as main source
         if: github.event_name == 'pull_request'
         env:
           HEAD_BRANCH: ${{ github.head_ref }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           REPO: ${{ github.repository }}
-        run: test "$HEAD_BRANCH" = dev2 && test "$HEAD_REPO" = "$REPO"
+        run: test "$HEAD_BRANCH" = dev && test "$HEAD_REPO" = "$REPO"
   prototype:
     needs: branch-policy
     runs-on: ubuntu-24.04

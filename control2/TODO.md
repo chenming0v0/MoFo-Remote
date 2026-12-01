@@ -1,8 +1,8 @@
 # 对照组 TODO
 
-工作目录 `C:/Users/HEI/Desktop/MoFo-Remote(2)`，只dev2→main2。版本v0.1.0-control2.1。用户要求全部正常使用，完成标准包含真实媒体及完整交付；源码、编译、运行证据分别验收。所有应用构建与调试仅云端。
+工作目录 `C:/Users/HEI/Desktop/MoFo-Remote(2)`，只dev→main。版本v0.1.0-control2.1。用户要求全部正常使用，完成标准包含真实媒体及完整交付；源码、编译、运行证据分别验收。所有应用构建与调试仅云端。
 
-- [x] 四仓独立Git隔离、snapshot-control2-20261129、main2保护、草稿PR。
+- [x] 四仓独立Git隔离、snapshot-control2-20261129、main保护、草稿PR。
 - [x] 六方向探索、后续实现/审查任务与报告持久化；重大决策写MD和Issues。
 - [x] 撤销自制密码握手，采用Quinn/rustls标准QUIC/TLS1.3；保留Sunshine/Moonlight原协议与许可。
 - [x] Ornova标准传输及媒体授权三平台CI通过（f1ba4df）。
@@ -23,7 +23,7 @@
 - [ ] 四方向真实30秒画面、音频、输入反馈、停止/重连及丢包恢复。
 - [ ] 手机副屏、自建默认中继、注册表与部署TUI/WebUI按PLAN实现并云端验收。
 - [ ] 最终独立审查代理与临时复现脚本；修复现实问题。
-- [ ] 冻结所有workflow/资产角色，四仓dev2经PR→main2且对应SHA所有CI通过。
+- [ ] 冻结所有workflow/资产角色，四仓dev经PR→main且对应SHA所有CI通过。
 - [ ] 三仓首版Release，下载四组产物（Oreach-app/Oreach-exe/Onexus/Ornova）及杂项记录。
 - [ ] Python独立二次校验全部文件/格式/hash/源提交/Actions ZIP/Release绑定。
 - [ ] 给辰林最终交付表格；完整媒体与全部产物验收前不标记完成。
@@ -76,7 +76,7 @@
 - [ ] 159：GPL/SPDX只读复审完成，确认固定patch错标已拒绝，并发现catalog package license/revision/file list未与source lock交叉校验的P2，差集20个是原始NVIDIA许可头；交任务160修复。
 - [ ] 160：catalog按source lock交叉校验35包/74许可文件/20 NVIDIA头；定向正反归档fixture 4/4通过，source-license待新SHA。
 - [ ] 163：对任务160 catalog/source lock精确交叉校验做独立只读复审，检查同步重封绕过和20个原始许可头。
-- [ ] 整合后先按 Ornova → Oreach/Onexus revision-lock 依赖顺序提交 `dev2`，重跑 hosted CI，再完成独立审查、`dev2 → main2`、Release、产物下载与二次哈希。
+- [ ] 整合后先按 Ornova → Oreach/Onexus revision-lock 依赖顺序提交 `dev`，重跑 hosted CI，再完成独立审查、`dev → main`、Release、产物下载与二次哈希。
 
 ## 本轮接手
 - [x] 165：修复catalog/index/归档来源字节漂移；7/7纯Python通过，175独立复审通过；新SHA source-license待hosted。
@@ -95,7 +95,7 @@
 - [x] 178：Ornova pin提交M=b816fd3；hosted lock-refresh run 46401874413 attempt1生成候选，SHA256=`9fae1db1…`; query/precise与固定传输版本核对后回填为Onexus N=2b8d611；N的Rust/CF hosted矩阵进行中。
 - [x] 179：Ornova `b48125bf327183d352675bf034823ddd6eb9312f` 四处固定引用已同步；hosted lock-refresh `46404990442` 成功，候选锁核验后提交 `fc91207a099037c115e54c455ee459c83e6dc890`。该 SHA 后续仍需复验完整 Oreach hosted 矩阵。
 - [x] 180：Android AtomicFile使用精确errno lstat，ENOENT为不存在、其他错误安全失败；180/182/187静态验证完成，Android hosted待验。
-- [x] 183：Android/Windows正式包默认官方origin `https://p2p.chenl.ing`，保留自定义值；186独立复审通过，Oreach `dev2` 已提交 `58441e1939e7f8b60dda4ca2244ac47daeeecdef`，hosted包验待跑。
+- [x] 183：Android/Windows正式包默认官方origin `https://p2p.chenl.ing`，保留自定义值；186独立复审通过，Oreach `dev` 已提交 `58441e1939e7f8b60dda4ca2244ac47daeeecdef`，hosted包验待跑。
 - [x] 184：独立复审远端终态队列，发现64条背压P2并交188修复。
 - [x] 185：按 hosted Clippy 修复 relay queue 两处 `drop(IoSliceMut)`，提交 `4f1fff7380c29376354f32b3aaf60368291c43ea`；该SHA Clippy已通过。
 - [x] 186：官方origin配置独立复审通过，结果见报告。

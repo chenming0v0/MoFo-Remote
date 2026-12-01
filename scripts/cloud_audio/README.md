@@ -1,6 +1,6 @@
 # GitHub 托管 Windows 音频验收
 
-入口是 `.github/workflows/cloud-windows-audio-control2.yml`，只允许 `chenming0v0/MoFo-Remote` 的 `dev2` 在 GitHub 托管 `windows-2022` x64 VM 运行。独占 workflow/脚本路径推送到 `dev2` 后自动验收，也提供 `workflow_dispatch`。PowerShell、C# 和 Python 运行入口都检查 `GITHUB_ACTIONS=true`、`RUNNER_ENVIRONMENT=github-hosted`、仓库/分支/运行身份。不要在本机设置这些变量模拟云端，也不要在本机安装、探测、播放或构建。
+入口是 `.github/workflows/cloud-windows-audio-control2.yml`，只允许 `chenming0v0/MoFo-Remote` 的 `dev` 在 GitHub 托管 `windows-2022` x64 VM 运行。独占 workflow/脚本路径推送到 `dev` 后自动验收，也提供 `workflow_dispatch`。PowerShell、C# 和 Python 运行入口都检查 `GITHUB_ACTIONS=true`、`RUNNER_ENVIRONMENT=github-hosted`、仓库/分支/运行身份。不要在本机设置这些变量模拟云端，也不要在本机安装、探测、播放或构建。
 
 ## 通过条件
 
@@ -14,10 +14,10 @@
 
 ## 启动
 
-首次由主代理把本任务文件集成并推送到 `dev2`，独占路径的 push 触发会自动运行。当前默认分支是 `main`；[GitHub 官方文档](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)要求手动 dispatch 的 workflow 存在于默认分支，因此不能把一个新建且仅在 `dev2` 的 workflow 的手动入口视为已可用。本任务不修改默认分支。手动入口可用时的命令：
+首次由主代理把本任务文件集成并推送到 `dev`，独占路径的 push 触发会自动运行。当前默认分支是 `main`；[GitHub 官方文档](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)要求手动 dispatch 的 workflow 存在于默认分支，因此不能把一个新建且仅在 `dev` 的 workflow 的手动入口视为已可用。本任务不修改默认分支。手动入口可用时的命令：
 
 ```bash
-gh workflow run cloud-windows-audio-control2.yml --repo chenming0v0/MoFo-Remote --ref dev2
+gh workflow run cloud-windows-audio-control2.yml --repo chenming0v0/MoFo-Remote --ref dev
 ```
 
 若返回 workflow 不存在/不可 dispatch，使用上述 push 首跑；随后可通过 `gh run rerun RUN_ID --repo chenming0v0/MoFo-Remote` 重试该提交。完整追踪和下载命令见任务 81 完成报告。

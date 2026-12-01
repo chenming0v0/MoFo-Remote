@@ -2,7 +2,7 @@ name: Control2 cloud Windows audio
 
 on:
   push:
-    branches: [dev2]
+    branches: [dev]
     paths:
       - '.github/workflows/cloud-windows-audio-control2.yml'
       - 'scripts/cloud_audio/**'
@@ -23,12 +23,12 @@ jobs:
       run:
         shell: pwsh
     steps:
-      - name: Require authorized hosted dev2 environment
+      - name: Require authorized hosted dev environment
         run: |
           if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or
-              $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_REF -ne 'refs/heads/dev2' -or
+              $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_REF -ne 'refs/heads/dev' -or
               $env:GITHUB_REPOSITORY -ne 'chenming0v0/MoFo-Remote') {
-            throw 'This acceptance requires the authorized dev2 GitHub-hosted Windows runner.'
+            throw 'This acceptance requires the authorized dev GitHub-hosted Windows runner.'
           }
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:

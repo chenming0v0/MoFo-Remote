@@ -474,9 +474,9 @@ def validate_run(run, repo, workflow, expected):
     require(run.get("id") == expected["run_id"] and run.get("run_attempt") == expected["run_attempt"], "run ID/attempt 不符")
     require(run.get("path") == workflow, "run workflow path 不符")
     require(run.get("repository", {}).get("full_name") == repo["repository"], "run 仓库不符")
-    require(run.get("head_sha") == repo["reviewed_sha"] and run.get("head_branch") == "main2", "run 非审核 SHA/main2")
+    require(run.get("head_sha") == repo["reviewed_sha"] and run.get("head_branch") == "main", "run 非审核 SHA/main")
     require(run.get("status") == "completed" and run.get("conclusion") == "success", "必需 workflow 未成功完成")
-    require(run.get("event") in ("push", "workflow_dispatch"), "必须使用 main2 分支构建")
+    require(run.get("event") in ("push", "workflow_dispatch"), "必须使用 main 分支构建")
     require(run.get("html_url") == f"https://github.com/{repo['repository']}/actions/runs/{expected['run_id']}", "run URL 不符")
 
 
@@ -484,7 +484,7 @@ def validate_artifact(meta, artifact, repo, run):
     require(meta.get("id") == artifact["id"] and meta.get("name") == artifact["name"] and meta.get("expired") is False, "artifact 身份不符或已过期")
     source = meta.get("workflow_run", {})
     require(source.get("id") == run["run_id"] and source.get("head_sha") == repo["reviewed_sha"]
-            and source.get("head_branch") == "main2", "artifact 不属于审核 run/SHA/main2")
+            and source.get("head_branch") == "main", "artifact 不属于审核 run/SHA/main")
     if meta.get("digest"):
         require(meta["digest"] == "sha256:" + artifact["archive_sha256"], "Actions artifact API digest 不符")
 

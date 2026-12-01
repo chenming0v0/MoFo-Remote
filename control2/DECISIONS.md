@@ -1,7 +1,7 @@
 # 对照组决定记录
 
 ## D001：工作隔离和发布（2026-11-29）
-- 主目录及三个子仓均使用 main2 / dev2；不改 main/dev、默认分支、另一组的文件、标签或 Release。
+- 原分支隔离规则已由 D024 取代：当前四仓使用 dev → main，原对照组分支保留为 poor-dev / poor-main。对照组文件、标签和 Release 继续保留。
 - 初始快照标签 snapshot-control2-20261129；初始未提交的 .gitignore/scripts 内容保留。
 - 所有应用编译、Rust 编译、打包和需编译的测试放到 GitHub Actions。允许本地 Python 做静态验证、产物校验与任务编排。
 - 对照首版标识 v0.1.0-control2.1，以 prerelease 发布，避免替换另一组稳定版或 latest。
@@ -106,3 +106,19 @@ payload = {"v":1,"sid","dev","peer","probe","exp","eps"}
 `canonical_payload` 为键排序、无空格的 JSON 文本，签名输入取其 UTF-8 字节。`secret` 来自 `PUNCH_TICKET_SECRET`（base64url，解码后至少 32 字节），由 cf-edge 与自建打洞服务共享；打洞服务离线验票，CF 不接收也不转发任何 UDP。`exp` 取 `min(下一个 30 秒窗口边界, session.expires_at, admission_expires_at)`，同一窗口内相同 `probe_public_key` 的重试产生逐字节相同的票据，因此无需幂等表。`relay_allowed` 恒为 `false`。
 
 打洞服务端点来自 `PUNCH_UDP_ENDPOINTS`（JSON 数组）或可陈旧的 KV `public.stun_endpoints`；两者都为空或密钥缺失时返回 `503 PUNCH_UNAVAILABLE`，`features.punch` 保持 `false`。该格式只使用标准 HMAC-SHA256，属于授权令牌而非新的加密协议。
+
+## D024：四仓分支改名与恢复点（2026-12-01）
+
+辰林已授权四仓以当前实现继续开发、提交、推送和组织子代理。我们的 dev2 / main2 已改名为 dev / main；原对照组 dev / main 保留为 poor-dev / poor-main，不删除或覆盖其提交、标签、Release 和历史 PR。main 是四仓默认分支，继续只通过同仓 dev → main PR 合并。
+
+本轮 GitHub API 已逐仓复核 main 保护：strict、必需 branch-policy、enforce_admins=true，禁止 force push 和删除。四仓 archive-poor-dev-20261201 / archive-poor-main-20261201 保留；snapshot-pre-moonlight-decoder-20261201 已全部推送，包含接手前未提交工作快照。
+
+Onexus punch WIP 保存为 75c9931，主仓 D022/D023 和任务 180/181 保存为 7269405。Oreach 未提交 UI 原样保留，后续修改须先完成原型对照并基于现有实现补齐。所有编译、应用运行、媒体和设备验收仍严格遵守 CLOUD-ONLY.md。
+
+## D025：高保真原型与上游视频解码（2026-12-01）
+
+辰林指定 C:/Users/HEI/Desktop/MoFo-Remote(3) 为 UI 高保真基准，目标为逐页、逐状态、逐交互完整还原。现有 UI 已有大量实现，先以任务 227 建立差异清单，再补缺口；原型演示数据须接到实际应用状态，真实功能与云端视觉证据分别核验。
+
+Android / Windows 视频解码直接移植固定 Moonlight 上游源码，原文件逐字节保留，仅编写必要接口适配；冻结媒体 sink ABI 和 engine/media-client 不变，不保留自研 SPS/VUI 修改、解码状态机或人为 120fps 上限。120fps 能力必须以真实解码与呈现证据判断。任务 225/226 分别负责两端，构建和媒体运行仅 GitHub-hosted。
+
+每个子代理先读取持久化任务书，任务、范围、源码参考、验证要求与报告路径写入 control2/tasks/；上下文压缩后重读，不以聊天里的临时命令替代任务书。

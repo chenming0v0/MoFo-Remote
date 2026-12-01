@@ -25,11 +25,11 @@ def require_hosted() -> dict:
             or identity["runner_environment"] != "github-hosted"
             or identity["runner_os"] != "Windows" or identity["runner_arch"] != "X64"
             or identity["repository"] != "chenming0v0/MoFo-Remote"
-            or identity["ref"] != "refs/heads/dev2"
+            or identity["ref"] != "refs/heads/dev"
             or not re.fullmatch(r"[a-f0-9]{40}", identity["git_sha"])
             or not re.fullmatch(r"[0-9]+", identity["run_id"])
             or not re.fullmatch(r"[1-9][0-9]*", identity["run_attempt"])):
-        raise RuntimeError("Only authorized dev2 GitHub-hosted Windows execution is allowed.")
+        raise RuntimeError("Only authorized dev GitHub-hosted Windows execution is allowed.")
     return identity
 
 

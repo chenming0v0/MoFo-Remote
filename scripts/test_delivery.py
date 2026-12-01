@@ -244,7 +244,7 @@ def model():
     data = dict(plan=plan, files=payloads, entries=entries_by_role, runs={}, releases={}, tags={}, artifacts={}, artifact_bytes={})
     for key, repo in plan["repositories"].items():
         for path, run in repo["workflows"].items():
-            data["runs"][key, run["run_id"]] = dict(id=run["run_id"], run_attempt=1, path=path, repository=dict(full_name=repo["repository"]), status="completed", conclusion="success", event="push", head_branch="main2", head_sha=repo["reviewed_sha"], html_url=f"https://github.com/{repo['repository']}/actions/runs/{run['run_id']}")
+            data["runs"][key, run["run_id"]] = dict(id=run["run_id"], run_attempt=1, path=path, repository=dict(full_name=repo["repository"]), status="completed", conclusion="success", event="push", head_branch="main", head_sha=repo["reviewed_sha"], html_url=f"https://github.com/{repo['repository']}/actions/runs/{run['run_id']}")
         data["tags"][key] = dict(sha=repo["reviewed_sha"])
     reseal(data)
     return data
@@ -272,7 +272,7 @@ def reseal(data, actions=True):
             artifact_id = run["run_id"] * 10
             blob = zipped(members)
             data["artifact_bytes"][key, artifact_id] = blob
-            data["artifacts"][key, artifact_id] = dict(id=artifact_id, name=f"fixture-{artifact_id}", expired=False, digest="sha256:"+policy.sha256(blob), workflow_run=dict(id=run["run_id"], head_sha=repo["reviewed_sha"], head_branch="main2"))
+            data["artifacts"][key, artifact_id] = dict(id=artifact_id, name=f"fixture-{artifact_id}", expired=False, digest="sha256:"+policy.sha256(blob), workflow_run=dict(id=run["run_id"], head_sha=repo["reviewed_sha"], head_branch="main"))
             for asset, spec in selected:
                 if spec["workflow"] == workflow:
                     asset["artifact"] = dict(id=artifact_id, name=f"fixture-{artifact_id}", archive_sha256=policy.sha256(blob), member=asset["name"])
@@ -617,7 +617,7 @@ class DeliveryTests(unittest.TestCase):
         self.reject("build-info commit/run")
 
     def test_cross_repo_dependency_mismatch(self):
-        edit_info(self.data, EXE, "build-record", ornovaSource=f"git+https://github.com/chenming0v0/Chenova-Ornova?branch=dev2#{OLD_SHA}")
+        edit_info(self.data, EXE, "build-record", ornovaSource=f"git+https://github.com/chenming0v0/Chenova-Ornova?branch=dev#{OLD_SHA}")
         self.reject("Ornova 依赖")
 
     def test_old_tag_and_run_consistent(self):
@@ -625,7 +625,7 @@ class DeliveryTests(unittest.TestCase):
             tag["sha"] = OLD_SHA
         for run in self.data["runs"].values():
             run["head_sha"] = OLD_SHA
-        self.reject("run 非审核 SHA/main2")
+        self.reject("run 非审核 SHA/main")
 
     def test_missing_original_evidence(self):
         self.ready()
@@ -706,8 +706,8 @@ class DeliveryTests(unittest.TestCase):
         self.reject("必需 workflow")
 
     def test_wrong_branch(self):
-        self.data["runs"]["oreach", 201]["head_branch"] = "dev2"
-        self.reject("main2")
+        self.data["runs"]["oreach", 201]["head_branch"] = "dev"
+        self.reject("run 非审核 SHA/main")
 
     def test_source_cannot_impersonate_platform(self):
         for component, label in ((ONEXUS, "linux"), (ORNOVA, "windows")):
@@ -748,7 +748,7 @@ class DeliveryTests(unittest.TestCase):
         self.reject("Ornova 依赖")
 
     def test_source_manifest_unpinned(self):
-        repack(self.data, ONEXUS, "linux-source", lambda e: e.update({"Cargo.toml": e["Cargo.toml"].replace(b'rev = "' + b"4" * 40 + b'"', b'branch = "dev2"')}))
+        repack(self.data, ONEXUS, "linux-source", lambda e: e.update({"Cargo.toml": e["Cargo.toml"].replace(b'rev = "' + b"4" * 40 + b'"', b'branch = "dev"')}))
         source = self.asset(ONEXUS, "linux-source")
         edit_info(self.data, ONEXUS, "linux", source_archive_sha256=source["sha256"])
         self.reject("Cargo.toml")

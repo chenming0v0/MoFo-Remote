@@ -3,9 +3,9 @@ $ErrorActionPreference = 'Stop'
 
 function Assert-HostedAudioEnvironment {
     if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or
-        $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_REF -ne 'refs/heads/dev2' -or
+        $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_REF -ne 'refs/heads/dev' -or
         $env:GITHUB_REPOSITORY -ne 'chenming0v0/MoFo-Remote') {
-        throw 'Only authorized dev2 GitHub-hosted Windows execution is allowed.'
+        throw 'Only authorized dev GitHub-hosted Windows execution is allowed.'
     }
     if ($env:GITHUB_SHA -notmatch '^[a-f0-9]{40}$' -or $env:GITHUB_RUN_ID -notmatch '^\d+$' -or
         $env:GITHUB_RUN_ATTEMPT -notmatch '^[1-9]\d*$' -or -not $env:RUNNER_TEMP) {
