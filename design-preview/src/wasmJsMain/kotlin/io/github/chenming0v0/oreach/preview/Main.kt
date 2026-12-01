@@ -59,6 +59,14 @@ fun main() {
             CompositionLocalProvider(LocalPrototypeMotion provides PrototypeMotionSettings(reduced = parameter("motion") == "still")) {
                 when {
                     entry != "app" -> PreviewAssets(entry, theme == "Light")
+                    scenario == "preconnect-approval" -> DemoPreconnectPeerPanel(engine, dark = theme != "Light") {
+                        if (platform == "android") PhoneApp(engine, secrets,
+                            officialServer = DemoFixtures.official, localDevice = localDevice,
+                            mediaPlatform = engine.mediaPlatform)
+                        else DesktopRoot(engine, secrets,
+                            officialServer = DemoFixtures.official, localDevice = localDevice,
+                            mediaPlatform = engine.mediaPlatform, windowActions = windowActions)
+                    }
                     platform == "android" -> PhoneApp(engine, secrets,
                         officialServer = DemoFixtures.official, localDevice = localDevice,
                         mediaPlatform = engine.mediaPlatform)

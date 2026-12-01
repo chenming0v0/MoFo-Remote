@@ -34,6 +34,27 @@ def verify_clean_tree(repo):
         assert (repo / name).read_bytes() == git(repo, 'show', f'HEAD:{name}'), f'共享源码字节漂移：{name}'
 
 
+def verify_preconnect_approval(main, panel):
+    branch = 'scenario == "preconnect-approval" -> DemoPreconnectPeerPanel(engine, dark = theme != "Light") {'
+    assert main.count('DemoPreconnectPeerPanel(') == 1 and main.count(branch) == 1, '批准面板只允许明确命名的验收场景'
+    before, after = main.split(branch)
+    assert 'entry != "app" -> PreviewAssets(entry, theme == "Light")' in before
+    scene, ordinary = after.split('                    platform == "android" -> PhoneApp(engine, secrets,', 1)
+    assert 'if (platform == "android") PhoneApp(engine, secrets,' in scene
+    assert 'else DesktopRoot(engine, secrets,' in scene and scene.count('mediaPlatform = engine.mediaPlatform') == 2
+    assert 'else -> DesktopRoot(engine, secrets,' in ordinary and ordinary.count('mediaPlatform = engine.mediaPlatform') == 2
+    assert 'decideAsDemoPeer' not in main and 'DemoTailnetPreview(' not in main
+    for token in ('engine.demoPeerRequest.collectAsState()', 'remember(session)',
+                  '演示验收 · 连接前伙伴批准', '合成 720p30 能力 · 无真实画面或声音',
+                  '.clickable(enabled = session != null, role = Role.Button)',
+                  'session?.let { id ->', 'engine.decideAsDemoPeer(id, true)',
+                  '演示伙伴：批准本次申请', 'Box(Modifier.weight(1f).fillMaxWidth()) { content() }'):
+        assert token in panel, f'显式批准面板缺少合同：{token}'
+    assert panel.count('engine.decideAsDemoPeer(') == 1
+    for token in ('LaunchedEffect', 'SideEffect', 'UiRuntime(', 'DemoEnginePort(', '.begin(', '.start('):
+        assert token not in panel, f'批准面板不能自动推进业务：{token}'
+
+
 def verify_contract(repo=None):
     repo = Path(repo or ROOT.parent / 'Chenova-Oreach')
     shared = repo / 'app/src/commonMain'
@@ -55,6 +76,7 @@ def verify_contract(repo=None):
     main = (preview / 'Main.kt').read_text(encoding='utf-8')
     assert 'PhoneApp(engine, secrets' in main and 'DesktopRoot(engine, secrets' in main
     assert 'OreachApp' not in main and 'DemoTailnetPreview(' not in main
+    verify_preconnect_approval(main, (preview / 'DemoPreconnectPeerPanel.kt').read_text(encoding='utf-8'))
     assert 'windowActions = windowActions' in main and 'UiResult.Unavailable(' in main
     build = (ROOT / 'build.gradle.kts').read_text(encoding='utf-8')
     for token in ('implementation(compose.components.resources)', 'customDirectory(', contract['resource_package'], '../Chenova-Oreach/app/src/commonMain/composeResources'):

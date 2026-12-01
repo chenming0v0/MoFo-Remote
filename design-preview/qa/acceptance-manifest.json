@@ -11,7 +11,7 @@
     "visual.spec.mjs": 64,
     "assistance.spec.mjs": 2,
     "window.spec.mjs": 1,
-    "preconnect.spec.mjs": 18
+    "preconnect.spec.mjs": 20
   },
   "required_app_screenshots": [
     "android-signed-out-devices",
@@ -160,6 +160,16 @@
     "compact-Dark-preconnect-expanded",
     "compact-Dark-preconnect-collapsed",
     "compact-Light-preconnect-expanded",
-    "compact-Light-preconnect-collapsed"
+    "compact-Light-preconnect-collapsed",
+    "windows-preconnect-approval-first-pending",
+    "windows-preconnect-approval-rejected-120",
+    "windows-preconnect-approval-default-restored",
+    "windows-preconnect-approval-second-pending",
+    "windows-preconnect-approval-submitted-30",
+    "android-preconnect-approval-first-pending",
+    "android-preconnect-approval-rejected-120",
+    "android-preconnect-approval-default-restored",
+    "android-preconnect-approval-second-pending",
+    "android-preconnect-approval-submitted-30"
   ]
 }

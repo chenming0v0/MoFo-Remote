@@ -5,7 +5,8 @@ import { openDevice, openRoute, loginTailnet, callsFor, lastCall } from './flows
 import { routeDialog } from './semantic-locators.mjs';
 import { configurationLabel, defaultLabel, failureDialog, option, choose, expandConfiguration,
   configurationCalls, configurationState, preference, noConnection, refreshRoute,
-  setBudgetDraft, reachable, captureConfiguration } from './preconnect-helpers.mjs';
+  setBudgetDraft, reachable, captureConfiguration, peerApprovalLabel, connectingDialog,
+  pendingPeer, approvePeer, assertApprovalLifecycle } from './preconnect-helpers.mjs';
 
 test.use({ trace: 'off', video: 'off', screenshot: 'off' });
 for (const size of sizes) {
@@ -159,5 +160,79 @@ for (const size of [
     await reachable(page, scope, '连接'); await reachable(page, scope, '取消');
     await noConnection(page);
     await captureConfiguration(page, info, `${size.name}-${theme}-preconnect-collapsed`, scope);
+  });
+}
+
+for (const size of sizes) {
+  test(`${size.platform} C05 显式伙伴批准拒绝120并恢复30后二次批准等待首帧`, async ({ page }, info) => {
+    await boot(page, size, 'preconnect-approval');
+    await expect(page.getByText('演示验收 · 连接前伙伴批准', { exact: true })).toBeAttached();
+    await expect(option(page, page, peerApprovalLabel)).toBeDisabled();
+    await loginTailnet(page); await openDevice(page, '演示 Tailnet 工作站'); await openRoute(page);
+    let scope = routeDialog(page);
+    await expandConfiguration(page, scope); await choose(page, scope, '120 帧');
+    await preference(page, scope, { revision: 1, fps: 120, bitrate_kbps: 8000 });
+    // 收起草稿区域后显式刷新并选线，保留完整的连接确认动作。
+    await choose(page, scope, configurationLabel); await refreshRoute(page, scope, size.platform);
+    await noConnection(page); await choose(page, scope, '连接');
+    const firstId = await pendingPeer(page, 1);
+    await noConnection(page, 1);
+    expect(await configurationState(page)).toMatchObject({ phase: 'Idle', submitted: null, attempt: null, confirmed: null });
+    await captureConfiguration(page, info, `${size.platform}-preconnect-approval-first-pending`, connectingDialog(page));
+    const first = await approvePeer(page, firstId, 1);
+    await expect.poll(() => configurationCalls(page, 'rejected').then(c => c.length)).toBe(1);
+    const rejected = (await configurationCalls(page, 'rejected'))[0];
+    expect(rejected.response).toMatchObject({ result: 'unsupported', state: { phase: 'Failed',
+      submitted: { fps: 120 }, confirmed: null, attempt: { session_id: firstId, authorization_generation: first.generation, target: null } } });
+    expect(rejected.response.reason).toBe('双方尚未确认 1280×720@120 可用');
+    expect(rejected.response.state.capability.modes.map(mode => [mode.role, mode.fps])).toEqual([['Host', 30], ['Client', 30]]);
+    await expect.poll(() => configurationState(page).then(s => s.phase)).toBe('Closed');
+    scope = failureDialog(page);
+    await expect(scope).toHaveCount(1);
+    await expect(scope).toHaveAccessibleName(/当前引擎尚未实现这项能力。/);
+    await preference(page, scope, { revision: 1, fps: 120 });
+    await captureConfiguration(page, info, `${size.platform}-preconnect-approval-rejected-120`, scope);
+    await choose(page, scope, defaultLabel);
+    const restored = await preference(page, scope, { revision: 2, width: 1280, height: 720, fps: 30, bitrate_kbps: 8000, quality_preset: '高清' });
+    expect(restored).toMatchObject({ phase: 'Closed', submitted: { fps: 120 }, attempt: rejected.response.state.attempt, confirmed: null });
+    expect(await callsFor(page, 'connect')).toHaveLength(1);
+    expect(await callsFor(page, 'preview.tailnet_peer')).toHaveLength(1);
+    expect(await callsFor(page, 'preview.media_platform', 'start')).toHaveLength(0);
+    await captureConfiguration(page, info, `${size.platform}-preconnect-approval-default-restored`, scope);
+    await choose(page, scope, size.platform === 'android' ? '重新选线' : '切换线路');
+    scope = routeDialog(page); await expect(scope).toHaveCount(1);
+    await preference(page, scope, { revision: 2, fps: 30, bitrate_kbps: 8000 });
+    await refreshRoute(page, scope, size.platform);
+    expect(await callsFor(page, 'connect')).toHaveLength(1);
+    await choose(page, scope, '连接');
+    const secondId = await pendingPeer(page, 2);
+    expect(secondId).not.toBe(firstId);
+    // 等待两次实际查询仍不得沿用第一次批准，旧冻结值也不能提前变成30。
+    await expect.poll(() => callsFor(page, 'tailnet_media', 'get').then(c =>
+      c.filter(call => call.response?.session_id === secondId && call.response.state === 'pending').length)).toBeGreaterThanOrEqual(2);
+    expect(await callsFor(page, 'preview.tailnet_peer')).toHaveLength(1);
+    expect(await callsFor(page, 'preview.media_platform', 'start')).toHaveLength(0);
+    expect(await configurationCalls(page, 'begin')).toHaveLength(1);
+    expect(await configurationState(page)).toEqual(restored);
+    await captureConfiguration(page, info, `${size.platform}-preconnect-approval-second-pending`, connectingDialog(page));
+    const second = await approvePeer(page, secondId, 2);
+    expect(second.generation).toBeGreaterThan(first.generation);
+    await expect.poll(() => configurationState(page).then(s => s.phase)).toBe('Submitted');
+    const submitted = await configurationState(page);
+    expect(submitted).toMatchObject({ next: restored.next, submitted: restored.next, confirmed: null,
+      attempt: { session_id: secondId, authorization_generation: second.generation, revision: 2 } });
+    await expect.poll(() => callsFor(page, 'media.snapshot').then(c => c.at(-1)?.response)).toMatchObject({
+      phase: 'waiting_for_frame', context: { session_id: secondId, generation: second.generation },
+      statistics: { frames_presented: 0, audio_frames_played: 0, last_presented_monotonic_us: null } });
+    await assertApprovalLifecycle(page);
+    scope = connectingDialog(page); await expect(scope).toHaveCount(1);
+    await expect(scope).toHaveAccessibleName(size.platform === 'android' ? /双方已批准 · 媒体准备中/ : /等待首帧呈现/);
+    await expect(failureDialog(page)).toHaveCount(0);
+    await captureConfiguration(page, info, `${size.platform}-preconnect-approval-submitted-30`, scope);
+    await choose(page, scope, '取消');
+    await expect.poll(() => configurationState(page).then(s => s.phase)).toBe('Closed');
+    expect((await callsFor(page, 'preview.media_platform', 'release')).map(c => c.request.session_id)).toEqual([firstId, secondId]);
+    await expect(option(page, page, peerApprovalLabel)).toBeDisabled();
+    await assertApprovalLifecycle(page);
   });
 }

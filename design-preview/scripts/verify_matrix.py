@@ -79,6 +79,7 @@ def verify_domain_results():
             assert case.find('failure') is None and case.find('error') is None and case.find('skipped') is None, path
             count += 1; classes.add(case.attrib.get('classname', '').split('.')[-1])
     required = set(json.loads((ROOT / 'shared-ui-contract.json').read_text())['required_test_classes'])
-    required |= {'PreviewFinalStateTest', 'PreviewObservationTest', 'DemoPreconnectConfigurationTest', 'DemoPreconnectRuntimeTest'}
+    required |= {'PreviewFinalStateTest', 'PreviewObservationTest', 'DemoPreconnectConfigurationTest', 'DemoPreconnectRuntimeTest',
+                 'DemoPreconnectApprovalTest'}
     assert count > 0 and required <= classes, f'共享业务测试未完整执行：{required - classes}'
     return {'testcases': count, 'classes': sorted(classes), 'runner': 'wasmJsBrowserTest'}

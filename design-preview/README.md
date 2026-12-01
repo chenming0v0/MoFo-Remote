@@ -32,6 +32,7 @@
 | `password-visibility` | 两profile各有合成密码，主动显示、隐藏、切换身份与离页清理 |
 | `tailscale-only` / `tailnet-media` | TS初态未登录；Auth Key请求产生演示身份，远控申请保持等待伙伴批准，用户可取消 |
 | `tailnet-media-expired` | 明确发起申请后12秒过期；不产生首帧 |
+| `preconnect-approval` | 独立演示验收：真实按钮逐次批准，合成720p30能力拒绝120偏好，失败页恢复默认后重新选线、连接与批准；最终等待首帧且confirmed为空 |
 
 适配器只识别官方、家庭和工作室的 `.preview.example.invalid` 来源。未知服务器配置可保存，网络请求明确不可用。TS浏览器授权只返回演示HTTPS URL，保持未登录；Auth Key只使用合成值。令牌、密码、邀请码和批准密钥从DTO/日志脱敏，密码显示期间关闭自动截图、trace及录像。
 
@@ -58,7 +59,11 @@ preflight核对UI基础提交祖先、clean gitlink、全部commonMain文件逐�
 
 ## 用例与截图
 
-当前计划 **166项 Playwright用例**，精确每套数量及 **147张业务命名截图** 由 `qa/acceptance-manifest.json` 门禁约束；原64组三联图继续完整验收。连接前配置新增18项用户路径与36张命名截图，精确清单见 `qa/preconnect-plan.json`。C01–C11的浏览器、共享域和外部待验范围记录在 `qa/coverage-plan.json`。
+当前计划 **168项 Playwright用例**，精确每套数量及 **157张业务命名截图** 由 `qa/acceptance-manifest.json` 门禁约束；原64组三联图继续完整验收。连接前配置包含20项用户路径与46张命名截图，其中显式伙伴批准新增两端各1例、5张图，保留原166例/147图的集合与顺序；精确标题、视口和图名见 `qa/preconnect-plan.json`。C01–C11的浏览器、共享域和外部待验范围记录在 `qa/coverage-plan.json`。
+
+`preconnect-approval` 的批准栏仅在该命名场景出现，页面持续显示演示身份。每次申请通过真实Canvas按钮调用现有伙伴决定，保存默认值不重连，重连后仍须第二次批准。截图增加 `.preconnect.json`，记录两次session/generation、能力拒绝、旧submitted120、释放与新submitted30的只读轨迹；媒体快照始终零帧、零音频、confirmed为空。
+
+此基线的正式Oreach在释放后保留旧媒体错误，两端模型会把它锁定到新连接弹窗。新增浏览器断言和 `DemoPreconnectApprovalTest` 保留这一失败，修复需由主集成修改正式错误生命周期并更新gitlink；精确片段见391报告。完整验收须在修复后的同一根SHA执行编译、Kotlin回归、全部Playwright和截图门禁。静态解析或门禁mock通过不代表实际UI通过。
 
 - 设备、协助、服务器、我的四场景：390×844、844×390、1440×900、960×640；深浅色 × 未登录/双身份，共64组应用/参考/差异图。
 - 图集：深浅色各13页，完整覆盖73个Glyph及Android遮罩；图片入口：两平台×两主题，共4张。
@@ -77,6 +82,6 @@ preflight核对UI基础提交祖先、clean gitlink、全部commonMain文件逐�
 
 桌面引导仍使用进程内DesktopGuideSeen；跨重启已读需要UI所有者补接。手机已读与完整根按实际共享实现运行。DPI125%/150%、完整会话引导、动效录屏、四条协助转交/访问密钥分支及原生安全存储恢复留给对应集成验收。
 
-旧OreachApp的QA原文及摘要保留在 `qa/legacy`、`historical-shared-ui-contract.json`。旧诊断邀请入口、自动批准与演示伙伴控制面板不再作为正式新根浏览器入口；其有效域逻辑仍运行全部commonTest，旧浏览器通过不能替代新根缺失路径。历史cloud-evidence文件仅为旧运行记录。
+旧OreachApp的QA原文及摘要保留在 `qa/legacy`、`historical-shared-ui-contract.json`。普通场景直接使用正式两端根；显式伙伴面板仅属于 `preconnect-approval` 独立验收场景。既有有效域逻辑仍运行全部commonTest，历史cloud-evidence文件仅为旧运行记录。
 
 成功制品包含站点ZIP、sources.zip、visual-qa.zip、shared-tests.zip、BUILD-INFO和SHA256SUMS；失败上传构建日志、源码快照、测试报告及脱敏ARIA/DTO。没有自动截图或trace泄露密码显示态。所有ZIP保留隐藏文件并含逐文件摘要。

@@ -90,6 +90,79 @@ export async function captureConfiguration(page, info, name, scope) {
   const evidence = { evidence_kind: 'prototype_demo', real_media_evidence: false,
     state, calls: await configurationCalls(page),
     dialog: await scope.ariaSnapshot() };
+  if (new URL(page.url()).searchParams.get('scenario') === 'preconnect-approval') {
+    evidence.approval_lifecycle = (await dtoCalls(page)).filter(call =>
+      ['connect', 'tailnet_media', 'preview.tailnet_peer', 'preview.media_platform', 'media.snapshot', 'media.events'].includes(call.operation));
+    evidence.peer_panel = await option(page, page, peerApprovalLabel).ariaSnapshot();
+    assertZeroMedia(evidence.approval_lifecycle);
+  }
   await fs.writeFile(info.outputPath(`${name}.preconnect.json`), JSON.stringify(evidence, null, 2));
   await record(page, 'preconnect-state', { name, ...evidence });
+}
+
+export const peerApprovalLabel = '演示伙伴：批准本次申请';
+export const connectingDialog = page => page.getByRole('button', { name: namePattern('正在连接') }).last();
+export async function pendingPeer(page, connectionCount) {
+  await expect.poll(() => callsFor(page, 'connect').then(c => c.length)).toBe(connectionCount);
+  const connected = (await callsFor(page, 'connect')).at(-1);
+  expect(connected.request).toMatchObject({ user_confirmed: true, target_device_id: 'demo-tailnet-peer', requested_grant: 'media_session' });
+  expect(connected.response).toMatchObject({ source: 'tailscale', state: 'connecting', role: 'client', media_ready: false });
+  const id = connected.response.session_id;
+  await expect.poll(() => callsFor(page, 'tailnet_media', 'get').then(c =>
+    c.filter(call => call.response?.session_id === id).at(-1)?.response.state)).toBe('pending');
+  await expect(page.getByText(`待批准：${id}`, { exact: true })).toBeAttached();
+  await expect(option(page, page, peerApprovalLabel)).toBeEnabled();
+  return id;
+}
+export async function approvePeer(page, id, approvalCount) {
+  await choose(page, page, peerApprovalLabel);
+  await expect.poll(() => callsFor(page, 'preview.tailnet_peer').then(c => c.length)).toBe(approvalCount);
+  const approved = (await callsFor(page, 'preview.tailnet_peer')).at(-1);
+  expect(approved).toMatchObject({ request: { session_id: id, decision: 'accept', user_confirmed: true },
+    response: { session_id: id, state: 'accepted', source: 'tailscale', role: 'client', media_ready: false } });
+  await expect(option(page, page, peerApprovalLabel)).toBeDisabled();
+  return approved.response;
+}
+export async function assertApprovalLifecycle(page) {
+  const calls = await dtoCalls(page);
+  assertZeroMedia(calls);
+  const peers = calls.filter(c => c.operation === 'preview.tailnet_peer');
+  const configs = calls.filter(c => c.operation === 'preview.stream_configuration');
+  const begins = configs.filter(c => c.request.op === 'begin');
+  const rejected = configs.filter(c => c.request.op === 'rejected');
+  const submitted = configs.filter(c => c.request.op === 'submitted');
+  const starts = calls.filter(c => c.operation === 'preview.media_platform' && c.request.op === 'start');
+  expect(peers).toHaveLength(2); expect(begins).toHaveLength(2);
+  expect(rejected).toHaveLength(1); expect(submitted).toHaveLength(1); expect(starts).toHaveLength(1);
+  expect(peers[0].response.session_id).not.toBe(peers[1].response.session_id);
+  expect(peers[1].response.generation).toBeGreaterThan(peers[0].response.generation);
+  for (const [i, begin] of begins.entries()) {
+    expect(begin.response.state.attempt).toMatchObject({ session_id: peers[i].response.session_id,
+      authorization_generation: peers[i].response.generation, revision: i + 1 });
+    expect(calls.indexOf(peers[i])).toBeLessThan(calls.indexOf(begin));
+  }
+  const first = peers[0].response.session_id;
+  const interrupt = calls.find(c => c.operation === 'preview.media_platform' && c.request.op === 'interrupt' && c.request.session_id === first);
+  const cancel = calls.find(c => c.operation === 'tailnet_media' && c.request.op === 'cancel' && c.response?.session_id === first);
+  const release = calls.find(c => c.operation === 'preview.media_platform' && c.request.op === 'release' && c.request.session_id === first);
+  expect(interrupt).toBeTruthy(); expect(cancel?.response.state).toBe('cancelled'); expect(release).toBeTruthy();
+  expect(calls.indexOf(rejected[0])).toBeLessThan(calls.indexOf(interrupt));
+  expect(calls.indexOf(interrupt)).toBeLessThan(calls.indexOf(release));
+  expect(calls.indexOf(cancel)).toBeLessThan(calls.indexOf(release));
+  const closed = configs.find(c => c.request.op === 'closed' && c.response.state.attempt?.session_id === first);
+  expect(closed?.response.state).toMatchObject({ phase: 'Closed', submitted: { fps: 120 }, confirmed: null });
+  expect(calls.indexOf(release)).toBeLessThan(calls.indexOf(closed));
+  expect(calls.indexOf(closed)).toBeLessThan(calls.indexOf(begins[1]));
+  const restore = configs.find(c => c.request.op === 'save_result' && c.response.state.next.revision === 2);
+  expect(restore?.response).toMatchObject({ result: 'saved', state: { next: { fps: 30, bitrate_kbps: 8000 },
+    submitted: { fps: 120 }, attempt: begins[0].response.state.attempt, confirmed: null } });
+  expect(calls.indexOf(rejected[0])).toBeLessThan(calls.indexOf(restore));
+  expect(calls.indexOf(restore)).toBeLessThan(calls.indexOf(begins[1]));
+  expect(starts[0]).toMatchObject({ request: { session_id: peers[1].response.session_id },
+    response: { generation: peers[1].response.generation } });
+  expect(submitted[0].response.state.attempt.target).toMatchObject({
+    media_id: starts[0].response.media_id, generation: starts[0].response.generation });
+  for (const call of configs) expect(call.response.state.confirmed).toBeNull();
+  for (const operation of ['control_plane', 'tailnet_media'])
+    expect(calls.filter(c => c.operation === operation && c.request.op === 'accept')).toEqual([]);
 }

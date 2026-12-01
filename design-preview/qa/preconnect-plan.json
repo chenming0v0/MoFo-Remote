@@ -2,10 +2,10 @@
   "schema_version": 1,
   "evidence_kind": "prototype_demo",
   "real_media_evidence": false,
-  "source_root_baseline": "781b489d39410e4680f85d90c1e55626cb18534d",
-  "required_oreach_commit": "d36ef91081e3d9287435a6bf4194645047824bd1",
+  "source_root_baseline": "801a7014ba21d607b4d8c505d782eb408885b517",
+  "required_oreach_commit": "f0e76a14ca2ba02813cda5e985ea3d4d840595e2",
   "tests_per_suite": {
-    "preconnect.spec.mjs": 18
+    "preconnect.spec.mjs": 20
   },
   "required_app_screenshots": [
     "windows-preconnect-120-preference",
@@ -43,20 +43,31 @@
     "compact-Dark-preconnect-expanded",
     "compact-Dark-preconnect-collapsed",
     "compact-Light-preconnect-expanded",
-    "compact-Light-preconnect-collapsed"
+    "compact-Light-preconnect-collapsed",
+    "windows-preconnect-approval-first-pending",
+    "windows-preconnect-approval-rejected-120",
+    "windows-preconnect-approval-default-restored",
+    "windows-preconnect-approval-second-pending",
+    "windows-preconnect-approval-submitted-30",
+    "android-preconnect-approval-first-pending",
+    "android-preconnect-approval-rejected-120",
+    "android-preconnect-approval-default-restored",
+    "android-preconnect-approval-second-pending",
+    "android-preconnect-approval-submitted-30"
   ],
   "required_preview_test_classes": {
     "DemoPreconnectConfigurationTest": 7,
-    "DemoPreconnectRuntimeTest": 2
+    "DemoPreconnectRuntimeTest": 2,
+    "DemoPreconnectApprovalTest": 3
   },
   "retained_gates": {
-    "interactions": 148,
-    "business_screenshots": 111,
+    "interactions": 166,
+    "business_screenshots": 147,
     "comparison_groups": 64
   },
   "integrated_gates": {
-    "interactions": 166,
-    "business_screenshots": 147,
+    "interactions": 168,
+    "business_screenshots": 157,
     "comparison_groups": 64
   },
   "cases": [
@@ -317,13 +328,47 @@
         "compact-Light-preconnect-collapsed"
       ],
       "scenario": "success"
+    },
+    {
+      "title": "windows C05 显式伙伴批准拒绝120并恢复30后二次批准等待首帧",
+      "viewport": {
+        "platform": "windows",
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "windows-preconnect-approval-first-pending",
+        "windows-preconnect-approval-rejected-120",
+        "windows-preconnect-approval-default-restored",
+        "windows-preconnect-approval-second-pending",
+        "windows-preconnect-approval-submitted-30"
+      ],
+      "scenario": "preconnect-approval"
+    },
+    {
+      "title": "android C05 显式伙伴批准拒绝120并恢复30后二次批准等待首帧",
+      "viewport": {
+        "platform": "android",
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "screenshots": [
+        "android-preconnect-approval-first-pending",
+        "android-preconnect-approval-rejected-120",
+        "android-preconnect-approval-default-restored",
+        "android-preconnect-approval-second-pending",
+        "android-preconnect-approval-submitted-30"
+      ],
+      "scenario": "preconnect-approval"
     }
   ],
   "browser_coverage_limits": [
-    "失败页浏览器路径使用已有tailnet-media-expired；不是能力拒绝路径。",
+    "原批准过期场景完整保留；新增preconnect-approval通过真实Canvas按钮两次显式批准，能力声明为合成720p30。",
+    "新增两端路径检查submitted120保留到完整回收后再次批准触发begin；随后仅Submitted/等待首帧，confirmed=null、frames/audio=0。",
+    "当前精确Oreach gitlink保留旧媒体notice，两端新连接模型会锁定旧失败；新增实际UI与Kotlin断言保留该失败，主集成修复片段见391报告。",
     "更换目标用例验证未知能力与偏好保存；已有能力不沿用由正式投影Kotlin测试覆盖。",
-    "真实能力拒绝后的浏览器恢复需要主集成提供显式远端批准入口；不能自动批准或从脚本写入会话。",
-    "submitted隔离和再次begin采用默认值由真实S0端口Kotlin测试覆盖；当前浏览器无授权因此submitted为空。",
-    "任何120帧值仅为偏好；所有demo记录real_media_evidence=false。"
+    "所有浏览器、Kotlin编译与实际截图仍须同SHA云端执行；Python静态/内存/mock不作为通过证据。"
   ]
 }
