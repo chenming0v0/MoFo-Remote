@@ -9,7 +9,7 @@ for (const size of sizes) test(`${size.platform} C05 协助查询携带指定账
   await useForm(page, '伙伴的设备 ID', ['伙伴的设备 ID']);
   await enterText(page, '伙伴的设备 ID', peer);
   await clickAction(page, size.platform === 'android' ? '开始远控' : '连接');
-  await expect(page.getByText('查找伙伴设备', { exact: true })).toBeAttached();
+  await expect(page.getByText('查找伙伴设备', { exact: false }).first()).toBeVisible();
   await clickAction(page, size.platform === 'android' ? '演示家庭服务器' : '演示家庭服务器 · 家庭演示账号');
   await clickAction(page, size.platform === 'android' ? '查询线路' : '查找线路');
   const discovery = await lastCall(page, 'routes');

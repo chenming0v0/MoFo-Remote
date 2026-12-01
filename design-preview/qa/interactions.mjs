@@ -109,7 +109,9 @@ export async function clickSemantic(page, locator, scroll = true, ready, waitEna
 // 只读取合并后的语义名称，优先最近可点击节点；不调用语义 click。
 export function control(page, label) {
   // 精确文本先定位，随后取最近可点击祖先；多段 BasicText 的 textContent 不一定含分隔空格。
-  return page.getByText(label, { exact: true }).locator('xpath=ancestor-or-self::*[@role="button" or @role="tab" or @role="radio"][1]');
+  return page.getByText(label, { exact: true }).locator(
+    'xpath=ancestor-or-self::*[self::button or self::a[@href] or @role="button" or @role="tab" or @role="radio"][1]',
+  );
 }
 export async function clickAction(page, label, waitEnabled = false) {
   await clickSemantic(page, control(page, label), true, undefined, waitEnabled);

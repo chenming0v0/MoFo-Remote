@@ -10,8 +10,11 @@
   MF.state.auth.servers = [{ id: '1', name: '演示家庭服务器', url: 'https://home.preview.example.invalid', fp: '', loggedIn: signed, online: signed, relay: false, fed: false, base: null }];
   MF.officialLines = [];
   MF.tsLines = [];
-  // 尚未选择目标时，正式 store 没有可拨号候选；只适配参考页的候选数据源。
-  MF.lines = () => [];
+  // 保留无候选的空线路卡，同时让服务器列表能展示尚未测速的服务器行。
+  MF.lines = () => S.auth.servers.map((server) => ({
+    id: 'srv-' + server.id, name: server.name, sub: '', base: null, src: 'server',
+    srcKey: 'server:' + server.id, ok: false, offline: !server.online, server,
+  }));
   MF.state.recent = []; MF.state.favorites = [];
   const localId = platform === 'android' ? '0034e62c3ace9ab46c33111d81535cadb8d9321c0cddc395827a04da5088defb' : '4e89ce7e5a848ed1fbe448ffa92ec7d6fc95aa9b2afdc0da30a046a59ed056d7';
   MF.state.host = { allow: false, id: signed ? localId : '', code: '', show: false };

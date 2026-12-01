@@ -51,7 +51,11 @@ def verify_static(repo):
     main = (ROOT / 'src/wasmJsMain' / PACKAGE / 'preview/Main.kt').read_text(encoding='utf-8')
     assert 'UiMounts(' not in main and 'rememberUiRuntime(' not in main, '预览不能另装运行时或替换正式会话根'
     adapter = (ROOT / 'reference/adapter.js').read_text(encoding='utf-8')
-    assert "MF.state.dview = 'all'" in adapter and 'MF.lines = () => []' in adapter
+    assert "MF.state.dview = 'all'" in adapter
+    assert 'MF.lines = () => S.auth.servers.map((server) => ({' in adapter
+    assert 'ok: false' in adapter and 'server,' in adapter
+    core = (ROOT / 'reference/prototype/js/core.js').read_text(encoding='utf-8')
+    assert 'MF.lines().filter((l) => l.ok' in core, '演示参考页不能提供可拨号候选'
     workflow = (ROOT.parent / '.github/workflows/prototype-control2.yml').read_text(encoding='utf-8')
     for marker in ['--require-clean-source', 'wasmJsBrowserTest', 'qa/geometry.test.mjs', 'if: failure()', 'design-preview/build/test-results/']:
         assert marker in workflow, marker
