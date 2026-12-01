@@ -367,3 +367,7 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 
 - 346依据实际4e87/run46725919702来源检查失败补齐Android独立onexus-pin-lock及对应测试，Oreach `71a4df200c0598da40a419c9f1cc0418111d10b6`已推，11项标准库与Git/manifest/锁只读校验通过；早期source-check纳入该回归，后端来源总九处一致。
 - 339独立对照首次run46735077642因setup-java无法解析21.0.6+7失败，347改为与主prototype一致的Temurin21并保留实际版本日志，测试未执行、不能记为两红成功。根下一候选同时更新71a4df2 gitlink并重跑。
+
+- 349核验Oreach71a4df2 Shared UI push46735645567精确artifact15536570657，ZIP SHA43b8b9a8a0d149cc1ea2271c7cffe88a8e30f9251a3d0ed1f9de1f142b8f29d1：43类261项全部通过，包含RemotePipPresentationTest2项；不替代Android系统PiP实测。
+- 347修复后独立根对照run46736045831/e1ca10d完成编译并执行两项：Phone通过，Desktop已完成首轮双槽传播后因侧栏/列表两个同名设备而选择器失败。353按实际XML把桌面断言精确限定“设备名且在线”的正式列表行，root c656c81已推；不放宽双槽/两轮或负向语义门槛，新的两绿两红仍待验。
+- 348在独立temp工作树实现扫码手电筒/相册能力，限定scan和MainActivity必要接线，不能改344的phone/desktop/theme视觉范围；350只读高帧率边界与后续351/352实施任务，禁止把max_fps常量修改冒充120FPS。
