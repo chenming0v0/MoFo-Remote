@@ -1,0 +1,2808 @@
+{
+  "run_id": 46729564900,
+  "run_attempt": 1,
+  "root_commit": "7dfa21abdbfa941c014e5c1b58c19bd49dd4cdc5",
+  "oreach_commit": "0d2521723432a8b215d7d31fcf81f1d227b0beda",
+  "artifact": {
+    "id": 15539025329,
+    "name": "oreach-prototype-failure-7dfa21abdbfa941c014e5c1b58c19bd49dd4cdc5",
+    "bytes": 30189702,
+    "sha256": "49d102db97532dac2f2d820c0fe8836a2d16f511eadd061212f8013853d299c9",
+    "api_digest": "sha256:49d102db97532dac2f2d820c0fe8836a2d16f511eadd061212f8013853d299c9",
+    "crc": "passed",
+    "files": 1569
+  },
+  "extracted_root": "C:/Users/HEI/.fastctx/world/conversations/codex-6e49caf7/scratch/344-46729564900-artifact-15539025329-extracted",
+  "review_method": "逐张 fastctx view 读取云端原 PNG；无本机生成/截图/改图",
+  "summary": {
+    "planned_groups": 64,
+    "app_originals_viewed": 40,
+    "missing_app_originals": 24,
+    "complete_triplets": 0,
+    "business_images_viewed": 18,
+    "business_images_missing": 93,
+    "pixel_pass_groups": 0
+  },
+  "groups": [
+    {
+      "key": "phone-Dark-signed-out-devices",
+      "width": 390,
+      "height": 844,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-devices-原型对照/phone-Dark-signed-out-devices-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "35de577e19ab24720c370dd599c50221075d4328a4b0315553f79b10a87da085",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备空态主图、说明与登录动作完整显示，边框内无明显裁字。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Dark-signed-out-assist",
+      "width": 390,
+      "height": 844,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-assist-原型对照/phone-Dark-signed-out-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "02b3937882785b040f31cbecb2a45e4f84a3557e73425228efbe756abd77d98d",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "未登录协助说明、输入框与登录入口可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Dark-signed-out-servers",
+      "width": 390,
+      "height": 844,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Dark-signed-out-mine",
+      "width": 390,
+      "height": 844,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-mine-原型对照/phone-Dark-signed-out-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "4cb54dec7ddae06edc3a328e9bb93195db08a01ce2294379e58334ca2b6da177",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "未登录头部、扫码图标与设置列表可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Dark-success-devices",
+      "width": 390,
+      "height": 844,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "devices",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备卡片合并名称断言失败，未生成应用原图；双槽/ARIA已有设备。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Dark-success-assist",
+      "width": 390,
+      "height": 844,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-phone-Dark-success-assist-原型对照/phone-Dark-success-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "84ecc83e9417aefe0c89c9fe31d708ffb551469d7e771271d868b04b2309f2a7",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "已登录协助页显示明确批准与三行本机ID；查看请求按钮在首屏底部，需复验滚动可达性。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Dark-success-servers",
+      "width": 390,
+      "height": 844,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Dark-success-mine",
+      "width": 390,
+      "height": 844,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-phone-Dark-success-mine-原型对照/phone-Dark-success-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "77a28981cf80f4ce0abd8737e61405d040d2deb2caf82d106a82a8bd407687ad",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "账号头像、来源标签、遮蔽密码与设置列表可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Light-signed-out-devices",
+      "width": 390,
+      "height": 844,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-phone-Light-signed-out-devices-原型对照/phone-Light-signed-out-devices-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "d741eaa691d8dfe15e4de4682193c6f09a14ce726ddf74fd3b8bc8bacbf0559b",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备空态主图、说明与登录动作完整显示，边框内无明显裁字。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Light-signed-out-assist",
+      "width": 390,
+      "height": 844,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-phone-Light-signed-out-assist-原型对照/phone-Light-signed-out-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "9fbbc238d2e160d03ddf1bcbe4a0beb8085c3d5a0bbadf24fdd35107905ae751",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "未登录协助说明、输入框与登录入口可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Light-signed-out-servers",
+      "width": 390,
+      "height": 844,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Light-signed-out-mine",
+      "width": 390,
+      "height": 844,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-phone-Light-signed-out-mine-原型对照/phone-Light-signed-out-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "79a828541bbd6c749a545fdf61f6df253194dbdfdf3741dcc65ffd50e4e301dc",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "未登录头部、扫码图标与设置列表可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Light-success-devices",
+      "width": 390,
+      "height": 844,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "devices",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备卡片合并名称断言失败，未生成应用原图；双槽/ARIA已有设备。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Light-success-assist",
+      "width": 390,
+      "height": 844,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-phone-Light-success-assist-原型对照/phone-Light-success-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "359b9812513f968483986933b9caab801e26635aec0583ed4504f949f11db24e",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "已登录协助页显示明确批准与三行本机ID；查看请求按钮在首屏底部，需复验滚动可达性。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Light-success-servers",
+      "width": 390,
+      "height": 844,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "phone-Light-success-mine",
+      "width": 390,
+      "height": 844,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-phone-Light-success-mine-原型对照/phone-Light-success-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "a38220cc69210a85da85eb7c3204463725219325bd9a50eac333f9510b8d1c55",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "账号头像、来源标签、遮蔽密码与设置列表可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Dark-signed-out-devices",
+      "width": 844,
+      "height": 390,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-devices-原型对照/landscape-Dark-signed-out-devices-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "8cd94636319cfafb4efd07f393fbeb59d1099e60f7677eb39ecf1551862d9742",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "横屏仅见470dp空态主图上部，登录动作在首屏以下；需真实滚动复验。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Dark-signed-out-assist",
+      "width": 844,
+      "height": 390,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-assist-原型对照/landscape-Dark-signed-out-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "9657e37e83bba15b7767bd9ee59b1ce930fe3d8c8a32aa9088b1e959faa68194",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "横屏伙伴输入与操作卡下部进入导航边界；主机卡和尾部操作在首屏以下，需真实滚动复验。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Dark-signed-out-servers",
+      "width": 844,
+      "height": 390,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Dark-signed-out-mine",
+      "width": 844,
+      "height": 390,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-mine-原型对照/landscape-Dark-signed-out-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "95641888aaa1ca8d15969a6eb7a89c4bba5f9b78938a2dcb87ca36c0ae5e99ee",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "头部与列表上部可见，下部条目需滚动；未登录头部可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Dark-success-devices",
+      "width": 844,
+      "height": 390,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "devices",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备卡片合并名称断言失败，未生成应用原图；双槽/ARIA已有设备。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Dark-success-assist",
+      "width": 844,
+      "height": 390,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-landscape-Dark-success-assist-原型对照/landscape-Dark-success-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "067cc79c75034613f49c23cae70a911cab0c4b28f419ecf030361dd027b5b377",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "横屏伙伴输入与操作卡下部进入导航边界；主机卡和尾部操作在首屏以下，需真实滚动复验。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Dark-success-servers",
+      "width": 844,
+      "height": 390,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Dark-success-mine",
+      "width": 844,
+      "height": 390,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-landscape-Dark-success-mine-原型对照/landscape-Dark-success-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "ca538d54b70b913f580084b91e5044f8007691fa782c66704c0197fe54729f38",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "头部与列表上部可见，下部条目需滚动；密码遮蔽且身份头部可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Light-signed-out-devices",
+      "width": 844,
+      "height": 390,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-devices-原型对照/landscape-Light-signed-out-devices-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "298f47757b4c350b9751bec56043e9f40b102e1f5fd57de4767b465d7390630c",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "横屏仅见470dp空态主图上部，登录动作在首屏以下；需真实滚动复验。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Light-signed-out-assist",
+      "width": 844,
+      "height": 390,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-assist-原型对照/landscape-Light-signed-out-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "f23cb655dd1c6fecd1d3ed699f0bf5c1cd381b46b5ed39a273a6746f94ba06b0",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "横屏伙伴输入与操作卡下部进入导航边界；主机卡和尾部操作在首屏以下，需真实滚动复验。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Light-signed-out-servers",
+      "width": 844,
+      "height": 390,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Light-signed-out-mine",
+      "width": 844,
+      "height": 390,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-mine-原型对照/landscape-Light-signed-out-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "db51626a18cbef4c21098f10bc0f7f5921a528df993bda67d1029abd87ee168a",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "头部与列表上部可见，下部条目需滚动；未登录头部可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Light-success-devices",
+      "width": 844,
+      "height": 390,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "devices",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备卡片合并名称断言失败，未生成应用原图；双槽/ARIA已有设备。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Light-success-assist",
+      "width": 844,
+      "height": 390,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-landscape-Light-success-assist-原型对照/landscape-Light-success-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "5cd48653d5c775fddb5d43cd7db27be3c913601798a3a625e343d1d64e94a345",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "横屏伙伴输入与操作卡下部进入导航边界；主机卡和尾部操作在首屏以下，需真实滚动复验。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Light-success-servers",
+      "width": 844,
+      "height": 390,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "landscape-Light-success-mine",
+      "width": 844,
+      "height": 390,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-landscape-Light-success-mine-原型对照/landscape-Light-success-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "14bfc6e9654feaf726545934b4807e597ca3b3aed0b98a2dd97990568f982075",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "头部与列表上部可见，下部条目需滚动；密码遮蔽且身份头部可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Dark-signed-out-devices",
+      "width": 1440,
+      "height": 900,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-devices-原型对照/desktop-Dark-signed-out-devices-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "d4d99e7c0b33cf2cc5c63c7b734239ac240eb94f2bd8d43ed74a69694738f348",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备空态主图、说明与登录动作完整显示，边框内无明显裁字。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Dark-signed-out-assist",
+      "width": 1440,
+      "height": 900,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-assist-原型对照/desktop-Dark-signed-out-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "0f2ee5b368921ae18a1b9191891532915f4f205f511dbe2b57b8b5b1443a184d",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "未登录协助说明、输入框与登录入口可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Dark-signed-out-servers",
+      "width": 1440,
+      "height": 900,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Dark-signed-out-mine",
+      "width": 1440,
+      "height": 900,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-mine-原型对照/desktop-Dark-signed-out-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "5fef1b4cd3b3f5217534b21fa5b5d57fa46e505492426adee46fdc7120d3ad35",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "桌面“我的”映射设置页；常规设置、浅深主题与系统设置不可用提示可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Dark-success-devices",
+      "width": 1440,
+      "height": 900,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "devices",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备卡片合并名称断言失败，未生成应用原图；双槽/ARIA已有设备。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Dark-success-assist",
+      "width": 1440,
+      "height": 900,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-desktop-Dark-success-assist-原型对照/desktop-Dark-success-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "a3f04b3167687ec5fc421440a88ac7a0976654bb5cef0eb3e192cf7ed2d436a1",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "四台设备侧栏、两行本机ID、账号监听开关、伙伴输入与禁用连接按钮可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Dark-success-servers",
+      "width": 1440,
+      "height": 900,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Dark-success-mine",
+      "width": 1440,
+      "height": 900,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-desktop-Dark-success-mine-原型对照/desktop-Dark-success-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "6f68f5dd266de5038cffff4a45a4540e8caf4433426312bbf6d930705f47fd22",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "桌面“我的”映射设置页；常规设置、浅深主题与系统设置不可用提示可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Light-signed-out-devices",
+      "width": 1440,
+      "height": 900,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-devices-原型对照/desktop-Light-signed-out-devices-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "ce8c7a4f01d5e37af38923e2397563da2e0c3d646481b508c55c41f24ccebbbc",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备空态主图、说明与登录动作完整显示，边框内无明显裁字。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Light-signed-out-assist",
+      "width": 1440,
+      "height": 900,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-assist-原型对照/desktop-Light-signed-out-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "cfe30a6a3ca2212f5145944e4d9cec903f778333c1374364352341be8ba91d56",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "未登录协助说明、输入框与登录入口可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Light-signed-out-servers",
+      "width": 1440,
+      "height": 900,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Light-signed-out-mine",
+      "width": 1440,
+      "height": 900,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-mine-原型对照/desktop-Light-signed-out-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "21f9383eab305a77a4f7f94bd7081e230424a082ab34dca1f5ee3c4002623384",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "桌面“我的”映射设置页；常规设置、浅深主题与系统设置不可用提示可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Light-success-devices",
+      "width": 1440,
+      "height": 900,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "devices",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备卡片合并名称断言失败，未生成应用原图；双槽/ARIA已有设备。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Light-success-assist",
+      "width": 1440,
+      "height": 900,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-desktop-Light-success-assist-原型对照/desktop-Light-success-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "0488d080cab7eaac97bbc586bfc3783b30a6cc8102307da8e60ac46a5485d65b",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "四台设备侧栏、两行本机ID、账号监听开关、伙伴输入与禁用连接按钮可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Light-success-servers",
+      "width": 1440,
+      "height": 900,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "desktop-Light-success-mine",
+      "width": 1440,
+      "height": 900,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-desktop-Light-success-mine-原型对照/desktop-Light-success-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "d05bc3990106d5a9003ffb0c89e92fc4fdbbf688ff1ae2e927dda182cc338fc6",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "桌面“我的”映射设置页；常规设置、浅深主题与系统设置不可用提示可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Dark-signed-out-devices",
+      "width": 960,
+      "height": 640,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-devices-原型对照/compact-Dark-signed-out-devices-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "237d5c74b66e5c226b411cb623458720b19f5fd349d489ccd73566fc5fc57e2d",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备空态主图、说明与登录动作完整显示，边框内无明显裁字。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Dark-signed-out-assist",
+      "width": 960,
+      "height": 640,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-assist-原型对照/compact-Dark-signed-out-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "4119feab171100e333eaa851100501bf146697851b4f55aebd1969fea786a4c1",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "未登录协助说明、输入框与登录入口可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Dark-signed-out-servers",
+      "width": 960,
+      "height": 640,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Dark-signed-out-mine",
+      "width": 960,
+      "height": 640,
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-mine-原型对照/compact-Dark-signed-out-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "606cc343e7c7c0772feb89c769db02e430031917aacaa48b2cbd963d5e362a68",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "桌面“我的”映射设置页；常规设置、浅深主题与系统设置不可用提示可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Dark-success-devices",
+      "width": 960,
+      "height": 640,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "devices",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备卡片合并名称断言失败，未生成应用原图；双槽/ARIA已有设备。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Dark-success-assist",
+      "width": 960,
+      "height": 640,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-compact-Dark-success-assist-原型对照/compact-Dark-success-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "c24b73578f5d15d26c9539211568972d340d60c1c40cbce236013bbb7d9cbed0",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "四台设备侧栏与两行本机ID可见；伙伴输入卡位于首屏以下，需真实滚动复验。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Dark-success-servers",
+      "width": 960,
+      "height": 640,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Dark-success-mine",
+      "width": 960,
+      "height": 640,
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-compact-Dark-success-mine-原型对照/compact-Dark-success-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "6bac5aa5c463ef58bc2c8befa65cc55e5ae52780bc889e410dc2eb65329fdd4a",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "桌面“我的”映射设置页；常规设置、浅深主题与系统设置不可用提示可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Light-signed-out-devices",
+      "width": 960,
+      "height": 640,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-compact-Light-signed-out-devices-原型对照/compact-Light-signed-out-devices-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "ab6c064b7f08b91b173b916b4ab751f3cb915cf9bd50f4ae776a88bf2bbb4a35",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备空态主图、说明与登录动作完整显示，边框内无明显裁字。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Light-signed-out-assist",
+      "width": 960,
+      "height": 640,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-compact-Light-signed-out-assist-原型对照/compact-Light-signed-out-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "e62a4c5ca8ccdec1bbeda56be6f1449d12acae0f0cea4ade274364a0e782a8c7",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "未登录协助说明、输入框与登录入口可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Light-signed-out-servers",
+      "width": 960,
+      "height": 640,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Light-signed-out-mine",
+      "width": 960,
+      "height": 640,
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-compact-Light-signed-out-mine-原型对照/compact-Light-signed-out-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "8197449704d97f13782fb02f8e774297a3b7c11a21931eef88438da8e4cc857e",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "桌面“我的”映射设置页；常规设置、浅深主题与系统设置不可用提示可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Light-success-devices",
+      "width": 960,
+      "height": 640,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "devices",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "设备卡片合并名称断言失败，未生成应用原图；双槽/ARIA已有设备。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Light-success-assist",
+      "width": 960,
+      "height": 640,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "assist",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-compact-Light-success-assist-原型对照/compact-Light-success-assist-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "8a356717bba37c78e8e7f84786fc53d2407e7cc36a4aa9d6baa7c54923444542",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "四台设备侧栏与两行本机ID可见；伙伴输入卡位于首屏以下，需真实滚动复验。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Light-success-servers",
+      "width": 960,
+      "height": 640,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "servers",
+      "images": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": null,
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": false,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "线路页导航或合并文本断言失败，未生成应用原图。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-servers.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "images_missing",
+      "pixel_pass": false
+    },
+    {
+      "key": "compact-Light-success-mine",
+      "width": 960,
+      "height": 640,
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "mine",
+      "images": {
+        "app": "qa/test-results/visual-C10-C11-compact-Light-success-mine-原型对照/compact-Light-success-mine-app.png",
+        "reference": null,
+        "difference": null
+      },
+      "complete": false,
+      "sha256": {
+        "app": "3d6669cea9f076944275dea9a22d3fd07091a77e08b962555b6c5f444daeb11c",
+        "reference": null,
+        "difference": null
+      },
+      "app_viewed": true,
+      "reference_viewed": false,
+      "difference_viewed": false,
+      "observation": "桌面“我的”映射设置页；常规设置、浅深主题与系统设置不可用提示可见。",
+      "reference_source_paths": [
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/pages.css",
+        "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/desktop.css"
+      ],
+      "review_status": "app_viewed_reference_missing",
+      "pixel_pass": false
+    }
+  ],
+  "business_images": [
+    {
+      "name": "android-signed-out-devices",
+      "present": true,
+      "image": "qa/test-results/preview-android-C01-C02-C11-signed-out-正式根与四页面/android-signed-out-devices.png",
+      "viewed": true,
+      "sha256": "35de577e19ab24720c370dd599c50221075d4328a4b0315553f79b10a87da085",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "android-signed-out-assist",
+      "present": true,
+      "image": "qa/test-results/preview-android-C01-C02-C11-signed-out-正式根与四页面/android-signed-out-assist.png",
+      "viewed": true,
+      "sha256": "02b3937882785b040f31cbecb2a45e4f84a3557e73425228efbe756abd77d98d",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "android-signed-out-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-signed-out-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-success-devices",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-success-assist",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-success-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-success-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-self-only-devices",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-self-only-assist",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-self-only-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-self-only-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-stale-identity-devices",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-stale-identity-assist",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-stale-identity-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-stale-identity-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-devices-empty-devices",
+      "present": true,
+      "image": "qa/test-results/preview-android-C01-C02-C11-devices-empty-正式根与四页面/android-devices-empty-devices.png",
+      "viewed": true,
+      "sha256": "89ac182b26f44c9b5d4d3c1aa7c6674022dca0cb7531ae6797cd6c43cd761438",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "scenario": "devices-empty",
+      "observation": "已登录但空态主卡仍显示去登录，属已证实手机UI缺陷；09e7ebc已修，待云端重拍。"
+    },
+    {
+      "name": "android-devices-empty-assist",
+      "present": true,
+      "image": "qa/test-results/preview-android-C01-C02-C11-devices-empty-正式根与四页面/android-devices-empty-assist.png",
+      "viewed": true,
+      "sha256": "84ecc83e9417aefe0c89c9fe31d708ffb551469d7e771271d868b04b2309f2a7",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "scenario": "devices-empty",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "android-devices-empty-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-devices-empty-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-empty-devices",
+      "present": true,
+      "image": "qa/test-results/preview-android-C01-C02-C11-empty-正式根与四页面/android-empty-devices.png",
+      "viewed": true,
+      "sha256": "35de577e19ab24720c370dd599c50221075d4328a4b0315553f79b10a87da085",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "scenario": "empty",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "android-empty-assist",
+      "present": true,
+      "image": "qa/test-results/preview-android-C01-C02-C11-empty-正式根与四页面/android-empty-assist.png",
+      "viewed": true,
+      "sha256": "02b3937882785b040f31cbecb2a45e4f84a3557e73425228efbe756abd77d98d",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "scenario": "empty",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "android-empty-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-empty-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-multi-identity-devices",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-multi-identity-assist",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-multi-identity-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-multi-identity-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-theme-light",
+      "present": true,
+      "image": "qa/test-results/preview-android-C01-浅色深色与返回页面/android-theme-light.png",
+      "viewed": true,
+      "sha256": "f90392854f0b806dec903a71207fa172138884adb55ccd24c37971e03d2f8e0d",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Light",
+      "scenario": "devices-empty",
+      "observation": "已登录但空态主卡仍显示去登录，属已证实手机UI缺陷；09e7ebc已修，待云端重拍。"
+    },
+    {
+      "name": "android-theme-dark",
+      "present": true,
+      "image": "qa/test-results/preview-android-C01-浅色深色与返回页面/android-theme-dark.png",
+      "viewed": true,
+      "sha256": "89ac182b26f44c9b5d4d3c1aa7c6674022dca0cb7531ae6797cd6c43cd761438",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "scenario": "devices-empty",
+      "observation": "已登录但空态主卡仍显示去登录，属已证实手机UI缺陷；09e7ebc已修，待云端重拍。"
+    },
+    {
+      "name": "android-login-empty",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-login-success",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-logout",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-account-error",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-account-recovery",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-identity-isolation",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-server-fingerprint",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-demo-official-unsupported-route",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-1-unsupported-route",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-route-selected",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-route-awaiting",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-route-expired",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-tailscale-login-url",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-tailscale-only",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-tailscale-logout",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-multi-identity-tailnet",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-view-pending",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-control-pending",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-view-cancelled",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-control-cancelled",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-tailnet-media-expired",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-password-hidden",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-guide-welcome",
+      "present": true,
+      "image": "qa/test-results/guide-android-C09-首次引导跨弹窗后跳过不登录/android-guide-welcome.png",
+      "viewed": true,
+      "sha256": "ca318191ee3a16b186c0b0299e72f434b4477affd5b940574f7f5955dac573db",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "observation": "欢迎引导已聚焦登录按钮，下一步实际名称含1/4；后续步骤因定位器失败未完成。"
+    },
+    {
+      "name": "android-guide-login-scene",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "android-assist-source-bound",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-signed-out-devices",
+      "present": true,
+      "image": "qa/test-results/preview-windows-C01-C02-C11-signed-out-正式根与四页面/windows-signed-out-devices.png",
+      "viewed": true,
+      "sha256": "d4d99e7c0b33cf2cc5c63c7b734239ac240eb94f2bd8d43ed74a69694738f348",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "windows-signed-out-assist",
+      "present": true,
+      "image": "qa/test-results/preview-windows-C01-C02-C11-signed-out-正式根与四页面/windows-signed-out-assist.png",
+      "viewed": true,
+      "sha256": "0f2ee5b368921ae18a1b9191891532915f4f205f511dbe2b57b8b5b1443a184d",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "windows-signed-out-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-signed-out-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-success-devices",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-success-assist",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-success-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-success-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-self-only-devices",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-self-only-assist",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-self-only-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-self-only-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-stale-identity-devices",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-stale-identity-assist",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-stale-identity-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-stale-identity-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-devices-empty-devices",
+      "present": true,
+      "image": "qa/test-results/preview-windows-C01-C02-C11-devices-empty-正式根与四页面/windows-devices-empty-devices.png",
+      "viewed": true,
+      "sha256": "d43ceff446e744db163b3dc779edc2dc278f4e42467f768d1505e2f84d4fcef3",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "scenario": "devices-empty",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "windows-devices-empty-assist",
+      "present": true,
+      "image": "qa/test-results/preview-windows-C01-C02-C11-devices-empty-正式根与四页面/windows-devices-empty-assist.png",
+      "viewed": true,
+      "sha256": "be1b4c9f64a5417edbf71c5406ec0983a0ef87fbeb6ff89dc538d632190b8f2d",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "scenario": "devices-empty",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "windows-devices-empty-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-devices-empty-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-empty-devices",
+      "present": true,
+      "image": "qa/test-results/preview-windows-C01-C02-C11-empty-正式根与四页面/windows-empty-devices.png",
+      "viewed": true,
+      "sha256": "d4d99e7c0b33cf2cc5c63c7b734239ac240eb94f2bd8d43ed74a69694738f348",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "scenario": "empty",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "windows-empty-assist",
+      "present": true,
+      "image": "qa/test-results/preview-windows-C01-C02-C11-empty-正式根与四页面/windows-empty-assist.png",
+      "viewed": true,
+      "sha256": "0f2ee5b368921ae18a1b9191891532915f4f205f511dbe2b57b8b5b1443a184d",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "scenario": "empty",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "windows-empty-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-empty-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-multi-identity-devices",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-multi-identity-assist",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-multi-identity-servers",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-multi-identity-mine",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-theme-light",
+      "present": true,
+      "image": "qa/test-results/preview-windows-C01-浅色深色与返回页面/windows-theme-light.png",
+      "viewed": true,
+      "sha256": "dbf2be3a5d8ff505079a766eb1d629f37b5bbed5080d3b927b1b6df2f181cdd7",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Light",
+      "scenario": "devices-empty",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "windows-theme-dark",
+      "present": true,
+      "image": "qa/test-results/preview-windows-C01-浅色深色与返回页面/windows-theme-dark.png",
+      "viewed": true,
+      "sha256": "d43ceff446e744db163b3dc779edc2dc278f4e42467f768d1505e2f84d4fcef3",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "scenario": "devices-empty",
+      "observation": "已目视原图；尚未形成对应参考三联。"
+    },
+    {
+      "name": "windows-login-empty",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-login-success",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-logout",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-account-error",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-account-recovery",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-identity-isolation",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-server-fingerprint",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-demo-official-unsupported-route",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-1-unsupported-route",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-route-selected",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-route-awaiting",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-route-expired",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-tailscale-login-url",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-tailscale-only",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-tailscale-logout",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-multi-identity-tailnet",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-view-pending",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-control-pending",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-view-cancelled",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-control-cancelled",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-tailnet-media-expired",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-password-hidden",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-guide-welcome",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-guide-login-scene",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-assist-source-bound",
+      "present": false,
+      "image": null,
+      "viewed": false
+    },
+    {
+      "name": "windows-native-actions-unavailable",
+      "present": true,
+      "image": "qa/test-results/window-windows-C07-原生窗口动作明确反馈预览不可用/windows-native-actions-unavailable.png",
+      "viewed": true,
+      "sha256": "7fbaec251eb18eb69cbcceaa58c6bab823809b84628d54ba8ba119327b5f1ec1",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "observation": "正式浏览器演示按能力提示原生Close不可用，云端窗口用例通过。"
+    }
+  ]
+}

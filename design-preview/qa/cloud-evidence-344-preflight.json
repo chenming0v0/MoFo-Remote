@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "task": "344-prototype-current-acceptance",
+  "scope": "completed preflight/dependency failures; each row is an independent source",
+  "repair_commit": "49284f34757432c0c1ed3e66ba356776d0efed47",
+  "repair_files": [
+    "design-preview/scripts/static_qa.py",
+    "design-preview/scripts/test_static_qa.py"
+  ],
+  "repair": "scan the actual shared commonTest and preview commonTest/wasmJsTest roots; preserve every required class",
+  "local_validation": {
+    "original_cloud_failure_reproduced": true,
+    "python_tests_passed": 42,
+    "static_classes_found": 46,
+    "cloud_execution_of_repair": "pending_integration"
+  },
+  "acceptance_requirements": {
+    "playwright_cases": 148,
+    "business_images": 111,
+    "visual_triplets": 64
+  },
+  "auditor_sha256": "db487fd9ade6d903837b8d5368cfc24729047983e3eee40184d077f5e7d5c97c",
+  "runs": [
+    {
+      "run_id": 46729580407,
+      "run_attempt": 1,
+      "head_sha": "7dfa21abdbfa941c014e5c1b58c19bd49dd4cdc5",
+      "tested_checkout_sha": "181e8463ff9a7aa2a87c2cf8a0143c5815a09fd1",
+      "artifact": {
+        "id": 15532404500,
+        "name": "oreach-prototype-failure-181e8463ff9a7aa2a87c2cf8a0143c5815a09fd1",
+        "bytes": 11514,
+        "sha256": "3222e893bdbd73219fbc4abf0668ed85b5bce88099371e18f1295cef0b002a0e",
+        "api_digest": "sha256:3222e893bdbd73219fbc4abf0668ed85b5bce88099371e18f1295cef0b002a0e",
+        "crc": "passed",
+        "files": 3
+      },
+      "shared_source": {
+        "commit": "0d2521723432a8b215d7d31fcf81f1d227b0beda",
+        "files": 154,
+        "sha256": "ff1f9fe8958dadd582a8c57248a5bb8934d2996d9945f043ea0dd1991a5f9457",
+        "git_object_match": true,
+        "root_immediate_value_reads": 2
+      },
+      "reference_files_verified": 36,
+      "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46729580407",
+      "blocked_stage": "kotlin_plugin_resolution",
+      "failure": "org.jetbrains.kotlin.multiplatform:2.4.21 was not found",
+      "execution": {
+        "shared_xml_files": 0,
+        "playwright_cases": 0,
+        "business_images_present": 0,
+        "complete_visual_triplets": 0,
+        "browser_status": "not_started"
+      },
+      "archive_file_sha256": {
+        "build/diagnostics/failure.json": "74eb412b38e2347ebd98c0cc3b49545d2820d3206bc245274c3abc91a44e0373",
+        "build/diagnostics/gradle.log": "69081dc93a434c52cff6e8c3c41cc7f9e998b58e645134f294ee56ac0b8e70bc",
+        "build/diagnostics/shared-source-before.json": "7e505473fd2959e54597b20246ee09f4ac916d8bc88d790e6dda8725ee140620"
+      }
+    },
+    {
+      "run_id": 46729580407,
+      "run_attempt": 2,
+      "head_sha": "7dfa21abdbfa941c014e5c1b58c19bd49dd4cdc5",
+      "tested_checkout_sha": "181e8463ff9a7aa2a87c2cf8a0143c5815a09fd1",
+      "artifact": {
+        "id": 15533003633,
+        "name": "oreach-prototype-failure-181e8463ff9a7aa2a87c2cf8a0143c5815a09fd1",
+        "bytes": 11515,
+        "sha256": "c65556a449389b76883670f94cc55fe7aee6707896afeb4468d6b3fdb5980ca7",
+        "api_digest": "sha256:c65556a449389b76883670f94cc55fe7aee6707896afeb4468d6b3fdb5980ca7",
+        "crc": "passed",
+        "files": 3
+      },
+      "shared_source": {
+        "commit": "0d2521723432a8b215d7d31fcf81f1d227b0beda",
+        "files": 154,
+        "sha256": "ff1f9fe8958dadd582a8c57248a5bb8934d2996d9945f043ea0dd1991a5f9457",
+        "git_object_match": true,
+        "root_immediate_value_reads": 2
+      },
+      "reference_files_verified": 36,
+      "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46729580407",
+      "blocked_stage": "kotlin_plugin_resolution",
+      "failure": "org.jetbrains.kotlin.multiplatform:2.4.21 was not found",
+      "execution": {
+        "shared_xml_files": 0,
+        "playwright_cases": 0,
+        "business_images_present": 0,
+        "complete_visual_triplets": 0,
+        "browser_status": "not_started"
+      },
+      "archive_file_sha256": {
+        "build/diagnostics/failure.json": "c5159e18a8d3dec6d0dd06185ce1d558215a7116c3c5ec63b397c20fc108a659",
+        "build/diagnostics/shared-source-before.json": "7e505473fd2959e54597b20246ee09f4ac916d8bc88d790e6dda8725ee140620",
+        "build/diagnostics/gradle.log": "798d373fd37b43f3dd06a4ece2cae0d64cd2c011b042dd6237c0700412b304a2"
+      },
+      "logs_zip_sha256": "ce428d570c3165c3f1d2a8b7e6aefb30aaed25819ee2e26ee8e4dc892cca0d25"
+    },
+    {
+      "run_id": 46734344393,
+      "run_attempt": 1,
+      "head_sha": "777ceea4456f818a92cfc953b4ef07fff05e78dc",
+      "tested_checkout_sha": "c47d471f54836cc3bcd3878fba8c192983174b4e",
+      "artifact": {
+        "id": 15534548711,
+        "name": "oreach-prototype-failure-c47d471f54836cc3bcd3878fba8c192983174b4e",
+        "bytes": 7988,
+        "sha256": "65d889cdf67083c880ae61984768426b7cece575f18d512bc25b9883245eab09",
+        "api_digest": "sha256:65d889cdf67083c880ae61984768426b7cece575f18d512bc25b9883245eab09",
+        "crc": "passed",
+        "files": 2
+      },
+      "shared_source": {
+        "commit": "fdd9536b97dc97475e9ff99575ced00ec7916f7a",
+        "files": 154,
+        "sha256": "ffbff2a6979e83c9c4011856faa3ead6e13dad3e29b3127212ae423dd3251e34",
+        "git_object_match": true,
+        "root_immediate_value_reads": 2
+      },
+      "reference_files_verified": 36,
+      "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46734344393",
+      "blocked_stage": "static_required_test_discovery",
+      "failure": "缺少共享测试：{'ComposeRootStateRegressionTest'}",
+      "execution": {
+        "shared_xml_files": 0,
+        "playwright_cases": 0,
+        "business_images_present": 0,
+        "complete_visual_triplets": 0,
+        "browser_status": "not_started"
+      },
+      "archive_file_sha256": {
+        "build/diagnostics/failure.json": "b10960edf3f7452b5bb34a9bf6475307b2fd11188fbc7e2413b46e31314167f4",
+        "build/diagnostics/shared-source-before.json": "f158121853a207d43fee860e26b0b3bcf235de5b5bc51519ce24fd5da6cb01db"
+      },
+      "logs_zip_sha256": "976e33640726306adfc6dfccddcd3f270511d6e22e3b849326d761e6cef3048c"
+    },
+    {
+      "run_id": 46735091152,
+      "run_attempt": 1,
+      "head_sha": "c8d7c68ca731aca7d1e9119b3e356fe2202014af",
+      "tested_checkout_sha": "45e2570fc71a22fdbfcd7f69e2f66b2720b6d975",
+      "artifact": {
+        "id": 15536330696,
+        "name": "oreach-prototype-failure-45e2570fc71a22fdbfcd7f69e2f66b2720b6d975",
+        "bytes": 7987,
+        "sha256": "bf25dad2a2812a434c83d7e7eb1833e138305cd0af91a1b0941d8fa9c9f6710c",
+        "api_digest": "sha256:bf25dad2a2812a434c83d7e7eb1833e138305cd0af91a1b0941d8fa9c9f6710c",
+        "crc": "passed",
+        "files": 2
+      },
+      "shared_source": {
+        "commit": "2a8e08d39add44903695c4d3972fc7696613a2d0",
+        "files": 154,
+        "sha256": "ffbff2a6979e83c9c4011856faa3ead6e13dad3e29b3127212ae423dd3251e34",
+        "git_object_match": true,
+        "root_immediate_value_reads": 2
+      },
+      "reference_files_verified": 36,
+      "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46735091152",
+      "blocked_stage": "static_required_test_discovery",
+      "failure": "缺少共享测试：{'ComposeRootStateRegressionTest'}",
+      "execution": {
+        "shared_xml_files": 0,
+        "playwright_cases": 0,
+        "business_images_present": 0,
+        "complete_visual_triplets": 0,
+        "browser_status": "not_started"
+      },
+      "archive_file_sha256": {
+        "build/diagnostics/failure.json": "741ca61dc943939ef3f0880678e9e313c329cb2619fcffb6ce7e8235f52a28a2",
+        "build/diagnostics/shared-source-before.json": "07ecb254fa4de478edf783ed516432dd572841dcb6c237cfcae26d37552d3d9e"
+      },
+      "logs_zip_sha256": "018e3bbc9a655e14c0758c4a765e3e00c7ef6b2adc7dcd70fbe08dc6f0d577f9"
+    },
+    {
+      "run_id": 46736061877,
+      "run_attempt": 1,
+      "head_sha": "e1ca10de5cacf753ea0fac9620ab0240ba5a1da2",
+      "tested_checkout_sha": "f5bc44a50197eab812248a67fd93623a57b1b44e",
+      "artifact": {
+        "id": 15533874519,
+        "name": "oreach-prototype-failure-f5bc44a50197eab812248a67fd93623a57b1b44e",
+        "bytes": 7987,
+        "sha256": "40bc6f5c9c5232d669b5efbf2ee8348b5dab70bea8ffd0563c21ff782d081462",
+        "api_digest": "sha256:40bc6f5c9c5232d669b5efbf2ee8348b5dab70bea8ffd0563c21ff782d081462",
+        "crc": "passed",
+        "files": 2
+      },
+      "shared_source": {
+        "commit": "71a4df200c0598da40a419c9f1cc0418111d10b6",
+        "files": 154,
+        "sha256": "ffbff2a6979e83c9c4011856faa3ead6e13dad3e29b3127212ae423dd3251e34",
+        "git_object_match": true,
+        "root_immediate_value_reads": 2
+      },
+      "reference_files_verified": 36,
+      "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46736061877",
+      "blocked_stage": "static_required_test_discovery",
+      "failure": "缺少共享测试：{'ComposeRootStateRegressionTest'}",
+      "execution": {
+        "shared_xml_files": 0,
+        "playwright_cases": 0,
+        "business_images_present": 0,
+        "complete_visual_triplets": 0,
+        "browser_status": "not_started"
+      },
+      "archive_file_sha256": {
+        "build/diagnostics/failure.json": "f3101d89c60332864d924a170d689222b788f37e7507e48d8be520bf2f7afb86",
+        "build/diagnostics/shared-source-before.json": "25f92f2321893e0c2db3b4e8c12469a00d45682ce80bc90641ba8a53cb035760"
+      },
+      "logs_zip_sha256": "2b25ad88dfb5a1ffe65b873e78f3b4d8efd3f7a105279095c8cdf77cc912210c"
+    },
+    {
+      "run_id": 46737389558,
+      "run_attempt": 1,
+      "head_sha": "c656c81af5f66fead419fc7805460e054f939512",
+      "tested_checkout_sha": "c656c81af5f66fead419fc7805460e054f939512",
+      "artifact": {
+        "id": 15538515638,
+        "name": "oreach-prototype-failure-c656c81af5f66fead419fc7805460e054f939512",
+        "bytes": 7987,
+        "sha256": "02e6d8893777ba557505be16021d41fdc42702e3310841f9be8ed27fe220373d",
+        "api_digest": "sha256:02e6d8893777ba557505be16021d41fdc42702e3310841f9be8ed27fe220373d",
+        "crc": "passed",
+        "files": 2
+      },
+      "shared_source": {
+        "commit": "71a4df200c0598da40a419c9f1cc0418111d10b6",
+        "files": 154,
+        "sha256": "ffbff2a6979e83c9c4011856faa3ead6e13dad3e29b3127212ae423dd3251e34",
+        "git_object_match": true,
+        "root_immediate_value_reads": 2
+      },
+      "reference_files_verified": 36,
+      "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46737389558",
+      "blocked_stage": "static_required_test_discovery",
+      "failure": "缺少共享测试：{'ComposeRootStateRegressionTest'}",
+      "execution": {
+        "shared_xml_files": 0,
+        "playwright_cases": 0,
+        "business_images_present": 0,
+        "complete_visual_triplets": 0,
+        "browser_status": "not_started"
+      },
+      "archive_file_sha256": {
+        "build/diagnostics/failure.json": "a8cbc855632f9cce966b124a4c002c0512e572be005ed428b3ebfdac05dd8fb1",
+        "build/diagnostics/shared-source-before.json": "25f92f2321893e0c2db3b4e8c12469a00d45682ce80bc90641ba8a53cb035760"
+      },
+      "logs_zip_sha256": "171d77c6c492e18f915b7bb8b4d16fa47b5fb9b8cb81b7beb59cdddff1849f6d"
+    },
+    {
+      "run_id": 46737407507,
+      "run_attempt": 1,
+      "head_sha": "c656c81af5f66fead419fc7805460e054f939512",
+      "tested_checkout_sha": "7127508e96a995cc514422d34482051dc30c6c1b",
+      "artifact": {
+        "id": 15536193181,
+        "name": "oreach-prototype-failure-7127508e96a995cc514422d34482051dc30c6c1b",
+        "bytes": 7987,
+        "sha256": "9eef28a6b8faebbdead28290dd07c01ac73f3b2e6bc80138635804503781663a",
+        "api_digest": "sha256:9eef28a6b8faebbdead28290dd07c01ac73f3b2e6bc80138635804503781663a",
+        "crc": "passed",
+        "files": 2
+      },
+      "shared_source": {
+        "commit": "71a4df200c0598da40a419c9f1cc0418111d10b6",
+        "files": 154,
+        "sha256": "ffbff2a6979e83c9c4011856faa3ead6e13dad3e29b3127212ae423dd3251e34",
+        "git_object_match": true,
+        "root_immediate_value_reads": 2
+      },
+      "reference_files_verified": 36,
+      "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46737407507",
+      "blocked_stage": "static_required_test_discovery",
+      "failure": "缺少共享测试：{'ComposeRootStateRegressionTest'}",
+      "execution": {
+        "shared_xml_files": 0,
+        "playwright_cases": 0,
+        "business_images_present": 0,
+        "complete_visual_triplets": 0,
+        "browser_status": "not_started"
+      },
+      "archive_file_sha256": {
+        "build/diagnostics/failure.json": "fdd9f8849c72d69a4342206a710f161b0193f56f999b0f8dd5a4f8d960158d84",
+        "build/diagnostics/shared-source-before.json": "25f92f2321893e0c2db3b4e8c12469a00d45682ce80bc90641ba8a53cb035760"
+      },
+      "logs_zip_sha256": "d768ade51e9141c758b2c40748ad7371d0e8965f52050a059d9d7bb388ba2bc0"
+    }
+  ]
+}
