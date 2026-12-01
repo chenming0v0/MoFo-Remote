@@ -78,6 +78,7 @@ internal class DemoPreconnectConfiguration(
                 is StreamChangeResult.SavedForNextStart -> "saved"
                 is StreamChangeResult.Failed -> "failed"
                 is StreamChangeResult.Unsupported -> "unsupported"
+                is StreamChangeResult.Current -> error("保存下次配置不能返回当前流切换结果")
             }) }
             when (result) {
                 is StreamChangeResult.Failed -> put("reason", result.reason)

@@ -227,8 +227,9 @@ class DemoPreconnectApprovalTest {
         suspend fun discover() {
             assertIs<UiResult.Accepted>(runtime.dispatch(UiAction.Discover(target)))
             await("查询可用Tailnet线路") { !runtime.state.value.connection.routesBusy && runtime.state.value.connection.routes.routes.any { it.source == RouteSource.Tailscale && it.available } }
-            assertTrue(runtime.state.value.connection.canStart,
-                "显式批准场景必须通过正式 canStart 门槛：direct_udp=${runtime.state.value.connection.info?.capabilities?.get("direct_udp")}")
+            assertEquals(false, runtime.state.value.connection.info?.capabilities?.get("direct_udp"))
+            assertEquals(true, runtime.state.value.connection.info?.capabilities?.get("tailscale"))
+            assertTrue(runtime.state.value.connection.canStart, "显式批准场景须仅凭实际Tailnet能力通过连接门槛")
             applySnapshot()
         }
         fun applySnapshot() {

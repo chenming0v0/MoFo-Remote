@@ -90,6 +90,9 @@
     "UiContractTest",
     "UiInputSenderTest",
     "CurrentStreamConfigurationContractTest",
-    "CurrentStreamConfigurationOwnerTest"
+    "CurrentStreamConfigurationOwnerTest",
+    "CurrentStreamControllerTest",
+    "CurrentStreamInputBarrierTest",
+    "CurrentStreamInputQueueTest"
   ]
 }
