@@ -9,7 +9,10 @@
     "7d7b1db52b3d80a5c3aba7a766c7f4d4a598e69b",
     "f99be7b894c512cb5e863f18b23201755adf839f",
     "5788df18fa9a2ad7736d10d52b6c3ce24a2f93b4",
-    "f3c2d59134f40d0b750d869f95ec4c6d9b497612"
+    "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+    "18f0e1521a2d24c08ad4c5c51170805be4c8ece8",
+    "93d54089ed48891df6c08448c60d780b04923979",
+    "5de3ddbfe104904f236e14eec0771c2c59b6a52d"
   ],
   "source_policy": "clean gitlink; compare every commonMain file byte to committed git tree; bind before/after build snapshot",
   "resource_package": "io.github.chenming0v0.oreach.resources",
@@ -37,6 +40,7 @@
     "ui/theme/PrototypeGlyphGallery.kt"
   ],
   "required_test_classes": [
+    "AccountDeviceLibraryTest",
     "AccountLogoutTest",
     "AccountPasswordTest",
     "AccountRemovalNoticeTest",
@@ -61,6 +65,7 @@
     "PreferencesAndLibraryTest",
     "PrototypeAssetsTest",
     "RealRoutesTest",
+    "RegistrationDraftTest",
     "RemoteInputContractTest",
     "RemoteKeymapStorageTest",
     "RemoteMediaSlotTest",

@@ -258,4 +258,40 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 同run的Windows准备/OCR/独立protocol-os成功，live约29.91FPS但按钮文字反馈超时。273修测试的桌面→视频留黑坐标及连续点击反馈时序，Oreach dfd1359，20组Python往返校验通过；完整媒体需新SHA云端。Android七场景失败交272修真实UI查找与诊断。
 - Oreach本地新增正式Windows平台测试门禁0c381f2、官方文案fedc01b、正式PhoneApp双轮媒体021fbf2、Windows输入dfd1359。等待272交付审阅后统一推dev，避免反复取消长媒体构建。263/266不以静态验证冒充正式平台成功。
 - 原型预览0acf的46665203259/46665217540由267跟踪，148用例、111业务图、64组对照门槛保留；实际图像和逐项审图尚未完成。270复核剩余正式功能，报告完成后再安排实现。原型目录只读。
-- Onexus7620932的签票/验票和官方账号、设备、批准控制面已通过；Oreach/Ornova携票客户端仍缺，features.punch保持false。D023旧STUN回退已按229改正为独立public.punch_endpoints。VDD合规设备、120fps实测和同SHA正式发布构建仍待完成，草稿PR不合main。
+- Onexus7620932的签票/验票和官方账号、设备、批准控制面已通过；D023使用独立public.punch_endpoints，普通stun_endpoints不作为验票回退。Oreach/Ornova携票客户端尚未端到端接入，features.punch保持false。
+
+## 2026-12-02 第四轮继续：共享编译修复与双端解码审计
+
+- 四仓 `snapshot-pre-moonlight-decoder-20261201` 均已在远端；四仓默认分支仍为main，`dev → main`草稿PR仍开放：MoFo-Remote #9、Oreach #8、Onexus #8、Ornova #10，均未合并。
+- Oreach dev `d3fcf573ca8416e44eca09e63795bf5c091f6446` 已推送。新增277 Android观看/控制本机全屏和281三处Desktop编译修复。全屏只操作当前Android窗口系统栏；窗口暂停/销毁或媒体停止会恢复。音量会话控制、系统PIP及应用内小窗仍未实现，因缺少绑定同一媒体会话/Surface生命周期的可用运行时接口。
+- Oreach 18f0e15的Shared UI云端编译失败已定位到DesktopModel穷尽when及两处遗漏import，281修复包含在d3fcf57。该SHA的GitHub-hosted Shared UI、Engine、Media Native、传输、虚拟显示等push/PR工作流正在执行；只有新SHA终态通过才能认定修复通过。18f0e15共享测试失败日志见run46686761106；完整媒体push run46686761850仍需确认终态与artifact。
+- Oreach同SHA `d3fcf57` 真实Android/Windows媒体、正式平台测试和输入回归待云端执行。当前已有的run46660930296源码71ee673整体失败，但Windows两轮各782呈现帧、Android两轮解码142/136且呈现141/136；它只证明曾经有真实帧，不证明当前SHA通过或120 FPS。合规虚拟显示设备验收也没有证据；d3fcf57的VDD run正在执行。
+- 当前dev已包含Moonlight Android MediaCodecDecoderRenderer/Helper与Windows FFmpeg decoder、pacer和renderer上游实现，冻结sink ABI未改。旧任务225/226的分支实现提交各自基于419a941，不能直接cherry-pick到当前dev。既有`.local/wt/and`与`.local/wt/win`已快进到d3fcf57；新审查任务282/283在`.temp/agent-worktrees/oreach-282-android`和`oreach-283-windows`并行核固定上游字节、生命周期与最新云端证据。
+- Ornova `cefa13c`新增携票STUN客户端后，run46686991939只在`cargo fmt --check`失败，未进入tests；已用`1c2c613f3a61eea277e22368598407875ee8a011`修复格式并推送，push46688343902和PR46688360588正在进行。客户端尚未由Oreach调用，打洞E2E仍关闭。
+- Oreach T1/设备库报告276已审阅；Android全屏报告277已交付。Android pinch/pointer捕获任务278在独立临时worktree执行，tablet触控279必须等278审阅与整合后再开。原型审图280目标为52组可用三联图逐组目视审阅，另12组待新云端产图；未有完整100%视觉验收结论。
+- 当前下一步：等待93d5408的Engine/Windows Sunshine/Android双ABI与双端媒体任务终态；新SHA Shared UI已240/240全过。Ornova 1c2c613的push/PR、Linux/Windows/Android构建、format/tests/Clippy与9场景TURN gate全过。审阅278/280/282/283报告后串行推进279，并接通Onexus短效票据到Oreach同socket STUN；更新依赖锁只使用GitHub-hosted lock artifact。VDD helper/driver构建通过，但Windows 2025/2022真实设备run 46692303840 / 46694929742都检测到runner启用了testsigning而按安全门禁拒绝安装；需要合规Windows设备环境证明，绝不能为过验关闭策略。120 FPS仍需实际设备证据，四个PR不得在必需检查/资产未通过时合并。
+
+## 2026-12-02 进一步复核（280–285）
+
+- Oreach `93d54089ed48891df6c08448c60d780b04923979`：Shared UI push run `46693871283` 成功，240/240测试通过；包括284规范化注册用户名修复。与之同SHA的PR Shared UI `46693886114`也成功。
+- 同SHA Engine Linux Rust真实集成作业 `46693871516`、PR对应`46693886204`仍在执行；传输Quic/Tailnet批准/撤销门禁大部分通过，Tailnet相关作业和Media Source Windows Sunshine仍执行。上游媒体完整push run `46690853822`基于前一SHA `d3fcf57`，Android ABI依赖、Android ABI job及JVM门禁已成功，Android client/Windows native互动仍在运行；没有最终解码/帧率结论。
+- 原型报告280逐组审阅52/64组。8种完整success设备页截图均见空设备状态但DTO含注册成功和设备列表；手机/横屏signed-out服务器页的4组状态错误；另有桌面设置默认状态、主列宽、手机pill、横屏边距、协助ID裁切/旧文案等实际差异。12组缺三联图（8组全缺、4组只有app图）。报告 `control2/reports/280-prototype-image-review.md/json`，像素门槛未过。
+- Android 282审查证明当前固定Moonlight Android上游文件与源锁逐字节一致；JNI/sink统计和停止顺序静态复核未见可复现解码缺陷，修正一行JCodec混合许可说明的本地提交0652529尚待整合。Windows 283审计待交付。
+- 284注册草稿用户名规范化提交 `0d2f85f` 已挑入Oreach并推送为 `93d5408`；源文件及重试测试两文件改动，云端Shared UI 240项全通过。
+- Android 278已在独立worktree `oreach-278-20261202` 实际开始pinch/pointer工作；286手机布局与287桌面视觉任务书已写并分别在 `.temp/agent-worktrees/oreach-286-phone-visual`、`oreach-287-desktop-visual`启动。285携票STUN整合在 `.temp/agent-worktrees/oreach-285-punch-client` 开发中；feature仍为false，未宣称端到端完成。
+
+## 2026-12-02 继续推进与云端失败复核
+
+- Oreach本地 `dev` 目前为 `c9a966a`，比 `origin/dev` 的 `93d5408` 领先7个提交：手机布局 `9b491f5`、桌面布局 `060da74`、Android JCodec许可说明 `2ce189f`、Android pinch/pointer捕获 `5de3ddb`、Punch接线 `7a7c175`、Rust单测导入修复 `2e47e4f`、Windows Moonlight B-frame帧关联 `c9a966a`。已审阅的各项均通过限定路径/diff检查，尚未推送、尚无新SHA云端验收。278已整合；平板多点触控因Android/Windows host均不接受多触点而保持disabled。Punch维持关闭，Cargo.lock待GitHub-hosted lock artifact生成。
+- 同SHA媒体run `46690853822` / `d3fcf57` 已终态failure。Windows native、Moonlight来源、Android APK/ABI及依赖等主要构建job成功；Windows两轮各782 decoded/presented，稳定段约29.94–30.03 FPS，resize恢复段总体约26.06 FPS。完整live交互在Tesseract OCR退出码1处失败，缺stderr；交互artifact的顶层清单列248项但只上传247项，两个隐藏文件未封存。没有物理GPU/D3D11VA/DXVA2和120FPS证据。
+- 同一run的Android host-pair job `142825435817` 在准备Onexus、API34双AVD、APK后进入九个场景；九个实例均返回1，failure-safe artifact为 `15517147195`。需要按任务293下载该精确56.8MB证据查共同失败阶段，不能用状态汇总代替根因。
+- 任务283静态审计确认Moonlight链通过；后续复核发现FFmpeg B-frame重排会错配提交顺序帧号，修复 `feb5e5b` 已整合为 `c9a966a`，静态Moonlight/vendor归档门禁通过，需云端B-frame解码和Present复验。288全量原型矩阵已完成：当前候选最终同SHA验收率0%，148交互历史run为93/148、52/64组三联图已审但像素门槛全未过，报告 `control2/reports/288-prototype-100-parity-audit.md`。四仓只读核对290已交付；成功设备projection追踪291、Windows OCR诊断292、Android当前host-pair失败取证293及平板触控评估279由独立代理处理。
+- 任务294将核实GPU大型runner与合规VDD可用性。初查 GitHub repo runner API 为0个已登记runner；`chenming0v0` owner类型是个人用户，org runner-group查询返回404。GitHub文档中的GPU大型runner不能据此认定已对当前仓库可用。
+- 推送顺序仍遵守Onexus → Oreach → Ornova → 主仓。四仓快照标签均已在远端，Onexus当前`dev=7620932`、Ornova当前`dev=1c2c613`与远端一致；Oreach和主仓本地提交待全部相关修复/审查完成后统一推送。120FPS、合规VDD、同SHA双端完整媒体、64组三联图和148/111视觉门禁均未完成，不得提前合并四个草稿PR。
+
+## 2026-12-02 云端锁回填与真实输入修正（297）
+
+- Oreach已推`382b43350e32e66e354c5c3506ae39d35fa9de59`，包括手机/桌面视觉、Android pinch/捕获、Punch客户端及Windows B-frame身份修复。捕获事件296复核发现SOURCE_MOUSE_RELATIVE需读X/Y；40a50b5已按固定Moonlight Android合同修正，a0ea413把新PointerCapture测试类纳入真实云端执行。
+- 锁刷新run46710436597/attempt1/source42b4de3成功，精确artifact15522805902通过ZIP、hash、来源核验。382b433回填Cargo.lock和三份Rust格式；唯一锁变化是Ornova→1c2c613，其他依赖不变。402份Engine源码静态检查通过，完整Rust/媒体云端仍待结果。
+- 292已确认实际BMP的BI_BITFIELDS不被固定Leptonica接受；兼容BMP输出、OCR失败日志和隐藏源码封存已审阅整合为本地5661d09（尚未推送）。294核验硬件环境，295修预览最终设备/线路状态，293处理Android双端当前失败，298补Windows真实重排帧回归，299实现真实呈现FPS。每项都有持久任务书和独立路径。
+- 279确认多指不是简单开关：Android host丢触点ID且只有单stroke；Windows上游可用系统synthetic pointer但产品能力尚禁用。报告提供合同/host/客户端四阶段；当前tablet仍不可用。真实120FPS与合规VDD环境仍缺证据。当前验收以具体检查项和来源记录为准，不按源码行数估算完成率。
