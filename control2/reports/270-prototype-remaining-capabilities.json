@@ -1,0 +1,2104 @@
+{
+  "task": 270,
+  "oreach_sha": "021fbf289b8d8b4f6c9a8aa0663c3f27aea1241e",
+  "onexus_sha": "76209326b6fea38a13630ea4af0454fd004111ef",
+  "root_sha_at_audit": "b99f7afe2b1057313ec6535b283e4c531ec38d7a",
+  "compiled": false,
+  "device_run": false,
+  "checks": [
+    {
+      "name": "正式根实际挂载两端远控",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tablet/pinch默认不发布且mount没有覆盖",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Android内容槽只消费touchMode和rightButtonMode",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "两端真实捕获状态均未提供",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "3D运行层依赖真实捕获",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "小窗动作只有空默认且正式根未注入",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Android未声明系统PIP",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Android已有原始多指映射",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Windows正式主机未发布touch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Android实际输入能力关闭touch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Android注入端仅单触点",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "冻结输入协议与native已有touch发送",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Android音量与全屏确实unsupported",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Android音频所有者未提供音量设置",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "观看模式也阻断本地声音/全屏",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "独立窗口闸门不依赖主窗口focus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Windows确实消费独立闸门且先释放",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "失焦但无覆盖层时独立画面保持输入",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "弹层/最小化/键位占用均关闭独立画面输入",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "注册和重命名有正式已实现OpenAPI",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "CF与Rust均挂载注册和PATCH处理器",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "注册服务端落库并遵守开关",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "重命名服务端实际更新显示名",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Oreach已有通用POST/PATCH后端桥",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "AccountStore未调用注册或设备PATCH",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "最近记录真实存储存在但无清除方法",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "清除最近入口确实Unavailable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "重命名双端仍Unavailable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "注册双端仍Unavailable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "全量OpenAPI操作没有扫码登录或验证码交换",
+      "passed": true,
+      "detail": [
+        {
+          "method": "GET",
+          "path": "/v0/health",
+          "operation": "get_health"
+        },
+        {
+          "method": "GET",
+          "path": "/v0/capabilities",
+          "operation": "get_capabilities"
+        },
+        {
+          "method": "POST",
+          "path": "/v0/auth/register",
+          "operation": "register_account"
+        },
+        {
+          "method": "POST",
+          "path": "/v0/auth/login",
+          "operation": "login"
+        },
+        {
+          "method": "POST",
+          "path": "/v0/auth/logout",
+          "operation": "logout"
+        },
+        {
+          "method": "GET",
+          "path": "/v0/account",
+          "operation": "get_account"
+        },
+        {
+          "method": "POST",
+          "path": "/v0/device_challenges",
+          "operation": "create_device_challenge"
+        },
+        {
+          "method": "POST",
+          "path": "/v0/devices",
+          "operation": "register_device"
+        },
+        {
+          "method": "GET",
+          "path": "/v0/devices",
+          "operation": "list_devices"
+        },
+        {
+          "method": "GET",
+          "path": "/v0/devices/{device_id}",
+          "operation": "get_device"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v0/devices/{device_id}",
+          "operation": "update_device"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v0/devices/{device_id}",
+          "operation": "revoke_device"
+        },
+        {
+          "method": "PUT",
+          "path": "/v0/devices/{device_id}/lease",
+          "operation": "renew_device_lease"
+        },
+        {
+          "method": "GET",
+          "path": "/v0/mailbox",
+          "operation": "poll_mailbox"
+        },
+        {
+          "method": "POST",
+          "path": "/v0/sessions",
+          "operation": "create_session"
+        },
+        {
+          "method": "GET",
+          "path": "/v0/sessions",
+          "operation": "list_sessions"
+        },
+        {
+          "method": "GET",
+          "path": "/v0/sessions/{session_id}",
+          "operation": "get_session"
+        },
+        {
+          "method": "POST",
+          "path": "/v0/sessions/{session_id}/accept",
+          "operation": "accept_session"
+        },
+        {
+          "method": "POST",
+          "path": "/v0/sessions/{session_id}/reject",
+          "operation": "reject_session"
+        },
+        {
+          "method": "PUT",
+          "path": "/v0/sessions/{session_id}/candidates",
+          "operation": "publish_candidates"
+        },
+        {
+          "method": "POST",
+          "path": "/v0/sessions/{session_id}/punch_grants",
+          "operation": "issue_punch_grant"
+        },
+        {
+          "method": "POST",
+          "path": "/v0/sessions/{session_id}/close",
+          "operation": "close_session"
+        },
+        {
+          "method": "PUT",
+          "path": "/v0/sessions/{session_id}/lease",
+          "operation": "renew_session_lease"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v0/sessions/{session_id}/lease",
+          "operation": "revoke_session_lease"
+        },
+        {
+          "method": "GET",
+          "path": "/v0/relay/config",
+          "operation": "get_relay_config"
+        },
+        {
+          "method": "GET",
+          "path": "/v0/relay/registry",
+          "operation": "get_relay_registry"
+        },
+        {
+          "method": "PUT",
+          "path": "/v0/sessions/{session_id}/relay",
+          "operation": "get_relay_credentials"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v0/sessions/{session_id}/relay",
+          "operation": "revoke_relay_credentials"
+        }
+      ]
+    },
+    {
+      "name": "设备challenge为注册签名而非协助码",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "扫码只解析服务器配置",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "相机已接真实二维码与生命周期",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "手电与相册仍走不可用合同",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "平台prefs固定未接",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "正式统计无假值但实测未投影",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "正式画质与码率无可调用回调",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "引导先进入场景",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "图标XML问题已替换为共享路径",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原型图片字节一致:prototype_portrait.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原型图片字节一致:prototype_landscape.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "原型图片字节一致:prototype_avatar.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "云端233项38类零失败零跳过证据计数自洽",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "通过run之后共享代码仅登录说明文案变化",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "checks_passed": 44,
+  "input_gate_truth_table": [
+    {
+      "focused": false,
+      "blocked": false,
+      "owned": false,
+      "minimized": false,
+      "native": false,
+      "independent": true
+    },
+    {
+      "focused": false,
+      "blocked": false,
+      "owned": false,
+      "minimized": true,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": false,
+      "blocked": false,
+      "owned": true,
+      "minimized": false,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": false,
+      "blocked": false,
+      "owned": true,
+      "minimized": true,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": false,
+      "blocked": true,
+      "owned": false,
+      "minimized": false,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": false,
+      "blocked": true,
+      "owned": false,
+      "minimized": true,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": false,
+      "blocked": true,
+      "owned": true,
+      "minimized": false,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": false,
+      "blocked": true,
+      "owned": true,
+      "minimized": true,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": true,
+      "blocked": false,
+      "owned": false,
+      "minimized": false,
+      "native": true,
+      "independent": true
+    },
+    {
+      "focused": true,
+      "blocked": false,
+      "owned": false,
+      "minimized": true,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": true,
+      "blocked": false,
+      "owned": true,
+      "minimized": false,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": true,
+      "blocked": false,
+      "owned": true,
+      "minimized": true,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": true,
+      "blocked": true,
+      "owned": false,
+      "minimized": false,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": true,
+      "blocked": true,
+      "owned": false,
+      "minimized": true,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": true,
+      "blocked": true,
+      "owned": true,
+      "minimized": false,
+      "native": false,
+      "independent": false
+    },
+    {
+      "focused": true,
+      "blocked": true,
+      "owned": true,
+      "minimized": true,
+      "native": false,
+      "independent": false
+    }
+  ],
+  "cloud_shared_evidence": {
+    "run_id": 46663207453,
+    "artifact_id": 15495772046,
+    "source_sha": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+    "totals": {
+      "tests": 233,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.AccountLogoutTest.xml",
+        "sha256": "726201559ef6d60ef1e006786127bdb987bbd1814d43c8f821fe27b19652a706",
+        "name": "AccountLogoutTest[desktop]",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:51.941Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.178"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.AccountPasswordTest.xml",
+        "sha256": "5d213d72c6f306a064c7d052c5bd9bad6ef8924b9c56898a1a170855d74b0d68",
+        "name": "AccountPasswordTest[desktop]",
+        "tests": "9",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.122Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.059"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.AccountRemovalNoticeTest.xml",
+        "sha256": "0ce6cf528ff6c01d90356acc52217dbdbd3da1064a7b90abc16210d46421af3e",
+        "name": "AccountRemovalNoticeTest[desktop]",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.183Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.007"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.AccountStoreTest.xml",
+        "sha256": "a1f1bcd8247bb2727d8a6fedc39a52a3a2d7ed4108fc3f95be719023d84f8274",
+        "name": "AccountStoreTest[desktop]",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.192Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.016"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.ConnectionStoreTest.xml",
+        "sha256": "2330fe5d1fc684ec38087a4760d68c5d41a6abd03163bc5d6adae0c702f54c2d",
+        "name": "ConnectionStoreTest[desktop]",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.210Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.021"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.ControlAccountTest.xml",
+        "sha256": "3845cfd0257353f3ea78bd064b55cd0dd829866400602884aef321f1b195f95f",
+        "name": "ControlAccountTest[desktop]",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.233Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.02"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.ControlApprovalTest.xml",
+        "sha256": "1dde4a31607c48f7a68d0cb88fb29f9d74c5c65350661b7c32207aa820ab3b59",
+        "name": "ControlApprovalTest[desktop]",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.254Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.02"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.IdentitySelectionTest.xml",
+        "sha256": "7546d169b4542ee4eca63fbb10896c8013f9318dff77e21f4373447501b53740",
+        "name": "IdentitySelectionTest[desktop]",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.275Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.001"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.LatencyTest.xml",
+        "sha256": "286d283f79112ac5d939572d9b8b5f2ae347b78dc7f191de73e7bac477be52c6",
+        "name": "LatencyTest[desktop]",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.277Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.002"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.MediaAuthorizationTest.xml",
+        "sha256": "4f344263eef638b1538c6d339dd4d0499fa00936f65935e57349df83b131b185",
+        "name": "MediaAuthorizationTest[desktop]",
+        "tests": "8",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.282Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.027"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.MediaLifecycleTest.xml",
+        "sha256": "15b9fbc7ba22e59a96f4e3ed1950d3e009865986967fb13c9cf982e808c04c92",
+        "name": "MediaLifecycleTest[desktop]",
+        "tests": "10",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.311Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.017"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.MultiAccountTest.xml",
+        "sha256": "1405fa247b501ff62979134a0ae4e23fde852f593b8fad5a104e7fbd83928261",
+        "name": "MultiAccountTest[desktop]",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.329Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.014"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.PeerTrustFailureTest.xml",
+        "sha256": "1d8f35956b997599f88f61716c1a2e807d625c37ddcc614809d266118fac10cd",
+        "name": "PeerTrustFailureTest[desktop]",
+        "tests": "10",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.345Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.023"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.PeerTrustTest.xml",
+        "sha256": "6bdbe7c15841d8d07933c9c772ba15051e80ecef1798a0bb871ad774ecad6ce3",
+        "name": "PeerTrustTest[desktop]",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.369Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.013"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.PreferencesAndLibraryTest.xml",
+        "sha256": "3a649b6c378e399119ddcd23523e50f147d8f40f63ef1ceaa6ec6f72a273c046",
+        "name": "PreferencesAndLibraryTest[desktop]",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.387Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.004"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.RealRoutesTest.xml",
+        "sha256": "7ceea73d6b8ef93d922868871c2119c79fda0098c115ed7f52378df92f117769",
+        "name": "RealRoutesTest[desktop]",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.392Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.011"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.RouteSelectionTest.xml",
+        "sha256": "2e58e536e7345beb091ffd9314434b6788093afef5ad9e44c1eba5871ae65fec",
+        "name": "RouteSelectionTest[desktop]",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.404Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.007"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.TailnetApprovalTest.xml",
+        "sha256": "2d23939292622004dd22450b48854278b60d65abc0bd9a528065a1564aef6b79",
+        "name": "TailnetApprovalTest[desktop]",
+        "tests": "8",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.412Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.021"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.TailnetMediaConnectionTest.xml",
+        "sha256": "70eb174942151e8687a701ede94c934f2818a259fd74b73bc30a9aa6d7af2368",
+        "name": "TailnetMediaConnectionTest[desktop]",
+        "tests": "14",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.435Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.025"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.TailnetMediaDtoTest.xml",
+        "sha256": "67a38f55e4d1bc910d1ff440e88391b9ed08f6e0517811209a71be17980483f3",
+        "name": "TailnetMediaDtoTest[desktop]",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.462Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.003"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.domain.TailscaleControlTest.xml",
+        "sha256": "3b100d0678f492bbd60e206b2b61a98f28c06fd038c3fe90198615c5a53cec38",
+        "name": "TailscaleControlTest[desktop]",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.466Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.025"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.assets.PrototypeAssetsTest.xml",
+        "sha256": "fd9ecec90d6ffd564bbf86537f9eef619641a10cf44bb171eebac5359eeef5d2",
+        "name": "PrototypeAssetsTest[desktop]",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.495Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.045"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.desktopbusiness.DesktopBusinessTest.xml",
+        "sha256": "904cf701aba957b8aad1c46c92bdb5d5c27e9f181f6f2ac812e5262832c139bb",
+        "name": "DesktopBusinessTest[desktop]",
+        "tests": "11",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.542Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.036"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.guide.GuideLifecycleTest.xml",
+        "sha256": "31f145b68cab97a8782d3d306332a5da788456a60b678588062b4bb886a26735",
+        "name": "GuideLifecycleTest[desktop]",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.579Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.01"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.inputbinding.UiInputSenderTest.xml",
+        "sha256": "21c5c86286039dae98c81b98ca9fa07056a2be0b552e5884a1ea3501b282a42c",
+        "name": "UiInputSenderTest[desktop]",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.590Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.027"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.integration.UiContractTest.xml",
+        "sha256": "3ce9448b0021479f3d75e8d0d665a44a9cbcd6d65ab14815c3ce5a81c498ec58",
+        "name": "UiContractTest[desktop]",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.619Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.045"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.PasswordVisibilityStateTest.xml",
+        "sha256": "5983dc93d03e04e93777a5656b876f536c7b36ab0aefade4e5d3eafd01360a6a",
+        "name": "PasswordVisibilityStateTest[desktop]",
+        "tests": "2",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.492Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.001"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.phonebusiness.PhoneBusinessContractTest.xml",
+        "sha256": "11d1b805ff4094e8c72001631d3e84ab8f8de927cb83a336a98653058c786571",
+        "name": "PhoneBusinessContractTest[desktop]",
+        "tests": "11",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.665Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.016"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.remotemount.RemoteKeymapStorageTest.xml",
+        "sha256": "093167fac3f819109f0c97faaf85813853b9833e131504a6bc552eb079ea3fb0",
+        "name": "RemoteKeymapStorageTest[desktop]",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.682Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.009"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.remotemount.RemoteMountInputTest.xml",
+        "sha256": "b130e79a8c4ffefda258bf440a576b2c49086d0826927587268f18161f86635a",
+        "name": "RemoteMountInputTest[desktop]",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.692Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.014"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.remotemount.RemoteMountProjectionTest.xml",
+        "sha256": "fd538a82bf48cd6ecd27bdf7eb52f7c9069d7ba82cdba41ccc3db49179926601",
+        "name": "RemoteMountProjectionTest[desktop]",
+        "tests": "5",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.707Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.005"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.revocation.DeviceRevocationModelsTest.xml",
+        "sha256": "387c1d26c1662518b4ffdd8d9b6dd2774de946c984eb00597a5e2fa4b62487fa",
+        "name": "DeviceRevocationModelsTest[desktop]",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.713Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.013"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.revocation.DeviceRevocationTest.xml",
+        "sha256": "769454a7acb42de52b36ad4db5999296fc1e4c99813c9ad0adfd63df53479d4e",
+        "name": "DeviceRevocationTest[desktop]",
+        "tests": "3",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.727Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.01"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.scan.ScanPayloadTest.xml",
+        "sha256": "59d1b17ee47cfc81569574b103e40617b67567e755468647ee130f23d10c1251",
+        "name": "ScanPayloadTest[desktop]",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.738Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.001"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.session.KeymapPersistenceTest.xml",
+        "sha256": "ae7777498db97df96287659e26e67ec6641b83334760b46f11b5e31cc7a2f3b9",
+        "name": "KeymapPersistenceTest[desktop]",
+        "tests": "4",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.741Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.004"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.session.RemoteInputContractTest.xml",
+        "sha256": "29f42a988e922b06c348db76f04228730e026520b52cf20d832cef69981a910f",
+        "name": "RemoteInputContractTest[desktop]",
+        "tests": "6",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.746Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.007"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.session.RemoteMediaSlotTest.xml",
+        "sha256": "e4c3078a2ba843bb9dd84b9dd7ea492459eeb999a3a01d363891911b169e7e87",
+        "name": "RemoteMediaSlotTest[desktop]",
+        "tests": "1",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.754Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.076"
+      },
+      {
+        "file": "TEST-io.github.chenming0v0.oreach.ui.session.RemoteSessionStateTest.xml",
+        "sha256": "651134428c65c98c7b65e979b74caed7d97ec0d76bdae0332482188c60064cd2",
+        "name": "RemoteSessionStateTest[desktop]",
+        "tests": "7",
+        "skipped": "0",
+        "failures": "0",
+        "errors": "0",
+        "timestamp": "2026-12-01T14:06:52.831Z",
+        "hostname": "ip-10-0-137-193",
+        "time": "0.008"
+      }
+    ]
+  },
+  "shared_files_changed_since_run": [
+    "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/business/DesktopAuthDialogs.kt",
+    "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/business/PhoneAuthModals.kt"
+  ],
+  "files": {
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiFormalRemoteMount.kt": {
+      "sha256": "57e0e2ea6efa6f4c4ccf1d0be0a5e0833f67d632ce001ddfcb9f6b64eb6f33f8",
+      "lines": 124,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\session\\RemoteSessionContract.kt": {
+      "sha256": "e1146455fb0eae1f72f0dee971e91487a5a06b9c4ec6ed3d8d4bc772f8d1e289",
+      "lines": 81,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\media\\AndroidMediaContent.kt": {
+      "sha256": "a772d99fcc68a50257f7ffafb3fa4cd02a67cc5ddc0d896625b3359a69f48633",
+      "lines": 47,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\media\\AndroidRemotePlatform.kt": {
+      "sha256": "74c6bdb0083fd85f8fc0259872d61f2463b7f218e81bb87561bc6c01a53d3f07",
+      "lines": 26,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\desktopApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\desktop\\media\\shared\\WindowsRemotePlatform.kt": {
+      "sha256": "0cfc5c0a1655a5ce7777f99ccc8378426b855feec0a94f70fecec69183411df6",
+      "lines": 22,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\media\\client\\ClientInputMapper.kt": {
+      "sha256": "e050402db357ab36a9035dc017076829181689158f1f8e0f33e1c08289b9b8db",
+      "lines": 189,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\session\\RemoteMediaSlot.kt": {
+      "sha256": "33b71b89b05e808fd1760f75019abb3e06364e353bd1a8ad49056bc6ce52a58b",
+      "lines": 30,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\keymap\\KeymapLayer.kt": {
+      "sha256": "11c9c1e6f6b023fb06f5bc3ea9289b87d0d43f27e4c2eaa082963a757a2b8b1d",
+      "lines": 389,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\AndroidManifest.xml": {
+      "sha256": "c7b493ae507dfb46e92c89496e932619e3e612f0b9c222509d93f868f89872db",
+      "lines": 40,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\host\\windows\\src\\lib.rs": {
+      "sha256": "50ab1abccdda51824f6ca392b6d6516ce96c068e2123bf90a6f195e0e1eb1411",
+      "lines": 55,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\media\\host\\AccessibilityInputBridge.kt": {
+      "sha256": "617a942bed70f64bbbe2561023915e93904391159dbd68cf1707f027ba8378a9",
+      "lines": 243,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\host\\android\\native\\input_android.cpp": {
+      "sha256": "e3dd36f51fd168d0c3d999256de8d6705099abfe86d448fc2cd4bc20f7c7c826",
+      "lines": 52,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\media-api\\src\\input.rs": {
+      "sha256": "f274e8a124b177f660b259363eb91b0b964bb7c57a40813e7e491fd60708eccf",
+      "lines": 94,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\media-client\\native\\input.c": {
+      "sha256": "4db80c7ee79332f39aa9c15200a73fa314b5559ec8f810babe3271d27ac4f4ee",
+      "lines": 92,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\media\\AndroidMediaPort.kt": {
+      "sha256": "f723e6df4c8ba31ddd7c944ccb6c1d145824ef15cc205ac1def55f05adabe401",
+      "lines": 102,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\client\\android\\java\\io\\github\\chenming0v0\\oreach\\media\\client\\AudioOutput.java": {
+      "sha256": "55d9b0faa1b73f1cded42a0560c5ebf39301c2b4e26e84c6fcbe592bbcc4fe63",
+      "lines": 144,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiActions.kt": {
+      "sha256": "52454a10db8d05f28a753c11d5b25865c0105a4667125d16ad686cf342023d0e",
+      "lines": 152,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\desktopApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\desktop\\media\\shared\\WindowsMediaPlatformPort.kt": {
+      "sha256": "9d8fa076e13f2461d6e7cfb34b71d16ea93cab0f3997dacc7aa1553c11205402",
+      "lines": 331,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\openapi.yaml": {
+      "sha256": "377a3e6872f52613d9c62360b5385e77c37eb86977daf03cde6201c3a0f747d3",
+      "lines": 3891,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\cf-edge\\src\\router.ts": {
+      "sha256": "34ca030d53ca967e77fd5428942ce3762047d39054d7082a506369629e716a26",
+      "lines": 61,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\server\\src\\api\\mod.rs": {
+      "sha256": "705928c77d84b7502bca89cd97a42e690b290a311a349625dc8ef3dafac9ad51",
+      "lines": 493,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\cf-edge\\src\\auth.ts": {
+      "sha256": "3188d1569c3947c459083ebd2b3f7095194bf87951bad1a2e3ff90744eefdeef",
+      "lines": 65,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\server\\src\\api\\auth.rs": {
+      "sha256": "ae7c8621c987fa9f2810cff66ff219555aae92af48c26710d7565e00b4a104b0",
+      "lines": 243,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\cf-edge\\src\\devices.ts": {
+      "sha256": "85b5f707bbc542d5780ba0b27d34b02bff6b4fdc2cf43801f49264cedcf860dc",
+      "lines": 96,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\server\\src\\api\\devices.rs": {
+      "sha256": "bc24fd0d14d82dff9e3061583cdd5d342fce55081098fc9a68f5cc7912938f7b",
+      "lines": 269,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\core\\src\\backend.rs": {
+      "sha256": "d64d4b325155c4b30d1472c43eee36ffda811c812e822ba436c3668af5fdfe37",
+      "lines": 270,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\domain\\BackendClient.kt": {
+      "sha256": "8ebc57ba4307179ccabf4144a01592d794304b5523d0a4c9b4eba7de90bae147",
+      "lines": 28,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\domain\\AccountStore.kt": {
+      "sha256": "60f34b1daa44e336e7e8d7d10494199e7ceb521a5e130bd8f16cda9b2460f8d4",
+      "lines": 519,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\domain\\DeviceLibrary.kt": {
+      "sha256": "57856d75fc1e9f0fde204c7cbfe4120d66bd48b866a937c923b499a8ab07a57e",
+      "lines": 74,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopAssistPage.kt": {
+      "sha256": "f68f79f7459f473a9ab4b18521134ae2d7bddb5d7de54a9ad20fc7ab40d4316c",
+      "lines": 197,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\business\\DesktopDeviceDialogs.kt": {
+      "sha256": "5330d76db68f8b2acf42156f306cf15bb6cb4da75afa8736d177175c012d219e",
+      "lines": 133,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\business\\PhoneRouteModals.kt": {
+      "sha256": "a5c16f1b04c9c2b6e32422d24551f72725050c1bbded8dcb4ca9d77f508e444b",
+      "lines": 176,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\business\\DesktopAuthDialogs.kt": {
+      "sha256": "33137078d29d282ea0bfdffe809f265e84853403dd436b96e5737813018292d4",
+      "lines": 139,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\business\\PhoneAuthModals.kt": {
+      "sha256": "9a18b1797839a7e7ceacc6d1f5df280c29b0ba2b25e040e62b3e26d2d92b469e",
+      "lines": 180,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\core\\src\\devices.rs": {
+      "sha256": "1cb0f7dfa2ea82c954431209f5d680b6f3ad19bdd4f7c74d407de223e72fcfa8",
+      "lines": 281,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneScanPage.kt": {
+      "sha256": "f88fd58d81663978980e2bc763bea092a6ca20e318adc7b5f80db7dbf31abe7b",
+      "lines": 44,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\scan\\AndroidQrCamera.kt": {
+      "sha256": "668b3c3514773bbcc614e3e4901dbbc37c7459288579d038367df05f0bf4d1ef",
+      "lines": 101,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\scan\\ScanScreen.kt": {
+      "sha256": "46e9f351d6ee3653b80f44e7029deca5880cd86588d9ff433c23394f848b5bfc",
+      "lines": 81,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt": {
+      "sha256": "9b16fd4f0d926d87b3d3bf8db50f51ac830ca91b39b397b7869e725b56ce083f",
+      "lines": 562,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiRemoteProjection.kt": {
+      "sha256": "f431bc1393c9c4b646bbc6b4e94c13e3882794f9bbe511b4f5b8dbd1f006b875",
+      "lines": 50,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\guide\\GuideOverlay.kt": {
+      "sha256": "225a7cf80c40619763f42f704b9e8f6501a53fe166d4f1569da6e996d111f690",
+      "lines": 596,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\session\\Glyphs.kt": {
+      "sha256": "d6a37273d75d65846b2cce1b0a21a3f110064059107b980cde2b3c4fedb78fd0",
+      "lines": 20,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\theme\\PrototypeGlyphData.kt": {
+      "sha256": "21cf3881921d969ff26c27bf4d243cf521c59eea2b8ffa27b11392b5676f6745",
+      "lines": 286,
+      "crlf": 0
+    },
+    "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\control2\\reports\\261-shared-ui-success.json": {
+      "sha256": "7ff3c9eded94bc0026d2c812a01e3005ef54f881a294b5cb2a06f1ca732d0203",
+      "lines": 469,
+      "crlf": 0
+    }
+  },
+  "report_references": [
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/DECISIONS.md",
+      "line": 27,
+      "sha256": "41fc10c89e7dd87ec0f89efda32ef8361175a7f4e495cd4a5a7a945166c9a032"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/DECISIONS.md",
+      "line": 36,
+      "sha256": "41fc10c89e7dd87ec0f89efda32ef8361175a7f4e495cd4a5a7a945166c9a032"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/DECISIONS.md",
+      "line": 118,
+      "sha256": "41fc10c89e7dd87ec0f89efda32ef8361175a7f4e495cd4a5a7a945166c9a032"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/261-integrated-cloud-build-fixes.md",
+      "line": 3,
+      "sha256": "d00168199a1ea169a08e281e589f137732b7f6c267f566aee814971a3181b70b"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/261-shared-ui-success.json",
+      "line": 1,
+      "sha256": "7ff3c9eded94bc0026d2c812a01e3005ef54f881a294b5cb2a06f1ca732d0203"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/266-formal-windows-test-gate.md",
+      "line": 36,
+      "sha256": "049b68bde2395f50b638ff1491574ec74e1eab2e7f71648d7d0a48bd4be04820"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/263-formal-android-media-cloud.md",
+      "line": 5,
+      "sha256": "af4b165f8bde6ef21be55bd62f8b8ac2aa9fb87166b4959f327161ee7473c513"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/264-current-prototype-visual-acceptance.md",
+      "line": 9,
+      "sha256": "ee83ee562f8b9c8f47cb79ad20ccfd2fdd8dc2a591e78083e06bfee84a5b5439"
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-eea99052/scratch/verify_270.py",
+      "line": 1,
+      "sha256": "017d7d845ead32ec01b9c4777cc0e9d3f5bf22453f635718a724e5a0be13c46c"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/data.js",
+      "line": 1,
+      "sha256": "3196bae788377fd6142998306885008ded5c5e749f2ae4a04b19730457b981bb"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/core.js",
+      "line": 95,
+      "sha256": "6eb28b8f4238ddc35d6c2b3b1e88b86e13864523bedc13c67e64d52b0c56bff7"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneShell.kt",
+      "line": 77,
+      "sha256": "610cd496dc7572b2f13082bb640b673f31afdc053eea7f4cb4175028535f66f5"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopApp.kt",
+      "line": 19,
+      "sha256": "f99a0f1c7f1eda67530edc39edb1e34edbddc1e91337a47bcc91cf5ab66d4d14"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiRuntime.kt",
+      "line": 26,
+      "sha256": "e9b40e71bfd3df993d555210132ed09be7942364c72b8b8f7e0d2efc2dce56fe"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiProjection.kt",
+      "line": 20,
+      "sha256": "3b504ec6f0e97c09f7446347275b2b1f5ad22254398b5ed2f00ab42bdd725a2a"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiActions.kt",
+      "line": 10,
+      "sha256": "52454a10db8d05f28a753c11d5b25865c0105a4667125d16ad686cf342023d0e"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/modal-misc.js",
+      "line": 57,
+      "sha256": "5ff055579c9398a53511020fe96016dbf910da289274937fae0c7d7e7c353c79"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/session.js",
+      "line": 41,
+      "sha256": "33182f4ebc73cd78483d98d335b2387e1e05a40041386860c7d44822ce51a809"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiActions.kt",
+      "line": 84,
+      "sha256": "52454a10db8d05f28a753c11d5b25865c0105a4667125d16ad686cf342023d0e"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiBindings.kt",
+      "line": 35,
+      "sha256": "db9f3942b920708e1b970da9504f5d2e01eaf4463da753c35a7c4888b2911700"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiRemoteProjection.kt",
+      "line": 39,
+      "sha256": "f431bc1393c9c4b646bbc6b4e94c13e3882794f9bbe511b4f5b8dbd1f006b875"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/phone-session.js",
+      "line": 135,
+      "sha256": "742488076547e1d655a23469042958df2fd4a8688019a827925cb919ee6cc316"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/phone-session.js",
+      "line": 323,
+      "sha256": "742488076547e1d655a23469042958df2fd4a8688019a827925cb919ee6cc316"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/keymap.js",
+      "line": 1,
+      "sha256": "7bb1388db77e8175db5e4dafec997647bba536951b27e8146146a30fb7060722"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiFormalRemoteMount.kt",
+      "line": 61,
+      "sha256": "57e0e2ea6efa6f4c4ccf1d0be0a5e0833f67d632ce001ddfcb9f6b64eb6f33f8"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiRuntime.kt",
+      "line": 49,
+      "sha256": "e9b40e71bfd3df993d555210132ed09be7942364c72b8b8f7e0d2efc2dce56fe"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/modal-auth.js",
+      "line": 12,
+      "sha256": "d4ce9e91cde9227fe25d3c00a9104b700b0f0828c43790b16d7c02c1099e3808"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/modal-route.js",
+      "line": 13,
+      "sha256": "4a72a174601d8008cb24b77b770ba7024eeb19aa00b7ac581f2a59a4bb684d44"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopModel.kt",
+      "line": 136,
+      "sha256": "9b16fd4f0d926d87b3d3bf8db50f51ac830ca91b39b397b7869e725b56ce083f"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/business/DesktopAuthDialogs.kt",
+      "line": 41,
+      "sha256": "33137078d29d282ea0bfdffe809f265e84853403dd436b96e5737813018292d4"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+      "line": 62,
+      "sha256": "a763579778cb178028caa12740b0f85b454f94e5c0133e01a9413d801cbc76b5"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+      "line": 122,
+      "sha256": "f9b8db345efe8d4c037fdc5d27eaf5d4a0b0733b0e36261b98920a8d7c0c82ec"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneAssistPage.kt",
+      "line": 38,
+      "sha256": "4f9b5c57b09e48db426c5df57432fc3a3ca26a91114b9a1d614ef892ca96bcdb"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopAssistPage.kt",
+      "line": 95,
+      "sha256": "f68f79f7459f473a9ab4b18521134ae2d7bddb5d7de54a9ad20fc7ab40d4316c"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/scan.js",
+      "line": 67,
+      "sha256": "22951a26b7bfd7146ad9fd47b5de69846a164e8d65f607dec7b28239ed1fe393"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/scan.js",
+      "line": 87,
+      "sha256": "22951a26b7bfd7146ad9fd47b5de69846a164e8d65f607dec7b28239ed1fe393"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/MainActivity.kt",
+      "line": 82,
+      "sha256": "7d2213e540a8687527c7d4ccec1c4aae2bed8e24712123adbb6792dc13c2e2f1"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/scan/AndroidQrCamera.kt",
+      "line": 71,
+      "sha256": "668b3c3514773bbcc614e3e4901dbbc37c7459288579d038367df05f0bf4d1ef"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneScanPage.kt",
+      "line": 24,
+      "sha256": "f88fd58d81663978980e2bc763bea092a6ca20e318adc7b5f80db7dbf31abe7b"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/guide.js",
+      "line": 130,
+      "sha256": "f4a387c1fd014899cf2369e8dd69e695efa1d761b2d0c4c9c11d6bdba094da12"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/guide.js",
+      "line": 313,
+      "sha256": "f4a387c1fd014899cf2369e8dd69e695efa1d761b2d0c4c9c11d6bdba094da12"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneShell.kt",
+      "line": 83,
+      "sha256": "610cd496dc7572b2f13082bb640b673f31afdc053eea7f4cb4175028535f66f5"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopApp.kt",
+      "line": 21,
+      "sha256": "f99a0f1c7f1eda67530edc39edb1e34edbddc1e91337a47bcc91cf5ab66d4d14"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/guide/GuideOverlay.kt",
+      "line": 168,
+      "sha256": "225a7cf80c40619763f42f704b9e8f6501a53fe166d4f1569da6e996d111f690"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/modal-misc.js",
+      "line": 97,
+      "sha256": "5ff055579c9398a53511020fe96016dbf910da289274937fae0c7d7e7c353c79"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/core.js",
+      "line": 95,
+      "sha256": "6eb28b8f4238ddc35d6c2b3b1e88b86e13864523bedc13c67e64d52b0c56bff7"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiRuntime.kt",
+      "line": 69,
+      "sha256": "e9b40e71bfd3df993d555210132ed09be7942364c72b8b8f7e0d2efc2dce56fe"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiPasswordState.kt",
+      "line": 16,
+      "sha256": "568344e4394ade4dc5f7a9ea40923f5be35d6dc1041fc76a71169de345aee371"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-shell.js",
+      "line": 178,
+      "sha256": "b7653c7ad2deb2dcbed859569aace1b5cd5ce575d8b5329f790318ec44c136a7"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/business/DesktopMenuAnchor.kt",
+      "line": 10,
+      "sha256": "95522e8a3a9e997781a6e974a99a77c4f1caf3f412e229fd03a6fc12dece0295"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopPopovers.kt",
+      "line": 51,
+      "sha256": "e2a857085f1a102104a7f95765b9ea5ee1498cadc2df1a0548bf850bfc8b76ad"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/data.js",
+      "line": 6,
+      "sha256": "3196bae788377fd6142998306885008ded5c5e749f2ae4a04b19730457b981bb"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/icons.js",
+      "line": 1,
+      "sha256": "dab31f3a1a458191377eec859f38d05f37a8eb70b704dc479df122043de18aac"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/theme/PrototypeImages.kt",
+      "line": 40,
+      "sha256": "5b518422428fe329527aa9a561ea451542531792b2ca0acfe8365ee48f4e7bf9"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-shell.js",
+      "line": 47,
+      "sha256": "b7653c7ad2deb2dcbed859569aace1b5cd5ce575d8b5329f790318ec44c136a7"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/DesktopWindow.kt",
+      "line": 90,
+      "sha256": "a68f44e4bea466996028b95a6d45871d7e847d4b0268991b36442601b8423ac8"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/motion.css",
+      "line": 98,
+      "sha256": "7d986108c824701ccc22d8daad09a76cf30b680d4906dc174cb38ae04ccab2c2"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/css/route.css",
+      "line": 100,
+      "sha256": "006400a4cb6754c98c70e874d64fe2a568ed60e77e56c503adda394420953a79"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/theme/PrototypeTransitions.kt",
+      "line": 19,
+      "sha256": "bdba8fa1c77538f233fe130046a95b84e9cd0416cb3750f981fa6201b1a6a6ce"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/theme/PrototypeModal.kt",
+      "line": 42,
+      "sha256": "184a64f80ed0b95e2242d394c85747ad476462512ca2b475e36b8487144d5f81"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/theme/PrototypeRouteBackground.kt",
+      "line": 72,
+      "sha256": "a2dcdc820b675a097b41b9a7d694dbce2a7e2beac9cae08e0504c49122eb5e11"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+      "line": 185,
+      "sha256": "f9b8db345efe8d4c037fdc5d27eaf5d4a0b0733b0e36261b98920a8d7c0c82ec"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/modal-misc.js",
+      "line": 109,
+      "sha256": "5ff055579c9398a53511020fe96016dbf910da289274937fae0c7d7e7c353c79"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopModel.kt",
+      "line": 327,
+      "sha256": "9b16fd4f0d926d87b3d3bf8db50f51ac830ca91b39b397b7869e725b56ce083f"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopSettingsPage.kt",
+      "line": 51,
+      "sha256": "16dbe610c4c6cf2b53c07c230fe59fac6f8d83f0e0dfa2855f5673725810d9ca"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/business/PhoneSettingsModals.kt",
+      "line": 71,
+      "sha256": "3a226e2bf7624653094fc4ece9e847c26874260f55d38798d2c114fd1ca9c96b"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/icons.js",
+      "line": 1,
+      "sha256": "dab31f3a1a458191377eec859f38d05f37a8eb70b704dc479df122043de18aac"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/Glyphs.kt",
+      "line": 19,
+      "sha256": "d6a37273d75d65846b2cce1b0a21a3f110064059107b980cde2b3c4fedb78fd0"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/theme/PrototypeGlyph.kt",
+      "line": 48,
+      "sha256": "8df400a506dfe27ba48db65e39e5462b81008262a2aaafecdabfee862bd558d5"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiDeviceRevocation.kt",
+      "line": 21,
+      "sha256": "e8c6ee8816fa285b8b4ee0d2e44384c8c72528aa3fd66b311e9dba9ae4d23d4a"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiActions.kt",
+      "line": 130,
+      "sha256": "52454a10db8d05f28a753c11d5b25865c0105a4667125d16ad686cf342023d0e"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/AccountStore.kt",
+      "line": 432,
+      "sha256": "60f34b1daa44e336e7e8d7d10494199e7ceb521a5e130bd8f16cda9b2460f8d4"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/260-device-revocation-ui.md",
+      "line": 56,
+      "sha256": "f0ec28bd3c77f95f7818bcbff6ff05c5f04388da6d5fb7c653e592930872cb89"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/phone-session.js",
+      "line": 202,
+      "sha256": "742488076547e1d655a23469042958df2fd4a8688019a827925cb919ee6cc316"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteOperationPanel.kt",
+      "line": 237,
+      "sha256": "43b824e415ccfdfe92c02e33eb860855de52224f7262260bddeff1ca492fef0c"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiFormalRemoteMount.kt",
+      "line": 71,
+      "sha256": "57e0e2ea6efa6f4c4ccf1d0be0a5e0833f67d632ce001ddfcb9f6b64eb6f33f8"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidMediaContent.kt",
+      "line": 37,
+      "sha256": "a772d99fcc68a50257f7ffafb3fa4cd02a67cc5ddc0d896625b3359a69f48633"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/engine/media-api/src/input.rs",
+      "line": 66,
+      "sha256": "f274e8a124b177f660b259363eb91b0b964bb7c57a40813e7e491fd60708eccf"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapper.kt",
+      "line": 94,
+      "sha256": "e050402db357ab36a9035dc017076829181689158f1f8e0f33e1c08289b9b8db"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/engine/media-client/native/input.c",
+      "line": 60,
+      "sha256": "4db80c7ee79332f39aa9c15200a73fa314b5559ec8f810babe3271d27ac4f4ee"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/engine/host/windows/src/lib.rs",
+      "line": 25,
+      "sha256": "50ab1abccdda51824f6ca392b6d6516ce96c068e2123bf90a6f195e0e1eb1411"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/host/AccessibilityInputBridge.kt",
+      "line": 95,
+      "sha256": "617a942bed70f64bbbe2561023915e93904391159dbd68cf1707f027ba8378a9"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/engine/host/android/native/input_android.cpp",
+      "line": 35,
+      "sha256": "e3dd36f51fd168d0c3d999256de8d6705099abfe86d448fc2cd4bc20f7c7c826"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/keymap.js",
+      "line": 124,
+      "sha256": "7bb1388db77e8175db5e4dafec997647bba536951b27e8146146a30fb7060722"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/keymap/KeymapPanel.kt",
+      "line": 323,
+      "sha256": "987d1c5f9dcf379864f3c7960e9abffdf8292f397c8b49e18cfde083e38557cc"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteMediaSlot.kt",
+      "line": 19,
+      "sha256": "33b71b89b05e808fd1760f75019abb3e06364e353bd1a8ad49056bc6ce52a58b"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/keymap.js",
+      "line": 207,
+      "sha256": "7bb1388db77e8175db5e4dafec997647bba536951b27e8146146a30fb7060722"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/keymap/KeymapLayer.kt",
+      "line": 69,
+      "sha256": "11c9c1e6f6b023fb06f5bc3ea9289b87d0d43f27e4c2eaa082963a757a2b8b1d"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidRemotePlatform.kt",
+      "line": 21,
+      "sha256": "74c6bdb0083fd85f8fc0259872d61f2463b7f218e81bb87561bc6c01a53d3f07"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/WindowsRemotePlatform.kt",
+      "line": 16,
+      "sha256": "0cfc5c0a1655a5ce7777f99ccc8378426b855feec0a94f70fecec69183411df6"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiRemoteInputBridge.kt",
+      "line": 10,
+      "sha256": "61f22ad9dd9994c0f4003d05157ea752c01a3756fc8218372a9dff327d0642e4"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/phone-session.js",
+      "line": 188,
+      "sha256": "742488076547e1d655a23469042958df2fd4a8688019a827925cb919ee6cc316"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/session.js",
+      "line": 219,
+      "sha256": "33182f4ebc73cd78483d98d335b2387e1e05a40041386860c7d44822ce51a809"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidMediaPort.kt",
+      "line": 100,
+      "sha256": "f723e6df4c8ba31ddd7c944ccb6c1d145824ef15cc205ac1def55f05adabe401"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/engine/client/android/java/io/github/chenming0v0/oreach/media/client/AudioOutput.java",
+      "line": 22,
+      "sha256": "55d9b0faa1b73f1cded42a0560c5ebf39301c2b4e26e84c6fcbe592bbcc4fe63"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/WindowsMediaPlatformPort.kt",
+      "line": 259,
+      "sha256": "9d8fa076e13f2461d6e7cfb34b71d16ea93cab0f3997dacc7aa1553c11205402"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiActions.kt",
+      "line": 119,
+      "sha256": "52454a10db8d05f28a753c11d5b25865c0105a4667125d16ad686cf342023d0e"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiFormalRemoteMount.kt",
+      "line": 70,
+      "sha256": "57e0e2ea6efa6f4c4ccf1d0be0a5e0833f67d632ce001ddfcb9f6b64eb6f33f8"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/phone-session.js",
+      "line": 400,
+      "sha256": "742488076547e1d655a23469042958df2fd4a8688019a827925cb919ee6cc316"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/phone-session.js",
+      "line": 516,
+      "sha256": "742488076547e1d655a23469042958df2fd4a8688019a827925cb919ee6cc316"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/phone-session.js",
+      "line": 285,
+      "sha256": "742488076547e1d655a23469042958df2fd4a8688019a827925cb919ee6cc316"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteOperationPanel.kt",
+      "line": 547,
+      "sha256": "43b824e415ccfdfe92c02e33eb860855de52224f7262260bddeff1ca492fef0c"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteSessionModels.kt",
+      "line": 186,
+      "sha256": "960a87e0091000d8d8bdc498ff5b63be2f52e9b4b62dbff116cef7b858c00959"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/session.js",
+      "line": 69,
+      "sha256": "33182f4ebc73cd78483d98d335b2387e1e05a40041386860c7d44822ce51a809"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteMediaSlot.kt",
+      "line": 20,
+      "sha256": "33b71b89b05e808fd1760f75019abb3e06364e353bd1a8ad49056bc6ce52a58b"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/WindowsMediaPlatformPort.kt",
+      "line": 241,
+      "sha256": "9d8fa076e13f2461d6e7cfb34b71d16ea93cab0f3997dacc7aa1553c11205402"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/SharedMediaSurface.kt",
+      "line": 80,
+      "sha256": "09e6d70621d1c3bae140f4754ab39c8b463efd0608845fde0b7ef6d45efab38b"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputMapper.kt",
+      "line": 196,
+      "sha256": "b13436c46f8dcab78b588d5982b7b27121f587de6a3a17021f3ac5eec66755b8"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+      "line": 185,
+      "sha256": "f9b8db345efe8d4c037fdc5d27eaf5d4a0b0733b0e36261b98920a8d7c0c82ec"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+      "line": 341,
+      "sha256": "f9b8db345efe8d4c037fdc5d27eaf5d4a0b0733b0e36261b98920a8d7c0c82ec"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/modal-misc.js",
+      "line": 149,
+      "sha256": "5ff055579c9398a53511020fe96016dbf910da289274937fae0c7d7e7c353c79"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteControlCenter.kt",
+      "line": 340,
+      "sha256": "c58ff1bf964534883190b72195e1e48daa9bde92ee4d18791e2b99f75306a031"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-device.js",
+      "line": 143,
+      "sha256": "fb52c9f0d33c566d2cc5b31e4e041dfbafdab66d33836b128f27412e2a491780"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-shell.js",
+      "line": 174,
+      "sha256": "b7653c7ad2deb2dcbed859569aace1b5cd5ce575d8b5329f790318ec44c136a7"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/business/PhoneRouteModals.kt",
+      "line": 146,
+      "sha256": "a5c16f1b04c9c2b6e32422d24551f72725050c1bbded8dcb4ca9d77f508e444b"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/business/DesktopDeviceDialogs.kt",
+      "line": 78,
+      "sha256": "5330d76db68f8b2acf42156f306cf15bb6cb4da75afa8736d177175c012d219e"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Onexus/openapi.yaml",
+      "line": 464,
+      "sha256": "377a3e6872f52613d9c62360b5385e77c37eb86977daf03cde6201c3a0f747d3"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Onexus/cf-edge/src/router.ts",
+      "line": 31,
+      "sha256": "34ca030d53ca967e77fd5428942ce3762047d39054d7082a506369629e716a26"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Onexus/server/src/api/mod.rs",
+      "line": 56,
+      "sha256": "705928c77d84b7502bca89cd97a42e690b290a311a349625dc8ef3dafac9ad51"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Onexus/cf-edge/src/devices.ts",
+      "line": 73,
+      "sha256": "85b5f707bbc542d5780ba0b27d34b02bff6b4fdc2cf43801f49264cedcf860dc"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Onexus/server/src/api/devices.rs",
+      "line": 210,
+      "sha256": "bc24fd0d14d82dff9e3061583cdd5d342fce55081098fc9a68f5cc7912938f7b"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/BackendClient.kt",
+      "line": 10,
+      "sha256": "8ebc57ba4307179ccabf4144a01592d794304b5523d0a4c9b4eba7de90bae147"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/engine/core/src/backend.rs",
+      "line": 104,
+      "sha256": "d64d4b325155c4b30d1472c43eee36ffda811c812e822ba436c3668af5fdfe37"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+      "line": 299,
+      "sha256": "f9b8db345efe8d4c037fdc5d27eaf5d4a0b0733b0e36261b98920a8d7c0c82ec"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopAssistPage.kt",
+      "line": 137,
+      "sha256": "f68f79f7459f473a9ab4b18521134ae2d7bddb5d7de54a9ad20fc7ab40d4316c"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/DeviceLibrary.kt",
+      "line": 34,
+      "sha256": "57856d75fc1e9f0fde204c7cbfe4120d66bd48b866a937c923b499a8ab07a57e"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+      "line": 144,
+      "sha256": "a763579778cb178028caa12740b0f85b454f94e5c0133e01a9413d801cbc76b5"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/assist.js",
+      "line": 260,
+      "sha256": "a763579778cb178028caa12740b0f85b454f94e5c0133e01a9413d801cbc76b5"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneModel.kt",
+      "line": 510,
+      "sha256": "1af2c31dd7eec65b9fb3558d1bceeb1de9f2c6ab34bc72b553aa0f075932bb51"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopAssistModal.kt",
+      "line": 22,
+      "sha256": "5524598379b67eb2435df3656432c2e627300b84bc8957f44c14baf2d032a759"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/engine/core/src/devices.rs",
+      "line": 12,
+      "sha256": "1cb0f7dfa2ea82c954431209f5d680b6f3ad19bdd4f7c74d407de223e72fcfa8"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Onexus/openapi.yaml",
+      "line": 286,
+      "sha256": "377a3e6872f52613d9c62360b5385e77c37eb86977daf03cde6201c3a0f747d3"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/scan.js",
+      "line": 42,
+      "sha256": "22951a26b7bfd7146ad9fd47b5de69846a164e8d65f607dec7b28239ed1fe393"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/注意事项.md",
+      "line": 29,
+      "sha256": "55a7ddd471cc7cda83db38b35511b218e39660c01de95775f93e8e97f04f35c2"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/scan/ScanPayload.kt",
+      "line": 16,
+      "sha256": "1c65ada796551416dfc2c594d2d6252ac3070e0529f7ad9bda294b7856b5ee43"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneScanPage.kt",
+      "line": 24,
+      "sha256": "f88fd58d81663978980e2bc763bea092a6ca20e318adc7b5f80db7dbf31abe7b"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/modal-auth.js",
+      "line": 24,
+      "sha256": "d4ce9e91cde9227fe25d3c00a9104b700b0f0828c43790b16d7c02c1099e3808"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/business/PhoneAuthModals.kt",
+      "line": 51,
+      "sha256": "9a18b1797839a7e7ceacc6d1f5df280c29b0ba2b25e040e62b3e26d2d92b469e"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/business/DesktopAuthDialogs.kt",
+      "line": 47,
+      "sha256": "33137078d29d282ea0bfdffe809f265e84853403dd436b96e5737813018292d4"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Onexus/openapi.yaml",
+      "line": 138,
+      "sha256": "377a3e6872f52613d9c62360b5385e77c37eb86977daf03cde6201c3a0f747d3"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Onexus/cf-edge/src/auth.ts",
+      "line": 26,
+      "sha256": "3188d1569c3947c459083ebd2b3f7095194bf87951bad1a2e3ff90744eefdeef"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Onexus/server/src/api/auth.rs",
+      "line": 71,
+      "sha256": "ae7c8621c987fa9f2810cff66ff219555aae92af48c26710d7565e00b4a104b0"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/phone-session.js",
+      "line": 232,
+      "sha256": "742488076547e1d655a23469042958df2fd4a8688019a827925cb919ee6cc316"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/session.js",
+      "line": 180,
+      "sha256": "33182f4ebc73cd78483d98d335b2387e1e05a40041386860c7d44822ce51a809"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiRemoteProjection.kt",
+      "line": 49,
+      "sha256": "f431bc1393c9c4b646bbc6b4e94c13e3882794f9bbe511b4f5b8dbd1f006b875"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/MediaState.kt",
+      "line": 37,
+      "sha256": "76671cd964b6fed41fd474d93478c2535115191099e439a192181b0c0f803031"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/SharedMediaBackend.kt",
+      "line": 81,
+      "sha256": "0f44f6c8e49ceaf0148681ea2cd0334565fd8646ea52757686ba599ea5905430"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/host/HostCaptureBridge.kt",
+      "line": 159,
+      "sha256": "e6c15b6dd358ed51246018e65f6119b78cc81d0a4b5b0a35b8f78d0c239755f9"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/modal-misc.js",
+      "line": 145,
+      "sha256": "5ff055579c9398a53511020fe96016dbf910da289274937fae0c7d7e7c353c79"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/modal-auth.js",
+      "line": 24,
+      "sha256": "d4ce9e91cde9227fe25d3c00a9104b700b0f0828c43790b16d7c02c1099e3808"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/page-device.js",
+      "line": 143,
+      "sha256": "fb52c9f0d33c566d2cc5b31e4e041dfbafdab66d33836b128f27412e2a491780"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-shell.js",
+      "line": 174,
+      "sha256": "b7653c7ad2deb2dcbed859569aace1b5cd5ce575d8b5329f790318ec44c136a7"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/modal-misc.js",
+      "line": 74,
+      "sha256": "5ff055579c9398a53511020fe96016dbf910da289274937fae0c7d7e7c353c79"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+      "line": 214,
+      "sha256": "f9b8db345efe8d4c037fdc5d27eaf5d4a0b0733b0e36261b98920a8d7c0c82ec"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneDevicePage.kt",
+      "line": 102,
+      "sha256": "5926801d5a4d6eb3293b6886c91907d8cd32f89ada9c80492d5b95d6b98ffd97"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteControlCenter.kt",
+      "line": 352,
+      "sha256": "c58ff1bf964534883190b72195e1e48daa9bde92ee4d18791e2b99f75306a031"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/phone-session.js",
+      "line": 573,
+      "sha256": "742488076547e1d655a23469042958df2fd4a8688019a827925cb919ee6cc316"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteOperationPanel.kt",
+      "line": 595,
+      "sha256": "43b824e415ccfdfe92c02e33eb860855de52224f7262260bddeff1ca492fef0c"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteOperationPanel.kt",
+      "line": 604,
+      "sha256": "43b824e415ccfdfe92c02e33eb860855de52224f7262260bddeff1ca492fef0c"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/session.js",
+      "line": 83,
+      "sha256": "33182f4ebc73cd78483d98d335b2387e1e05a40041386860c7d44822ce51a809"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/phone-session.js",
+      "line": 244,
+      "sha256": "742488076547e1d655a23469042958df2fd4a8688019a827925cb919ee6cc316"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/scan.js",
+      "line": 60,
+      "sha256": "22951a26b7bfd7146ad9fd47b5de69846a164e8d65f607dec7b28239ed1fe393"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/pages.js",
+      "line": 91,
+      "sha256": "2ff8c2d6560260133977c43d3c116c210aa5fb67a163de88436a5e9b60f79152"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-shell.js",
+      "line": 153,
+      "sha256": "b7653c7ad2deb2dcbed859569aace1b5cd5ce575d8b5329f790318ec44c136a7"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-shell.js",
+      "line": 111,
+      "sha256": "b7653c7ad2deb2dcbed859569aace1b5cd5ce575d8b5329f790318ec44c136a7"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/js/desktop-pages.js",
+      "line": 281,
+      "sha256": "f9b8db345efe8d4c037fdc5d27eaf5d4a0b0733b0e36261b98920a8d7c0c82ec"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/Chenova-Oreach/desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/WindowsMediaPlatformPort.kt",
+      "line": 286,
+      "sha256": "9d8fa076e13f2461d6e7cfb34b71d16ea93cab0f3997dacc7aa1553c11205402"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(3)/注意事项.md",
+      "line": 29,
+      "sha256": "55a7ddd471cc7cda83db38b35511b218e39660c01de95775f93e8e97f04f35c2"
+    }
+  ],
+  "verification_script_sha256": "017d7d845ead32ec01b9c4777cc0e9d3f5bf22453f635718a724e5a0be13c46c",
+  "delivery_recheck": {
+    "oreach_head": "dfd13590fd1b69ed2683a34553b7c103ceea9a35",
+    "changed_committed_paths_since_audit": [
+      "tests/media/windows-client/input_roundtrip.cpp",
+      "tests/media/windows-client/run_live_cloud.py"
+    ],
+    "verified_source_hashes": {
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiFormalRemoteMount.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\session\\RemoteSessionContract.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\media\\AndroidMediaContent.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\media\\AndroidRemotePlatform.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\desktopApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\desktop\\media\\shared\\WindowsRemotePlatform.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\media\\client\\ClientInputMapper.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\session\\RemoteMediaSlot.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\keymap\\KeymapLayer.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\AndroidManifest.xml": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\host\\windows\\src\\lib.rs": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\media\\host\\AccessibilityInputBridge.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\host\\android\\native\\input_android.cpp": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\media-api\\src\\input.rs": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\media-client\\native\\input.c": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\media\\AndroidMediaPort.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\client\\android\\java\\io\\github\\chenming0v0\\oreach\\media\\client\\AudioOutput.java": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiActions.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\desktopApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\desktop\\media\\shared\\WindowsMediaPlatformPort.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\openapi.yaml": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\cf-edge\\src\\router.ts": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\server\\src\\api\\mod.rs": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\cf-edge\\src\\auth.ts": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\server\\src\\api\\auth.rs": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\cf-edge\\src\\devices.ts": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus\\server\\src\\api\\devices.rs": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\core\\src\\backend.rs": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\domain\\BackendClient.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\domain\\AccountStore.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\domain\\DeviceLibrary.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopAssistPage.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\business\\DesktopDeviceDialogs.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\business\\PhoneRouteModals.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\business\\DesktopAuthDialogs.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\business\\PhoneAuthModals.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\engine\\core\\src\\devices.rs": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneScanPage.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\androidApp\\src\\main\\kotlin\\io\\github\\chenming0v0\\oreach\\android\\scan\\AndroidQrCamera.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\scan\\ScanScreen.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiRemoteProjection.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\guide\\GuideOverlay.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\session\\Glyphs.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\theme\\PrototypeGlyphData.kt": true,
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\control2\\reports\\261-shared-ui-success.json": true
+    },
+    "decisions_update_reviewed": "D022/D023打洞签票与客户端接入边界；不改变本次能力结论",
+    "uncommitted_paths_at_delivery": [
+      " M androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/app/CloudMediaUi.kt",
+      " M androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/app/CloudRegistrationDiagnostics.kt",
+      " M androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/app/FormalPhoneUi.kt",
+      " M androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiScroll.kt",
+      " M androidApp/src/debug/kotlin/io/github/chenming0v0/oreach/android/media/CloudMediaRouteActivity.kt",
+      " M tests/media/app/android/README.md",
+      " M tests/media/app/android/cloud_pair.py",
+      "?? androidApp/src/debug/kotlin/io/github/chenming0v0/oreach/android/media/CloudRegistrationRequests.kt"
+    ]
+  }
+}
