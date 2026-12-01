@@ -144,7 +144,7 @@ def finish():
     shutil.copyfile(WEB / 'BUILD-INFO.json', DIST / 'BUILD-INFO.json')
     shutil.copyfile(WEB / 'sources.zip', DIST / 'sources.zip')
     zip_files(DIST / 'visual-qa.zip', qa_paths, ROOT / 'qa')
-    zip_files(DIST / 'shared-tests.zip', files_under(ROOT / 'build/test-results/wasmJsNodeTest'), ROOT / 'build/test-results')
+    zip_files(DIST / 'shared-tests.zip', files_under(ROOT / 'build/test-results/wasmJsBrowserTest'), ROOT / 'build/test-results')
     verify_password_redaction(ROOT / 'qa/test-results', [ROOT / 'qa/playwright-report', WEB / 'BUILD-INFO.json', DIST])
     outputs = [p for p in files_under(DIST) if p != DIST / 'SHA256SUMS']
     (DIST / 'SHA256SUMS').write_text(checksum_text(hashes(outputs, DIST)), encoding='utf-8')

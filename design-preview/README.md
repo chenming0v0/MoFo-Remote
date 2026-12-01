@@ -41,14 +41,16 @@
 
 主集成方先提交并合入UI工作树，更新主仓Oreach gitlink，再统一推送/调度 `prototype-control2.yml`。旧gitlink会被preflight拒绝，不能作为新根通过证据。本任务不推送、不调度CI。
 
-依赖继续取仓库版本目录，Node22.14.0、JDK21、Gradle9.7.0；无源文件排除。Compose资源包固定为 `io.github.chenming0v0.oreach.resources`，customDirectory指向正式资源。全部业务测试由 `wasmJsNodeTest` 在云端执行。
+依赖继续取仓库版本目录，Node22.14.0、JDK21、Gradle9.7.0；无源文件排除。Compose资源包固定为 `io.github.chenming0v0.oreach.resources`，customDirectory指向正式资源。全部业务测试由 `wasmJsBrowserTest` 在云端 Chromium 执行；共享 Compose/Skiko 模块需要浏览器 Wasm 加载环境，Node 仅负责构建和测试工具编排。Karma 与 Playwright 使用同一锁定浏览器路径 `CHROME_BIN`。
 
 ```bash
 python3 -B scripts/preflight.py --require-clean-source
 python3 -B scripts/prepare.py
-bash ./gradlew --no-daemon --stacktrace wasmJsBrowserDistribution wasmJsNodeTest collectPreviewDependencies
+(cd qa && npm ci --no-audit --no-fund && npx --no-install playwright install --with-deps chromium)
+export CHROME_BIN="$(cd qa && node --input-type=module -e "import { chromium } from '@playwright/test'; console.log(chromium.executablePath());")"
+bash ./gradlew --no-daemon --stacktrace wasmJsBrowserDistribution wasmJsBrowserTest collectPreviewDependencies
 python3 -B scripts/package_preview.py stage
-(cd qa && npm ci --no-audit --no-fund && npx --no-install playwright install --with-deps chromium && npm test)
+(cd qa && npm test)
 python3 -B scripts/package_preview.py finish
 ```
 

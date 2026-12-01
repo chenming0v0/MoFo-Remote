@@ -1,0 +1,164 @@
+{
+  "run_id": 46661831954,
+  "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46661831954",
+  "event": "push",
+  "run_attempt": 1,
+  "head_sha": "e1932aa42a300a1151e6118b795d06b56f6a07c5",
+  "tested_checkout_sha": "e1932aa42a300a1151e6118b795d06b56f6a07c5",
+  "checkout_sha_source": "artifact build/diagnostics/failure.json (GITHUB_SHA)",
+  "status": "completed",
+  "conclusion": "failure",
+  "job_id": 142693256884,
+  "job_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46661831954/job/142693256884",
+  "started_at": "2026-12-01T13:57:17Z",
+  "completed_at": "2026-12-01T13:59:44Z",
+  "failed_task": ":wasmJsNodeTest",
+  "failure_stage": "pre-test Skiko Wasm initialization during dry run",
+  "runtime_errors": [
+    "failed to asynchronously prepare wasm: both async and sync fetching of the wasm failed",
+    "Aborted(both async and sync fetching of the wasm failed)",
+    "file:///home/runner/work/MoFo-Remote/MoFo-Remote/design-preview/build/wasm/packages/oreach-prototype-test/kotlin/skiko.mjs:8",
+    "> :wasmJsNodeTest (dry run) exited with errors (exit code: 1)",
+    "Caused by: java.lang.IllegalStateException: :wasmJsNodeTest (dry run) exited with errors (exit code: 1)"
+  ],
+  "compiler_errors": [],
+  "compiled_tasks_observed": [
+    "compileKotlinWasmJs",
+    "compileTestKotlinWasmJs",
+    "compileProductionExecutableKotlinWasmJs",
+    "compileTestDevelopmentExecutableKotlinWasmJs"
+  ],
+  "skiko_node_loader_disabled": true,
+  "artifact": {
+    "id": 15494986438,
+    "name": "oreach-prototype-failure-e1932aa42a300a1151e6118b795d06b56f6a07c5",
+    "bytes": 30262,
+    "sha256": "c39f35a9355bd6b2ec726205591108bd7db83e3cf4e94ce8d9f39bc72db1a893",
+    "entries": [
+      {
+        "path": "build/diagnostics/shared-source-before.json",
+        "bytes": 20877,
+        "sha256": "87e2ff9f985ccc8255c4710bfe08f8da8fcacdaf5e70918b22f50507bbecf4a6"
+      },
+      {
+        "path": "build/diagnostics/failure.json",
+        "bytes": 186,
+        "sha256": "d56b1a7c64720995cf6ebb2e93d95f1e45dab736f436dab3bae9eb35296eb8db"
+      },
+      {
+        "path": "build/test-results/kotlin-test-tasks-state.bin",
+        "bytes": 48,
+        "sha256": "7665fc84637dc9df176655436278ec08a42c555993fe8beaa9acbce6f5516fa0"
+      },
+      {
+        "path": "build/diagnostics/gradle.log",
+        "bytes": 89835,
+        "sha256": "7f0150637a313a459f105eebcf277a0149da13af6807a574217286dd25273be5"
+      }
+    ]
+  },
+  "shared_source": {
+    "commit": "c7ce90dde61bd52fca4ba3f604cd62bf7f5836c1",
+    "file_count": 148,
+    "sha256": "e24eee8e7dadb44755058ceea15be2a97dde30473ab2508374c255b77f3736c3",
+    "all_files_match_pinned_git": true
+  },
+  "steps": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-java@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify preinstalled Node and npm",
+      "conclusion": "success"
+    },
+    {
+      "name": "Regress recorded cloud interaction geometry",
+      "conclusion": "success"
+    },
+    {
+      "name": "Run gradle/actions/wrapper-validation@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Verify pinned shared source and wrapper",
+      "conclusion": "success"
+    },
+    {
+      "name": "Prepare verified Chinese font",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build shared Compose UI for Wasm",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Assemble source and license notices",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Install pinned visual acceptance tools",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Exercise official roots, four sizes, assets and prototype references",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Package accepted preview and checksums",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Upload accepted preview",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Collect failure diagnostics",
+      "conclusion": "success"
+    },
+    {
+      "name": "Upload failure diagnostics",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Post Run actions/setup-java@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "repair": "全部共享测试迁到 wasmJsBrowserTest/Karma，提前安装锁定 Chromium，XML门禁和归档同步迁移",
+  "repair_runtime_status": "pending_cloud_run_with_repair",
+  "retry_performed": false,
+  "browser_tests_executed": false,
+  "screenshots_available": false,
+  "visual_review_status": "blocked_before_render",
+  "acceptance_contract": {
+    "browser_cases": 148,
+    "business_screenshots": 111,
+    "comparisons": 64
+  },
+  "report": "control2/reports/264-current-prototype-visual-acceptance.md"
+}

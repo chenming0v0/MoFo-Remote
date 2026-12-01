@@ -53,8 +53,13 @@ def verify_static(repo):
     adapter = (ROOT / 'reference/adapter.js').read_text(encoding='utf-8')
     assert "MF.state.dview = 'all'" in adapter and 'MF.lines = () => []' in adapter
     workflow = (ROOT.parent / '.github/workflows/prototype-control2.yml').read_text(encoding='utf-8')
-    for marker in ['--require-clean-source', 'wasmJsNodeTest', 'qa/geometry.test.mjs', 'if: failure()', 'design-preview/build/test-results/']:
+    for marker in ['--require-clean-source', 'wasmJsBrowserTest', 'qa/geometry.test.mjs', 'if: failure()', 'design-preview/build/test-results/']:
         assert marker in workflow, marker
+    build = (ROOT / 'build.gradle.kts').read_text(encoding='utf-8')
+    assert 'useKarma { useChromeHeadlessNoSandbox() }' in build and 'nodejs()' not in build
+    assert 'wasmJsNodeTest' not in workflow, 'Compose/Skiko 共享测试必须在浏览器执行'
+    assert workflow.index('playwright install --with-deps chromium') < workflow.index('wasmJsBrowserTest')
+    assert 'CHROME_BIN=' in workflow and 'test -x "$CHROME_BIN"' in workflow
     print(f'静态可达/资源/合同通过：{len(checks)}处源码，{len(classes)}个共享测试类，{sum(manifest["tests_per_suite"].values())}项云端计划')
     return snapshot
 

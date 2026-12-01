@@ -59,17 +59,19 @@ jobs:
           python3 -B -m unittest discover -s scripts -p 'test_*.py'
       - name: Prepare verified Chinese font
         run: python3 -B scripts/prepare.py
-      - name: Build shared Compose UI for Wasm
-        run: |
-          mkdir -p build/diagnostics
-          bash ./gradlew --no-daemon --stacktrace wasmJsBrowserDistribution wasmJsNodeTest collectPreviewDependencies 2>&1 | tee build/diagnostics/gradle.log
-      - name: Assemble source and license notices
-        run: python3 -B scripts/package_preview.py stage
-      - name: Install pinned visual acceptance tools
+      - name: Install pinned browser for shared tests and visual acceptance
         working-directory: design-preview/qa
         run: |
           npm ci --no-audit --no-fund
           npx --no-install playwright install --with-deps chromium
+          node --input-type=module -e "import { chromium } from '@playwright/test'; console.log('CHROME_BIN=' + chromium.executablePath());" >> "$GITHUB_ENV"
+      - name: Build shared Compose UI and run shared tests in Chromium
+        run: |
+          test -x "$CHROME_BIN"
+          mkdir -p build/diagnostics
+          bash ./gradlew --no-daemon --stacktrace wasmJsBrowserDistribution wasmJsBrowserTest collectPreviewDependencies 2>&1 | tee build/diagnostics/gradle.log
+      - name: Assemble source and license notices
+        run: python3 -B scripts/package_preview.py stage
       - name: Exercise official roots, four sizes, assets and prototype references
         working-directory: design-preview/qa
         run: npm test

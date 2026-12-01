@@ -63,9 +63,9 @@ def verify_matrix(results, info):
 
 
 def verify_domain_results():
-    directory = ROOT / 'build/test-results/wasmJsNodeTest'
+    directory = ROOT / 'build/test-results/wasmJsBrowserTest'
     reports = sorted(directory.glob('*.xml'))
-    assert reports, '缺少 wasmJsNodeTest 的实际共享测试 XML'
+    assert reports, '缺少 wasmJsBrowserTest 的实际共享测试 XML'
     classes = set(); count = 0
     for path in reports:
         tree = ET.parse(path)
@@ -74,4 +74,4 @@ def verify_domain_results():
             count += 1; classes.add(case.attrib.get('classname', '').split('.')[-1])
     required = set(json.loads((ROOT / 'shared-ui-contract.json').read_text())['required_test_classes'])
     assert count > 0 and required <= classes, f'共享业务测试未完整执行：{required - classes}'
-    return {'testcases': count, 'classes': sorted(classes), 'runner': 'wasmJsNodeTest'}
+    return {'testcases': count, 'classes': sorted(classes), 'runner': 'wasmJsBrowserTest'}

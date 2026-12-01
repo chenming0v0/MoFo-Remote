@@ -33,8 +33,11 @@ apply(from = "collect-dependencies.gradle.kts")
 kotlin {
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
-        browser { commonWebpackConfig { outputFileName = "oreach-preview.js" } }
-        nodejs()
+        browser {
+            commonWebpackConfig { outputFileName = "oreach-preview.js" }
+            // 共享 Compose/Skiko 测试使用 CI 已安装的 Chromium。
+            testTask { useKarma { useChromeHeadlessNoSandbox() } }
+        }
         binaries.executable()
     }
     sourceSets {
