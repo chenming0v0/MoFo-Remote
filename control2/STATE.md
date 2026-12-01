@@ -331,3 +331,6 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 
 - 322已将Oreach本地五处Onexus固定引用更新到e17a398，提交06c6a4d；7项后端来源/relay纯Python合同检查通过，403文件静态检查通过。Onexus完整Rust push/PR与CF/CF→UDP均成功，生产代码与旧762逐字无变。
 - 队列复核：当前活动Oreach仅daa25d5的Engine/transport/Media Source和16424e0的完整Media Native，根仓仅fa46381的prototype push/PR；没有可确认废弃的旧任务需要取消，保留所有活动验收。164媒体Sunshine已进入完整bundle上传，双ABI依赖已完成并开始Android ABI/client后续。
+
+- Oreach完整当前批次已推0561414d736f252a50c813006ba241bf9d294000：含312双端音量三场景、314Windows设置、320原生测试开关、322后端e17a398五处pin、323测试冗余trait导入修复及324媒体排队策略。media-native同ref不再取消正在运行轮次，新候选排队；推后确认16424e0/run46718540953仍in_progress。
+- 根仓下一候选gitlink同步Onexus e17a398、Oreach0561414、Ornova1c2c613，并纳入DesktopSystemSettingsTest必需类。先本地保存和preflight，等待310当前原型fa46381完整证据/补丁后再推root，保留正在取证的prototype run。

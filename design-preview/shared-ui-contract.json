@@ -49,6 +49,7 @@
     "ControlAccountTest",
     "ControlApprovalTest",
     "DesktopBusinessTest",
+    "DesktopSystemSettingsTest",
     "DeviceRevocationModelsTest",
     "DeviceRevocationTest",
     "GuideLifecycleTest",
