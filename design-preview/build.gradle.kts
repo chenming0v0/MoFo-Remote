@@ -73,6 +73,11 @@ kotlin {
     }
 }
 
+// 独立脚本没有 Kotlin 插件的编译类路径；在此读取实际配置名，仅跨脚本传递字符串。
+extra["composeWebCompileConfigurations"] = listOf("main", "test").map { name ->
+    kotlin.targets.getByName("wasmJs").compilations.getByName(name).compileDependencyConfigurationName
+}
+
 // 编译前核对实际 Web UI 制品及其正式语义源码，测试使用同一版本。
 apply(from = "compose-web-verification.gradle.kts")
 

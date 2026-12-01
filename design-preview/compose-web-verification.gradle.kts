@@ -4,7 +4,6 @@ import java.util.Properties
 import java.util.zip.ZipFile
 import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
-import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 val provenanceFile = file("../Chenova-Oreach/gradle/compose-web-source.properties")
 val provenance = Properties().apply { provenanceFile.inputStream().use { load(it) } }
@@ -20,12 +19,13 @@ val composeWebSources = configurations.create("composeWebSemanticsSources") {
 }
 dependencies.add(composeWebSources.name, provenance.getProperty("sources.coordinate"))
 
+// 主构建从 Kotlin 编译对象提供配置名，此脚本只依赖 Gradle API。
+@Suppress("UNCHECKED_CAST")
+val composeWebCompileConfigurations = extra["composeWebCompileConfigurations"] as List<String>
+
 // 只取外部 UI 制品，避免测试编译对主编译输出的依赖形成任务环。
-val wasmCompilations = extensions.getByType<KotlinMultiplatformExtension>()
-    .targets.getByName("wasmJs").compilations
-val uiClasspaths = listOf("main", "test").associate { name ->
-    val configurationName = wasmCompilations.getByName(name).compileDependencyConfigurationName
-    configurationName to configurations.getByName(configurationName).incoming.artifactView {
+val uiClasspaths = composeWebCompileConfigurations.associateWith { configurationName ->
+    configurations.getByName(configurationName).incoming.artifactView {
         componentFilter { id ->
             id is ModuleComponentIdentifier && id.group == "org.jetbrains.compose.ui" &&
                 id.module in setOf("ui", "ui-wasm-js")
