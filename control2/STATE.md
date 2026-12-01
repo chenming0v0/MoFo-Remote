@@ -317,3 +317,6 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 这轮仍未完成当前同SHA完整Android/Windows媒体、120FPS硬件、合规VDD设备与原型视觉验收，四个草稿PR保持开放。所有编译、应用、浏览器和媒体运行继续仅在云端。
 
 - 311独立复核完成，无需修复；303已整合为Onexus e17a398c04ed538367dda65026a3f7c054254f2a并推dev，新增CF→UDP push46719186210/PR46719198568进入队列。后端生产字节未变，Oreach仍固定已验证7620932，待本轮Onexus成功后统一来源。314独立工作树开始接通Windows自启动/防休眠，限定desktop平台写集，其他运行代理范围不受影响。
+
+- Onexus e17a398的CF→RustUDP push46719186210与PR46719198568均success，CF构建push/PR也成功。主代理核验push精确artifact15525227960、ZIP SHA256 017ac5211d93bc2b747340fbccef44abaf6bc085ad16e091040f26c737bc153b、CRC、19/19阶段、69项源码hash、同票关联/自然过期/恢复与进程清理均通过，证据316-cf-udp-success.json。完整客户端打洞仍未验收、features.punch仍false，Rust三平台工作流尚在运行。
+- 当前16424e0的VDD46718554497为helper/driver成功、device跳过、acceptance按实际设备证据门槛失败，见317；没有放宽门禁。Shared UI PR首次依赖获取失败而push成功，315核对精确POM当前HTTP200后仅定向重跑失败job，等待attempt2结果。

@@ -1,0 +1,5 @@
+# 317：16424e0 VDD构建与实际设备门槛
+
+run46718554497的helper和driver均成功；device因未请求真实设备验收而skipped，acceptance按既有门槛失败：必须有实际安装、扩屏、像素与恢复证据，accepted=false/production_installable=false。失败日志scratch/317-vdd-164-failed.log已保存。
+
+这不是当前驱动编译失败。已知标准Windows2022/2025真实设备尝试因testsigning环境而在安装前拒绝，见294报告；当前仓库未有合规硬件runner。主代理保留门槛，未放宽安装策略或把build-only改为验收成功。120FPS仍需对应硬件解码、呈现与显示刷新率实测。
