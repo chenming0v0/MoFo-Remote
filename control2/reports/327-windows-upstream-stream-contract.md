@@ -1,6 +1,6 @@
 # 327：Windows 固定上游码流合同与回归修复
 
-当前阶段：修复已提交，330正在独立复审，尚未整合dev或执行新云端播放。任务见327-windows-upstream-stream-contract.md。
+当前阶段：修复已提交，330独立复审已完成并补充ffprobe帧读取，已整合推送dev，真实新云端播放待验。任务见327-windows-upstream-stream-contract.md。
 
 ## 修改前确认
 
@@ -16,3 +16,5 @@
 ## 当前提交与本机检查
 
 提交59fec221554e09e01fc7ee6c9b28ab97b3b30a85，限定10个既有Windows测试文件。16项内存反例通过；固定Moonlight 36个vendor文件/5个shader来源静态检查通过，生产源码、ABI和vendor未变。用新验证器重读精确164产物的原B帧bridge，48/47/24与最后引用计数仍通过；两套完整新产物待云端。Python AST、UTF-8/LF、diff检查通过。
+
+整合提交：327→`b0a83a9`、330→`8d37981237934442f3ea3eba269db1f49162ef2d`（完整SHA以Git对象为准）。新增17项Python回归通过；source 8d37981的media run46730362563排队，旧4e87/run46725919702继续运行。

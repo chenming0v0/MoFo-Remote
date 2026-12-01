@@ -1,0 +1,9 @@
+# 331：Android双端失败取证
+
+run46718540953/attempt1/source16424e0的android-host-pair8次执行均失败。artifact15532660596、33834103bytes、SHA256`6cefb801fd41001eeffdf96433fcaa125931951f0011c36492d35b358a190a3f`，下载摘要及218条目ZIP CRC通过。原包复用在主会话scratch/331-android-host-pair-164.zip。
+
+6项host instrumentation在CloudMediaUi.open的“远程协助”点击超时；另外首次30秒无音频及formalPhoneApp场景在系统无障碍设置中找不到服务。逐项检查host-files.tar中的失败XML及两份外层accessibility-settings.xml，8场景均包含Android系统`Pixel Launcher isn't responding`弹窗；PNG人工查看确认应用导航实际在弹窗后面。consentStopAndRotation的host-logcat显示19:28:06开始launcher无焦点输入超时，19:28:19明确ANR in com.google.android.apps.nexuslauncher，并有Google服务ANR。
+
+当前证据支持云端设备系统弹窗遮挡，不支持继续改产品按钮或放宽查找预算。独立Android client32项通过也不能替代这8项双端结果。335在独立temp工作树实现设备就绪/系统阻断诊断与有界恢复helper；328仍独占PiP、workflow和配对编排，主代理等待其完成后整合调用，未联系运行代理。
+
+当前未修改生产源码、CloudMediaUi或查找策略；产品ANR/未知系统阻断不得被恢复路径吞掉。新的完整双端结果待同SHA云端运行。

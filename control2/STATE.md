@@ -344,3 +344,10 @@ artifacts/Chenova-Oreach-app、Chenova-Oreach-exe、Chenova-Onexus、Chenova-Orn
 - 310已完成两轮root fa46381精确取证：43类259共享浏览器测试全过，148交互31过117败，0/111业务图和0/64三联。234份观测证明运行态更新而正式页面模型停滞16–21秒。证据提交已整合f5ddbed；333在两处正式根立即读取State.value，Oreach `0d2521723432a8b215d7d31fcf81f1d227b0beda`已推dev；根gitlink同步此候选后重新执行完整门禁。334独立temp工作树补实际Compose根重组回归。
 - 321系统PiP实现97bed0b已交付，未整合dev；328从最新基线拣选后复审并接同Surface真实PiP云端控制/观看测试。329独立工作树补Oreach双方携票STUN到QUIC授权的E2E；features.punch保持false。328/329/330/334均有持久任务文件和各自temp工作树，未联系运行代理。
 - 同SHA完整媒体、原型视觉、120FPS硬件与合规VDD设备仍待验收，四个dev→main PR保持草稿。本机仅编辑/Git/Python静态归档；所有编译、浏览器和媒体执行在云端。
+
+- 327/330已合入并推Oreach dev8d37981：B帧bridge保持原门槛，完整DLL独立低延迟流，ffprobe增加count_frames使refs来自实际SPS；17项Python回归和来源静态核验通过，完整media46730362563排队。旧4e87/run46725919702仍运行，kotlin在Kotlin BOM依赖获取失败，未取消其其他长构建。
+- 328已全文复审并本地整合752d5c4/016859b：修复PiP旧窗口迟到销毁误伤新会话，双端由11扩为13轮，31项Python回归通过；真实API34系统PiP仍待云端。335独立设备就绪helper完成后统一接线/推送，主代理未修改其运行中写集。
+- 334真实Compose根回归已整合根615ef9a，单次正式挂载后两轮源响应变化；共享测试合同加入RemotePipPresentationTest与ComposeRootStateRegressionTest，共44个必需类。39项预览Python验证通过，实际Compose待下一候选。339独立工作树接正负对照workflow，不能把旧根编译/依赖失败当成功捕获缺陷。
+- 329客户端携票E2E入口已提交f2f70e8，暂未合入；337独立复审，336在Onexus补明确opt-in但默认关闭的真实配置。只在隔离云端实例开启验收，正式服务未部署变更。
+- 338独立Windows host工作树处理硬编码encoder=software和只接受[software]的问题，按固定Sunshine实际选中记录回填硬件属性。当前双方启动仍固定720p30，120FPS尚未实现/实测，不能以Moonlight替换完成推导性能完成。
+- 根7dfa21a的workspace push/PR已成功；prototype push46729564900已进入实际148交互/截图，PR46729580407两次均因Kotlin插件获取失败，固定Maven POM当前HTTP200但不继续无限重试。根下一批暂不推以保留push实际视觉取证。
