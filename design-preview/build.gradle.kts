@@ -9,7 +9,7 @@ import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsPlugin
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.compose.web)
     alias(libs.plugins.compose.compiler)
 }
 
@@ -67,11 +67,14 @@ kotlin {
         }
         wasmJsTest {
             dependencies {
-                implementation("org.jetbrains.compose.ui:ui-test:${libs.versions.compose.get()}")
+                implementation("org.jetbrains.compose.ui:ui-test:${libs.versions.composeWeb.get()}")
             }
         }
     }
 }
+
+// 编译前核对实际 Web UI 制品及其正式语义源码，测试使用同一版本。
+apply(from = "compose-web-verification.gradle.kts")
 
 // 与正式应用共享资源包和原始素材，不生成第二套资源名称。
 compose.resources {
