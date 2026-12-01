@@ -1,0 +1,103 @@
+name: Control2 root state regression contrast
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev, main]
+    paths:
+      - '.github/workflows/root-state-regression-control2.yml'
+      - 'Chenova-Oreach'
+      - 'design-preview/**'
+      - '.gitmodules'
+permissions:
+  contents: read
+concurrency:
+  group: root-state-regression-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  contrast:
+    if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Record run before checkout and dependency setup
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          base = pathlib.Path(os.environ['RUNNER_TEMP']) / ('root-state-regression-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+          target = base / 'evidence'
+          target.mkdir(parents=True)
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              env.write(f'WORK={base / "work"}\nEVIDENCE={target}\n')
+          keys = ['GITHUB_SHA', 'GITHUB_REPOSITORY', 'GITHUB_REF', 'GITHUB_RUN_ID',
+                  'GITHUB_RUN_ATTEMPT', 'GITHUB_WORKFLOW_REF', 'GITHUB_WORKFLOW_SHA']
+          (target / 'run.json').write_text(json.dumps({k: os.environ.get(k) for k in keys}, indent=2) + '\n')
+          PY
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          submodules: false
+          persist-credentials: false
+      - name: Checkout exact shared gitlink
+        run: git submodule update --init -- Chenova-Oreach
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: Regress contrast verifier with Python fixtures
+        run: python3 -B -m unittest discover -s design-preview/scripts -p 'test_root_state_regression.py' -v
+      - name: Create isolated source copy and record hashes
+        id: isolate
+        run: >-
+          python3 -B design-preview/scripts/root_state_regression.py prepare
+          --root "$GITHUB_WORKSPACE" --work "$WORK" --evidence "$EVIDENCE"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21.0.6+7'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - uses: gradle/actions/wrapper-validation@v4
+      - name: Verify source and prepare fixed font
+        working-directory: ${{ env.WORK }}/design-preview
+        run: |
+          java --version 2>&1 | tee "$EVIDENCE/java-version.txt"
+          node --version | tee "$EVIDENCE/node-version.txt"
+          python3 -B scripts/preflight.py --require-clean-source 2>&1 | tee "$EVIDENCE/preflight.log"
+          python3 -B scripts/prepare.py 2>&1 | tee "$EVIDENCE/prepare.log"
+      - name: Install locked Chromium for both rounds
+        timeout-minutes: 15
+        working-directory: ${{ env.WORK }}/design-preview/qa
+        run: |
+          test "$(node --version)" = 'v22.14.0'
+          npm ci --no-audit --no-fund 2>&1 | tee "$EVIDENCE/npm-ci.log"
+          node --input-type=module <<'JS' | tee "$EVIDENCE/browser-pin.json"
+          import fs from 'node:fs';
+          const pkg = JSON.parse(fs.readFileSync('node_modules/playwright-core/package.json'));
+          const browser = JSON.parse(fs.readFileSync('node_modules/playwright-core/browsers.json')).browsers.find(x => x.name === 'chromium');
+          if (pkg.version !== '1.58.2' || browser.revision !== '1208' || browser.browserVersion !== '145.0.7632.6') throw new Error('Chromium pin mismatch');
+          console.log(JSON.stringify({playwright: pkg.version, ...browser}, null, 2));
+          JS
+          npx --no-install playwright install --with-deps chromium 2>&1 | tee "$EVIDENCE/chromium-install.log"
+          node --input-type=module -e "import { chromium } from '@playwright/test'; console.log('CHROME_BIN=' + chromium.executablePath());" >> "$GITHUB_ENV"
+      - name: Run two passing roots then two semantic failures
+        timeout-minutes: 45
+        run: |
+          test -x "$CHROME_BIN"
+          "$CHROME_BIN" --version | tee "$EVIDENCE/chromium-version.txt"
+          python3 -B design-preview/scripts/root_state_regression.py run --work "$WORK" --evidence "$EVIDENCE"
+      - name: Restore original bytes and verify source hashes and Git diff
+        if: always() && steps.isolate.outcome == 'success'
+        run: python3 -B design-preview/scripts/root_state_regression.py restore --work "$WORK" --evidence "$EVIDENCE"
+      - name: Upload isolated contrast evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: root-state-regression-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE }}/
+          if-no-files-found: error
+          retention-days: 14
