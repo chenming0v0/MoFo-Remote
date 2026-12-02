@@ -49,8 +49,17 @@ internal class ComposeWebSemanticsFixture(content: @Composable () -> Unit) {
     val canvas: HTMLCanvasElement get() = shadow.querySelector("canvas") as HTMLCanvasElement
     val focusedElement: Element? get() = activeElement(shadow)
 
-    suspend fun ready() = awaitDom("正式 ComposeViewport 尚未完成装配") {
-        composed && shadowOrNull()?.querySelector("canvas") != null
+    suspend fun ready() {
+        val started = window.performance.now()
+        try {
+            awaitDom("正式 ComposeViewport 尚未完成装配") {
+                composed && shadowOrNull()?.querySelector("canvas") != null
+            }
+        } catch (error: AssertionError) {
+            throw AssertionError("视口装配失败：composed=$composed, disposed=$disposed, " +
+                "elapsedMs=${window.performance.now() - started}, size=${host.clientWidth}x${host.clientHeight}, " +
+                "attached=${document.body?.contains(host)}, host=${host.innerHTML}", error)
+        }
     }
 
     suspend fun node(tag: String): HTMLElement {
