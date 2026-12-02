@@ -73,8 +73,8 @@ kotlin {
     }
 }
 
-// 独立脚本没有 Kotlin 插件的编译类路径；在此读取实际配置名，仅跨脚本传递字符串。
-extra["composeWebCompileConfigurations"] = listOf("main", "test").map { name ->
+// 独立脚本没有 Kotlin 插件的编译类路径；按编译名称传递实际配置名。
+extra["composeWebCompileConfigurations"] = listOf("main", "test").associateWith { name ->
     kotlin.targets.getByName("wasmJs").compilations.getByName(name).compileDependencyConfigurationName
 }
 
