@@ -1,6 +1,6 @@
 # 447：当前整合候选云端门禁修复
 
-已提交到父Oreach dev：444修复为e74912df（完整SHA见Git），447三个入口修复为bd3da55。随后446正式Kotlin云端回归已拣选为91f382479f1686ee037034e2a64adbc6d8a19af3。父已先将91f3824推至dev验证现有修复，448双进程接线完成后再整合下一批。
+已提交到父Oreach dev：444修复为e74912ddff4f5bd5c60b26621cbbb7cef9fa2613，447三个入口修复为bd3da55。随后446正式Kotlin云端回归已拣选为91f382479f1686ee037034e2a64adbc6d8a19af3。父已先将91f3824推至dev验证现有修复，448双进程接线完成后再整合下一批。
 
 ## 实际失败与处理
 
@@ -22,3 +22,7 @@
 未执行本机编译或媒体。最新08fc完整媒体中x86_64 NDK依赖已成功；arm64及Sunshine仍在原云端构建。新整合候选仍需Windows原生重验、两平台真实媒体、完整同批准双切、UI最终原型对照及硬件高帧率证据。
 
 原始失败日志、固定上游、核验脚本和JSON保存在父scratch：C:/Users/HEI/.fastctx/world/conversations/codex-074a2d7f/scratch。446父复核为446-parent-verified.json。旧261/265报告WIP保留。
+
+## 同父候选新增真实云端证据
+
+91f382479f1686ee037034e2a64adbc6d8a19af3：Current stream manager run46782029794及Desktop input Kotlin run46782029993均成功。父已下载原始产物，重核API size/digest/全部ZIP CRC、源码Git blob、逐方法日志、两份原始认证ACK和失败封存；具体数量与源码清单见同名JSON current_candidate_cloud。输入10项再次真实通过。manager验证核心流协商/认证/队列，media_executed=false；完整平台媒体仍待当前候选执行。

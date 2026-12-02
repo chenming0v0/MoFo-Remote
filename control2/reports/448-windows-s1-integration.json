@@ -1,0 +1,623 @@
+{
+  "task": 448,
+  "status": "implemented-and-committed-cloud-pending-parent-release-marker-fix",
+  "owner": "codex-c8fbf1a9",
+  "base_sha": "ac94767cf3ff850fbe13a6885c845d7493f07a4a",
+  "head_sha": "ecbbf0443541f623924558246b19dbc2bd8974db",
+  "branch": "codex/windows-s1-integration",
+  "worktree": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\agent-worktrees\\oreach-448-s1-integration",
+  "worktree_clean": true,
+  "dependencies": [
+    {
+      "original_sha": "5b7e89591cbe067cd2dcdc032dd7a70366000dea",
+      "applied_sha": "d8e3babd55c502e08cb6f263d0930ded5c901a7a",
+      "stable_patch_id": "48f91f9a6dab75c55cd6d3d9a210049df0fce119",
+      "paths": [
+        "desktopApp/src/test/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/WindowsCurrentStreamConfigurationTest.kt",
+        "scripts/media/windows_s1_build.py",
+        "scripts/media/windows_s1_bundle.py",
+        "scripts/media/windows_s1_classpath.gradle",
+        "scripts/media/windows_s1_process.py",
+        "scripts/media/windows_s1_topology.py",
+        "tests/media/windows-host/hosted_pair.py",
+        "tests/media/windows-host/hosted_pair_evidence.py",
+        "tests/media/windows-host/run_stream_change.py",
+        "tests/media/windows-host/test_hosted_pair.py",
+        "tests/media/windows-host/test_hosted_pair_files.py"
+      ]
+    }
+  ],
+  "own_commits": [
+    {
+      "sha": "ecbbf0443541f623924558246b19dbc2bd8974db",
+      "title": "fix: 隔离 Windows S1 端点并接通云端验收",
+      "paths": [
+        ".github/workflows/media-control2.yml",
+        "engine/core/src/media_manager/worker.rs",
+        "engine/core/src/media_manager/worker_tests.rs",
+        "scripts/media/windows_s1_build.py",
+        "scripts/media/windows_s1_topology.py",
+        "tests/media/windows-host/hosted_pair_evidence.py",
+        "tests/media/windows-host/test_hosted_pair.py",
+        "tests/media/windows-host/test_hosted_pair_files.py"
+      ]
+    }
+  ],
+  "integration_order": [
+    "d8e3babd55c502e08cb6f263d0930ded5c901a7a",
+    "ecbbf0443541f623924558246b19dbc2bd8974db"
+  ],
+  "integration_note": "仅顺序拣选本树依赖与自身两笔；若已收原 443 提交，跳过重复依赖。不要 merge 整个分支。",
+  "diff": {
+    "own": {
+      "base": "d8e3babd55c502e08cb6f263d0930ded5c901a7a",
+      "head": "ecbbf0443541f623924558246b19dbc2bd8974db",
+      "files": 8,
+      "insertions": 297,
+      "deletions": 23,
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-own.patch",
+      "sha256": "a7336888aa04064a6f11a3eb2ddcf9daf67f8c22a6afd13d43835aa858b1b6a0"
+    },
+    "combined": {
+      "base": "ac94767cf3ff850fbe13a6885c845d7493f07a4a",
+      "head": "ecbbf0443541f623924558246b19dbc2bd8974db",
+      "files": 14,
+      "insertions": 1753,
+      "deletions": 173,
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-combined.patch",
+      "sha256": "ed131f75c3fc96ff3a9dc2188edb6fba54689ee358abded8e16bb546735ee8e8"
+    }
+  },
+  "files": [
+    {
+      "path": ".github/workflows/media-control2.yml",
+      "bytes": 92332,
+      "lines": 1762,
+      "sha256": "db6144a52e0bef1bdee1aeb20aeed9e190405b216930c51521182d826afc74b5",
+      "own_change": true
+    },
+    {
+      "path": "desktopApp/src/test/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/WindowsCurrentStreamConfigurationTest.kt",
+      "bytes": 31206,
+      "lines": 484,
+      "sha256": "30ec20ca61b4274a26147e776d1f4dfcf44ae940b33b577f28d5d95ca892ef9c",
+      "own_change": false
+    },
+    {
+      "path": "engine/core/src/media_manager/worker.rs",
+      "bytes": 19141,
+      "lines": 532,
+      "sha256": "e28af9fee1ba481c2c18f8650ec857167a8c899bff22e70f537d6b8f27d9da82",
+      "own_change": true
+    },
+    {
+      "path": "engine/core/src/media_manager/worker_tests.rs",
+      "bytes": 2473,
+      "lines": 67,
+      "sha256": "1dd53cd21b54ea7115d103ec0859c1bc66effff71a69e1de589981a2526a67d4",
+      "own_change": true
+    },
+    {
+      "path": "scripts/media/windows_s1_build.py",
+      "bytes": 4892,
+      "lines": 82,
+      "sha256": "728818e99082542bf71ae789eb4130913cefa2019f87d7dc6d47218fac4f3b63",
+      "own_change": true
+    },
+    {
+      "path": "scripts/media/windows_s1_bundle.py",
+      "bytes": 8163,
+      "lines": 160,
+      "sha256": "abeab53d31d0b960382b69a21c38946ef9ff58b9502a3cf6353236232c3f7cae",
+      "own_change": false
+    },
+    {
+      "path": "scripts/media/windows_s1_classpath.gradle",
+      "bytes": 642,
+      "lines": 15,
+      "sha256": "110d1ae76e171c5517205fc300c8cd5638464ca2dfaa4499ada3782e271448ef",
+      "own_change": false
+    },
+    {
+      "path": "scripts/media/windows_s1_process.py",
+      "bytes": 4816,
+      "lines": 112,
+      "sha256": "b23dc8a8bada5b53f63315187c099ff7dc4af75e9bfead9916050976853026bb",
+      "own_change": false
+    },
+    {
+      "path": "scripts/media/windows_s1_topology.py",
+      "bytes": 2770,
+      "lines": 49,
+      "sha256": "01354a5fc7f0b731321db0f7cab13f5418a8f974539290371ba71447c79b1007",
+      "own_change": true
+    },
+    {
+      "path": "tests/media/windows-host/hosted_pair.py",
+      "bytes": 8866,
+      "lines": 164,
+      "sha256": "ffafa3366a7f1a7710f1f675b229ebad93ac34d8c28de88500dce88b62b05407",
+      "own_change": false
+    },
+    {
+      "path": "tests/media/windows-host/hosted_pair_evidence.py",
+      "bytes": 11140,
+      "lines": 146,
+      "sha256": "f1354023a9c36f996afce35792544b52450eba4bbb0f8c1b5e6a7dc1e8aab7a9",
+      "own_change": true
+    },
+    {
+      "path": "tests/media/windows-host/run_stream_change.py",
+      "bytes": 8786,
+      "lines": 168,
+      "sha256": "af018b5f5d8521c24259077d69bf64229471e025cf7dd6b127b94a4eadac1784",
+      "own_change": false
+    },
+    {
+      "path": "tests/media/windows-host/test_hosted_pair.py",
+      "bytes": 15892,
+      "lines": 280,
+      "sha256": "0428ae278281d47c971742df897da883aa5d5d30e64e8b9ccc58a2afe2ace073",
+      "own_change": true
+    },
+    {
+      "path": "tests/media/windows-host/test_hosted_pair_files.py",
+      "bytes": 7495,
+      "lines": 123,
+      "sha256": "8d6e0c9afdcd83b95f263f3ab9aaa0ccdbfcc879065153c7fb4dadd2cc94aa2c",
+      "own_change": true
+    }
+  ],
+  "tests": [
+    {
+      "path": "tests/media/windows-host/test_stream_change_evidence.py",
+      "command": [
+        "C:\\Users\\HEI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\agent-worktrees\\oreach-448-s1-integration\\tests\\media\\windows-host\\test_stream_change_evidence.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "count": 27,
+      "methods": [
+        "StreamChangeEvidenceTests.test_full_same_approval_two_switches_with_unsigned_pts",
+        "StreamChangeEvidenceTests.test_every_missing_actual_field_is_rejected",
+        "StreamChangeEvidenceTests.test_request_budget_cannot_replace_encoder_target",
+        "StreamChangeEvidenceTests.test_old_sink_cannot_complete_second_revision",
+        "StreamChangeEvidenceTests.test_old_host_config_cannot_be_relabelled",
+        "StreamChangeEvidenceTests.test_foreign_frame_or_crop_is_rejected",
+        "StreamChangeEvidenceTests.test_statistics_never_replace_first_frame",
+        "StreamChangeEvidenceTests.test_stop_latched_or_pending_cannot_pass_as_applied",
+        "StreamChangeEvidenceTests.test_surface_route_and_authorization_must_remain_identical",
+        "StreamChangeEvidenceTests.test_host_join_proof_requires_slot_event_and_native_reply",
+        "StreamChangeEvidenceTests.test_missing_finish_ack_cannot_be_hidden_by_applied",
+        "StreamChangeEvidenceTests.test_applied_requires_independent_authenticated_final_ack",
+        "StreamChangeEvidenceTests.test_raw_configured_event_must_match_the_receipt",
+        "StreamChangeEvidenceTests.test_same_process_and_source_are_required",
+        "StreamChangeEvidenceTests.test_audio_release_all_and_full_stop_are_required",
+        "StreamChangeEvidenceTests.test_initial_budget_and_pipe_identity_must_be_observed",
+        "StreamChangeEvidenceTests.test_event_parser_keeps_only_structured_session_rows",
+        "StreamChangeEvidenceTests.test_two_runners_must_use_identical_candidate_binaries",
+        "StreamChangeEvidenceTests.test_failed_or_skipped_runner_cannot_reuse_old_success",
+        "StreamChangeEvidenceTests.test_local_guard_precedes_every_build_or_media_action",
+        "AckCaptureTests.test_original_bytes_and_closed_manifest_are_both_required",
+        "AckCaptureTests.test_queue_overflow_and_io_flush_failure_are_rejected",
+        "AckCaptureTests.test_source_run_attempt_and_auth_must_match",
+        "AckCaptureTests.test_truncated_bytes_missing_ack_and_reordered_records_are_rejected",
+        "AckCaptureTests.test_projection_or_raw_byte_tampering_is_rejected",
+        "AckCaptureTests.test_same_named_status_or_local_finish_never_substitutes_ack",
+        "AckCaptureTests.test_runner_seals_capture_including_the_close_file"
+      ],
+      "log": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_windows-host_test_stream_change_evidence.py.log",
+      "log_sha256": "78485ad851d67e0efd93158eb6b254643a8e31887acc56ec2f3ef66cc41e7c77"
+    },
+    {
+      "path": "tests/media/windows-host/test_hosted_pair.py",
+      "command": [
+        "C:\\Users\\HEI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\agent-worktrees\\oreach-448-s1-integration\\tests\\media\\windows-host\\test_hosted_pair.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "count": 21,
+      "methods": [
+        "ProcessTests.test_two_jvms_complete_without_abort",
+        "ProcessTests.test_client_failure_collects_host_and_client_then_closes_tree",
+        "ProcessTests.test_second_spawn_failure_closes_first_and_keeps_log",
+        "ProcessTests.test_timeout_requests_both_finally_before_forced_cleanup",
+        "ProcessTests.test_auxiliary_window_exit_fails_pair",
+        "ProcessTests.test_force_kill_after_zero_exit_cannot_pass",
+        "ProcessTests.test_cleanup_exception_still_waits_and_collects_both",
+        "SourceAndAckTests.test_explicit_different_producer_run_same_sha_is_accepted",
+        "SourceAndAckTests.test_old_producer_sha_rejected_even_with_valid_resealed_hashes",
+        "SourceAndAckTests.test_wrong_runtime_run_or_missing_engine_rejected",
+        "SourceAndAckTests.test_changed_binary_and_escaped_classpath_rejected",
+        "SourceAndAckTests.test_missing_ack_never_passes_despite_normal_jvm_exit",
+        "SourceAndAckTests.test_failed_process_preserves_closed_original_ack_and_hashes",
+        "SourceAndAckTests.test_unclosed_capture_remains_failure_and_raw_file_is_preserved",
+        "SourceAndAckTests.test_fixed_same_machine_collision_is_bound_to_real_source",
+        "SourceAndAckTests.test_changed_platform_branch_cannot_pass_topology_preflight",
+        "InputEvidenceTests.test_complete_production_component_observations",
+        "InputEvidenceTests.test_stale_queue_send_rejected",
+        "InputEvidenceTests.test_paused_epoch_and_release_order_required",
+        "InputEvidenceTests.test_fresh_queue_success_cannot_replace_os_feedback",
+        "InputEvidenceTests.test_final_release_and_window_identity_required"
+      ],
+      "log": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_windows-host_test_hosted_pair.py.log",
+      "log_sha256": "5ce77a251e078a28888793c6992875b96d0a00d2215efa428fa65160866cf7ee"
+    },
+    {
+      "path": "tests/media/windows-host/test_hosted_pair_files.py",
+      "command": [
+        "C:\\Users\\HEI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\agent-worktrees\\oreach-448-s1-integration\\tests\\media\\windows-host\\test_hosted_pair_files.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "count": 6,
+      "methods": [
+        "CombinedGateTests.test_full_media_ack_and_input_file_gate",
+        "CombinedGateTests.test_missing_ack_still_fails_with_resealed_pair",
+        "CombinedGateTests.test_missing_input_cannot_reuse_native_success",
+        "CombinedGateTests.test_duplicate_jvm_and_same_endpoint_fail",
+        "CombinedGateTests.test_separate_address_cannot_hide_wrong_base_or_missing_channels",
+        "CombinedGateTests.test_cross_attempt_role_and_failed_cleanup_fail"
+      ],
+      "log": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_windows-host_test_hosted_pair_files.py.log",
+      "log_sha256": "9b2aa959517fc73f0ac16cf81c36543fa5f29b11e2c70caad89187da388cbc8a"
+    },
+    {
+      "path": "tests/media/protocol/test_stream_restart.py",
+      "command": [
+        "C:\\Users\\HEI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\agent-worktrees\\oreach-448-s1-integration\\tests\\media\\protocol\\test_stream_restart.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "count": 13,
+      "methods": [
+        "SourceContract.test_fixed_c0_signature_and_same_owner",
+        "SourceContract.test_restart_has_no_pair_prepare_or_identity_creation",
+        "SourceContract.test_private_optional_symbol_preserves_v1_and_sink",
+        "SourceContract.test_cached_path_requires_complete_pinned_identity_and_https",
+        "SourceContract.test_restart_is_bound_to_existing_resources_and_new_operation",
+        "SourceContract.test_cleanup_and_final_validation_order",
+        "SourceContract.test_cloud_tests_registered_and_no_optional_skips",
+        "TimingModel.test_two_restarts_use_new_handles_without_pairing",
+        "TimingModel.test_old_slot_and_unfinished_join_reject_new_handle",
+        "TimingModel.test_missing_support_preserves_running_v1",
+        "TimingModel.test_cross_approval_old_revision_and_duplicate_key",
+        "TimingModel.test_cancel_and_failure_every_restart_boundary_reclaims_slot",
+        "TimingModel.test_revocation_and_missing_cache_never_create_new_identity"
+      ],
+      "log": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_protocol_test_stream_restart.py.log",
+      "log_sha256": "c8b3657f410e25ffffcbc007255f655e2313e79807dc16b48cd4449206089c25"
+    },
+    {
+      "path": "tests/media/manager/check_static.py",
+      "command": [
+        "C:\\Users\\HEI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\agent-worktrees\\oreach-448-s1-integration\\tests\\media\\manager\\check_static.py"
+      ],
+      "exit_code": 0,
+      "count": 0,
+      "methods": [],
+      "log": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_manager_check_static.py.log",
+      "log_sha256": "8a62bf33038a9a85c7b67a384ff23ce5ec2b4c3b40457625fe2f51905aa56a46"
+    },
+    {
+      "path": "tests/media/windows-host/check_static.py",
+      "command": [
+        "C:\\Users\\HEI\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\agent-worktrees\\oreach-448-s1-integration\\tests\\media\\windows-host\\check_static.py"
+      ],
+      "exit_code": 0,
+      "count": 0,
+      "methods": [],
+      "log": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_windows-host_check_static.py.log",
+      "log_sha256": "e76169fd245f084471c100870cd379a9d1a7e32aac1e24dd42acd9a07da3b25f"
+    }
+  ],
+  "total_python_tests": 67,
+  "s1_python_tests": 54,
+  "original_443_tests_preserved": 52,
+  "new_python_methods": [
+    "SourceAndAckTests.test_changed_platform_branch_cannot_pass_topology_preflight",
+    "CombinedGateTests.test_separate_address_cannot_hide_wrong_base_or_missing_channels"
+  ],
+  "rust_tests": {
+    "methods": [
+      "media::manager::worker::tests::client_endpoint_preserves_offer_base_and_all_six_ports",
+      "media::manager::worker::tests::non_windows_client_keeps_original_loopback_endpoint",
+      "media::manager::worker::tests::windows_client_and_host_bind_all_six_channels_together"
+    ],
+    "executed": false,
+    "windows_selected": 2,
+    "non_windows_selected": 2,
+    "windows_entry": "cargo +1.100.1 test --locked --release --manifest-path engine/Cargo.toml -p oreach-core --target x86_64-pc-windows-msvc --lib media::manager::worker::tests",
+    "non_windows_pending_entry": "cargo +1.100.1 test --locked --manifest-path engine/Cargo.toml -p oreach-core --lib media::manager::worker::tests"
+  },
+  "static": {
+    "python_ast": "passed",
+    "rust_kotlin_tree_sitter": "passed",
+    "yaml": "passed",
+    "utf8_lf_no_bom": "passed",
+    "git_checks": "passed",
+    "junit_methods_byte_identical": 6,
+    "source_model": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-source-model.json",
+    "workflow_file_model": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-workflow-files.json"
+  },
+  "source_review": {
+    "model": [
+      "six-channel-conflict-before-after",
+      "non-Windows-original-address",
+      "same-route-three-epochs-and-cached-restart",
+      "native-HTTP-RTSP-WinSock-address-consumption"
+    ],
+    "old_six_channel_conflicts": [
+      [
+        "tcp",
+        "127.0.0.1",
+        47984
+      ],
+      [
+        "tcp",
+        "127.0.0.1",
+        47989
+      ],
+      [
+        "tcp",
+        "127.0.0.1",
+        48010
+      ],
+      [
+        "udp",
+        "127.0.0.1",
+        47998
+      ],
+      [
+        "udp",
+        "127.0.0.1",
+        47999
+      ],
+      [
+        "udp",
+        "127.0.0.1",
+        48000
+      ]
+    ],
+    "fixed_conflicts": [],
+    "source_hashes": {
+      "engine/core/src/media_manager/worker.rs": "e28af9fee1ba481c2c18f8650ec857167a8c899bff22e70f537d6b8f27d9da82",
+      "engine/media-api/src/validation.rs": "3b69f75ac41611d07a8ec47a09db436a406b6b825f187658c642d049c2709e2b",
+      "engine/ffi/src/assembly/windows.rs": "b56e857c323b637aa5f60355336be8799bda405ab5b2febb263898759867f243",
+      "engine/host/windows/src/config.rs": "97cb982f676d8b8aae803dfa555953d020fae289872d8e5b8d1073a5b298b801",
+      "engine/media-client/native/portability.c": "d667edc5e8b0b2d8f7fbc47a3c230f4c51b7f89e0aed1ee24ad5584fc32bcc8c",
+      "engine/media-client/native/gamestream_http.c": "3a08ac7dc47be9b2f5b08920cd626545cab8f1c5107f5213e8b1639b9ebd1594",
+      "engine/media-client/src/session.rs": "c95c61f1d084c3617b2085f0f5a7a3c1ce8aed0b70f3c76a2e65633f68ce483f",
+      "engine/media-client/src/stream_restart.rs": "a99974c88a0a666d2160cb6500b1e36315f005adf424ccfe9c7406b1f415bcf4",
+      "engine/media-client/native/client_bridge.c": "33d3bec45ecaf17cfb95b21984071be990fc10929b58a4d850858464150cb568",
+      "engine/media-transport/src/ports.rs": "e36cacb53eea54f18ab805dfb885ef0a6479921efec95e219571d6cea9a63fd2",
+      "engine/media-transport/src/route.rs": "556035d6f3c438b96460af0a009018c51cf1c9bfe36f47f76c67c942fa6c54e6",
+      "engine/media-transport/src/stream_epoch.rs": "cff1d5bc4f96636dbabc5c8eceaa7e0c8c5843213f4ef65178701a419b4eb677",
+      "third_party/media/patches/moonlight/0002-common-c-lifetime-route.patch": "6b666e10e7bca04220608cd4417ed7a25d7546f19b1ff04829ce9482cb08a1a1",
+      "desktopApp/src/test/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/WindowsCurrentStreamConfigurationTest.kt": "30ec20ca61b4274a26147e776d1f4dfcf44ae940b33b577f28d5d95ca892ef9c"
+    },
+    "upstream_source_hashes": {
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\media-plan36\\moonlight-common-c-b618ef257573b49d779ed8bf47ff1f46deca7154\\src\\PlatformSockets.c": "0e45019c01b546ed133559755aa8b79afb1692ca7846536d22dde346e9f8129c",
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\media-plan36\\moonlight-common-c-b618ef257573b49d779ed8bf47ff1f46deca7154\\src\\Connection.c": "30c6ce4665331947923d2c28c692f8605532952a239987df1f961d632cebfb47",
+      "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\media-plan36\\moonlight-common-c-b618ef257573b49d779ed8bf47ff1f46deca7154\\src\\RtspConnection.c": "40f32865759baf7092aab901b5e01f4f6f94e5fb320bee04e0b7798d01cab4e9"
+    },
+    "protected_files": [
+      "tests/media/manager/lifecycle.rs",
+      "tests/media/manager/pairing.rs",
+      "tests/media/manager/stream_change.rs",
+      "tests/media/manager/stream_wire.rs",
+      "tests/media/windows-host/stream_change_evidence.py",
+      "tests/media/windows-host/test_stream_change_evidence.py",
+      "engine/media-client/src/session.rs",
+      "engine/media-client/src/stream_restart.rs",
+      "engine/media-transport/src/stream_epoch.rs",
+      "engine/media-transport/src/ports.rs",
+      "engine/core/src/media_manager/control_reader.rs",
+      "third_party/media/upstreams.lock.json",
+      "app/build.gradle.kts",
+      "desktopApp/build.gradle.kts"
+    ],
+    "tls": "原完整 DER 钉扎和 SSL_VERIFYPEER=1；代理 IP 不参与证书 DNS 校验，未改变 TLS/批准或唯一 reader"
+  },
+  "workflow": {
+    "target": ".github/workflows/media-control2.yml",
+    "full_443_delta_applied": true,
+    "delta_sha256": "380eb017cadc0729eb1db0603ac6b417f8e7b51ff9e534b45df5f237916171fb",
+    "new_jobs": [
+      "windows-s1",
+      "windows-s1-runtime"
+    ],
+    "original_business_jobs_byte_identical": [
+      "branch-policy",
+      "sources-and-sunshine",
+      "windows-wasapi-tone",
+      "windows-native",
+      "kotlin",
+      "moonlight-source-check",
+      "android-dependencies",
+      "android-abi",
+      "android-client",
+      "android-scan",
+      "android-host-pair",
+      "interactive-resource",
+      "interactive"
+    ],
+    "old_gate_change": "only adds two required S1 needs",
+    "producer_consumers": {
+      "media-native-clients-${{ github.run_id }}-${{ github.run_attempt }}": "build/s1-incoming/media-native-clients",
+      "media-windows-sunshine-${{ github.run_id }}-${{ github.run_attempt }}": "build/s1-incoming/media-windows-sunshine",
+      "media-host-tools-${{ github.run_id }}-${{ github.run_attempt }}": "build/s1-host-tools"
+    },
+    "gradle_invocations": 1
+  },
+  "blockers": [
+    {
+      "path": "scripts/release_media/windows.py",
+      "line": 32,
+      "classification": "existing-real-blocker-outside-allowed-write-set",
+      "producer_path": "engine/host/windows/upstream/stage.py",
+      "producer_line": 27,
+      "produced_integration": 3,
+      "accepted_integration": 1,
+      "effect": "windows_s1_bundle.stage_runtime -> verify_packaged -> verify_layout 会拒绝当前真实 Sunshine 包；父修复后再完整云验。",
+      "patch": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-parent-release-marker.patch",
+      "patch_sha256": "6ef36f86433134585036f7ca574113ffb82adb239599c6fe5041101acc07346b",
+      "patch_text": "--- a/scripts/release_media/windows.py\n+++ b/scripts/release_media/windows.py\n@@ -29,7 +29,7 @@\n     if not any(p.is_file() and p.stat().st_size for p in (sunshine / 'assets/shaders').rglob('*')):\n         raise ValueError('缺少Sunshine运行shader')\n     marker = read(sunshine / 'oreach-host-build.json')\n-    if (marker.get('integration') != 1 or marker.get('revision') != '738edb646494753fed1a4e4155389ae8e6e11fba'\n+    if (marker.get('integration') != 3 or marker.get('revision') != '738edb646494753fed1a4e4155389ae8e6e11fba'\n             or marker.get('sunshine_sha256') != sha256(sunshine / 'sunshine.exe')):\n         raise ValueError('Sunshine实际EXE与受控host标记不一致')\n     config = read(resources / 'oreach-platform.json')\n",
+      "applied": false,
+      "apply_checks": {
+        "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\agent-worktrees\\oreach-448-s1-integration": {
+          "exit_code": 0,
+          "stderr": ""
+        },
+        "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach": {
+          "exit_code": 0,
+          "stderr": ""
+        }
+      },
+      "source_sha256": "9050b4588f6da8ddd9eaeebf7a737980ea75fb4d7ecd377ba690603ada43ba58",
+      "regression": "原文件消费者拒绝 integration=3；内存投影精确父补丁后完整运行包文件布局通过并拒绝 integration=1。"
+    }
+  ],
+  "cloud": {
+    "executed": false,
+    "compiler_executed": false,
+    "rust_tests_executed": false,
+    "media_result": "not-run",
+    "scope": "GitHub-hosted Windows same-machine two independent JVM/Engine processes over real QUIC loopback; manual authorization, shared controller, production Surface/Mapper/Queue, 720p30 8000->14000->8000",
+    "workflow": ".github/workflows/media-control2.yml",
+    "jobs": [
+      "windows-s1-runtime",
+      "windows-s1",
+      "windows-media-gate"
+    ],
+    "commands": [
+      "python -B scripts/media/windows_s1_build.py --incoming build/s1-incoming --producer-run \"$env:GITHUB_RUN_ID\" --producer-attempt \"$env:GITHUB_RUN_ATTEMPT\" --os-window build/s1-host-tools/oreach-host-os-window.exe --output build/windows-s1-runtime --evidence build/s1-build-evidence",
+      "python -B scripts/media/hosted_desktop/prepare.py --output build/windows-s1-preparation --tools-root (Join-Path $env:RUNNER_TEMP 'oreach-s1-tools')",
+      "python -B tests/media/windows-host/hosted_pair.py run --bundle build/windows-s1-runtime --preparation build/windows-s1-preparation --os-window build/windows-s1-runtime/tools/oreach-host-os-window.exe --private (Join-Path $env:RUNNER_TEMP 'oreach-s1-private') --output build/windows-s1-evidence",
+      "python -B tests/media/windows-host/hosted_pair.py verify --output build/windows-s1-evidence --source-sha \"$env:GITHUB_SHA\""
+    ],
+    "required_before_run": [
+      "父拣选同一候选并修复 release integration 标记校验",
+      "父同候选推 dev 或用明确已审核 expanded locks 编排正式云端入口；本任务不 push/dispatch/cancel",
+      "同 SHA 完成完整 Rust/C++/Kotlin 构建与云端格式检查、Windows 端点测试、非 Windows 端点测试、原 native/full-live/host/client/restart 和 Android 13+3+4 门禁",
+      "保留同批准真实双切的 host pipe/serial/join、actual encoder、decoder/同帧、声音增长、真实输入/ReleaseAll、原始 ACK 与完整 Stop 证据"
+    ]
+  },
+  "evidence": [
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-baseline.json",
+      "sha256": "9017e3737e24d797974549e72fa3a7fd438df7a9703641b23b5306c9b7f054ef",
+      "bytes": 2449
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-run-regressions.py",
+      "sha256": "329422e44204b2ffab3594c3cd4ab010b3fb86674e75ecc4c12d84c041e16f75",
+      "bytes": 1727
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-regressions.json",
+      "sha256": "d1f439f19432069ab78bb07b16ca2ce6038b9d7add60ce0ece784bdfec261a54",
+      "bytes": 9077
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-source-model.py",
+      "sha256": "e7230a029bd77beca15fbf0a54d6de4cfc9b5735a50ed1c47fa6e9d62c363f8a",
+      "bytes": 9513
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-source-model.json",
+      "sha256": "75ded857ad2e0533d25a78e6b2fc63657182497ea40fe7a0f21f3d4cb9afcaa2",
+      "bytes": 6729
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-workflow-files.py",
+      "sha256": "0540bdd1b47cee020090b3a5569d1f31528dc77b4d5c69547ddbf80305988fd3",
+      "bytes": 11642
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-workflow-files.json",
+      "sha256": "566de2a03339c07e49546fea5f0789fd058d9d67f40c387778ba6ba9255344d3",
+      "bytes": 1705
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-workflow-443.patch",
+      "sha256": "380eb017cadc0729eb1db0603ac6b417f8e7b51ff9e534b45df5f237916171fb",
+      "bytes": 7612
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-parent-release-marker.patch",
+      "sha256": "6ef36f86433134585036f7ca574113ffb82adb239599c6fe5041101acc07346b",
+      "bytes": 748
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-own.patch",
+      "sha256": "a7336888aa04064a6f11a3eb2ddcf9daf67f8c22a6afd13d43835aa858b1b6a0",
+      "bytes": 23502
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-combined.patch",
+      "sha256": "ed131f75c3fc96ff3a9dc2188edb6fba54689ee358abded8e16bb546735ee8e8",
+      "bytes": 128251
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-own-paths.json",
+      "sha256": "7c38d942b57ad26129a26a5b96a33a1d721cdc1b26368ad745fae0a2ed42ae47",
+      "bytes": 382
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-commit-message.txt",
+      "sha256": "e4dab8bafd75c8d8de9cac92c134ac6fe8f9832ad4fc3a63973c09a29fa6ad44",
+      "bytes": 1547
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-finalize.py",
+      "sha256": "d645a9d738223d69c643cc9e742bd7411a66624494b36a9035c87358d934bb53",
+      "bytes": 18171
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_windows-host_test_stream_change_evidence.py.log",
+      "sha256": "78485ad851d67e0efd93158eb6b254643a8e31887acc56ec2f3ef66cc41e7c77",
+      "bytes": 4009
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_windows-host_test_hosted_pair.py.log",
+      "sha256": "5ce77a251e078a28888793c6992875b96d0a00d2215efa428fa65160866cf7ee",
+      "bytes": 2999
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_windows-host_test_hosted_pair_files.py.log",
+      "sha256": "9b2aa959517fc73f0ac16cf81c36543fa5f29b11e2c70caad89187da388cbc8a",
+      "bytes": 894
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_protocol_test_stream_restart.py.log",
+      "sha256": "c8b3657f410e25ffffcbc007255f655e2313e79807dc16b48cd4449206089c25",
+      "bytes": 1856
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_manager_check_static.py.log",
+      "sha256": "8a62bf33038a9a85c7b67a384ff23ce5ec2b4c3b40457625fe2f51905aa56a46",
+      "bytes": 143
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c8fbf1a9\\scratch\\448-tests_media_windows-host_check_static.py.log",
+      "sha256": "e76169fd245f084471c100870cd379a9d1a7e32aac1e24dd42acd9a07da3b25f",
+      "bytes": 387
+    }
+  ],
+  "no_agents": true,
+  "no_push_dispatch_cancel": true,
+  "parent_reports_uncommitted": true
+}
