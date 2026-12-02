@@ -1,7 +1,7 @@
 name: Control2 shared UI prototype
 on:
   push:
-    branches: [dev, main]
+    branches: [dev, main, codex/ui-continuous-cloud]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -21,6 +21,11 @@ jobs:
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           REPO: ${{ github.repository }}
         run: test "$HEAD_BRANCH" = dev && test "$HEAD_REPO" = "$REPO"
+      - name: Require allowed non-PR source
+        if: github.event_name != 'pull_request'
+        env:
+          REF: ${{ github.ref_name }}
+        run: test "$REF" = dev || test "$REF" = main || test "$REF" = codex/ui-continuous-cloud
   prototype:
     needs: branch-policy
     runs-on: ubuntu-24.04
