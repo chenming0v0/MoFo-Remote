@@ -1,0 +1,2401 @@
+{
+  "task": 434,
+  "status": "passed",
+  "base_sha": "a8f389a9e38844d5548b498041080cddf6497c4d",
+  "source_sha": "025c1829d2667864a036f779166c7e07308c7f2a",
+  "remote_sha": "025c1829d2667864a036f779166c7e07308c7f2a",
+  "worktree": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-434-stream-tailnet",
+  "branch": "codex/stream-tailnet-cloud",
+  "worktree_clean": true,
+  "commits": [
+    {
+      "sha": "05f76bc74f089e64e5257b03a4827007e6ab76a0",
+      "title": "test: 接通双tsnet流撤销云端验收",
+      "body": "在原testcontrol与双节点环境存活期间精确执行九阶段流切换撤销方法，\n要求完整方法名及1通过、0失败、0忽略、3过滤，同时运行原3项普通wire。\n保留批准、故障、控制、六通道传输及终止回归的原方法集合和截止。\n\n增加纯证据校验与拒绝反例，核对唯一实际测试汇总和源码Git blob，\n将manager、核心控制、固定合同和依赖清单绑定至SHA/run/attempt产物。\n新增只读、固定工具链与Action SHA的hosted Ubuntu专用工作流，\n限制dev/main、同仓dev到main PR及精确独立分支，禁止自动取消运行。\n\n本机验证：Python纯内存/文件测试5组通过，AST、UTF-8/LF、写集、\n原测试集合一致性和Git blob检查通过；真实tsnet运行待云端执行。",
+      "paths": [
+        ".github/workflows/stream-tailnet-control2.yml",
+        "tests/media/transport/tailnet_media_cloud.py",
+        "tests/media/transport/tailnet_stream_evidence.py",
+        "tests/media/transport/test_tailnet_stream_evidence.py"
+      ]
+    },
+    {
+      "sha": "7501ed04268b2e684ff05778aa4f3162996df790",
+      "title": "ci: 限定双tsnet入口格式检查范围",
+      "body": "首轮46773738636的原始日志和已验真格式产物表明，13处差异均来自\n基线的route/client及其测试，核心和manager没有格式差异。\n这些文件不属于本任务写集，不能在双tsnet验收分支修改。\n\n将本任务新增格式预检限定为oreach-core，包括其实际集成测试，\n保留全部真实批准、故障、终止、普通wire及九阶段精确运行门禁。\n已核来源SHA/run/attempt、API摘要和大小、ZIP CRC、补丁摘要，\n并逐一确认涉及文件与基线Git blob一致。",
+      "paths": [
+        ".github/workflows/stream-tailnet-control2.yml"
+      ]
+    },
+    {
+      "sha": "025c1829d2667864a036f779166c7e07308c7f2a",
+      "title": "test: 等待双tsnet撤销后的授权回收",
+      "body": "真实云端46774159954已通过原21项回归，但九阶段方法在两端Closed后\n立即host.shutdown时遇到Busy。源码确认finish_retirement要求回收线程\n真实join完成，Closed快照不会保证该线程已退出。\n\n仅修独立双tsnet方法的清理：沿原五秒等待预算重试Busy，其他错误立即\n失败，保持双方Closed、租约失效、禁止Applied及全部九阶段截止断言。\n逐阶段记录开始与撤销后join完成，新增证据校验要求完整九对顺序记录。\n原三项普通wire、共用夹具及生产核心逻辑均不修改。\n\n本机验证：纯Python证据测试6组通过，5个清理时序模型覆盖正常完成、\n持续Busy截止和真实错误；核原三方法字节一致、原断言不变和UTF-8/LF。\n修复实际结果待固定提交云端重跑。",
+      "paths": [
+        "tests/media/manager/stream_wire.rs",
+        "tests/media/transport/tailnet_media_cloud.py",
+        "tests/media/transport/tailnet_stream_evidence.py",
+        "tests/media/transport/test_tailnet_stream_evidence.py"
+      ]
+    }
+  ],
+  "changed_files": [
+    {
+      "path": ".github/workflows/stream-tailnet-control2.yml",
+      "bytes": 3996,
+      "git_blob": "d27b68c1e268b2a343c908f2b8160c3d802de495",
+      "sha256": "a81f9e7bdb4c0ff9674ebc0fddb8fea660ce40e94f78f3fae25d6705de3e9090"
+    },
+    {
+      "path": "tests/media/manager/stream_wire.rs",
+      "bytes": 18643,
+      "git_blob": "d24038bf773e07d16b5ec52f2888ac607857f332",
+      "sha256": "a5ec1f8842c87752e8a1919603109f62d638b353c391728954c1f6cce73de224"
+    },
+    {
+      "path": "tests/media/transport/tailnet_media_cloud.py",
+      "bytes": 10432,
+      "git_blob": "050cb510f7fc1003a3314c30af06466ae2b79cbc",
+      "sha256": "453d289bc2f9672b17ca335d96188c478dc8c3798c4ef04833f675e74fc403aa"
+    },
+    {
+      "path": "tests/media/transport/tailnet_stream_evidence.py",
+      "bytes": 4200,
+      "git_blob": "f29b0e5fa1ec778451e595e14b0ef9da986374ec",
+      "sha256": "b34a57cba0aafb8f6652ceb8e98a7dad03cf2100e8a8587d871ff1d02f50fa90"
+    },
+    {
+      "path": "tests/media/transport/test_tailnet_stream_evidence.py",
+      "bytes": 5797,
+      "git_blob": "e67cbbde7bb52cf4050896cc2e7ebd5edd627f91",
+      "sha256": "bf5efab69f0146c256f2fcc3bf94f66bcdf9d48b4e0624d220e8ed277251f64f"
+    }
+  ],
+  "runs": [
+    {
+      "id": 46773738636,
+      "attempt": 1,
+      "sha": "05f76bc74f089e64e5257b03a4827007e6ab76a0",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46773738636",
+      "event": "push",
+      "created_at": "2026-12-01T23:51:55Z",
+      "updated_at": "2026-12-01T23:52:36Z",
+      "jobs": [
+        {
+          "id": 143093669209,
+          "name": "tailnet-stream",
+          "conclusion": "failure",
+          "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46773738636/job/143093669209",
+          "runner_name": "GitHub Actions 1000024041",
+          "runner_id": 1000024041,
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-01T23:51:59Z",
+              "completed_at": "2026-12-01T23:52:02Z"
+            },
+            {
+              "name": "Require approved source branch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-01T23:52:02Z",
+              "completed_at": "2026-12-01T23:52:02Z"
+            },
+            {
+              "name": "Checkout exact event source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-01T23:52:02Z",
+              "completed_at": "2026-12-01T23:52:07Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-01T23:52:07Z",
+              "completed_at": "2026-12-01T23:52:16Z"
+            },
+            {
+              "name": "Run actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-01T23:52:16Z",
+              "completed_at": "2026-12-01T23:52:23Z"
+            },
+            {
+              "name": "Install fixed Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-01T23:52:23Z",
+              "completed_at": "2026-12-01T23:52:30Z"
+            },
+            {
+              "name": "Verify evidence rules and committed format",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 7,
+              "started_at": "2026-12-01T23:52:30Z",
+              "completed_at": "2026-12-01T23:52:32Z"
+            },
+            {
+              "name": "Run real dual tsnet approval and nine-stage stream revocation",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8,
+              "started_at": "2026-12-01T23:52:32Z",
+              "completed_at": "2026-12-01T23:52:32Z"
+            },
+            {
+              "name": "Archive actual results and failure diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-12-01T23:52:32Z",
+              "completed_at": "2026-12-01T23:52:33Z"
+            },
+            {
+              "name": "Post Run actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16,
+              "started_at": "2026-12-01T23:52:33Z",
+              "completed_at": "2026-12-01T23:52:33Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17,
+              "started_at": "2026-12-01T23:52:33Z",
+              "completed_at": "2026-12-01T23:52:33Z"
+            },
+            {
+              "name": "Post Checkout exact event source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-12-01T23:52:33Z",
+              "completed_at": "2026-12-01T23:52:33Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-12-01T23:52:33Z",
+              "completed_at": "2026-12-01T23:52:34Z"
+            }
+          ]
+        }
+      ],
+      "raw_api": {
+        "run": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/run.json",
+        "jobs": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/jobs.json",
+        "artifacts": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/artifacts.json"
+      },
+      "archives": {
+        "run_id": 46773738636,
+        "attempt": 1,
+        "source_sha": "05f76bc74f089e64e5257b03a4827007e6ab76a0",
+        "conclusion": "failure",
+        "jobs": [
+          143093669209
+        ],
+        "artifacts": [
+          {
+            "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/artifact-15552044764.zip",
+            "bytes": 31079,
+            "sha256": "9007a92cacb9d0c2ff1a8716a2458b10ac3a6986db3b6fcab2060fad801d6e2c",
+            "crc_verified": true,
+            "members": [
+              {
+                "name": "stream-tailnet-preflight/format.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/artifact-15552044764/stream-tailnet-preflight/format.log",
+                "bytes": 75453,
+                "sha256": "a0a3bd27437cba2bb4b0a065ebac7ebcd67bacd77fbbc97287e359a174f15b79",
+                "crc32": "f8af7324"
+              },
+              {
+                "name": "stream-tailnet-preflight/rustfmt.diff",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/artifact-15552044764/stream-tailnet-preflight/rustfmt.diff",
+                "bytes": 72493,
+                "sha256": "704e094c26886c5739255627cee2d9da20df269d4c323056a141d53d35448891",
+                "crc32": "84788408"
+              },
+              {
+                "name": "stream-tailnet-preflight/format-review.json",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/artifact-15552044764/stream-tailnet-preflight/format-review.json",
+                "bytes": 226,
+                "sha256": "f38fca81c649caf528ee59e6c4216fec3797d1e3cdf3cb3713290830c566b650",
+                "crc32": "c5f35bb4"
+              }
+            ],
+            "id": 15552044764,
+            "name": "stream-tailnet-05f76bc74f089e64e5257b03a4827007e6ab76a0-46773738636-1",
+            "api_digest": "sha256:9007a92cacb9d0c2ff1a8716a2458b10ac3a6986db3b6fcab2060fad801d6e2c"
+          }
+        ],
+        "logs": {
+          "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs.zip",
+          "bytes": 70450,
+          "sha256": "bbdb27a90c80469b7c68cd41778880363b412b6843543c9adf99d9c7573ec9dc",
+          "crc_verified": true,
+          "members": [
+            {
+              "name": "0_tailnet-stream.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/0_tailnet-stream.txt",
+              "bytes": 154758,
+              "sha256": "d5895e4b5923f392599dd9f4ed7cee5643eed714009ad22a1561c1a7abb42817",
+              "crc32": "a9833043"
+            },
+            {
+              "name": "tailnet-stream/system.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/tailnet-stream/system.txt",
+              "bytes": 626,
+              "sha256": "a423fd4d7585e9773d699456d8511d4e7a83b4e38e71811d09701983360c8c81",
+              "crc32": "23e39d53"
+            },
+            {
+              "name": "tailnet-stream/1_Set up job.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/tailnet-stream/1_Set up job.txt",
+              "bytes": 2436,
+              "sha256": "10d3208a1c82ed9ae2f64289b706e941065d9a29aaa1629a19203d4de0ef58b2",
+              "crc32": "7ac07b63"
+            },
+            {
+              "name": "tailnet-stream/2_Require approved source branch.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/tailnet-stream/2_Require approved source branch.txt",
+              "bytes": 1666,
+              "sha256": "00efe2edb513074b33a4ad1c45afb859b6e340e487fa93b14ed9439c3f85cc54",
+              "crc32": "a9276d03"
+            },
+            {
+              "name": "tailnet-stream/3_Checkout exact event source.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/tailnet-stream/3_Checkout exact event source.txt",
+              "bytes": 8371,
+              "sha256": "7239554afe9c4c06392ef5b519c2a13d75c7aa775ab3b65e974e2b8b09a68d3b",
+              "crc32": "bccfee14"
+            },
+            {
+              "name": "tailnet-stream/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/tailnet-stream/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+              "bytes": 3756,
+              "sha256": "bd1be5e72513e17c22827a8cf05f49f0fb411789c03977c9ea7d468b152c5302",
+              "crc32": "fa9bd167"
+            },
+            {
+              "name": "tailnet-stream/5_Run actions_setup-go@44694675825211faa026b3c33043df3e48a5fa00.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/tailnet-stream/5_Run actions_setup-go@44694675825211faa026b3c33043df3e48a5fa00.txt",
+              "bytes": 5585,
+              "sha256": "3098a76724680d43b6d94095ba23f91855642b73152fb6459f54b4e1b09a9684",
+              "crc32": "f15a7c92"
+            },
+            {
+              "name": "tailnet-stream/6_Install fixed Rust toolchain.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/tailnet-stream/6_Install fixed Rust toolchain.txt",
+              "bytes": 2048,
+              "sha256": "c9664c42b32510278ab17e52873d1921ee2d351537d948077bff364416aea7f1",
+              "crc32": "009d08ce"
+            },
+            {
+              "name": "tailnet-stream/7_Verify evidence rules and committed format.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/tailnet-stream/7_Verify evidence rules and committed format.txt",
+              "bytes": 125234,
+              "sha256": "366f46278a1c93d73ee22ed85b8f9de12c8add2e022b07185e12d4389e003194",
+              "crc32": "99cc02a1"
+            },
+            {
+              "name": "tailnet-stream/9_Archive actual results and failure diagnostics.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/tailnet-stream/9_Archive actual results and failure diagnostics.txt",
+              "bytes": 3841,
+              "sha256": "fbac252ed9aff4fae87703b2264584ec974fb754bee54834e6566e6856cb91e6",
+              "crc32": "0ca1ef2c"
+            },
+            {
+              "name": "tailnet-stream/18_Post Checkout exact event source.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/tailnet-stream/18_Post Checkout exact event source.txt",
+              "bytes": 1274,
+              "sha256": "25f90b99d3d878c1b9e4f67ec7576d3c2e5fa75adb30bb928a190ddb8a50b43c",
+              "crc32": "62516a35"
+            },
+            {
+              "name": "tailnet-stream/19_Complete job.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46773738636-attempt-1/logs/tailnet-stream/19_Complete job.txt",
+              "bytes": 574,
+              "sha256": "5d977b2921abbced6abe1a9ca19e97d397d3b8dcd7e11cb7c0041d6f5086be53",
+              "crc32": "ce65377b"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 46774159954,
+      "attempt": 1,
+      "sha": "7501ed04268b2e684ff05778aa4f3162996df790",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46774159954",
+      "event": "push",
+      "created_at": "2026-12-01T23:54:43Z",
+      "updated_at": "2026-12-02T00:03:41Z",
+      "jobs": [
+        {
+          "id": 143095141526,
+          "name": "tailnet-stream",
+          "conclusion": "failure",
+          "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46774159954/job/143095141526",
+          "runner_name": "GitHub Actions 1000024083",
+          "runner_id": 1000024083,
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-01T23:54:47Z",
+              "completed_at": "2026-12-01T23:54:50Z"
+            },
+            {
+              "name": "Require approved source branch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-01T23:54:50Z",
+              "completed_at": "2026-12-01T23:54:50Z"
+            },
+            {
+              "name": "Checkout exact event source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-01T23:54:50Z",
+              "completed_at": "2026-12-01T23:54:55Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-01T23:54:55Z",
+              "completed_at": "2026-12-01T23:55:03Z"
+            },
+            {
+              "name": "Run actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-01T23:55:03Z",
+              "completed_at": "2026-12-01T23:55:09Z"
+            },
+            {
+              "name": "Install fixed Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-01T23:55:09Z",
+              "completed_at": "2026-12-01T23:55:16Z"
+            },
+            {
+              "name": "Verify evidence rules and committed format",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-12-01T23:55:16Z",
+              "completed_at": "2026-12-01T23:55:17Z"
+            },
+            {
+              "name": "Run real dual tsnet approval and nine-stage stream revocation",
+              "status": "completed",
+              "conclusion": "failure",
+              "number": 8,
+              "started_at": "2026-12-01T23:55:17Z",
+              "completed_at": "2026-12-02T00:03:36Z"
+            },
+            {
+              "name": "Archive actual results and failure diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-12-02T00:03:36Z",
+              "completed_at": "2026-12-02T00:03:38Z"
+            },
+            {
+              "name": "Post Run actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 16,
+              "started_at": "2026-12-02T00:03:38Z",
+              "completed_at": "2026-12-02T00:03:38Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 17,
+              "started_at": "2026-12-02T00:03:38Z",
+              "completed_at": "2026-12-02T00:03:38Z"
+            },
+            {
+              "name": "Post Checkout exact event source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-12-02T00:03:38Z",
+              "completed_at": "2026-12-02T00:03:38Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-12-02T00:03:38Z",
+              "completed_at": "2026-12-02T00:03:38Z"
+            }
+          ]
+        }
+      ],
+      "raw_api": {
+        "run": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/run.json",
+        "jobs": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/jobs.json",
+        "artifacts": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifacts.json"
+      },
+      "archives": {
+        "run_id": 46774159954,
+        "attempt": 1,
+        "source_sha": "7501ed04268b2e684ff05778aa4f3162996df790",
+        "conclusion": "failure",
+        "jobs": [
+          143095141526
+        ],
+        "artifacts": [
+          {
+            "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362.zip",
+            "bytes": 33489,
+            "sha256": "b29257c26b6603b4f69c03f13f528cf511a513b5e91974670bcc18b8e9e52e46",
+            "crc_verified": true,
+            "members": [
+              {
+                "name": "stream-tailnet-434/evidence/compile.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/compile.log",
+                "bytes": 2151,
+                "sha256": "4e1452c6f517558eda9769d0e180d588c27400fbb06b0708f162329b4c763c8b",
+                "crc32": "20a25841"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/result.json",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/result.json",
+                "bytes": 49298,
+                "sha256": "6b601050f83c7665b90f61ffcef6a20d6c26b5e3262b9f4413632de4a66087bf",
+                "crc32": "08da2fdd"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/native-build.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/native-build.log",
+                "bytes": 1963,
+                "sha256": "bb02f12116f63ecbbca1298b0013c4edeccd1af4bfdab6afc741da70699e136a",
+                "crc32": "94909587"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/go-version.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/go-version.log",
+                "bytes": 32,
+                "sha256": "f554cfdb85411c2bb1d503df3f53dfbad1f753eb8271938833166a5d26a7547c",
+                "crc32": "404d6e11"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/rust-version.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/rust-version.log",
+                "bytes": 198,
+                "sha256": "fe42589528a60ccc76afa988855ba06100ffea2da4b0ca92661d100f42268b1d",
+                "crc32": "5c529971"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/sha256.json",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/sha256.json",
+                "bytes": 1223,
+                "sha256": "25cfcf647f47d5d195f8e1780e319d6abf41fa526dd51f8174704e25d46ba2a6",
+                "crc32": "8b0109c9"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/stream-tailnet.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/stream-tailnet.log",
+                "bytes": 3527,
+                "sha256": "89894873900b63e48b4c958b2681e4051167b31b7831ef54cd5b89bfb120570b",
+                "crc32": "db308fd6"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/stream-wire-ordinary.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/stream-wire-ordinary.log",
+                "bytes": 1893,
+                "sha256": "0f93569d3e210094e38ae19e53de80529eedb8fd99fd35429274c85b21247f15",
+                "crc32": "b29aafb8"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/tailnet-terminal-regressions.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/tailnet-terminal-regressions.log",
+                "bytes": 16075,
+                "sha256": "61dfd9707e4d4ccc6e19a614a26b20b4c959e3ed25fa310c378c6df7415c062f",
+                "crc32": "601442ec"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/tailnet_media_consent.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/tailnet_media_consent.log",
+                "bytes": 2293,
+                "sha256": "6c3a3803dcc3dee550bca06fff0903b630fc4865f848c8a7a5ba870a3b23bb6c",
+                "crc32": "cfd200d5"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/tailnet_media_control.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/tailnet_media_control.log",
+                "bytes": 1566,
+                "sha256": "8285ad6b4cf42557ac4ad3b2694440241283ce1212aebe865166e3a04d13ce8b",
+                "crc32": "84432dd6"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/tailnet_media_faults.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/tailnet_media_faults.log",
+                "bytes": 3947,
+                "sha256": "1c8db0b8f6d31d5db3b8d62e0cd3e101fad114463f1b06bc71580996f54a61b4",
+                "crc32": "362ab633"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/tailnet_media_transport.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/tailnet_media_transport.log",
+                "bytes": 3657,
+                "sha256": "caa62f8d710013cca97d1c45c12188ab5b45065460b0686561b3748314f6d698",
+                "crc32": "8b971300"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/testcontrol.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-434/evidence/testcontrol.log",
+                "bytes": 3534,
+                "sha256": "bf08ff47b9939f3f7f41679e9937a5746259da07aee5105144ec7274ecb09923",
+                "crc32": "c3f8855f"
+              },
+              {
+                "name": "stream-tailnet-preflight/format.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/artifact-15554301362/stream-tailnet-preflight/format.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "crc32": "00000000"
+              }
+            ],
+            "id": 15554301362,
+            "name": "stream-tailnet-7501ed04268b2e684ff05778aa4f3162996df790-46774159954-1",
+            "api_digest": "sha256:b29257c26b6603b4f69c03f13f528cf511a513b5e91974670bcc18b8e9e52e46"
+          }
+        ],
+        "logs": {
+          "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs.zip",
+          "bytes": 24854,
+          "sha256": "2604ed267491c13356cfebdf4a7ee6471df69c769d9c14e29e793553f741f410",
+          "crc_verified": true,
+          "members": [
+            {
+              "name": "0_tailnet-stream.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/0_tailnet-stream.txt",
+              "bytes": 35676,
+              "sha256": "50c0230cb9d375d512da5c5c0befa845ff7523ce7d0d2f532c30b805d73232fc",
+              "crc32": "2d51df67"
+            },
+            {
+              "name": "tailnet-stream/system.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/system.txt",
+              "bytes": 626,
+              "sha256": "4683b642fb55d0e69c753c470acc354694bc0f2a7cc8270d24dbff5d82bc92dd",
+              "crc32": "1e756d2c"
+            },
+            {
+              "name": "tailnet-stream/1_Set up job.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/1_Set up job.txt",
+              "bytes": 2436,
+              "sha256": "8548b267d64e81e11c59c618a513d7dd48b22806e0a100644616ab582c7af049",
+              "crc32": "bd840391"
+            },
+            {
+              "name": "tailnet-stream/2_Require approved source branch.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/2_Require approved source branch.txt",
+              "bytes": 1666,
+              "sha256": "72ae8cc280c67cfd16677c9f10ae10825cc7cf0036e7f3194b3d1b4e34673e4c",
+              "crc32": "38428263"
+            },
+            {
+              "name": "tailnet-stream/3_Checkout exact event source.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/3_Checkout exact event source.txt",
+              "bytes": 8372,
+              "sha256": "3bd7be7dd6096dc0ec950999b7aa9b97350b55d2a3baccbe94eb880c59494433",
+              "crc32": "30587c23"
+            },
+            {
+              "name": "tailnet-stream/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+              "bytes": 3756,
+              "sha256": "854ae33a3146d9642300cda57ce94b3e3b2623fe681d27e2e921c69539d8b14c",
+              "crc32": "c9b1b574"
+            },
+            {
+              "name": "tailnet-stream/5_Run actions_setup-go@44694675825211faa026b3c33043df3e48a5fa00.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/5_Run actions_setup-go@44694675825211faa026b3c33043df3e48a5fa00.txt",
+              "bytes": 5585,
+              "sha256": "ed13b87b571e3cc8cf26a0173c7e8cd87bd4554f9b8f70d06e2a74893519b026",
+              "crc32": "2a059ddd"
+            },
+            {
+              "name": "tailnet-stream/6_Install fixed Rust toolchain.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/6_Install fixed Rust toolchain.txt",
+              "bytes": 2048,
+              "sha256": "709a9c1550f71961fa28e03438acf3671a66531060927035e43548b179244f38",
+              "crc32": "ff670e0c"
+            },
+            {
+              "name": "tailnet-stream/7_Verify evidence rules and committed format.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/7_Verify evidence rules and committed format.txt",
+              "bytes": 3383,
+              "sha256": "34ca8da00265f32613bb886cca8bf66c094e704d24af083e1137d1c71df4a83e",
+              "crc32": "2cd7c16f"
+            },
+            {
+              "name": "tailnet-stream/8_Run real dual tsnet approval and nine-stage stream revocation.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/8_Run real dual tsnet approval and nine-stage stream revocation.txt",
+              "bytes": 2768,
+              "sha256": "255b815f1ba9273bd09bcdefc3a888519f6e9be24a63474412feab77278194fa",
+              "crc32": "d6b1a54a"
+            },
+            {
+              "name": "tailnet-stream/9_Archive actual results and failure diagnostics.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/9_Archive actual results and failure diagnostics.txt",
+              "bytes": 3844,
+              "sha256": "b72db3fef143e06eaa5912f70689f37da59f6bf60da54e70914c742ed8c66f69",
+              "crc32": "1f1acec4"
+            },
+            {
+              "name": "tailnet-stream/18_Post Checkout exact event source.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/18_Post Checkout exact event source.txt",
+              "bytes": 1274,
+              "sha256": "0a2be4b50917717bee0b4f79dd3b58275e6f65555770939f628822d3fa1e717d",
+              "crc32": "a5aa9051"
+            },
+            {
+              "name": "tailnet-stream/19_Complete job.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46774159954-attempt-1/logs/tailnet-stream/19_Complete job.txt",
+              "bytes": 574,
+              "sha256": "079b71f38d6413b547e728798bb906ebb8f437f15441c28f566e5d02553f75e2",
+              "crc32": "97c2a8fa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 46775947774,
+      "attempt": 1,
+      "sha": "025c1829d2667864a036f779166c7e07308c7f2a",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46775947774",
+      "event": "push",
+      "created_at": "2026-12-02T00:06:34Z",
+      "updated_at": "2026-12-02T00:16:07Z",
+      "jobs": [
+        {
+          "id": 143101338253,
+          "name": "tailnet-stream",
+          "conclusion": "success",
+          "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46775947774/job/143101338253",
+          "runner_name": "GitHub Actions 1000024093",
+          "runner_id": 1000024093,
+          "labels": [
+            "ubuntu-24.04"
+          ],
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1,
+              "started_at": "2026-12-02T00:06:38Z",
+              "completed_at": "2026-12-02T00:06:41Z"
+            },
+            {
+              "name": "Require approved source branch",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2,
+              "started_at": "2026-12-02T00:06:41Z",
+              "completed_at": "2026-12-02T00:06:42Z"
+            },
+            {
+              "name": "Checkout exact event source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3,
+              "started_at": "2026-12-02T00:06:42Z",
+              "completed_at": "2026-12-02T00:06:49Z"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4,
+              "started_at": "2026-12-02T00:06:49Z",
+              "completed_at": "2026-12-02T00:06:58Z"
+            },
+            {
+              "name": "Run actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5,
+              "started_at": "2026-12-02T00:06:58Z",
+              "completed_at": "2026-12-02T00:07:05Z"
+            },
+            {
+              "name": "Install fixed Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6,
+              "started_at": "2026-12-02T00:07:05Z",
+              "completed_at": "2026-12-02T00:07:13Z"
+            },
+            {
+              "name": "Verify evidence rules and committed format",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7,
+              "started_at": "2026-12-02T00:07:13Z",
+              "completed_at": "2026-12-02T00:07:13Z"
+            },
+            {
+              "name": "Run real dual tsnet approval and nine-stage stream revocation",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8,
+              "started_at": "2026-12-02T00:07:13Z",
+              "completed_at": "2026-12-02T00:16:01Z"
+            },
+            {
+              "name": "Archive actual results and failure diagnostics",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9,
+              "started_at": "2026-12-02T00:16:01Z",
+              "completed_at": "2026-12-02T00:16:03Z"
+            },
+            {
+              "name": "Post Run actions/setup-go@44694675825211faa026b3c33043df3e48a5fa00",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16,
+              "started_at": "2026-12-02T00:16:03Z",
+              "completed_at": "2026-12-02T00:16:03Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17,
+              "started_at": "2026-12-02T00:16:03Z",
+              "completed_at": "2026-12-02T00:16:03Z"
+            },
+            {
+              "name": "Post Checkout exact event source",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18,
+              "started_at": "2026-12-02T00:16:03Z",
+              "completed_at": "2026-12-02T00:16:03Z"
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19,
+              "started_at": "2026-12-02T00:16:03Z",
+              "completed_at": "2026-12-02T00:16:03Z"
+            }
+          ]
+        }
+      ],
+      "raw_api": {
+        "run": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/run.json",
+        "jobs": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/jobs.json",
+        "artifacts": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifacts.json"
+      },
+      "archives": {
+        "run_id": 46775947774,
+        "attempt": 1,
+        "source_sha": "025c1829d2667864a036f779166c7e07308c7f2a",
+        "conclusion": "success",
+        "jobs": [
+          143101338253
+        ],
+        "artifacts": [
+          {
+            "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077.zip",
+            "bytes": 33263,
+            "sha256": "86a425cfbbc6ceb4402ffc23a55caf7e1ad123a9b59012ac73996a2de2d1ffaa",
+            "crc_verified": true,
+            "members": [
+              {
+                "name": "stream-tailnet-434/evidence/go-mod-verify.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/go-mod-verify.log",
+                "bytes": 21,
+                "sha256": "b4537ed75f533f993f371954de47e42a793b8e5b0587577de7e27fb3e50696bd",
+                "crc32": "5b278235"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/go-version.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/go-version.log",
+                "bytes": 32,
+                "sha256": "f554cfdb85411c2bb1d503df3f53dfbad1f753eb8271938833166a5d26a7547c",
+                "crc32": "404d6e11"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/native-build.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/native-build.log",
+                "bytes": 1963,
+                "sha256": "bb02f12116f63ecbbca1298b0013c4edeccd1af4bfdab6afc741da70699e136a",
+                "crc32": "94909587"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/compile.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/compile.log",
+                "bytes": 2151,
+                "sha256": "efd49d14d8766699345fde27ab3250ea9459fbb59a43945b156c48d23fb7db87",
+                "crc32": "e4c0e348"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/result.json",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/result.json",
+                "bytes": 49777,
+                "sha256": "95e9bddc758ab15b2f10a0ab81408ffb85f130049248878490732403cfff5458",
+                "crc32": "9a24a068"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/rust-version.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/rust-version.log",
+                "bytes": 198,
+                "sha256": "fe42589528a60ccc76afa988855ba06100ffea2da4b0ca92661d100f42268b1d",
+                "crc32": "5c529971"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/sha256.json",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/sha256.json",
+                "bytes": 1314,
+                "sha256": "b5c6f59ed51da4f86cb52d8b35cfe35195ef43f34fd7cf15b63352970436251d",
+                "crc32": "87a6774a"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/stream-tailnet.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/stream-tailnet.log",
+                "bytes": 2316,
+                "sha256": "fa17c1cc05ffd7b26a69aed5f86fbf02950729dac9c5698b32a3a29eb676ea16",
+                "crc32": "e12ac52f"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/stream-wire-ordinary.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/stream-wire-ordinary.log",
+                "bytes": 1893,
+                "sha256": "cb7f167a8b7a10edcba4731e7ce2c90f482e6b5289e71e2ea89cf4f866186bc7",
+                "crc32": "46a41e9f"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/tailnet-terminal-regressions.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/tailnet-terminal-regressions.log",
+                "bytes": 16075,
+                "sha256": "28b6082c5a506c5998b921f9c9a29be89806e8c2ed09dbaa65481f0ce31524ba",
+                "crc32": "8fbbc340"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/tailnet_media_consent.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/tailnet_media_consent.log",
+                "bytes": 2293,
+                "sha256": "b13fd8ef547ba89a353410189c26872052b7d3f4c07eff20dd52586f8a55a255",
+                "crc32": "16ac930b"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/tailnet_media_control.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/tailnet_media_control.log",
+                "bytes": 1566,
+                "sha256": "8285ad6b4cf42557ac4ad3b2694440241283ce1212aebe865166e3a04d13ce8b",
+                "crc32": "84432dd6"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/tailnet_media_faults.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/tailnet_media_faults.log",
+                "bytes": 3947,
+                "sha256": "b44cbdc47e5fae03449dfe8e0ad34374d9e3936a153976443df7a2d0ebe62a14",
+                "crc32": "b5cf998e"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/tailnet_media_transport.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/tailnet_media_transport.log",
+                "bytes": 3657,
+                "sha256": "f00cf9620bc5b862c40b919d202a899ee66ceaf27f6e87eb1d1a9e253763f018",
+                "crc32": "012d1a09"
+              },
+              {
+                "name": "stream-tailnet-434/evidence/testcontrol.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence/testcontrol.log",
+                "bytes": 3214,
+                "sha256": "23309648b694a568fe17d562fa17aecdaadecdd19be9c0c8bcfa7c0b7f3c2ef0",
+                "crc32": "28c7161d"
+              },
+              {
+                "name": "stream-tailnet-preflight/format.log",
+                "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-preflight/format.log",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "crc32": "00000000"
+              }
+            ],
+            "id": 15554023077,
+            "name": "stream-tailnet-025c1829d2667864a036f779166c7e07308c7f2a-46775947774-1",
+            "api_digest": "sha256:86a425cfbbc6ceb4402ffc23a55caf7e1ad123a9b59012ac73996a2de2d1ffaa"
+          }
+        ],
+        "logs": {
+          "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs.zip",
+          "bytes": 25362,
+          "sha256": "3baec3736b58d7abea72433af522bb475f4d087e27aa566377b4b840cc759a70",
+          "crc_verified": true,
+          "members": [
+            {
+              "name": "0_tailnet-stream.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/0_tailnet-stream.txt",
+              "bytes": 35387,
+              "sha256": "c4c236133bcc708e9b6b539c13e2c2b09103a2f00b9b114cf319edd09203b6ba",
+              "crc32": "5e54dd6a"
+            },
+            {
+              "name": "tailnet-stream/system.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/system.txt",
+              "bytes": 626,
+              "sha256": "36f429f1de04ac8f8f3de42baeac16bf5b21de14a7a4af5ee4f802b1dba4bffc",
+              "crc32": "3a2aac67"
+            },
+            {
+              "name": "tailnet-stream/1_Set up job.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/1_Set up job.txt",
+              "bytes": 2436,
+              "sha256": "18e4655cbd21fc59e3ce8f8568378b1b3dc5c2344c100a4460dff21d76420624",
+              "crc32": "fdb782e3"
+            },
+            {
+              "name": "tailnet-stream/2_Require approved source branch.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/2_Require approved source branch.txt",
+              "bytes": 1666,
+              "sha256": "d05202ade28d051e481a59e4ca8adb3a0a21235ac34df02cff7c93f21c991a6e",
+              "crc32": "4a12da5d"
+            },
+            {
+              "name": "tailnet-stream/3_Checkout exact event source.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/3_Checkout exact event source.txt",
+              "bytes": 8374,
+              "sha256": "15925a8aba8cd691c13bc59c357c5e2c903b537353fd76581ad37c21d70df048",
+              "crc32": "3094b42a"
+            },
+            {
+              "name": "tailnet-stream/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+              "bytes": 3756,
+              "sha256": "e65600be00555830ef80acbeaa7d9b8eec5ca4771951f9e8ab391477cf428373",
+              "crc32": "55b98ffa"
+            },
+            {
+              "name": "tailnet-stream/5_Run actions_setup-go@44694675825211faa026b3c33043df3e48a5fa00.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/5_Run actions_setup-go@44694675825211faa026b3c33043df3e48a5fa00.txt",
+              "bytes": 5585,
+              "sha256": "90cf911aeb0db44c71ea2e322fed9c12d703c1dd102f5965fb99dbe3e787da33",
+              "crc32": "28eb0dac"
+            },
+            {
+              "name": "tailnet-stream/6_Install fixed Rust toolchain.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/6_Install fixed Rust toolchain.txt",
+              "bytes": 2048,
+              "sha256": "1043f368bff190c66e79a146df0a22debea4d1064605ef195961ac9f61916239",
+              "crc32": "99c12708"
+            },
+            {
+              "name": "tailnet-stream/7_Verify evidence rules and committed format.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/7_Verify evidence rules and committed format.txt",
+              "bytes": 3384,
+              "sha256": "0d5930a6a4a41e313b7f8593a6e537fbd9bf418992de09fb56c002aee2bb1d49",
+              "crc32": "a12f7984"
+            },
+            {
+              "name": "tailnet-stream/8_Run real dual tsnet approval and nine-stage stream revocation.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/8_Run real dual tsnet approval and nine-stage stream revocation.txt",
+              "bytes": 1870,
+              "sha256": "de0c4658d7f41b9e22f73ae927640e33af0a07d3f18cc036ef09397fbb8e0aea",
+              "crc32": "0e92dd95"
+            },
+            {
+              "name": "tailnet-stream/9_Archive actual results and failure diagnostics.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/9_Archive actual results and failure diagnostics.txt",
+              "bytes": 3844,
+              "sha256": "fed7b4d66e52942be719c69a9459e9c80ffaa39fbb072ce5156e0e9e18e4298c",
+              "crc32": "3458a970"
+            },
+            {
+              "name": "tailnet-stream/16_Post Run actions_setup-go@44694675825211faa026b3c33043df3e48a5fa00.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/16_Post Run actions_setup-go@44694675825211faa026b3c33043df3e48a5fa00.txt",
+              "bytes": 306,
+              "sha256": "1ce2e74f844f5f3e737daddb24840982fa57e968cd0593ab2607d7c81c489308",
+              "crc32": "f5d4d0f3"
+            },
+            {
+              "name": "tailnet-stream/17_Post Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/17_Post Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+              "bytes": 306,
+              "sha256": "d5e924f3d960833a9dd153a91c2d9d58e3d12453bf079dbb1242fe14ec7066fe",
+              "crc32": "59e1ee5f"
+            },
+            {
+              "name": "tailnet-stream/18_Post Checkout exact event source.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/18_Post Checkout exact event source.txt",
+              "bytes": 1274,
+              "sha256": "2acad2ff34f2825f8d643e768ca4cda1bf43bc693c2daf92f1128f7b01013d52",
+              "crc32": "ce1900d9"
+            },
+            {
+              "name": "tailnet-stream/19_Complete job.txt",
+              "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/logs/tailnet-stream/19_Complete job.txt",
+              "bytes": 574,
+              "sha256": "7540c60f6b9a75385c943f1fd74b3098962ec7a9caf48f84cfd32f936213219b",
+              "crc32": "8c165f7b"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "final_execution": {
+    "run_id": 46775947774,
+    "source_sha": "025c1829d2667864a036f779166c7e07308c7f2a",
+    "attempt": 1,
+    "status": "passed",
+    "actual_tests": {
+      "tailnet_media_consent": {
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0,
+        "filtered": 0,
+        "methods": [
+          "tailnet_explicit_consent_rejection_cancel_and_fresh_retry",
+          "tailnet_live_lease_survives_initial_window_and_logout_revokes",
+          "tailnet_pending_expires_and_never_revives",
+          "tailnet_stop_busy_retains_owner_until_cleanup_retry"
+        ],
+        "log_sha256": "b13fd8ef547ba89a353410189c26872052b7d3f4c07eff20dd52586f8a55a255"
+      },
+      "tailnet_media_control": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "filtered": 0,
+        "methods": [
+          "tailnet_real_offer_pairing_bytes_and_generation_isolation"
+        ],
+        "log_sha256": "8285ad6b4cf42557ac4ad3b2694440241283ce1212aebe865166e3a04d13ce8b"
+      },
+      "tailnet_media_faults": {
+        "passed": 5,
+        "failed": 0,
+        "ignored": 0,
+        "filtered": 0,
+        "methods": [
+          "tailnet_missing_confirmation_and_unacknowledged_lease_expire",
+          "tailnet_netmap_peer_removal_revokes_without_waiting_for_heartbeat",
+          "tailnet_one_sided_peer_removal_keeps_remote_lease_bounded",
+          "tailnet_pending_and_accepted_eof_keep_distinct_terminal_states",
+          "tailnet_wire_replay_spoofing_and_wrong_offer_are_rejected"
+        ],
+        "log_sha256": "b44cbdc47e5fae03449dfe8e0ad34374d9e3936a153976443df7a2d0ebe62a14"
+      },
+      "tailnet_media_transport": {
+        "passed": 2,
+        "failed": 0,
+        "ignored": 0,
+        "filtered": 0,
+        "methods": [
+          "tailnet_approved_failure_releases_ports_and_old_lease_stays_revoked",
+          "tailnet_approved_lease_six_channels_fin_and_revocation"
+        ],
+        "log_sha256": "f00cf9620bc5b862c40b919d202a899ee66ceaf27f6e87eb1d1a9e253763f018"
+      },
+      "tailnet-terminal-regressions": {
+        "passed": 6,
+        "failed": 0,
+        "ignored": 0,
+        "filtered": 20,
+        "methods": [
+          "tailnet_media::session::terminal::tests::accepted_and_active_connection_failures_stay_closed",
+          "tailnet_media::session::terminal::tests::explicit_terminal_states_survive_late_wire_failure",
+          "tailnet_media::session::terminal::tests::pending_eof_before_expiry_is_expired",
+          "tailnet_media::session::terminal::tests::pending_expiry_before_eof_keeps_reason_and_revision",
+          "tailnet_media::session::terminal::tests::pending_identity_and_protocol_failures_keep_their_reason",
+          "tailnet_media::session::terminal::tests::pending_native_close_and_cancel_errors_expire"
+        ],
+        "log_sha256": "28b6082c5a506c5998b921f9c9a29be89806e8c2ed09dbaa65481f0ce31524ba"
+      },
+      "stream-wire-ordinary": {
+        "passed": 3,
+        "failed": 0,
+        "ignored": 0,
+        "filtered": 1,
+        "methods": [
+          "features_are_frozen_and_changed_hello_closes_authenticated_session",
+          "legacy_change_sends_zero_bytes_and_missing_adapters_keep_stream",
+          "strict_envelopes_ignore_stale_identity_phase_and_reject_invalid_fields"
+        ],
+        "log_sha256": "cb7f167a8b7a10edcba4731e7ce2c90f482e6b5289e71e2ea89cf4f866186bc7"
+      },
+      "stream-tailnet": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "filtered": 3,
+        "methods": [
+          "tailnet_server_first_profile_and_revocation_at_stream_stages"
+        ],
+        "log_sha256": "fa17c1cc05ffd7b26a69aed5f86fbf02950729dac9c5698b32a3a29eb676ea16",
+        "stages": [
+          1,
+          9,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "total_actual_rust_tests": 22,
+    "sources": {
+      ".github/workflows/stream-tailnet-control2.yml": {
+        "sha256": "a81f9e7bdb4c0ff9674ebc0fddb8fea660ce40e94f78f3fae25d6705de3e9090",
+        "git_blob": "d27b68c1e268b2a343c908f2b8160c3d802de495",
+        "bytes": 3996
+      },
+      "engine/Cargo.lock": {
+        "sha256": "0efafe5216f066e6112df1e67e1c3db254bf408967a374611141ec7b435a18fa",
+        "git_blob": "e67d9af21811c99828d6755de361c03cfed7490c",
+        "bytes": 80238
+      },
+      "engine/Cargo.toml": {
+        "sha256": "c09e228bd5a955168e3f5d09473d2c9675d85022535cf70fa160f46465964cbd",
+        "git_blob": "e487a7f0563298ecbec408d7dd582b6ce4909a84",
+        "bytes": 1294
+      },
+      "engine/core/Cargo.toml": {
+        "sha256": "2bfadf91ad6c6154e640aa0cd4c26a51d6addd548e5cd668e1ade22428048fe3",
+        "git_blob": "d506c39946beacc3294b336a0faff40368bc97da",
+        "bytes": 1343
+      },
+      "engine/core/src/backend.rs": {
+        "sha256": "d64d4b325155c4b30d1472c43eee36ffda811c812e822ba436c3668af5fdfe37",
+        "git_blob": "436cf039e93fdd487494dd4d3d903f4320b9ce44",
+        "bytes": 9913
+      },
+      "engine/core/src/control_plane/candidates.rs": {
+        "sha256": "b64f6988f21254d8b74883f08958c4a1723088686b8acc87035b30020c89ddb6",
+        "git_blob": "5f1cda601c8026050abbf1d252883629932e9744",
+        "bytes": 13070
+      },
+      "engine/core/src/control_plane/candidates_tests.rs": {
+        "sha256": "5b637f3b60edbdffeb6f90a7c066b7c5a50e067aa343d1e2d3984b0b3927ef35",
+        "git_blob": "f137f66f357c46bc820e6d0f5d369398b4977088",
+        "bytes": 9812
+      },
+      "engine/core/src/control_plane/established.rs": {
+        "sha256": "4befc93991515143fb1692c1b251996edaf6ec0a3fc39f24e3ad39b7d087a871",
+        "git_blob": "976c6d1d05a77cc63bd114997db125f573eb775c",
+        "bytes": 6625
+      },
+      "engine/core/src/control_plane/grant.rs": {
+        "sha256": "0e566cc3afd84091e2bfd0c0ca092d31c16ba211118793051a912cfaa3370edc",
+        "git_blob": "edf626bbea83c220217e8f528075a25e88e19857",
+        "bytes": 3674
+      },
+      "engine/core/src/control_plane/lease_state.rs": {
+        "sha256": "c535d26f7fac511aef6e334f5ec85c5b100e53971c5e8b04ae9b116b2abc2bfa",
+        "git_blob": "93b6b81156237cf524075cb7a105df3571110381",
+        "bytes": 10409
+      },
+      "engine/core/src/control_plane/lease_tests.rs": {
+        "sha256": "15c087f33d816833dc5d4c0f6f38bb24c3c9dcbfee987f57e0bc3c6733e8ce14",
+        "git_blob": "a7d2ad2f41dff65593ab941e0113069ad69b9bfb",
+        "bytes": 8205
+      },
+      "engine/core/src/control_plane/material.rs": {
+        "sha256": "bba6c4e514c42d0534287b4980e8a9dae1e32958266861dd450968c1e612cdf0",
+        "git_blob": "63c67871ab3dcd4460763a5e2397e46ba0fbdfd2",
+        "bytes": 8710
+      },
+      "engine/core/src/control_plane/material_tests.rs": {
+        "sha256": "5e6050a17484018ff6f8b8e117681345bc85afad4c2c99a4ab845906f1c25d49",
+        "git_blob": "47dac8182988f6e90e1b4275e120640b0d097d60",
+        "bytes": 5765
+      },
+      "engine/core/src/control_plane/mod.rs": {
+        "sha256": "452411d1994544e1515cf154f4e2a4217defdec8335a1a95a337d21bfa5d5c3e",
+        "git_blob": "bc69da885d9f61d8fca64d6fe54f96c887e2073f",
+        "bytes": 10724
+      },
+      "engine/core/src/control_plane/polling.rs": {
+        "sha256": "ac23c1ebd80cda3b367c4d674dc64ddb70bdec824f318b66a5dc3d2b9e58f05b",
+        "git_blob": "26190e966c072d1894532bd191c33aa0a3f328ab",
+        "bytes": 10740
+      },
+      "engine/core/src/control_plane/profile.rs": {
+        "sha256": "62f4a30258d4236fa54c08262a05a587a170a8cb405d077a2e583fd328cef11c",
+        "git_blob": "32cd2f2aa0d7e47f0999ebf73a45a512b628ada0",
+        "bytes": 12835
+      },
+      "engine/core/src/control_plane/reference.rs": {
+        "sha256": "73a5d32699f30e682b5b703e19ae9f03020f1aa24dea7d5e2d71cc6fabc550fc",
+        "git_blob": "bd4fe03c8547411cd23d4157db88f9548f0505cc",
+        "bytes": 2946
+      },
+      "engine/core/src/control_plane/registration.rs": {
+        "sha256": "309f301940e092680b9e4bf645be909c3bc752aef07473c5cc9a56afa58cfeb7",
+        "git_blob": "d0800b17200faecae84642217bc888d73c8df614",
+        "bytes": 5410
+      },
+      "engine/core/src/control_plane/relay/credentials.rs": {
+        "sha256": "75355dfa082fda768c15709f1118d0959536ca6de7ebc4b0833b05a48a03dd3d",
+        "git_blob": "2897065959c5f1eac07933bcfffea4964726b67b",
+        "bytes": 5172
+      },
+      "engine/core/src/control_plane/relay/mod.rs": {
+        "sha256": "ecf44f03f2fda76b74b89ad916699741f6e0b60b98ca0ba19562986d08b8b4d7",
+        "git_blob": "f6e3063764656b54eb1c793c5e1564d636c36dfa",
+        "bytes": 4335
+      },
+      "engine/core/src/control_plane/renewal.rs": {
+        "sha256": "ca306297759567ceddc2e7f9264afb13f162aed3229821e0d4945a777fdc6b6f",
+        "git_blob": "33c96f60a3e80a437a11b358a5829938205e95cf",
+        "bytes": 6087
+      },
+      "engine/core/src/control_plane/signaling.rs": {
+        "sha256": "5cff10ac0eb37934d69814385801cf2ea246e566b33f1676953e44df0cc8626b",
+        "git_blob": "0a7c3fe4ec9b4dfd70ece22503f416dfc40ed9fb",
+        "bytes": 6595
+      },
+      "engine/core/src/control_plane/transport.rs": {
+        "sha256": "922ab8ae10350b0f4279ee0531e472fced230a29e047f9852705c5ab75c9ad4b",
+        "git_blob": "0ec08e954502c6269c8861b554e18d8c207df089",
+        "bytes": 19428
+      },
+      "engine/core/src/coordination.rs": {
+        "sha256": "f50e84b5afb88f56ca3a352427da4802740cc49179d7f871048047c40fbbcf2e",
+        "git_blob": "9d8e37790f4e86b669709b36a280ed283e00f020",
+        "bytes": 5796
+      },
+      "engine/core/src/devices.rs": {
+        "sha256": "1cb0f7dfa2ea82c954431209f5d680b6f3ad19bdd4f7c74d407de223e72fcfa8",
+        "git_blob": "900fb6230875685d782026470246cab8d5c58ec0",
+        "bytes": 9725
+      },
+      "engine/core/src/diagnostic.rs": {
+        "sha256": "6a9bf4ce1df20f3fa407c9124ef444e84d227823168b8c132cb35bf9fa3b6dca",
+        "git_blob": "4ae5c18146bb0489b163f69e3f33e375521374b1",
+        "bytes": 1812
+      },
+      "engine/core/src/error.rs": {
+        "sha256": "cc27f43c7be72e16b89482c145ab7fa8a86fe63e5c5339e986b6a807b98aadaf",
+        "git_blob": "82a81f5e70cdfbff058f0da1977494b5c851c89b",
+        "bytes": 2194
+      },
+      "engine/core/src/lib.rs": {
+        "sha256": "de6aae26f0851ad37c46ce16c92db978eaa9c0ba8474abecd098c167e6402a67",
+        "git_blob": "3dfccedc44b383bf7ba4e4b1dd1f5835fd12cce1",
+        "bytes": 18107
+      },
+      "engine/core/src/lifecycle.rs": {
+        "sha256": "d3c35983cc5f9efedd8d98fb1c0d4d89fc6f9c2a7291b38479bea37fc7250181",
+        "git_blob": "1005ed4ab3cf3db78cbc4f0db28f7e905abce0b4",
+        "bytes": 3824
+      },
+      "engine/core/src/media.rs": {
+        "sha256": "956100c3b6ae09eac44f1bd636dffe0eb2af5f37ddbf30f93568e8d374f1c851",
+        "git_blob": "7cb4a347d00e767a316556ec8a80096b34d18aa3",
+        "bytes": 4758
+      },
+      "engine/core/src/media_connection.rs": {
+        "sha256": "f18a4e0e810e1e6ca9c226d0cf054044dd3fdade5a1db29a856a7de9d2c53622",
+        "git_blob": "1409c310c52b11a4d5ba24dde573206d4e42f352",
+        "bytes": 2388
+      },
+      "engine/core/src/media_manager/authorization.rs": {
+        "sha256": "f6469072165faa781476565c01f89981a4061c237f36c6b5b751cc2fb732b458",
+        "git_blob": "45cc282a4825e4f76ee338824b8283135c9e233f",
+        "bytes": 12084
+      },
+      "engine/core/src/media_manager/cancellation.rs": {
+        "sha256": "4cea16e9696e25afb0aa434a495d75cc4f553052fa0be2a4753bcb07e0eb1711",
+        "git_blob": "a438c4c26c00ec6fe6f7b6efeb7e56902c3e1812",
+        "bytes": 1321
+      },
+      "engine/core/src/media_manager/control.rs": {
+        "sha256": "36474565e053395489e73dee335a9ed30948127791aa7e497791e04b71e66a05",
+        "git_blob": "5ca221627dcb6d28fc898956950cf8b3d18596d4",
+        "bytes": 9177
+      },
+      "engine/core/src/media_manager/control_reader.rs": {
+        "sha256": "e0dd68e456f9c5306e6488af407f1a80248ea2078973e5630a0e7bbb7f433945",
+        "git_blob": "8977ac3e38fb3bdd291b91b4e524541af7e7dbd4",
+        "bytes": 3437
+      },
+      "engine/core/src/media_manager/dependencies.rs": {
+        "sha256": "ec20d6a817a5046d537685e0db62b2b67654cce73eebbe50c36a87f85aad9d45",
+        "git_blob": "82c37acae00bb046f54915aa067d842f81d7544c",
+        "bytes": 2908
+      },
+      "engine/core/src/media_manager/events.rs": {
+        "sha256": "254a7ea723dcfe9aaa108478c6c20d8745f3ab1326a456eab389e7e8326d4d10",
+        "git_blob": "cecec5b2d9d9d8b6317f392a7f8cd9afe74c5b6c",
+        "bytes": 11005
+      },
+      "engine/core/src/media_manager/mod.rs": {
+        "sha256": "6133c28d9d8265b80c86698de453152a19037cc7c6c7b30a87e52eeb32d90f6e",
+        "git_blob": "99debf2d958cd1fff5520032f17503511f3e9362",
+        "bytes": 2016
+      },
+      "engine/core/src/media_manager/operations.rs": {
+        "sha256": "cd70d05df127aa624e6d51c57926c46c6ff7bd29df215d86d2d30d57940328c6",
+        "git_blob": "62395cb3b445d01574af37cf4d47c0d6ea54e582",
+        "bytes": 10561
+      },
+      "engine/core/src/media_manager/pairing.rs": {
+        "sha256": "0ce626c5f1e4672a931281ccb8b9c679ea1fdc5da5a353ce9cdf20ebe6268d36",
+        "git_blob": "4446aaf8b28e8678f4881c68a7f143c02b09949b",
+        "bytes": 11725
+      },
+      "engine/core/src/media_manager/requests.rs": {
+        "sha256": "bd94837004293bd668de447df5b94a9115e7776ff6ddd45de599b95e7d4f47ad",
+        "git_blob": "fdf5902dc0d83db74e56bc42afd2bedd44e96214",
+        "bytes": 10820
+      },
+      "engine/core/src/media_manager/retirement.rs": {
+        "sha256": "509d0d18da943fc3cad94fd98d4388093f19a0863519cb4b98f6ec35fe7df707",
+        "git_blob": "136cafc8d3439670deb546a662339dc4c02919cb",
+        "bytes": 3419
+      },
+      "engine/core/src/media_manager/state.rs": {
+        "sha256": "930b02d1d3d38548a188d0708e319aba605bf2f29a24d30626c2adcf001b7d0a",
+        "git_blob": "3409141d09279b8edaaa984c1f4fce6349b1ff51",
+        "bytes": 17655
+      },
+      "engine/core/src/media_manager/stream_change.rs": {
+        "sha256": "aa33d1d6c06391d2fc446791ab33b432b8acd765a274695dd6f9dc8f2dd16e79",
+        "git_blob": "6252993bcabbac85b38d26e78c44fef5cf839e97",
+        "bytes": 12972
+      },
+      "engine/core/src/media_manager/stream_client.rs": {
+        "sha256": "ad6b925008770b0e98746395a1a9f2768b8af6f8e84a890cedff72b52a077bca",
+        "git_blob": "caf6edcacf1ea85e095c225fed4c7c097035bcd1",
+        "bytes": 13000
+      },
+      "engine/core/src/media_manager/stream_events.rs": {
+        "sha256": "863e4a3a1ca849f826c1122678f2222b47bf264c66e9f36d119fd035761151e3",
+        "git_blob": "c3b92710c1a2c4c4d54728d627e9a7f081682d69",
+        "bytes": 6526
+      },
+      "engine/core/src/media_manager/stream_features.rs": {
+        "sha256": "40ba01e6bf801652756418e1fcb0ec8f235c2164b56e71effeba24f0b84b4630",
+        "git_blob": "a3c214436ccb4abbca75cb9fa04a31a4eb6e5832",
+        "bytes": 4624
+      },
+      "engine/core/src/media_manager/stream_host.rs": {
+        "sha256": "fe20f41faecc261ea7470bfa849ae09c8a545e66b3af3218caf6d45ee944f27f",
+        "git_blob": "dc4cd38c90b1935d50c8b850ee168fdddd727be0",
+        "bytes": 18810
+      },
+      "engine/core/src/media_manager/stream_job.rs": {
+        "sha256": "755b7a9ea4acaa00bf6f6e823746db78e3b63d255cc0fdf288ed81f29480dd1c",
+        "git_blob": "bd523887748c38f5bf521f355de72285bc1c742e",
+        "bytes": 11971
+      },
+      "engine/core/src/media_manager/stream_receipts.rs": {
+        "sha256": "d40f3f298fbdef0c1d1fea64d3b5fe8edc91e63867b40396e282382b8d5b1c4f",
+        "git_blob": "e78ccfcb19c7a6b419d087e445e4b6684d76982f",
+        "bytes": 7338
+      },
+      "engine/core/src/media_manager/stream_state.rs": {
+        "sha256": "04b3cd3bc0d0c161c8e0c92bda473bd38f9683ccea1bd25cab067df22fbd98c1",
+        "git_blob": "42d41d988f2ee239a85f55a884e94ace631c68e3",
+        "bytes": 4748
+      },
+      "engine/core/src/media_manager/stream_wire.rs": {
+        "sha256": "0b6fb8dd0449cb416cd5b6c512822a525617099a1ca9d2c22590f144518bf7e4",
+        "git_blob": "99e7ce7381296ff6377bdfddd480052d1bb2ac62",
+        "bytes": 5941
+      },
+      "engine/core/src/media_manager/worker.rs": {
+        "sha256": "cf97173624e317fa8c3055fd20a53191a985ffd4e2d22c11bca2256f8caec316",
+        "git_blob": "d8b6c9b68a35308f3818940625104c75e823bc35",
+        "bytes": 18789
+      },
+      "engine/core/src/routes.rs": {
+        "sha256": "f73b2814403df601131549ef9e3a90fc2b7fee576a8b45dd7c9622a2eb3aa20e",
+        "git_blob": "5ab08ba6b07ae45f81ef3c4816188877d395ca45",
+        "bytes": 21251
+      },
+      "engine/core/src/session.rs": {
+        "sha256": "d19ffcb634dc8109d2466c37afa869797c00df1b25bf01164f2debe73b8bb3af",
+        "git_blob": "0633c17cc5e56b8bc145a83f3709a18bd0128fdf",
+        "bytes": 6252
+      },
+      "engine/core/src/tailnet_media/bootstrap.rs": {
+        "sha256": "543a818283a7c1cadc6d3b6c7e6c21e55e1b15b5b3d30055600b7b6c65be920e",
+        "git_blob": "33eb985d3f0cf7f8c0d09701a461991ac0d7e706",
+        "bytes": 4562
+      },
+      "engine/core/src/tailnet_media/control.rs": {
+        "sha256": "1a4b6c3cd22c3ed712aaf0426a6b7dbc9758d46dbfe9993acf92cdbeb747e2db",
+        "git_blob": "bab748be11572211bebafe83f6984ff4720bb399",
+        "bytes": 1153
+      },
+      "engine/core/src/tailnet_media/handshake.rs": {
+        "sha256": "438a4808db30da581f3ca84166faa3a95347481c9849fdd482ddf541046f728c",
+        "git_blob": "e459f96a01f399ee955d7a06a5a152079e3f51bc",
+        "bytes": 11299
+      },
+      "engine/core/src/tailnet_media/identity.rs": {
+        "sha256": "9ecc4917c61586f12d46a8849d8c6f71592961b93f48f70c365c45663deae66b",
+        "git_blob": "a0994b60b872dd1aa212ff1a1d963f8e1be794e8",
+        "bytes": 2752
+      },
+      "engine/core/src/tailnet_media/mod.rs": {
+        "sha256": "83539669ccda863cc5984ad0744a6b62261a8187bf972ad3841dad6417f1bb29",
+        "git_blob": "60fe374cc7014b29711085b2462a5873969d8e01",
+        "bytes": 5181
+      },
+      "engine/core/src/tailnet_media/protocol.rs": {
+        "sha256": "a38463e5411500e1a5ee20f01904d16ef0e65fd1a5e620dc3080c0f6596278ba",
+        "git_blob": "4e954febe1d2e80a256fc275260015e5cf9a6d8f",
+        "bytes": 1887
+      },
+      "engine/core/src/tailnet_media/service.rs": {
+        "sha256": "60d0c243d7c279ca2a672c31207049f075c9e54cf53a9b9ace51de1fc689770c",
+        "git_blob": "a54f2437044c5f85c1dddc6b060ab489120d5288",
+        "bytes": 17613
+      },
+      "engine/core/src/tailnet_media/session.rs": {
+        "sha256": "a9557930571ccf870264e7f462cda4974165ec016f310c9ab757cbf8730bb1de",
+        "git_blob": "1999a785b08c498e082903af1bc592fd69d75cd4",
+        "bytes": 11056
+      },
+      "engine/core/src/tailnet_media/session/terminal.rs": {
+        "sha256": "ecba781b0b29f58508e09510ceae59b1b9bab00adecbdd7aca9ef55c7aaa9ba5",
+        "git_blob": "c8ffc8598d6031f7fc8035735a37c8c6950aaba3",
+        "bytes": 4995
+      },
+      "engine/core/src/tailnet_media/wire.rs": {
+        "sha256": "5b671f467c5a3e2379486376093a7c2f57126396aa01180da1b89cd4ff033baf",
+        "git_blob": "4ee85e30e6eafa14edbe71b09e746f5b3d796e77",
+        "bytes": 7262
+      },
+      "engine/core/src/tailnet_reference.rs": {
+        "sha256": "bc176f0cc2b0e471d36227cb2a5aabe87d8d0c965bd22171449a2777717f47b9",
+        "git_blob": "8395158d126d9af2fc871409510287e656cd30c2",
+        "bytes": 2137
+      },
+      "engine/core/src/trust.rs": {
+        "sha256": "3e9eff6da91fb64229df415882aad529d3593b64a9c564e185e14caa9d3d9522",
+        "git_blob": "9b556e061c95544ccdfddefcd016a7da3c982f75",
+        "bytes": 5068
+      },
+      "engine/core/src/tunnel.rs": {
+        "sha256": "ce428c8007f95c833a6922d44f975704311c0fa83b4cc7deeb57bf454e504772",
+        "git_blob": "180fd780861b50be9bed93f06de4a8f06dfa7c45",
+        "bytes": 13387
+      },
+      "engine/core/tests/backend_https.rs": {
+        "sha256": "e40f47c47712d81bcc407abe47b018317c3382694aa1c1400cf8d1df79959d0b",
+        "git_blob": "4f2b3997c9c81655ef90eb8b43bae9b940bb561c",
+        "bytes": 7674
+      },
+      "engine/core/tests/control_plane_e2e.rs": {
+        "sha256": "877ae667e15b07b403e8fe0f1a2b8f4957237b14029836ccfcfbbe3e6126ff28",
+        "git_blob": "73e995c9f216c15d5b0367f8d3f7b6fd84c0275f",
+        "bytes": 10629
+      },
+      "engine/core/tests/control_plane_media.rs": {
+        "sha256": "7066ca7745f73dd06ae43af4bb19aa130d9d46bc5b9cff597098823497b54b06",
+        "git_blob": "4908252661153d136f01528382ef77e097156a4f",
+        "bytes": 11402
+      },
+      "engine/core/tests/control_plane_media_lease.rs": {
+        "sha256": "a9b13d68c7eac21e42bed645408d0d9289d9436a3b86dad9466b923eb7e84a63",
+        "git_blob": "4718649cbf4930d3727938f3d1c37fadefe630d1",
+        "bytes": 10278
+      },
+      "engine/core/tests/control_plane_tailscale.rs": {
+        "sha256": "07bafd820ebae636b3a9a3d66e1f33430ed0804c4a186cc06aa8cf1bf539b77d",
+        "git_blob": "1baaed10d2a5f247e1c8ab4825881b61f0aad2f4",
+        "bytes": 4185
+      },
+      "engine/core/tests/coordination.rs": {
+        "sha256": "c756e7ff77abfb9cab2351462bbe2ffa234af2783d124be4520c8ff54377e87e",
+        "git_blob": "c5a821bbb94a7e9bdd9665f7c31e42f604227b87",
+        "bytes": 2426
+      },
+      "engine/core/tests/probe_timeout.rs": {
+        "sha256": "47b0db48749e40bfa5a068aa8009deb9a90a388ea12e158440ba639d719e7eaa",
+        "git_blob": "70a92df894b08358deef9c3e0aaa14b76568d59f",
+        "bytes": 1651
+      },
+      "engine/core/tests/relay/Chenova-Onexus-integration.patch": {
+        "sha256": "dc9258c8ac17197e49736cc5b340dcfc14172a5833292ffa05106e8c13c5ba62",
+        "git_blob": "89b17e9080df2638c95922d3ca5eba52f3488d26",
+        "bytes": 14672
+      },
+      "engine/core/tests/relay/Chenova-Oreach-integration.patch": {
+        "sha256": "5d4c32826dbb253145ece66e733d597429b4ca04033ccb0f9f5b178a8c9dd44e",
+        "git_blob": "c3570ee4f38fa32bb1b94468cacfe27245f3e889",
+        "bytes": 4479
+      },
+      "engine/core/tests/relay/Chenova-Ornova-integration.patch": {
+        "sha256": "dc10c7225a7e505881d20ffebae016f044b30400f44a59a6fc9116e2ea2ee0e5",
+        "git_blob": "a2c932c66d949e7c3f3d4f4072ebe25aa9543c44",
+        "bytes": 1456
+      },
+      "engine/core/tests/relay/control_plane.rs": {
+        "sha256": "f036379933ddfa8f16a572d376394c47a351672ac25d08f0878026c7502a8547",
+        "git_blob": "d08096ab1f33684f761b61f5cc4e07910e0a9087",
+        "bytes": 7786
+      },
+      "engine/core/tests/relay/credentials.rs": {
+        "sha256": "fe1b5bdd8f262f1908b0ffa0b9f9da5b5160b7606c6b874ad39335d6cc414257",
+        "git_blob": "3b7932d76ac2644ff28bdfeb706d81ee3fd839d2",
+        "bytes": 2825
+      },
+      "engine/core/tests/relay/run_cloud.py": {
+        "sha256": "66a33ab08dbbc7d0a30d2aca2376cac1df8e3a23f78fd9035134cd72853f100e",
+        "git_blob": "10dbc0a891b201cfe78789828f778e746fd20460",
+        "bytes": 10818
+      },
+      "engine/core/tests/relay/test_run_cloud.py": {
+        "sha256": "8f021e86c9312517d6f2686aafffc5d506b66ea6fd4633439cab274d531f9b8a",
+        "git_blob": "e6162f17d724600677efd839511a39f8df666fce",
+        "bytes": 10714
+      },
+      "engine/core/tests/routes.rs": {
+        "sha256": "bd97129282abd6fb939d6636ffc7395fa23987a777eb86eac40154a10ae24ce2",
+        "git_blob": "d094ef13b39de3a865006bb680d9f656a12fc6f9",
+        "bytes": 3458
+      },
+      "engine/core/tests/support/control_media.rs": {
+        "sha256": "5db769a86c703ca84b616de47f9805786258f27e14b84f24907d4e1e3a553a03",
+        "git_blob": "71c7486b17408822f0e9abecba57959f5fec5438",
+        "bytes": 8710
+      },
+      "engine/core/tests/support/tailnet_media.rs": {
+        "sha256": "4bb74939041585a1ccf460b215b64153922669f62f35ed7126d25dee0dde884b",
+        "git_blob": "87a510838d40610817c32ecaaeb8146aa0f669c6",
+        "bytes": 12540
+      },
+      "engine/core/tests/support/tailnet_media_raw.rs": {
+        "sha256": "b58444dad4da988e50a836800c7891227a39daedf35f20d350155ef9809cd5af",
+        "git_blob": "ac6e527bf06be65f2eb55819df1f495b15748081",
+        "bytes": 1812
+      },
+      "engine/core/tests/tailnet_media_consent.rs": {
+        "sha256": "05bddc82481cf1fe6a743a1b7efa3963754d908aa9a5e1dbb2ff008732503183",
+        "git_blob": "e2d605b3e1bb47f7b62a5563d178b8914166376c",
+        "bytes": 8056
+      },
+      "engine/core/tests/tailnet_media_control.rs": {
+        "sha256": "0dde47f90b6bb62d6c2a30fe0c9d0f67798a00c6c736a58e5a70ed6cf426a57f",
+        "git_blob": "afdf90a3cfc6bf420b27760240fcbc03d013c0ae",
+        "bytes": 6242
+      },
+      "engine/core/tests/tailnet_media_faults.rs": {
+        "sha256": "c713152e203267b3d5ada730e96d3d2eb319b01f238bcc655251f87b2ced8d7a",
+        "git_blob": "4e715ce8461b89a85aeb19992f1e54f483ace212",
+        "bytes": 9161
+      },
+      "engine/core/tests/ticketed_punch.rs": {
+        "sha256": "8d2686a0daa03e1d8936553a59db06f760829285b94a3963466cf2357ad1612e",
+        "git_blob": "3a5c31f7845e14a609cfbea1d7ba7c43ac96ef3d",
+        "bytes": 8490
+      },
+      "engine/media-api/Cargo.toml": {
+        "sha256": "eac574bc05869ec3908e454346dd4bee94a359a55119fe7484e963cc81819b08",
+        "git_blob": "0d496dedcff3a0f0d25d5cb63b6528fe86666104",
+        "bytes": 370
+      },
+      "engine/media-api/schema/examples.json": {
+        "sha256": "f7af653053b1752279ef84a79eebd28b6d3e6930a9916102eccf0adb2444554a",
+        "git_blob": "48d04cff37d5df15f4c97520d7ae22d09cf56758",
+        "bytes": 28704
+      },
+      "engine/media-api/schema/media-v1.schema.json": {
+        "sha256": "0126f0d3eb8bde732ccd58d13e6aaf21dfec54caa0bd1ae5ba46bbbc85efe4d1",
+        "git_blob": "ef522af3c521282a921cf341b88a6e887096d81d",
+        "bytes": 78104
+      },
+      "engine/media-api/schema/stream-v2-examples.json": {
+        "sha256": "a39365f422cc7598dff4b0d96bcba192834b46a222910f378bca2ab77d9a6ba0",
+        "git_blob": "780d9f2094d6adfcb7a2efbbce55d9b233d108b6",
+        "bytes": 7610
+      },
+      "engine/media-api/schema/stream-v2.schema.json": {
+        "sha256": "2676924d914c7530907d8354c1b8d1fe2eb03d71960ff6bcc6c563fb31fc3cdd",
+        "git_blob": "5640858942a536ea7e31d399471cc13686cfca35",
+        "bytes": 26506
+      },
+      "engine/media-api/src/backend.rs": {
+        "sha256": "426baddf0672acb5cef9f360a420d001b79bcc042d42542813bcbae00ec5cb7d",
+        "git_blob": "950e03d7b8f327849132b49021fb22f87251e034",
+        "bytes": 8574
+      },
+      "engine/media-api/src/capabilities.rs": {
+        "sha256": "86eeabf35e6cd78c5c7eb69529eda054895a5ee5567382ad585709514966faa8",
+        "git_blob": "04c91dcd9b41863aec4579a8e0896582cad2545a",
+        "bytes": 2661
+      },
+      "engine/media-api/src/checks.rs": {
+        "sha256": "2929243dbce034cf6b8bf2fd34ee3e345170b918a9e776a5850207051e31b324",
+        "git_blob": "2b3643f0f4687a7c467c5eca13684671a85b4c11",
+        "bytes": 6877
+      },
+      "engine/media-api/src/events.rs": {
+        "sha256": "7c3f12a716536981ad3df82a9b8a60534753e60b4a65ab5f60abfae2ba1707e1",
+        "git_blob": "40b90ceb98869e41b88ac8881ed4fb62871b7af7",
+        "bytes": 4776
+      },
+      "engine/media-api/src/input.rs": {
+        "sha256": "f274e8a124b177f660b259363eb91b0b964bb7c57a40813e7e491fd60708eccf",
+        "git_blob": "0dba12a155e44bf3d8feb3b69d6003afc31e1657",
+        "bytes": 2156
+      },
+      "engine/media-api/src/lib.rs": {
+        "sha256": "87507a75358242231ab585fde30bbd1036afb64e52c1ccfcd029127f9709d929",
+        "git_blob": "542f7b36e525583b4f800a7bb8d541cd17e0f540",
+        "bytes": 876
+      },
+      "engine/media-api/src/native.rs": {
+        "sha256": "b7bf876cdfaf8a31077476bc84ee8611eedab050270a46960ecf857074b723a9",
+        "git_blob": "3980f7e8f1501a2de1a37ceb5f57b7bcc9148ae8",
+        "bytes": 24643
+      },
+      "engine/media-api/src/pairing.rs": {
+        "sha256": "b27839f79db6953561b3b1d580e659c54fb2b80c93c3f90491c2cc4212d94914",
+        "git_blob": "cfc6341504a2d1851f541de81d8a929f54d9a856",
+        "bytes": 1593
+      },
+      "engine/media-api/src/requests.rs": {
+        "sha256": "a09ae6ff7a8cedb1d99fe2fe7c2c59de3addfeb73f9f15a09f214d064fe342e7",
+        "git_blob": "f675c157fbb7b066802347c3f0d65106cca5a49e",
+        "bytes": 3816
+      },
+      "engine/media-api/src/stream_backend.rs": {
+        "sha256": "a7eef9e042cc2ac22948f978e59380ca76899aac7339f0e0cc014e1e10908011",
+        "git_blob": "6985f505bb805efaf7ba20cc4729501df567d0cf",
+        "bytes": 4879
+      },
+      "engine/media-api/src/stream_primitives.rs": {
+        "sha256": "8e9c4e98e04323c6d77fff56ccb88584c32b5ccb86704945aa30f64cae642983",
+        "git_blob": "2125ef6262bb0f7a8a4a1f3eda35f4a5f3d47891",
+        "bytes": 2935
+      },
+      "engine/media-api/src/stream_v2.rs": {
+        "sha256": "9a324a384c132e10e58ff12395b490116ab665d97b85ac7ad3ec0219d3e37c71",
+        "git_blob": "1c8195cf373299c69ebae4ada1f17cb1001cd549",
+        "bytes": 7832
+      },
+      "engine/media-api/src/stream_validation.rs": {
+        "sha256": "ab269458a001cdd23e2fafdd92007715962da1dd569dca52c9135bb16351821d",
+        "git_blob": "0a3601e6596e284e6a1eb5454c5c99c696951122",
+        "bytes": 8044
+      },
+      "engine/media-api/src/types.rs": {
+        "sha256": "a781fd8e023398d1e4f53b8440b7af3a5430ad057c7e401090d3a9b3d6f5432e",
+        "git_blob": "cb6ba5271bde5231b5796f300efa50f1926637c2",
+        "bytes": 7642
+      },
+      "engine/media-api/src/validation.rs": {
+        "sha256": "3b69f75ac41611d07a8ec47a09db436a406b6b825f187658c642d049c2709e2b",
+        "git_blob": "2dc53a2db534bd7c222a703e87088639918f43d3",
+        "bytes": 7928
+      },
+      "engine/media-api/tests/abi_smoke.c": {
+        "sha256": "6c8bd4da83ab31e94e2de574053393188c888042e9e7a3d4dd4685e68eb24586",
+        "git_blob": "feea2f08bdb259578a64cb423db30644f3f5bbfe",
+        "bytes": 229
+      },
+      "engine/media-api/tests/abi_smoke.cpp": {
+        "sha256": "9fc9bacb3ab4c910ecd227bf0dee2e6ee1f4f2d1f861c77d53e1a62e3ab40b1b",
+        "git_blob": "ff437467cd3ac76d171566a2ff4575eb31db2d18",
+        "bytes": 386
+      },
+      "engine/media-api/tests/contract.rs": {
+        "sha256": "0f64eb622553f7c30006a9347e32d04badd2b115bbbc70de97509bc990f20c6c",
+        "git_blob": "fb377bf0bdd23897aeb19d263e23d1f203430090",
+        "bytes": 8166
+      },
+      "engine/media-api/tests/stream_v2.rs": {
+        "sha256": "d389b56e4205c344b72120d4844a0c38a499311a8c9ebd758c9abb968695d0d5",
+        "git_blob": "81c77f04c19ecc5c041d74a91da03d164511f2de",
+        "bytes": 9141
+      },
+      "engine/media-api/tools/check_contract.py": {
+        "sha256": "31b29ad581ee50720400a58e216e0959020421274e96843e3d111f7c144ed0d1",
+        "git_blob": "956877e0f88cbcd36a6f669048dd489eb6215685",
+        "bytes": 5398
+      },
+      "engine/media-api/tools/check_stream_contract.py": {
+        "sha256": "c8c1f3b0e6e5ae5f0f5b35fee67d72208e16c967080ecf15e8502a85cc1db6dc",
+        "git_blob": "324e198ba91607cb29076285dba255376dc9e600",
+        "bytes": 2868
+      },
+      "engine/media-api/tools/cloud_contract_evidence.py": {
+        "sha256": "965571504aff39ea0dd25303d4ed82dde63edb224fd4f04353826f9fb8e0abcf",
+        "git_blob": "8373fd48f1a296947af204a8843c7fdf8e5c4102",
+        "bytes": 4264
+      },
+      "engine/media-api/tools/generate_abi.py": {
+        "sha256": "7db2383434b45dcc5ba32807c951f93858c2a77c033eb31d0194979dc7266255",
+        "git_blob": "ab325bad725622538b90dde90c8ef330d6fc0c90",
+        "bytes": 13114
+      },
+      "engine/media-api/tools/generate_models.py": {
+        "sha256": "8f586b2efc559dc5fe55f86b42ae719e2c36f61d960f15badb5ce0e7c99be589",
+        "git_blob": "fbe382093411de55007076430a082936b41b535c",
+        "bytes": 18965
+      },
+      "engine/media-api/tools/generate_stream_models.py": {
+        "sha256": "0bc13e8d4172dfc661cb26b39ab388fd093b5afc36d8f2daca0c56235af44e5c",
+        "git_blob": "0896c0a633f2c8ceb372a82289d809cc0e8525cc",
+        "bytes": 9481
+      },
+      "engine/media-transport/Cargo.toml": {
+        "sha256": "c85dc38b6cb3b73a8c90c41c1b5968617b6ff95742051fefe6c8d8acfa14f7ee",
+        "git_blob": "e4e79f53ff7488f4037baf8af4604dbe9208662b",
+        "bytes": 328
+      },
+      "engine/media-transport/src/control.rs": {
+        "sha256": "c4cdda32c2e45c441579085100197ac60340852e824fead20f925c08cd858911",
+        "git_blob": "837523c7e15e1805e888674fedbcdb83d78b24b5",
+        "bytes": 8392
+      },
+      "engine/media-transport/src/error.rs": {
+        "sha256": "bcfbf29bf503d5c19642faec491be08e09e5521c087c6299821d527aeb4ab2ce",
+        "git_blob": "e58ceff1822eb883d20d35931b2682578c21e600",
+        "bytes": 2185
+      },
+      "engine/media-transport/src/lib.rs": {
+        "sha256": "f0f0f3a195405cc881c6eb278c526694fa4121a26ca9ed14e9abee3676f1acfe",
+        "git_blob": "0bad0d9708285bea163bfc072552eecd6a0bdc49",
+        "bytes": 713
+      },
+      "engine/media-transport/src/limits.rs": {
+        "sha256": "00cd36264579ad2d4272693ccd687d04f6c69498a0427489c36d41466c135fb9",
+        "git_blob": "cbcdbf477ee42f5eb5abb9806752c9e1093cdbef",
+        "bytes": 8237
+      },
+      "engine/media-transport/src/ports.rs": {
+        "sha256": "f009639570be06955dfada512092a94d8e61dd358e17b225aad31f94f59c31ff",
+        "git_blob": "fdc0ac1bdf8a0865faadf33dd4dcf101d895d690",
+        "bytes": 5535
+      },
+      "engine/media-transport/src/quic.rs": {
+        "sha256": "a37063dc9abfa983af324d24ef1098e2650a98c5e56168590d79eea44f977f70",
+        "git_blob": "fe220c81fe1faba542bacfde19e2f658cc344b65",
+        "bytes": 5734
+      },
+      "engine/media-transport/src/route.rs": {
+        "sha256": "fdc241ff8014b7b3491246324dbceb0b9d2918b0c37f8d88635f1bc9d8bc56ee",
+        "git_blob": "70226c26800693c923f170c88a8e0356e7dbdfaa",
+        "bytes": 18211
+      },
+      "engine/media-transport/src/runtime.rs": {
+        "sha256": "41efd1f84cedbb55cbe9ec033dcec8c41eecf73ce50fed25f13c1790b818eea2",
+        "git_blob": "4124a63cd54c45fb874f4ba4014e403832402b14",
+        "bytes": 4765
+      },
+      "engine/media-transport/src/stream_epoch.rs": {
+        "sha256": "71c1c6125b132034be77a308abeb464667a6b2e485f5210ab18e4952d4a619f8",
+        "git_blob": "66870203a7f05460e853e5adaa6e22a7ec82ec71",
+        "bytes": 8115
+      },
+      "engine/media-transport/src/tailnet.rs": {
+        "sha256": "ae40a55df325857ab73875d999d860e52e9f526919c206b1fce78e6c90e1678b",
+        "git_blob": "b85d2b789978602eb0ff72335317473a19abab01",
+        "bytes": 6834
+      },
+      "engine/media-transport/src/tcp_proxy.rs": {
+        "sha256": "466926c8cfe36ad337b8f14f03e6eefd8b936177c5df94467f84c6e3aef75445",
+        "git_blob": "8eca4243e23775fe812e11c0b61f5a7219929aab",
+        "bytes": 13627
+      },
+      "engine/media-transport/src/udp_proxy.rs": {
+        "sha256": "ef74cc772bec0b031ac3ff6a4882ad7f7ace97de81c00c9dab8208aba6163088",
+        "git_blob": "469ecd8b57efd27d8e6740054a1a2eca3295ca25",
+        "bytes": 9419
+      },
+      "engine/mini-backend/.gitkeep": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0
+      },
+      "engine/mini-backend/Cargo.toml": {
+        "sha256": "fffecb982f0d4f3866b135dd1afad1721a9ba6712fa05e46ded03b32ea242edc",
+        "git_blob": "fa3f505e0b7db2cb4cd18b65b21391fe19d44f7f",
+        "bytes": 284
+      },
+      "engine/mini-backend/src/lib.rs": {
+        "sha256": "bba5f62a24a6a4b31fcff32e62627b271bf8056331d9571b5489f5e9d8c346a9",
+        "git_blob": "b681c2305f6e692d13aafb39a29017e22bcec3b6",
+        "bytes": 3585
+      },
+      "engine/native/tsnet/NOTICE.md": {
+        "sha256": "23632c7d7953e9eb22d3a994e9eb4e17e448489f97c3fdf77ef299ab19f09c46",
+        "git_blob": "37cb876bee93d9d11d400d378b04027300143249",
+        "bytes": 1327
+      },
+      "engine/native/tsnet/README.md": {
+        "sha256": "bcb163c7fc026a750ef5ebcb24ebdb0e6b9af0bddd654a5f61624feeb5b55488",
+        "git_blob": "1d73ca107eb28b078f8229276b154c7ec96ea26e",
+        "bytes": 8515
+      },
+      "engine/native/tsnet/ci/check_elf.py": {
+        "sha256": "ac4f25dd665d1a3739c5bf625020dfcb51c5147979be5e54f5250ce04329355d",
+        "git_blob": "25dd2020a379c5c71db3b2b7cfa802937f39f44b",
+        "bytes": 853
+      },
+      "engine/native/tsnet/ci/package.py": {
+        "sha256": "93350f5e7fc0ba44791657a9d92de957e401b2b3fe2d6998f2686fbd7831b3ec",
+        "git_blob": "d061f522f93a242f11e38c7b3a3ae83c1f5cdf48",
+        "bytes": 3169
+      },
+      "engine/native/tsnet/ci/prepare_rust.py": {
+        "sha256": "8665f63cf79c366ed514483d6b56fca3020aad092e07f9bcc2138147acb34433",
+        "git_blob": "a164db02269fdb404f02f0ae4a839884c7bd777d",
+        "bytes": 985
+      },
+      "engine/native/tsnet/ci/smoke_abi.py": {
+        "sha256": "7e0c9bf5b0755896b82764731c0ec5b34a13a8cc626bf2e322e06d76076e22a8",
+        "git_blob": "51bf1a9a86b8f50b3eb2b1207c9a92ea01bbb8c5",
+        "bytes": 1737
+      },
+      "engine/native/tsnet/ci/static_check.py": {
+        "sha256": "5e3fb2f91dfbc94e1d478bd0027599ca37f537735ad8299126029b05628fd021",
+        "git_blob": "0082d480d195e4365f09db55cb11d51dd0583d6f",
+        "bytes": 2797
+      },
+      "engine/native/tsnet/ci/windows_toolchain.py": {
+        "sha256": "83731916498641a5391d107e85f5469e6d1f085322ae6b3cd30b467647f5fb4b",
+        "git_blob": "59b8a4a5ae1eedc885111586539725e870dd6c45",
+        "bytes": 1685
+      },
+      "engine/native/tsnet/go.mod": {
+        "sha256": "cb4aa1aa01ff4dfd2a9a12917e97a08e228d623081d618650d5576b974c58558",
+        "git_blob": "59672422cc229e074edaaf87ac2582fee13931c5",
+        "bytes": 28333
+      },
+      "engine/native/tsnet/go.sum": {
+        "sha256": "ababe2078cb4318f0cad4c2cf1044033c987a1d101a1aba83cb3bb60beb0478e",
+        "git_blob": "1f217995635e13b6ed0f70784529220b9b163b06",
+        "bytes": 147427
+      },
+      "engine/native/tsnet/include/oreach_tsnet.h": {
+        "sha256": "93e67158fa9c5e8907b357e02169f8a1ab70a1d1a7f4b41363b6a36af36ae838",
+        "git_blob": "480892b838c1fa382eb4574901d5a5be6287a9b3",
+        "bytes": 1183
+      },
+      "engine/native/tsnet/internal/bridge/bind_error.go": {
+        "sha256": "0886ff7c70c29895422fff33a9238e28accc1a6fa08ed19144b51e8109e8353a",
+        "git_blob": "5a69c6566cdc359b4f1e2de08b470b86b4cbf450",
+        "bytes": 1228
+      },
+      "engine/native/tsnet/internal/bridge/integration_test.go": {
+        "sha256": "597cad18cce4bf44541f955cade865c530f98e97d7d2d3ce874bccd496304501",
+        "git_blob": "3241a9f69eaebf052447845dc90fb722c4cfb371",
+        "bytes": 12222
+      },
+      "engine/native/tsnet/internal/bridge/io.go": {
+        "sha256": "321fa48d5ad340513ec5cc13116c9c9de2994917d3ca504f57ba9f24d7add2ec",
+        "git_blob": "2a7d9fdd36306311c47d18751a9fb58817a833de",
+        "bytes": 9227
+      },
+      "engine/native/tsnet/internal/bridge/network.go": {
+        "sha256": "22b5dd43e767bce420f82a514da5203a0bbd6872e27113cc09a539698b568d49",
+        "git_blob": "cc4b0b4d000c05f13556044b5774f33197dd17a6",
+        "bytes": 1014
+      },
+      "engine/native/tsnet/internal/bridge/network_android.go": {
+        "sha256": "ead6ef45f696ccad2d44b81036e36f4ce93c18e309bce72025b028a9bc9e968f",
+        "git_blob": "8993bcefc26c19cd334a472c9678c988af2a1384",
+        "bytes": 2060
+      },
+      "engine/native/tsnet/internal/bridge/network_other.go": {
+        "sha256": "7aa839068d9c469f0c3455846d9aadf407a7d1a6b474640250dbbe07149bd39c",
+        "git_blob": "3517701c52675f152e989ee05d206ba6f965e527",
+        "bytes": 212
+      },
+      "engine/native/tsnet/internal/bridge/node.go": {
+        "sha256": "80f501d88f46623fa429d366712a4913798eefd4a6a4213293de620861a3c8aa",
+        "git_blob": "c2d291eab2ee3f45f9561935ba6ed60dbfabd943",
+        "bytes": 10007
+      },
+      "engine/native/tsnet/internal/bridge/registry.go": {
+        "sha256": "6fb2150907583655804b928506567cf966b01bafe6e071fc12f4134d259ab4b9",
+        "git_blob": "bb68354d421a267315966a8f8082940edd8ec240",
+        "bytes": 4995
+      },
+      "engine/native/tsnet/internal/bridge/shutdown.go": {
+        "sha256": "875debd04e4e89340c4a823cd92da4dcf8a9a3671546240bf269a22a6523f169",
+        "git_blob": "86cc20462a27fb12662b8e71c49c72d893f3ee4d",
+        "bytes": 1170
+      },
+      "engine/native/tsnet/internal/bridge/shutdown_test.go": {
+        "sha256": "a52c1de6d8a6a78f7a0d1a7f8db9fa5adada3251c9cf7e60e7004d876f9391c5",
+        "git_blob": "fc56c4c9c57762f58bb4e857e9099546a0c6b2b6",
+        "bytes": 4517
+      },
+      "engine/native/tsnet/internal/bridge/types.go": {
+        "sha256": "2f3908f3f496a71e6072314497be82f3a2a2bd1fcc1c7a5dea19d1c8c27ced5d",
+        "git_blob": "00bfa951b29845a99174d3e9cde2ca5d17af89ed",
+        "bytes": 4514
+      },
+      "engine/native/tsnet/licenses/AGPL-3.0.txt": {
+        "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee",
+        "git_blob": "0c97efd25b5974b974ed9a8a18207bc4f55bb338",
+        "bytes": 34020
+      },
+      "engine/native/tsnet/licenses/GO-BSD-3-Clause.txt": {
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+        "git_blob": "2a7cf70da6e498df9c11ab6a5eaa2ddd7af34da4",
+        "bytes": 1453
+      },
+      "engine/native/tsnet/licenses/TAILSCALE-BSD-3-Clause.txt": {
+        "sha256": "a7ca6186a7963a0a60740f6047760eecd7a0234e8c38bd7e1e0bbcb324bda45b",
+        "git_blob": "ed6e4bb6d6ba6a9eef28bc54b350adab57c12f14",
+        "bytes": 1515
+      },
+      "engine/native/tsnet/main.go": {
+        "sha256": "0744cde1c923f5e9cc70c7a2a40016148ea186825681252359c7ea0a1f049853",
+        "git_blob": "24e3836d64485c72b50026fedada392de9c82a8f",
+        "bytes": 2634
+      },
+      "engine/native/tsnet/upstream-sources.json": {
+        "sha256": "02a9b531ed37c13632feedca5157d181bad44357011ed3b9c13f74b88fce1399",
+        "git_blob": "b36b705c85fba02902637a7c859314aa5545c29e",
+        "bytes": 1964
+      },
+      "engine/tunnel/.gitkeep": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0
+      },
+      "engine/tunnel/Cargo.toml": {
+        "sha256": "04157d70c81f12a3578b35edf614990dcf7ff973f9ecff540fdf45e35b1fd617",
+        "git_blob": "42e8df49dce509a1c38c0c216e6c66fbc888fcc3",
+        "bytes": 368
+      },
+      "engine/tunnel/src/lib.rs": {
+        "sha256": "6cd0a0c310b58d2a5ee804b2f1776732af06ae954dcb652193c751894393266b",
+        "git_blob": "b8c2d9b1729359bcf691e1b0c652c107d7554d68",
+        "bytes": 746
+      },
+      "engine/tunnel/src/native.rs": {
+        "sha256": "e6be7f8728b60ca3ba5de2090ab2d618d046b9bfa652c8c312f9a325f58fe851",
+        "git_blob": "fa6c1e4f39b90cc750243d05a6d6d6a6d6369e08",
+        "bytes": 5702
+      },
+      "engine/tunnel/src/network.rs": {
+        "sha256": "72f2d658f518c58d49884f9625b87733168a3fa1fac68f55f6fbcc6cf69be1cf",
+        "git_blob": "a4453120fe87f93cef86f6186541241289dcbf3a",
+        "bytes": 636
+      },
+      "engine/tunnel/src/session.rs": {
+        "sha256": "615af72ee4ba6de9e707df0b2de7bdbfc345391765c9c4e6b6b9ef54417e5aaa",
+        "git_blob": "4c8bc02c905c1d9f6232b89528936c76546b633d",
+        "bytes": 9162
+      },
+      "engine/tunnel/src/types.rs": {
+        "sha256": "92f8d83ab45224f3e3ee878ead169c6790e517eb4b03778ca83bba39874474cd",
+        "git_blob": "5179793266b319da0cce881ef6909df555088129",
+        "bytes": 3343
+      },
+      "engine/tunnel/tests/native.rs": {
+        "sha256": "c501f5427c97851f07e05b5639c4ee4bd163e3d1dc67749ab0860fb49aa1db79",
+        "git_blob": "0bc5eaf2b779d7e121493601ab9c8ce02e8008c1",
+        "bytes": 1192
+      },
+      "tests/media/manager/README.md": {
+        "sha256": "4a280a7406f05766de976b7df7ee6b1660dc763090f19f0dc13bc7e2d2c32ace",
+        "git_blob": "ee315b32c11ba6ee38dc57dcefa091be61bb0283",
+        "bytes": 7394
+      },
+      "tests/media/manager/check_connection_static.py": {
+        "sha256": "6cbced44d320c89c830e73f3fd292c116432476d6080746a28dca079d4c9ddb6",
+        "git_blob": "380a333e28cae5f6f9cc61150be82fbe4ce355b0",
+        "bytes": 4036
+      },
+      "tests/media/manager/check_static.py": {
+        "sha256": "15fec46b13608779e0e3c7d58e3763756ba218be6eaba48ea39a7ec889a1f1ed",
+        "git_blob": "5034f138debfdde4907b7f587275f2ba234898ac",
+        "bytes": 3224
+      },
+      "tests/media/manager/cloud_stream_evidence.py": {
+        "sha256": "2df7ae4cd0564483c016af1157e1f5f8b65936c2881442712c100bc8c3e2ce15",
+        "git_blob": "2e71a45b6b0a864d651105ad7bbdb8fbb4d95785",
+        "bytes": 4018
+      },
+      "tests/media/manager/integration.patch": {
+        "sha256": "9aba568af27741e08a9b6b741cda34142e63eecb2dab87f3d3326c88aaf8ab27",
+        "git_blob": "19d62defb17df8285337b7fbc2215cb8066344c2",
+        "bytes": 3876
+      },
+      "tests/media/manager/lifecycle.rs": {
+        "sha256": "7318ac99ad16871b178adb0b3f9ed114f860fd6290b87bed6ddd7ad4e7de5d6e",
+        "git_blob": "af906f7f8b4a7e5329abde60e0a05bebc5d5ef5a",
+        "bytes": 7551
+      },
+      "tests/media/manager/pairing.rs": {
+        "sha256": "eddf975fe089698f58b7fc230bc62fabf5dab34f13c97689b841a00c8d9b611a",
+        "git_blob": "0d8541358b8bed580a6c41cfe7cb0f155e558bb3",
+        "bytes": 9623
+      },
+      "tests/media/manager/patch-bases.json": {
+        "sha256": "1cde743d1ae69606fb17f8f730df5a95ee0e849455bfd55769e6303585cf669f",
+        "git_blob": "6d76ae6a4867501f815a097da9a36ec309c34a62",
+        "bytes": 507
+      },
+      "tests/media/manager/real_windows_host.rs": {
+        "sha256": "8e100ba0314e21e08f52d448a5e7fdfa3db3ea2002b59563041ec546a90811fb",
+        "git_blob": "6b44a0c13d426a302a0319c9e18ac868516f594a",
+        "bytes": 7893
+      },
+      "tests/media/manager/stream_change.rs": {
+        "sha256": "1a5640f4586f0a77050553fe9e0bb5af6e91bbc245d24a3b9b69053137d08a6a",
+        "git_blob": "7aa332a5f06337a845e388a6c50bbb8726c19f21",
+        "bytes": 18147
+      },
+      "tests/media/manager/stream_support.rs": {
+        "sha256": "77b41f0feb0fdbe6006db00341e855e75fc6fd062a12943673fffb74b12411dc",
+        "git_blob": "e63c24ff9b855f0e2cc0e4ab3ac2fb5cb2ba62e4",
+        "bytes": 24275
+      },
+      "tests/media/manager/stream_wire.rs": {
+        "sha256": "a5ec1f8842c87752e8a1919603109f62d638b353c391728954c1f6cce73de224",
+        "git_blob": "d24038bf773e07d16b5ec52f2888ac607857f332",
+        "bytes": 18643
+      },
+      "tests/media/manager/support.rs": {
+        "sha256": "84df5bd0c6b914fa3f8fa8621e5e2e1284079b16417cb7b680fec74bdbd2900d",
+        "git_blob": "5dd4f1536aeccda8479d0a3f45a753607d138ffd",
+        "bytes": 12813
+      },
+      "tests/media/manager/transport-integration.patch": {
+        "sha256": "36fb8518f87d480e1168e75e5ef09b3896c717e6cc9d9d851cc525ac2ed65dd1",
+        "git_blob": "048605d69afb20c0d1399196330a909a8666d51a",
+        "bytes": 1603
+      },
+      "tests/media/transport/Cargo.lock": {
+        "sha256": "7af36f067a53c0f881a9256f348408cf18a2a4e4b324cb5bb7ab51db6b5397ef",
+        "git_blob": "20ef7bd16b41c38057d20a60149c61f9c2ceee66",
+        "bytes": 32005
+      },
+      "tests/media/transport/Cargo.toml": {
+        "sha256": "311ded03346d73aedb678f5d09bc13bed1cdcc122a30ac9aa42a88efbf14ac7e",
+        "git_blob": "dc64715f122110a7157ce08644c3d5d4b4f8422b",
+        "bytes": 581
+      },
+      "tests/media/transport/README.md": {
+        "sha256": "ef9dcac656b3dc54227cac697487276bb5c8132eda9b5d7c9e0c96d1d9b43358",
+        "git_blob": "dbb069edf1c51515be566c07050c027b1bfb40f7",
+        "bytes": 6982
+      },
+      "tests/media/transport/approved_transport_evidence.rs": {
+        "sha256": "027d90e65f0a929649c19640a6b0c7ae735372df01510054f0b6db87dc9d5809",
+        "git_blob": "1e2a57b4384c080337538bd46b650a462b19947d",
+        "bytes": 1921
+      },
+      "tests/media/transport/approved_udp.rs": {
+        "sha256": "920830422495beff729d7cdeedaf64bdc25cc6e9582779f3150b20f86e4a129a",
+        "git_blob": "96941ec10acf7799db2fdf618b17658dc0538db0",
+        "bytes": 9316
+      },
+      "tests/media/transport/cloud_evidence.py": {
+        "sha256": "05497eb06fa6d2910a417ae12c08df478c3ac1edbe28e728e24ff09b0b80ac5b",
+        "git_blob": "65b51016a71f426db48c210bc07e04059241ac6d",
+        "bytes": 5015
+      },
+      "tests/media/transport/cloudcontrol/control_test.go": {
+        "sha256": "e897c5aa4f08a8982eddc6d2424c994b552c78c449e369904094c531f87a5788",
+        "git_blob": "b3a8dc1666edd50dd4fd32e4e632e7a96f0d325b",
+        "bytes": 1779
+      },
+      "tests/media/transport/mtu.rs": {
+        "sha256": "f697794f29bcda5ecdcb1cbc63d40d3e1a1c3204976f570d64d9370a9998c5ea",
+        "git_blob": "190becaba6b83f3b3a7ef8b2524ea293ad22ac71",
+        "bytes": 4251
+      },
+      "tests/media/transport/quic_faults.rs": {
+        "sha256": "2616fcfd7254aa11643eadb45cb773c85477b2325d26d2c910b0f1be2d802f8a",
+        "git_blob": "0542aeca0c41646671cc9a8984e9f9d705b7d4d2",
+        "bytes": 7066
+      },
+      "tests/media/transport/quic_path.rs": {
+        "sha256": "6930080e446327a5cb6cd6e80ce23ec33330020b89421e8e24442411784ded59",
+        "git_blob": "9587d4bb024cc5bd53a34b8c7d132400e25e96ea",
+        "bytes": 5021
+      },
+      "tests/media/transport/quic_routes.rs": {
+        "sha256": "0cc059b527b822e8b995cca2b90f6e17b8d13bb5ee404495d540ce8914e78bc1",
+        "git_blob": "c1a7de62550684b47daab11c2c84ff926b868194",
+        "bytes": 10313
+      },
+      "tests/media/transport/run_cloud.py": {
+        "sha256": "5e3f9aa0cb18f40a0cd59af144e5618c536992d0f950e1b3cf42d750235c8f8b",
+        "git_blob": "d29f7cd52e685bfbdd2d5a895b9c3393187002eb",
+        "bytes": 14701
+      },
+      "tests/media/transport/static_check.py": {
+        "sha256": "a91b3b0a045a56cc4e4ac674fdabc5457ee5f0127753917c6e2e9f8569b2174a",
+        "git_blob": "2b381224e738fcd72bfa7ef1c5c8df68e0b1394b",
+        "bytes": 3300
+      },
+      "tests/media/transport/stream_epoch.rs": {
+        "sha256": "34a322d16122f238a9cae42f3d1614e83a76da6f4706604297b114c4c19aa563",
+        "git_blob": "f136fed9785efb1ff6e6b9ef5b9070e9431adbb4",
+        "bytes": 16780
+      },
+      "tests/media/transport/stream_epoch_codec.rs": {
+        "sha256": "df5fe3e167091b8888e83a78c226573752cece31afef3ae7b9b0c816568e29d3",
+        "git_blob": "2124e98fcf1d125db5e619c33e923d73c964cc7a",
+        "bytes": 4458
+      },
+      "tests/media/transport/stream_epoch_support.rs": {
+        "sha256": "a7d42efc91609cb1b23e5701ed9002b7bc9fdb9fcddae99a9a96f64c50c7db72",
+        "git_blob": "9c7d090be4b76efa253c88c7bcee786fbd70573c",
+        "bytes": 5582
+      },
+      "tests/media/transport/stream_epoch_tailnet.rs": {
+        "sha256": "d0ac91b4f570ea258e07d3484f0336712e2c6ca0ebded081a66a0336e58f234b",
+        "git_blob": "dc7629afd2ff3b93b122c1065f3c5a488df7f7dd",
+        "bytes": 11286
+      },
+      "tests/media/transport/support.rs": {
+        "sha256": "2a6d936fa9cb191c006d63e9aa53da50fead07fff3d8dd1838d1f5290587a955",
+        "git_blob": "96238e3e8f0a2545baf9dc8d3c8e6743a422594a",
+        "bytes": 14522
+      },
+      "tests/media/transport/tailnet_limits.rs": {
+        "sha256": "d86e3270f35aab46ec40e66eeff804118443d88844ba9f6bb49a99e0e1c66a61",
+        "git_blob": "dcf90dfc1982e47304a0d31ce8288b6c96e4e9ef",
+        "bytes": 3152
+      },
+      "tests/media/transport/tailnet_media_cloud.py": {
+        "sha256": "453d289bc2f9672b17ca335d96188c478dc8c3798c4ef04833f675e74fc403aa",
+        "git_blob": "050cb510f7fc1003a3314c30af06466ae2b79cbc",
+        "bytes": 10432
+      },
+      "tests/media/transport/tailnet_media_cloudcontrol/control_test.go": {
+        "sha256": "76a9a708101df531e36f8c1010fa50e9703ac41182593d4e9c5f3613558cdda5",
+        "git_blob": "d1af030dfdb06ec77432d4e017740c1ff1b42a78",
+        "bytes": 2905
+      },
+      "tests/media/transport/tailnet_media_consent.rs": {
+        "sha256": "2fc941857bccde5e67fe9f09942ece80bbd352e40438d494d2043c7714ecebce",
+        "git_blob": "b47852cff000148416540d99a73a32ee28112d87",
+        "bytes": 5201
+      },
+      "tests/media/transport/tailnet_routes.rs": {
+        "sha256": "2ec2d1e5b79ac73c842a48b5e313d47277531d29526b0d99c8dba4938170d0e4",
+        "git_blob": "fd012c108f9662422a2a7de800d78c9935f05862",
+        "bytes": 8034
+      },
+      "tests/media/transport/tailnet_socket.rs": {
+        "sha256": "5d10a5f68ee98b419d9472ab647c6f6c88fd522fc16981427d7342e50f1f48a5",
+        "git_blob": "05087efc92341fce2c910c706d726078d457878f",
+        "bytes": 5831
+      },
+      "tests/media/transport/tailnet_stream_evidence.py": {
+        "sha256": "b34a57cba0aafb8f6652ceb8e98a7dad03cf2100e8a8587d871ff1d02f50fa90",
+        "git_blob": "f29b0e5fa1ec778451e595e14b0ef9da986374ec",
+        "bytes": 4200
+      },
+      "tests/media/transport/test_cloud_evidence.py": {
+        "sha256": "30b87a4b4e7cb7949f50977d32123d4636a5bcc03a6a9a8aed529665063bfc82",
+        "git_blob": "dfb9bd934d662193933bd0a331a7fcaccb25b4af",
+        "bytes": 3736
+      },
+      "tests/media/transport/test_tailnet_stream_evidence.py": {
+        "sha256": "bf5efab69f0146c256f2fcc3bf94f66bcdf9d48b4e0624d220e8ed277251f64f",
+        "git_blob": "e67cbbde7bb52cf4050896cc2e7ebd5edd627f91",
+        "bytes": 5797
+      },
+      "tests/media/transport/udp_impairment.py": {
+        "sha256": "23efff90563d2c2e6e3b2d61f747597eb8e8d5044fddd7b81826aca0414d3b78",
+        "git_blob": "995b233b9fe2be54aaa65bd3d621322eac23173b",
+        "bytes": 4229
+      },
+      "tests/media/transport/unit.rs": {
+        "sha256": "7b2ee7b075755e268324c65e5c701237b0547ff03c7d76d2911e8f95ee270455",
+        "git_blob": "e503ab04ae7dbfe159baf805019f844c2b62e90e",
+        "bytes": 2499
+      }
+    },
+    "native_sha256": "7f44e4e6252b0d98af0a197356591f7ef42b1f7b0cdeba61f3c6e8b3ecbbd170",
+    "negative_evidence_cases": [
+      "oreach_sha",
+      "run_id",
+      "run_attempt",
+      "testcontrol_exit_code",
+      "media_presented",
+      "stream_stages",
+      "missing_method",
+      "duplicate_method",
+      "ignored",
+      "wrong_count",
+      "wrong_filtered",
+      "failed_tail",
+      "missing_stage"
+    ],
+    "media_presented": false,
+    "input_feedback_verified": false,
+    "evidence_directory": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/run-46775947774-attempt-1/artifact-15554023077/stream-tailnet-434/evidence",
+    "artifact_id": 15554023077,
+    "exact_method_elapsed_seconds": 57.08
+  },
+  "local_verification": {
+    "pure_python_test_groups": 6,
+    "launcher_mock_scenarios_each_revision": 7,
+    "baseline_false_positive_reproductions": 4,
+    "shutdown_fixture_models": 5,
+    "final_raw_negative_cases": 13,
+    "scripts_and_records": [
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/mock_tailnet_launcher.py",
+        "bytes": 7744,
+        "sha256": "b8f8ee7496f22dbdcde6ed25bcaddc2c7ff9a8e98acc99dce8d88aea00042635"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/audit_434_sources.py",
+        "bytes": 4644,
+        "sha256": "87c54c9db6ac8c2b2f96c4116033419a64a6a743256f0e0f9ce848bc655f1c25"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/legacy_validator_counterexamples.py",
+        "bytes": 1746,
+        "sha256": "58f9d4565f1346f9675f99a8293efdb07de11ebc7301a24eaac3b758b9c15c82"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/verify_shutdown_fixture.py",
+        "bytes": 2821,
+        "sha256": "bb7c069f8b39d27c51a3fdd21a274d7d89edb050c38b8a30bbf6e5771df8cc64"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/collect_run.py",
+        "bytes": 4011,
+        "sha256": "227bfb90dee77c43d80cc5f4e2d0f39b87c433e0b9c8c2e201348d00ed3ecb90"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/verify_run_evidence.py",
+        "bytes": 7060,
+        "sha256": "2747787faa78a84f9d43018581f9ad3b6c8f488fa09170d542be624ce86dd72a"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/finalize_434.py",
+        "bytes": 11182,
+        "sha256": "46f2912e2edf2c64b800765f3260c08712ffc83d0ce9a0abe925fb90a0f68e55"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/434-launcher-mock.json",
+        "bytes": 3847,
+        "sha256": "93dfcb3ad18244336de1aef621af1e6141f6466ef65ead02686dee0954061e51"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/434-launcher-mock-v2.json",
+        "bytes": 3847,
+        "sha256": "93dfcb3ad18244336de1aef621af1e6141f6466ef65ead02686dee0954061e51"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/434-source-audit.json",
+        "bytes": 2603,
+        "sha256": "9e67b998c6b857da4213f710d2352ea0d90f593d2b10300f039f2c699c8ad8a5"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/434-validator-counterexamples.json",
+        "bytes": 552,
+        "sha256": "47ce8b35e5294e6aa047445fffa95a45d7f3251c1c599b148b1c7192b68a9735"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/434-shutdown-fixture-audit.json",
+        "bytes": 1312,
+        "sha256": "5c0cccfd35f22d664fd8e5433f74b1de9ed7a478413f3bcd63d13be0f202fd7c"
+      },
+      {
+        "path": "C:/Users/HEI/.fastctx/world/conversations/codex-6a75f102/scratch/434-original-source-methods.json",
+        "bytes": 1560,
+        "sha256": "7acc6fd8ec3adfd948ba428695c95ac941d1fea0c7c1bf9c758d32d11194004d"
+      }
+    ]
+  },
+  "original_three_wire_methods_byte_identical": true,
+  "public_interface_delta": [],
+  "media_presented": false,
+  "input_feedback_verified": false,
+  "fps120_verified": false,
+  "media_adapters": "controlled_test_fixtures",
+  "parent_reports_uncommitted": true,
+  "remaining_parent_integration": "父最终整合候选需重跑；实际视频、120FPS及平台设备呈现另验",
+  "failures_and_fixes": [
+    {
+      "run_id": 46773738636,
+      "attempt": 1,
+      "stage": "new format preflight",
+      "cause": "基线13份route/client及其测试存在格式差异，位于本任务写集之外",
+      "fix_commit": "7501ed04268b2e684ff05778aa4f3162996df790",
+      "fix": "新加格式预检限定oreach-core，所有实际测试门禁保留",
+      "original_log_lines_reviewed": 1645,
+      "original_format_diff_applied": false
+    },
+    {
+      "run_id": 46774159954,
+      "attempt": 1,
+      "actual_passed_count": 21,
+      "failed_method": "tailnet_server_first_profile_and_revocation_at_stream_stages",
+      "cause": "stream_wire.rs:486 host.shutdown单次unwrap在授权retirement线程尚未join时收到Busy",
+      "fix_commit": "025c1829d2667864a036f779166c7e07308c7f2a",
+      "fix": "独立方法沿原5秒wait预算仅重试Busy，其他错误立即失败，增加完整九阶段开始与join完成日志",
+      "stage_deadlines_preserved": true,
+      "original_failed_log_rejected_by_validator": true
+    }
+  ],
+  "execution_constraints": {
+    "independent_execution": true,
+    "subagents_spawned_or_contacted": false,
+    "local_native_build_or_media_execution": false,
+    "only_branch_pushed": "codex/stream-tailnet-cloud",
+    "dispatch_count": 0,
+    "automatic_push_runs": 3,
+    "parent_committed": false
+  }
+}

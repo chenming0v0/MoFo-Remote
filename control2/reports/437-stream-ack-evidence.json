@@ -1,0 +1,1251 @@
+{
+  "task": 437,
+  "status": "completed_authenticated_ack_capture_and_core_cloud_regression",
+  "owner": "codex-b0a83628",
+  "root": "C:/Users/HEI/Desktop/MoFo-Remote(2)",
+  "worktree": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-437-stream-ack",
+  "branch": "codex/stream-ack-cloud",
+  "baseline": "b6646467d70076b002da774a97a99b7ef2e5a03d",
+  "dependency_head": "d196889c28bc0b24b6e95e3ae753fc88e6d9a79c",
+  "dependencies_read_only": [
+    {
+      "original": "58115978b44885176b460504c67b9017bc83acba",
+      "local_cherry_pick": "31fb639ff5d1f93728a2a683fb6ce5fc1fac946b",
+      "paths": [
+        "engine/host/windows/src/config.rs",
+        "engine/host/windows/src/lib.rs",
+        "engine/host/windows/src/observation.rs",
+        "engine/host/windows/src/process.rs",
+        "engine/host/windows/src/stream_change.rs",
+        "engine/host/windows/src/stream_modes.rs",
+        "engine/host/windows/src/worker.rs",
+        "engine/host/windows/upstream/0001-oreach-controlled-host.patch",
+        "engine/host/windows/upstream/NOTICE.md",
+        "engine/host/windows/upstream/STREAM-MODES.md",
+        "engine/host/windows/upstream/patch-hashes.json",
+        "engine/host/windows/upstream/stage.py",
+        "tests/media/windows-host/stream_change.rs"
+      ]
+    },
+    {
+      "original": "0b1f4bc17d9b59808a585b27bd7afa1cfa523582",
+      "local_cherry_pick": "ac2a0a0b83ac54df602505087164e2c33e72c458",
+      "paths": [
+        "engine/client/windows/src/lib.rs",
+        "engine/client/windows/src/native.rs",
+        "engine/client/windows/src/sink.rs",
+        "engine/client/windows/src/stream_observation.rs"
+      ]
+    },
+    {
+      "original": "0f7a69b3d2526b0388617755f104bf6a6711bd3d",
+      "local_cherry_pick": "d196889c28bc0b24b6e95e3ae753fc88e6d9a79c",
+      "paths": [
+        "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/WindowsCurrentStreamConfiguration.kt",
+        "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/WindowsMediaPlatformPort.kt",
+        "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/WindowsStreamConfiguration.kt",
+        "desktopApp/src/test/kotlin/io/github/chenming0v0/oreach/desktop/media/shared/WindowsCurrentStreamConfigurationTest.kt",
+        "tests/media/windows-host/host_harness.rs",
+        "tests/media/windows-host/run_stream_change.py",
+        "tests/media/windows-host/stream_change_evidence.py",
+        "tests/media/windows-host/test_stream_change_evidence.py"
+      ]
+    }
+  ],
+  "own_commits_only_for_parent": [
+    {
+      "sha": "7eaca239598508696edfc59d9aa4f3f5ee6b13ab",
+      "title": "feat: 采集认证控制读者的原始流回执证据",
+      "body": "在本次有效客户端授权中通过显式环境配置启动专用诊断采集。唯一控制读者完成角色、会话、授权代次、当前wire标识及租约校验后，保留实际result_ack的原始JSON body；有界队列将文件写入与控制保活分离。\n\n独立写入线程保存原始字节、解析投影及摘要，真实flush、sync_all和关闭后生成封存文件。队列丢失或磁盘失败只使证据失败，不参与媒体结果判定。Windows runner显式开启并登记本次source/run/attempt，验证器拒绝缺ACK、错身份、顺序、截断、投影篡改及未完成封存。\n\n新增真实认证QUIC和管理链回归入口，保留原8项合同、18项manager/wire、4项生命周期及20项Python证据用例；增加7项文件反例和6项Rust方法。只允许指定ACK分支执行独立云端验证；原分支格式门禁保持全工作区。\n\n本机验证：27项Python文件/mock用例、源码静态检查、UTF-8/LF和git diff --check通过。Rust编译、格式及实际收包回归由真正GitHub hosted云端执行。",
+      "paths": [
+        ".github/workflows/stream-manager-control2.yml",
+        "engine/core/Cargo.toml",
+        "engine/core/src/media_manager/control.rs",
+        "engine/core/src/media_manager/control_reader.rs",
+        "engine/core/src/media_manager/mod.rs",
+        "engine/core/src/media_manager/state.rs",
+        "engine/core/src/media_manager/stream_ack_evidence.rs",
+        "tests/media/manager/cloud_stream_evidence.py",
+        "tests/media/manager/stream_ack_evidence.rs",
+        "tests/media/manager/stream_ack_writer.rs",
+        "tests/media/windows-host/run_stream_change.py",
+        "tests/media/windows-host/stream_change_evidence.py",
+        "tests/media/windows-host/test_stream_change_evidence.py"
+      ]
+    },
+    {
+      "sha": "2747b6fe5fad4672a2401701a1678fc67d8172f8",
+      "title": "style: 回填认证回执采集的云端格式",
+      "body": "依据真实GitHub hosted运行46775309927/attempt 1的rustfmt.diff，仅回填本任务state、采集模块及两份专用Rust测试的格式。\n\n已核验来源7eaca239598508696edfc59d9aa4f3f5ee6b13ab、artifact API size/digest、ZIP CRC和format-review中的补丁摘要。未在本机运行Rust格式器；语义保持，git diff --check通过。",
+      "paths": [
+        "engine/core/src/media_manager/state.rs",
+        "engine/core/src/media_manager/stream_ack_evidence.rs",
+        "tests/media/manager/stream_ack_evidence.rs",
+        "tests/media/manager/stream_ack_writer.rs"
+      ]
+    },
+    {
+      "sha": "50d36fc0f0306336979000e4705f2910476d7a15",
+      "title": "fix: 完成回执封存发布并修正写入测试入口",
+      "body": "封存先写入pending文件，flush、sync_all和关闭成功后才发布closed文件，使封存自身I/O失败不能留下可验收的完成标志。队列饱和测试同时校验真实失败封存及丢失计数，保持采集失败不改变媒体结果。\n\n真实云端46775485053/attempt 1已通过原8+18+4回归、新4项认证收包/管理链及27项Python证据测试。证据门禁发现私有写入测试执行0项：media.rs通过path将模块命名为media::manager。修正workflow过滤与精确方法清单，继续严格拒绝缺失方法。\n\n该run的实际原始ACK归档已核API摘要/大小/ZIP CRC；独立文件验证确认一份分段QUIC接收body与发送端逐字节一致，另一份含同批准双切的两个ACK。完整通过状态仍由新SHA的真实云端回归决定。",
+      "paths": [
+        ".github/workflows/stream-manager-control2.yml",
+        "engine/core/src/media_manager/stream_ack_evidence.rs",
+        "tests/media/manager/cloud_stream_evidence.py",
+        "tests/media/manager/stream_ack_writer.rs"
+      ]
+    },
+    {
+      "sha": "6031d1d55739eb00a627b4471e58335ea1862ca0",
+      "title": "style: 对齐回执失败封存测试的云端换行",
+      "body": "按真实云端46776037441/attempt 1的rustfmt.diff回填一处调用链换行。已核source SHA、artifact API size/digest、ZIP CRC和补丁摘要；不改变测试断言或生产逻辑。",
+      "paths": [
+        "tests/media/manager/stream_ack_writer.rs"
+      ]
+    }
+  ],
+  "head": "6031d1d55739eb00a627b4471e58335ea1862ca0",
+  "remote_head": "6031d1d55739eb00a627b4471e58335ea1862ca0",
+  "worktree_clean": true,
+  "own_files": {
+    ".github/workflows/stream-manager-control2.yml": {
+      "bytes": 6057,
+      "sha256": "87454c2a8bb7faa9525b4506f5a69903bbefbae189d9d8877d06e40b352dc09e"
+    },
+    "engine/core/Cargo.toml": {
+      "bytes": 1446,
+      "sha256": "e386b1f86050444f0614f667b1e396ff298c69f18cc3afbad6b67414525deec5"
+    },
+    "engine/core/src/media_manager/control.rs": {
+      "bytes": 9320,
+      "sha256": "59a1e64053aa5e9cc35a16ee45acc7e940a6b7c9659f9a5e76f82408e0dbba28"
+    },
+    "engine/core/src/media_manager/control_reader.rs": {
+      "bytes": 3883,
+      "sha256": "a08c40ad8df441e1a050d544014a8810f4552f08dc20e6945234a006f5ce5f68"
+    },
+    "engine/core/src/media_manager/mod.rs": {
+      "bytes": 2041,
+      "sha256": "4b16389a7d417ca94776b59b788729e43ebe0d3bffc83cdc1ed792397218d721"
+    },
+    "engine/core/src/media_manager/state.rs": {
+      "bytes": 17961,
+      "sha256": "37ea20d9891b1b6f7e89c9d56a80386d481172cc5ef93829a61af31f01a79a61"
+    },
+    "engine/core/src/media_manager/stream_ack_evidence.rs": {
+      "bytes": 7094,
+      "sha256": "db595d93ea419b46b2caa146c4b2c8dc52bf749d45407a20d13a7c8401b2b03a"
+    },
+    "tests/media/manager/cloud_stream_evidence.py": {
+      "bytes": 7153,
+      "sha256": "d4c13aa5da98ee0d5265e235b1073fbb4c117c1bd33ce338bcf7ce51d4a2435e"
+    },
+    "tests/media/manager/stream_ack_evidence.rs": {
+      "bytes": 9157,
+      "sha256": "9901e3914d489484cb264ae2f94bcd35ec8540cce93bbe01ece0bda17f7448fc"
+    },
+    "tests/media/manager/stream_ack_writer.rs": {
+      "bytes": 2050,
+      "sha256": "7a23bab7c38f20d3f73bf9da59328441c425c7b5a82adcfa7dd3b948f30ab38f"
+    },
+    "tests/media/windows-host/run_stream_change.py": {
+      "bytes": 8187,
+      "sha256": "5b6cd510fc7e119e60196c81c0f285c593f8e7e27d3a2ceda37427474dc825f4"
+    },
+    "tests/media/windows-host/stream_change_evidence.py": {
+      "bytes": 16632,
+      "sha256": "f4c921d03604ad46eef0cbf140019faf506b471f3079f6ed3614e875c8a58eb0"
+    },
+    "tests/media/windows-host/test_stream_change_evidence.py": {
+      "bytes": 18755,
+      "sha256": "3ac75dee8d068d3e61885475d4c189aaf1394e67b75becdbc65bdd6bc7a66d71"
+    }
+  },
+  "cloud_runs": [
+    {
+      "run_id": "46775309927",
+      "run_attempt": 1,
+      "source_sha": "7eaca239598508696edfc59d9aa4f3f5ee6b13ab",
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46775309927",
+      "artifacts": [
+        {
+          "id": 15553053573,
+          "name": "stream-manager-7eaca239598508696edfc59d9aa4f3f5ee6b13ab-46775309927-1",
+          "bytes": 9418,
+          "api_digest": "sha256:d6851061e7bef6b3a7c6eebe3be8352d1a750f8f815a4bc4720f905566c983d3",
+          "sha256": "d6851061e7bef6b3a7c6eebe3be8352d1a750f8f815a4bc4720f905566c983d3",
+          "members": [
+            {
+              "file": "format-review.json",
+              "size": 219,
+              "sha256": "e9e9de8ebb0c87546b01d497916b8c18dcda86f175c3c96ae970f3839de7d910",
+              "crc32": "9395f481"
+            },
+            {
+              "file": "evidence.json",
+              "size": 312,
+              "sha256": "0bc48738dd90ed62535a8203569388e593548731c01121659737302b8600fad2",
+              "crc32": "c0e69f5c"
+            },
+            {
+              "file": "format.log",
+              "size": 15038,
+              "sha256": "9947ea09596d93907973ec58971507d134fa8eef9eea15fe0b4d8478ba3104b2",
+              "crc32": "87e15ea8"
+            },
+            {
+              "file": "rustfmt.diff",
+              "size": 14818,
+              "sha256": "a9b70b8daa22158529e1b1259974bf7ca7dcc48d9d10095765d596e982b5c9b5",
+              "crc32": "1ec69c5c"
+            }
+          ]
+        }
+      ],
+      "logs": {
+        "bytes": 27620,
+        "sha256": "6a952bc95685fa3bed080f1b1e7bf5ee3b974047ada847bb617aa9e52f481eda",
+        "members": [
+          {
+            "file": "0_manager.txt",
+            "size": 45391,
+            "sha256": "f723f158e1ca36181d94f04e0de0cc4d5a558a4b4dc85290761c6bb0527d0acd",
+            "crc32": "b67c870d"
+          },
+          {
+            "file": "manager/system.txt",
+            "size": 615,
+            "sha256": "8d785cc35f83b653fa56c12cb3e892bcd30f2544a981a7b964c675a00334cc0f",
+            "crc32": "27647ed8"
+          },
+          {
+            "file": "manager/1_Set up job.txt",
+            "size": 2266,
+            "sha256": "887bdd0411a2ef66b462033c7d585704ceb14958a139babff910590cf9d098d5",
+            "crc32": "a596787f"
+          },
+          {
+            "file": "manager/2_Require approved source branch.txt",
+            "size": 463,
+            "sha256": "54873ca4dfb6f95ec05661d8fd4f61fe5920aef0b5247d43326871c714688bc4",
+            "crc32": "2ae06f01"
+          },
+          {
+            "file": "manager/3_Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 6661,
+            "sha256": "816d3df7e25dd589dfb6b9563edd187d99dc31f3a997bc7716995a559b91680d",
+            "crc32": "2b0b01fe"
+          },
+          {
+            "file": "manager/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+            "size": 913,
+            "sha256": "5937f2afbdd16e208ebe0c282f3e692426378e827602290ba258995013c7a567",
+            "crc32": "8beb890f"
+          },
+          {
+            "file": "manager/5_Install fixed Rust.txt",
+            "size": 1342,
+            "sha256": "fd90766d13181e2195b875ae348bbe8116b522c7ea57abff1d0cb2196bcb3147",
+            "crc32": "7cb674b8"
+          },
+          {
+            "file": "manager/6_Verify committed format and source.txt",
+            "size": 27885,
+            "sha256": "2c2abab6eb4f2ca11c00dd87a7a72a78da4b0916faf952f39d5e4d647a12b067",
+            "crc32": "5ae9e417"
+          },
+          {
+            "file": "manager/9_Bind source and exact executed methods.txt",
+            "size": 1332,
+            "sha256": "3b8abe58d3ee8a0ccb9df4aac4d80d95f0e725f31921c7ab338977702cac44f2",
+            "crc32": "70841651"
+          },
+          {
+            "file": "manager/10_Upload actual results and failure diagnostics.txt",
+            "size": 2767,
+            "sha256": "f3b6d09f4d034f3cb82168b89ea668d879134f2a073b0bc7b7c1d89b82966423",
+            "crc32": "c24c95be"
+          },
+          {
+            "file": "manager/20_Post Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 1274,
+            "sha256": "79e5caefd653724043bda389c9d35e1c5eeb015a08d5221fff2f920ae0119332",
+            "crc32": "9726f4b1"
+          },
+          {
+            "file": "manager/21_Complete job.txt",
+            "size": 515,
+            "sha256": "9cb1f5b557880cf688b71e85db5a0742056820e9e8b8af838f0519cf3389c1c6",
+            "crc32": "1a5b7d9c"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "46775485053",
+      "run_attempt": 1,
+      "source_sha": "2747b6fe5fad4672a2401701a1678fc67d8172f8",
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46775485053",
+      "artifacts": [
+        {
+          "id": 15552739447,
+          "name": "stream-manager-2747b6fe5fad4672a2401701a1678fc67d8172f8-46775485053-1",
+          "bytes": 19189,
+          "api_digest": "sha256:0754e367b4803d89345087655b5a1c074e61a943ca5531c38532b7efabdde180",
+          "sha256": "0754e367b4803d89345087655b5a1c074e61a943ca5531c38532b7efabdde180",
+          "members": [
+            {
+              "file": "ack/ack-3e59feb019c6b1cab9958419bbaa5b6f.closed.json",
+              "size": 624,
+              "sha256": "3b38d29cdb8380d8e052ef483110106b1a88b8fbda2f2fcc95a19622b5200205",
+              "crc32": "902c7045"
+            },
+            {
+              "file": "ack/ack-54e83cf5c4dc70a1915f5f0843909142.closed.json",
+              "size": 624,
+              "sha256": "be36e1d19e1330c08f1e18ad55988e7271ebb34778f508bf42b4856526f8c784",
+              "crc32": "e80a850a"
+            },
+            {
+              "file": "ack/ack-3e59feb019c6b1cab9958419bbaa5b6f.jsonl",
+              "size": 2203,
+              "sha256": "be31e8334a962457da4ac9eb3560b32de69f01aaf0c32afc1af915d2d39963f2",
+              "crc32": "d1d28a66"
+            },
+            {
+              "file": "ack/ack-54e83cf5c4dc70a1915f5f0843909142.jsonl",
+              "size": 1383,
+              "sha256": "0572e256a4113683597898fdbf3348728415a61060b1b3a9a2d9bc6726e336ac",
+              "crc32": "f941edef"
+            },
+            {
+              "file": "ack/ack-54e83cf5c4dc70a1915f5f0843909142.sent.bin",
+              "size": 380,
+              "sha256": "a7464d8c2ed8531a519ebdbfb01d482e0d3234d54328552ebc16aa68edc7b46d",
+              "crc32": "1a14bc84"
+            },
+            {
+              "file": "ack-verifier.log",
+              "size": 4009,
+              "sha256": "387c01fa86912f77bc12afab73990db200558107345b12d4c53d1999cb89321f",
+              "crc32": "a949861a"
+            },
+            {
+              "file": "ack-writer.log",
+              "size": 1461,
+              "sha256": "c5babfd94fc3a8fa2881f5d9ce3cff0613e32ce05caa986e632ef5a78d7a59e2",
+              "crc32": "86b7de40"
+            },
+            {
+              "file": "ack.log",
+              "size": 4585,
+              "sha256": "d3ae86fefa95e4fc78d3c087fef167fc31787cf72f4dcbd322d8da7fc0d05110",
+              "crc32": "d7c2bc1c"
+            },
+            {
+              "file": "contract.log",
+              "size": 2472,
+              "sha256": "f2500751ebaf306b70f615acce68e5decd47c1ef8933ce521667f058fa78f3a1",
+              "crc32": "16ed44ae"
+            },
+            {
+              "file": "evidence.json",
+              "size": 14366,
+              "sha256": "102933055a721445d81c1ad16c6ce8d1b25e3ff86affd095d11e0e878abb0588",
+              "crc32": "26e5d255"
+            },
+            {
+              "file": "format.log",
+              "size": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "crc32": "00000000"
+            },
+            {
+              "file": "manager.log",
+              "size": 15873,
+              "sha256": "cdc5d00ea880ed7fd7568922370a35537d301d5a3f41197b2e6358a55964b493",
+              "crc32": "a42ff318"
+            },
+            {
+              "file": "legacy-manager.log",
+              "size": 2055,
+              "sha256": "5c888b6f1b075802ce3b60134283c995c969ff78a8e1f5b28b4f866bee31978d",
+              "crc32": "579b1374"
+            },
+            {
+              "file": "not-a-directory",
+              "size": 31,
+              "sha256": "3c53926076a2e5f619a6d4f4e54f4273069b1dd3f2ab87bc3656eb9e7d59d4bb",
+              "crc32": "6627629b"
+            }
+          ]
+        }
+      ],
+      "logs": {
+        "bytes": 41858,
+        "sha256": "bf6ca86975ee4c639416c04c94b56e5e9f644d3a2ee106a3a12c7ba755d52b48",
+        "members": [
+          {
+            "file": "0_manager.txt",
+            "size": 78178,
+            "sha256": "b611e9327a21e64a41246bdfe0e9318c2c0d411c3d62de4a3c12de06661235ed",
+            "crc32": "c3048cbb"
+          },
+          {
+            "file": "manager/system.txt",
+            "size": 615,
+            "sha256": "cef18aeec47eed1f90bb0089268a3e747cbeafbe1bcad01181084751a09fb02a",
+            "crc32": "83fd5ffa"
+          },
+          {
+            "file": "manager/1_Set up job.txt",
+            "size": 2266,
+            "sha256": "6786f6deb7efde7d90a44534ef581733b7099b00e9cf324e9688480da2834b4c",
+            "crc32": "09ad8741"
+          },
+          {
+            "file": "manager/2_Require approved source branch.txt",
+            "size": 463,
+            "sha256": "a0a81df21f6980e8362640fb65319d589f77a10f4b526fa006b2c61d959e2f68",
+            "crc32": "5069ab5d"
+          },
+          {
+            "file": "manager/3_Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 6661,
+            "sha256": "84fd0186640d7e6e780e42b25f1bd583452fe55422f4468763cf4823118a3cb4",
+            "crc32": "dc997317"
+          },
+          {
+            "file": "manager/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+            "size": 913,
+            "sha256": "45db9a1e23200b8bd4b11085b545cae4bb4e12c27ebc2f957f82e8779dd53577",
+            "crc32": "b032b12e"
+          },
+          {
+            "file": "manager/5_Install fixed Rust.txt",
+            "size": 1342,
+            "sha256": "39fec49040940b60314cdd54441d455d934537820b6a70d77aedd6b67d49590a",
+            "crc32": "34d1de4a"
+          },
+          {
+            "file": "manager/6_Verify committed format and source.txt",
+            "size": 3319,
+            "sha256": "7b54a2e80f2707c135dc5cb85f7d93ef090bae7054df8c70eeaa8ec9be96311e",
+            "crc32": "8807f59c"
+          },
+          {
+            "file": "manager/7_Run actual stream contract and manager tests.txt",
+            "size": 38309,
+            "sha256": "8fd88eb8ee312c3a546c1dc8d777e13a731fa7e22c6e7f29030eabd66c7d3221",
+            "crc32": "7f11d233"
+          },
+          {
+            "file": "manager/8_Run authenticated ACK capture and failure regressions.txt",
+            "size": 18267,
+            "sha256": "b1be85198ebc808b5389165a8ffada3926ab0b17bc2e7c0055f218f76e30a83c",
+            "crc32": "5d1e2ccf"
+          },
+          {
+            "file": "manager/9_Bind source and exact executed methods.txt",
+            "size": 2112,
+            "sha256": "79f79da2e0e008887535bd15e2d771035d2bda9b8c5271c52b54e6795522c5ed",
+            "crc32": "1ef22c35"
+          },
+          {
+            "file": "manager/10_Upload actual results and failure diagnostics.txt",
+            "size": 2770,
+            "sha256": "ddc7602237354ba893f3678fa0ffbba0064944f25437eaebb93eeda6a01349cc",
+            "crc32": "501bd2ec"
+          },
+          {
+            "file": "manager/20_Post Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 1274,
+            "sha256": "76e3f63e4d830f00fef504577ee7e0e866b1247d323bb510d5eb6fa8b69cadbc",
+            "crc32": "dae89d74"
+          },
+          {
+            "file": "manager/21_Complete job.txt",
+            "size": 515,
+            "sha256": "9571a3ce39c7bc639855e6e7880e83c1e17cf59788d82ae48a7adfa4ef8b1aff",
+            "crc32": "5b52217a"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "46776037441",
+      "run_attempt": 1,
+      "source_sha": "50d36fc0f0306336979000e4705f2910476d7a15",
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46776037441",
+      "artifacts": [
+        {
+          "id": 15553119026,
+          "name": "stream-manager-50d36fc0f0306336979000e4705f2910476d7a15-46776037441-1",
+          "bytes": 1486,
+          "api_digest": "sha256:789b78ac26904ce27fe8c7379caafa5fea7ae2d4a94bf89d608327caa120e433",
+          "sha256": "789b78ac26904ce27fe8c7379caafa5fea7ae2d4a94bf89d608327caa120e433",
+          "members": [
+            {
+              "file": "evidence.json",
+              "size": 312,
+              "sha256": "ca701779e9b65d87f439d0c223a7f84a7089db6450d3f60f26c42c0e1fd282ff",
+              "crc32": "04c0f99b"
+            },
+            {
+              "file": "format-review.json",
+              "size": 219,
+              "sha256": "69cc45c647a0c74adec446a04c5c18feef2a14010ca2809fa9dde3a5894e7286",
+              "crc32": "d2ebcbcc"
+            },
+            {
+              "file": "format.log",
+              "size": 554,
+              "sha256": "d422c5deb59050d73dc91614f7f01fdee49baa64853178575aa36b8e71bd5c94",
+              "crc32": "d70765b6"
+            },
+            {
+              "file": "rustfmt.diff",
+              "size": 709,
+              "sha256": "d670a50d1ecf308a48c663616d38cfbcfe9def8c1888b3ac5e309a92e324c6a2",
+              "crc32": "c742e666"
+            }
+          ]
+        }
+      ],
+      "logs": {
+        "bytes": 16570,
+        "sha256": "f7f34c73d70ea44ba2e4b0d2a139a1bbe70dfd948953a9ff588f39010b4e25ab",
+        "members": [
+          {
+            "file": "0_manager.txt",
+            "size": 21743,
+            "sha256": "53f04c92c8b792e6401776f6ce4b32ac9ab1393c4177073f52b462776fea5a09",
+            "crc32": "d080c7ad"
+          },
+          {
+            "file": "manager/system.txt",
+            "size": 615,
+            "sha256": "b7d341f3984d7510cd8dba57d711a73b73097e94a32845394b3538d3998c854d",
+            "crc32": "c0f26f0a"
+          },
+          {
+            "file": "manager/1_Set up job.txt",
+            "size": 2266,
+            "sha256": "389b5d821b71d58fcc5992b492f7434516582eb06b097d2ad7763a96e39f77a1",
+            "crc32": "3d7edc5b"
+          },
+          {
+            "file": "manager/2_Require approved source branch.txt",
+            "size": 463,
+            "sha256": "5756202a3c31584d96e07e3910e2d4914ce45d7b4e5ef853df49d87c4fb3ebd6",
+            "crc32": "d87be81e"
+          },
+          {
+            "file": "manager/3_Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 6661,
+            "sha256": "43f83f78fcd82def9239c5e6a99f2b2793d80169feb1b900cd5c291f97f6b7f4",
+            "crc32": "a2208735"
+          },
+          {
+            "file": "manager/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+            "size": 913,
+            "sha256": "0e7904bd43dca3616780b7bcdb33ecd9862855810181c99c16a5cb93b6031cef",
+            "crc32": "ca821108"
+          },
+          {
+            "file": "manager/5_Install fixed Rust.txt",
+            "size": 1342,
+            "sha256": "0f87ed6dd9cb4e36ba5e7418e7b44953e5e3cb3d91a2e9492cbce87a21166623",
+            "crc32": "26aaf934"
+          },
+          {
+            "file": "manager/6_Verify committed format and source.txt",
+            "size": 4237,
+            "sha256": "760e2b0147b719e9d784b7d3c2eadf00d53cb546a423cf07dc82b0f13bb9226e",
+            "crc32": "12e805f3"
+          },
+          {
+            "file": "manager/9_Bind source and exact executed methods.txt",
+            "size": 1332,
+            "sha256": "4a5d661ae649ad9646a89bd607f97a48e31c5b745cdca3332cdaaf4890d4588f",
+            "crc32": "c24df6ff"
+          },
+          {
+            "file": "manager/10_Upload actual results and failure diagnostics.txt",
+            "size": 2767,
+            "sha256": "7d602eac3d8903b6b4fa61b2e75970cc6dff22e7d24c9da8baeb790102152846",
+            "crc32": "5c43eeab"
+          },
+          {
+            "file": "manager/20_Post Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 1274,
+            "sha256": "3892c0256c1af6679133920f5751c06f4cd75d68d2cf71e6df16767440df43a3",
+            "crc32": "6e2f2e50"
+          },
+          {
+            "file": "manager/21_Complete job.txt",
+            "size": 515,
+            "sha256": "0156d7edebaa6e5dc6542039f2ef443286895a1610e947cdcaae265343287f16",
+            "crc32": "0dff7569"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "46776222506",
+      "run_attempt": 1,
+      "source_sha": "6031d1d55739eb00a627b4471e58335ea1862ca0",
+      "conclusion": "success",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46776222506",
+      "artifacts": [
+        {
+          "id": 15554848669,
+          "name": "stream-manager-6031d1d55739eb00a627b4471e58335ea1862ca0-46776222506-1",
+          "bytes": 20875,
+          "api_digest": "sha256:40de6bef26fa0695c4bfed3ae2e197f63b592af049107dc86b9c15660a7afdff",
+          "sha256": "40de6bef26fa0695c4bfed3ae2e197f63b592af049107dc86b9c15660a7afdff",
+          "members": [
+            {
+              "file": "ack/ack-0ec5537e534c71896f0bf8bdbf37c5d6.closed.json",
+              "size": 624,
+              "sha256": "483abc98f324548576ad9e3122fd0cf7cfdf3e06c002c182384b6e62b2e2a8ae",
+              "crc32": "49fd7be8"
+            },
+            {
+              "file": "ack/ack-0ec5537e534c71896f0bf8bdbf37c5d6.jsonl",
+              "size": 1383,
+              "sha256": "62ca43466240c594019863dffc7e0e2ecd8a7801ebfd1a117ae3ffcb04bd6f61",
+              "crc32": "24517aea"
+            },
+            {
+              "file": "ack/ack-0ec5537e534c71896f0bf8bdbf37c5d6.sent.bin",
+              "size": 380,
+              "sha256": "3d3fa7ee15a9301f51b43230a281c5ed781f86b2665b3e30ebcb39ad58ed1441",
+              "crc32": "00a8906b"
+            },
+            {
+              "file": "ack/ack-e91c61052e19f04a2fe61e4eb3286f59.closed.json",
+              "size": 624,
+              "sha256": "e1fe151049817805ae4e24e92764e6f89d1b3435118a7d5a1e636f8d740f8414",
+              "crc32": "0f8fc8b7"
+            },
+            {
+              "file": "ack/ack-e91c61052e19f04a2fe61e4eb3286f59.jsonl",
+              "size": 2203,
+              "sha256": "79aad4926a251793c0c214156afca75c5cd2a24ceb333228288f5f5e0737c535",
+              "crc32": "35889fca"
+            },
+            {
+              "file": "ack-verifier.log",
+              "size": 4009,
+              "sha256": "b35391f1d18a501986123eaefa21cf33bd30e7cebb11ea555894c0e8845f02eb",
+              "crc32": "e066eb8d"
+            },
+            {
+              "file": "ack-writer-faults/queue-overflow.closed.json",
+              "size": 236,
+              "sha256": "f7865c0c85d0d39dcf481cd823c3455a83016c7d38c4479f40e0dbc9f9945277",
+              "crc32": "a9d96f49"
+            },
+            {
+              "file": "ack-writer-faults/queue-overflow.jsonl",
+              "size": 197,
+              "sha256": "37afea30fcb662ed6b3e55ce830c8b7bc48f90f28bbf1648540b5dde85f69e07",
+              "crc32": "79ac7bf8"
+            },
+            {
+              "file": "ack-writer.log",
+              "size": 1671,
+              "sha256": "d65cfc8382619d769598ad58d1063775e999399b3eee69868ffc8136a353ff25",
+              "crc32": "0f298fdb"
+            },
+            {
+              "file": "ack.log",
+              "size": 4585,
+              "sha256": "b6f8080ae8b14aa31e97322e6b0a0a3d050468ffcec7f8f21c8b32271c376bd2",
+              "crc32": "46a0c848"
+            },
+            {
+              "file": "contract.log",
+              "size": 2472,
+              "sha256": "d128d4784b8c8347e9662b1b0fb15e8d198a29081359f9ee8228e5b0caa63057",
+              "crc32": "4346831b"
+            },
+            {
+              "file": "evidence.json",
+              "size": 17003,
+              "sha256": "4c77aa970bf2c508dccd04273bd12d9ae7c9d38cf442866fac502db48665544d",
+              "crc32": "48eda2d9"
+            },
+            {
+              "file": "format.log",
+              "size": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "crc32": "00000000"
+            },
+            {
+              "file": "legacy-manager.log",
+              "size": 2055,
+              "sha256": "699bbedd36d1bb0cd218ce164b9ab57342f2e6e3db5cd25bdfc735c9960c3b77",
+              "crc32": "564de4ea"
+            },
+            {
+              "file": "manager.log",
+              "size": 15873,
+              "sha256": "71ad0e775e582279d3b2d6d3abf795ec47cecf51f07e14ffb8ed0985e0e1e2d8",
+              "crc32": "78addcee"
+            },
+            {
+              "file": "not-a-directory",
+              "size": 31,
+              "sha256": "3c53926076a2e5f619a6d4f4e54f4273069b1dd3f2ab87bc3656eb9e7d59d4bb",
+              "crc32": "6627629b"
+            }
+          ]
+        }
+      ],
+      "logs": {
+        "bytes": 44087,
+        "sha256": "9c502a30470db6b15224b7270a3a57f810afa7db5336e30e522442ed3dfecdb2",
+        "members": [
+          {
+            "file": "0_manager.txt",
+            "size": 81153,
+            "sha256": "17abc043119bfad2045771d646fd491582fe0ac7ec335d6dfa2ba7d051b92071",
+            "crc32": "bcc377d1"
+          },
+          {
+            "file": "manager/system.txt",
+            "size": 615,
+            "sha256": "a990b40460f5de257b37f3d99677ff60100fbd1cfdb8554b9da229191a28ab90",
+            "crc32": "fdf51eb0"
+          },
+          {
+            "file": "manager/1_Set up job.txt",
+            "size": 2273,
+            "sha256": "173e2fd6553a35d48aa83e21a986c0815bbc53e28a8d55ba2e539ae1ba5532f2",
+            "crc32": "59c9806b"
+          },
+          {
+            "file": "manager/2_Require approved source branch.txt",
+            "size": 463,
+            "sha256": "e2e11c15843ca4099e703520633c67394c2a6bd802e0d149855963e9a8dbfd80",
+            "crc32": "43af5b6d"
+          },
+          {
+            "file": "manager/3_Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 6661,
+            "sha256": "07ae6a9f432af25d052897431684aa03cb491f71d7f47dd572c2dc90a5a64ed0",
+            "crc32": "2fda5cc2"
+          },
+          {
+            "file": "manager/4_Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+            "size": 913,
+            "sha256": "021cb5aeba8aac7bae50cf7cb0b813e8932774a0bd86a2b706ace9076858a377",
+            "crc32": "33b963f9"
+          },
+          {
+            "file": "manager/5_Install fixed Rust.txt",
+            "size": 1342,
+            "sha256": "ca5188dbf1c72eb8ea7336589a24d517bc2a2291df1f2e5003bb0953894bb437",
+            "crc32": "5c302012"
+          },
+          {
+            "file": "manager/6_Verify committed format and source.txt",
+            "size": 3319,
+            "sha256": "3b7014c254ac1e232d057d97c8b469d3b1d911ad37a00aa245406cf27e02fc27",
+            "crc32": "8e559434"
+          },
+          {
+            "file": "manager/7_Run actual stream contract and manager tests.txt",
+            "size": 38309,
+            "sha256": "08e463c9c5294156bf7e44b340c3de5840764f21bd1a19ed880ce48f0f0c9c3b",
+            "crc32": "6aa200bc"
+          },
+          {
+            "file": "manager/8_Run authenticated ACK capture and failure regressions.txt",
+            "size": 18664,
+            "sha256": "331cc38d3117ac27f0c668e8d5fa8b8196d312b53121cd25ae2b442fc8e12695",
+            "crc32": "9047800c"
+          },
+          {
+            "file": "manager/9_Bind source and exact executed methods.txt",
+            "size": 4381,
+            "sha256": "b75008db980664b88fac2126b95fb9ae2f940e52f1c7cf33407a4e1ed234d1ae",
+            "crc32": "c1e048d4"
+          },
+          {
+            "file": "manager/10_Upload actual results and failure diagnostics.txt",
+            "size": 2770,
+            "sha256": "ada542ca681b9e34a41b6f48dca095a60fb53cfa53a84db5deee0b1cb8d0e143",
+            "crc32": "fb025acd"
+          },
+          {
+            "file": "manager/19_Post Run actions_setup-python@a26af69be951a213d495a4c3e4e4022e16d87065.txt",
+            "size": 305,
+            "sha256": "fc474aca298d225f7f239315c69431b81eeaf366f6443640d39915f866403bcd",
+            "crc32": "9913801a"
+          },
+          {
+            "file": "manager/20_Post Run actions_checkout@11bd71901bbe5b1630ceea73d27597364c9af683.txt",
+            "size": 1274,
+            "sha256": "d12d09067a347b228b63748e1c85e98c7046219bb2f1d711c56bff404026ae12",
+            "crc32": "221472f9"
+          },
+          {
+            "file": "manager/21_Complete job.txt",
+            "size": 515,
+            "sha256": "f5c0e89b85539b2a0854f149d50102ddc12b4323116d9614e6cce13f5f093765",
+            "crc32": "4d6e0f06"
+          }
+        ]
+      }
+    }
+  ],
+  "final_cloud_verification": {
+    "status": "independent_file_verification_passed",
+    "source_sha": "6031d1d55739eb00a627b4471e58335ea1862ca0",
+    "run_id": 46776222506,
+    "attempt": 1,
+    "sources_checked": 97,
+    "test_counts": {
+      "contract": 8,
+      "manager": 18,
+      "legacy_manager": 4,
+      "ack_reader": 4,
+      "ack_writer": 2,
+      "ack_verifier": 27
+    },
+    "captures": [
+      {
+        "file": "ack/ack-0ec5537e534c71896f0bf8bdbf37c5d6.jsonl",
+        "count": 1,
+        "session_id": "e8c00c19a2dbd6813f0d2094318fa2c1",
+        "sender_bytes_independently_matched": true
+      },
+      {
+        "file": "ack/ack-e91c61052e19f04a2fe61e4eb3286f59.jsonl",
+        "count": 2,
+        "session_id": "dc43555939788c21cf6fc349b5eedad3",
+        "sender_bytes_independently_matched": false
+      }
+    ]
+  },
+  "final_cloud_evidence": {
+    "kind": "hosted_current_stream_core",
+    "source_sha": "6031d1d55739eb00a627b4471e58335ea1862ca0",
+    "run_id": "46776222506",
+    "run_attempt": "1",
+    "tailnet_dedicated_case": "pending_separate_real_tsnet_runner",
+    "media_executed": false,
+    "sources": {
+      ".github/workflows/stream-manager-control2.yml": "87454c2a8bb7faa9525b4506f5a69903bbefbae189d9d8877d06e40b352dc09e",
+      "engine/Cargo.lock": "0efafe5216f066e6112df1e67e1c3db254bf408967a374611141ec7b435a18fa",
+      "engine/Cargo.toml": "c09e228bd5a955168e3f5d09473d2c9675d85022535cf70fa160f46465964cbd",
+      "engine/core/Cargo.toml": "e386b1f86050444f0614f667b1e396ff298c69f18cc3afbad6b67414525deec5",
+      "engine/core/src/backend.rs": "d64d4b325155c4b30d1472c43eee36ffda811c812e822ba436c3668af5fdfe37",
+      "engine/core/src/control_plane/candidates.rs": "b64f6988f21254d8b74883f08958c4a1723088686b8acc87035b30020c89ddb6",
+      "engine/core/src/control_plane/candidates_tests.rs": "5b637f3b60edbdffeb6f90a7c066b7c5a50e067aa343d1e2d3984b0b3927ef35",
+      "engine/core/src/control_plane/established.rs": "4befc93991515143fb1692c1b251996edaf6ec0a3fc39f24e3ad39b7d087a871",
+      "engine/core/src/control_plane/grant.rs": "0e566cc3afd84091e2bfd0c0ca092d31c16ba211118793051a912cfaa3370edc",
+      "engine/core/src/control_plane/lease_state.rs": "c535d26f7fac511aef6e334f5ec85c5b100e53971c5e8b04ae9b116b2abc2bfa",
+      "engine/core/src/control_plane/lease_tests.rs": "15c087f33d816833dc5d4c0f6f38bb24c3c9dcbfee987f57e0bc3c6733e8ce14",
+      "engine/core/src/control_plane/material.rs": "bba6c4e514c42d0534287b4980e8a9dae1e32958266861dd450968c1e612cdf0",
+      "engine/core/src/control_plane/material_tests.rs": "5e6050a17484018ff6f8b8e117681345bc85afad4c2c99a4ab845906f1c25d49",
+      "engine/core/src/control_plane/mod.rs": "452411d1994544e1515cf154f4e2a4217defdec8335a1a95a337d21bfa5d5c3e",
+      "engine/core/src/control_plane/polling.rs": "ac23c1ebd80cda3b367c4d674dc64ddb70bdec824f318b66a5dc3d2b9e58f05b",
+      "engine/core/src/control_plane/profile.rs": "62f4a30258d4236fa54c08262a05a587a170a8cb405d077a2e583fd328cef11c",
+      "engine/core/src/control_plane/reference.rs": "73a5d32699f30e682b5b703e19ae9f03020f1aa24dea7d5e2d71cc6fabc550fc",
+      "engine/core/src/control_plane/registration.rs": "309f301940e092680b9e4bf645be909c3bc752aef07473c5cc9a56afa58cfeb7",
+      "engine/core/src/control_plane/relay/credentials.rs": "75355dfa082fda768c15709f1118d0959536ca6de7ebc4b0833b05a48a03dd3d",
+      "engine/core/src/control_plane/relay/mod.rs": "ecf44f03f2fda76b74b89ad916699741f6e0b60b98ca0ba19562986d08b8b4d7",
+      "engine/core/src/control_plane/renewal.rs": "ca306297759567ceddc2e7f9264afb13f162aed3229821e0d4945a777fdc6b6f",
+      "engine/core/src/control_plane/signaling.rs": "5cff10ac0eb37934d69814385801cf2ea246e566b33f1676953e44df0cc8626b",
+      "engine/core/src/control_plane/transport.rs": "922ab8ae10350b0f4279ee0531e472fced230a29e047f9852705c5ab75c9ad4b",
+      "engine/core/src/coordination.rs": "f50e84b5afb88f56ca3a352427da4802740cc49179d7f871048047c40fbbcf2e",
+      "engine/core/src/devices.rs": "1cb0f7dfa2ea82c954431209f5d680b6f3ad19bdd4f7c74d407de223e72fcfa8",
+      "engine/core/src/diagnostic.rs": "6a9bf4ce1df20f3fa407c9124ef444e84d227823168b8c132cb35bf9fa3b6dca",
+      "engine/core/src/error.rs": "cc27f43c7be72e16b89482c145ab7fa8a86fe63e5c5339e986b6a807b98aadaf",
+      "engine/core/src/lib.rs": "de6aae26f0851ad37c46ce16c92db978eaa9c0ba8474abecd098c167e6402a67",
+      "engine/core/src/lifecycle.rs": "d3c35983cc5f9efedd8d98fb1c0d4d89fc6f9c2a7291b38479bea37fc7250181",
+      "engine/core/src/media.rs": "956100c3b6ae09eac44f1bd636dffe0eb2af5f37ddbf30f93568e8d374f1c851",
+      "engine/core/src/media_connection.rs": "f18a4e0e810e1e6ca9c226d0cf054044dd3fdade5a1db29a856a7de9d2c53622",
+      "engine/core/src/media_manager/authorization.rs": "f6469072165faa781476565c01f89981a4061c237f36c6b5b751cc2fb732b458",
+      "engine/core/src/media_manager/cancellation.rs": "4cea16e9696e25afb0aa434a495d75cc4f553052fa0be2a4753bcb07e0eb1711",
+      "engine/core/src/media_manager/control.rs": "59a1e64053aa5e9cc35a16ee45acc7e940a6b7c9659f9a5e76f82408e0dbba28",
+      "engine/core/src/media_manager/control_reader.rs": "a08c40ad8df441e1a050d544014a8810f4552f08dc20e6945234a006f5ce5f68",
+      "engine/core/src/media_manager/dependencies.rs": "ec20d6a817a5046d537685e0db62b2b67654cce73eebbe50c36a87f85aad9d45",
+      "engine/core/src/media_manager/events.rs": "254a7ea723dcfe9aaa108478c6c20d8745f3ab1326a456eab389e7e8326d4d10",
+      "engine/core/src/media_manager/mod.rs": "4b16389a7d417ca94776b59b788729e43ebe0d3bffc83cdc1ed792397218d721",
+      "engine/core/src/media_manager/operations.rs": "cd70d05df127aa624e6d51c57926c46c6ff7bd29df215d86d2d30d57940328c6",
+      "engine/core/src/media_manager/pairing.rs": "0ce626c5f1e4672a931281ccb8b9c679ea1fdc5da5a353ce9cdf20ebe6268d36",
+      "engine/core/src/media_manager/requests.rs": "bd94837004293bd668de447df5b94a9115e7776ff6ddd45de599b95e7d4f47ad",
+      "engine/core/src/media_manager/retirement.rs": "509d0d18da943fc3cad94fd98d4388093f19a0863519cb4b98f6ec35fe7df707",
+      "engine/core/src/media_manager/state.rs": "37ea20d9891b1b6f7e89c9d56a80386d481172cc5ef93829a61af31f01a79a61",
+      "engine/core/src/media_manager/stream_ack_evidence.rs": "db595d93ea419b46b2caa146c4b2c8dc52bf749d45407a20d13a7c8401b2b03a",
+      "engine/core/src/media_manager/stream_change.rs": "aa33d1d6c06391d2fc446791ab33b432b8acd765a274695dd6f9dc8f2dd16e79",
+      "engine/core/src/media_manager/stream_client.rs": "ad6b925008770b0e98746395a1a9f2768b8af6f8e84a890cedff72b52a077bca",
+      "engine/core/src/media_manager/stream_events.rs": "863e4a3a1ca849f826c1122678f2222b47bf264c66e9f36d119fd035761151e3",
+      "engine/core/src/media_manager/stream_features.rs": "40ba01e6bf801652756418e1fcb0ec8f235c2164b56e71effeba24f0b84b4630",
+      "engine/core/src/media_manager/stream_host.rs": "fe20f41faecc261ea7470bfa849ae09c8a545e66b3af3218caf6d45ee944f27f",
+      "engine/core/src/media_manager/stream_job.rs": "755b7a9ea4acaa00bf6f6e823746db78e3b63d255cc0fdf288ed81f29480dd1c",
+      "engine/core/src/media_manager/stream_receipts.rs": "d40f3f298fbdef0c1d1fea64d3b5fe8edc91e63867b40396e282382b8d5b1c4f",
+      "engine/core/src/media_manager/stream_state.rs": "04b3cd3bc0d0c161c8e0c92bda473bd38f9683ccea1bd25cab067df22fbd98c1",
+      "engine/core/src/media_manager/stream_wire.rs": "0b6fb8dd0449cb416cd5b6c512822a525617099a1ca9d2c22590f144518bf7e4",
+      "engine/core/src/media_manager/worker.rs": "cf97173624e317fa8c3055fd20a53191a985ffd4e2d22c11bca2256f8caec316",
+      "engine/core/src/routes.rs": "f73b2814403df601131549ef9e3a90fc2b7fee576a8b45dd7c9622a2eb3aa20e",
+      "engine/core/src/session.rs": "d19ffcb634dc8109d2466c37afa869797c00df1b25bf01164f2debe73b8bb3af",
+      "engine/core/src/tailnet_media/bootstrap.rs": "543a818283a7c1cadc6d3b6c7e6c21e55e1b15b5b3d30055600b7b6c65be920e",
+      "engine/core/src/tailnet_media/control.rs": "1a4b6c3cd22c3ed712aaf0426a6b7dbc9758d46dbfe9993acf92cdbeb747e2db",
+      "engine/core/src/tailnet_media/handshake.rs": "438a4808db30da581f3ca84166faa3a95347481c9849fdd482ddf541046f728c",
+      "engine/core/src/tailnet_media/identity.rs": "9ecc4917c61586f12d46a8849d8c6f71592961b93f48f70c365c45663deae66b",
+      "engine/core/src/tailnet_media/mod.rs": "83539669ccda863cc5984ad0744a6b62261a8187bf972ad3841dad6417f1bb29",
+      "engine/core/src/tailnet_media/protocol.rs": "a38463e5411500e1a5ee20f01904d16ef0e65fd1a5e620dc3080c0f6596278ba",
+      "engine/core/src/tailnet_media/service.rs": "60d0c243d7c279ca2a672c31207049f075c9e54cf53a9b9ace51de1fc689770c",
+      "engine/core/src/tailnet_media/session.rs": "a9557930571ccf870264e7f462cda4974165ec016f310c9ab757cbf8730bb1de",
+      "engine/core/src/tailnet_media/session/terminal.rs": "ecba781b0b29f58508e09510ceae59b1b9bab00adecbdd7aca9ef55c7aaa9ba5",
+      "engine/core/src/tailnet_media/wire.rs": "5b671f467c5a3e2379486376093a7c2f57126396aa01180da1b89cd4ff033baf",
+      "engine/core/src/tailnet_reference.rs": "bc176f0cc2b0e471d36227cb2a5aabe87d8d0c965bd22171449a2777717f47b9",
+      "engine/core/src/trust.rs": "3e9eff6da91fb64229df415882aad529d3593b64a9c564e185e14caa9d3d9522",
+      "engine/core/src/tunnel.rs": "ce428c8007f95c833a6922d44f975704311c0fa83b4cc7deeb57bf454e504772",
+      "engine/media-api/src/backend.rs": "426baddf0672acb5cef9f360a420d001b79bcc042d42542813bcbae00ec5cb7d",
+      "engine/media-api/src/capabilities.rs": "86eeabf35e6cd78c5c7eb69529eda054895a5ee5567382ad585709514966faa8",
+      "engine/media-api/src/checks.rs": "2929243dbce034cf6b8bf2fd34ee3e345170b918a9e776a5850207051e31b324",
+      "engine/media-api/src/events.rs": "7c3f12a716536981ad3df82a9b8a60534753e60b4a65ab5f60abfae2ba1707e1",
+      "engine/media-api/src/input.rs": "f274e8a124b177f660b259363eb91b0b964bb7c57a40813e7e491fd60708eccf",
+      "engine/media-api/src/lib.rs": "87507a75358242231ab585fde30bbd1036afb64e52c1ccfcd029127f9709d929",
+      "engine/media-api/src/native.rs": "b7bf876cdfaf8a31077476bc84ee8611eedab050270a46960ecf857074b723a9",
+      "engine/media-api/src/pairing.rs": "b27839f79db6953561b3b1d580e659c54fb2b80c93c3f90491c2cc4212d94914",
+      "engine/media-api/src/requests.rs": "a09ae6ff7a8cedb1d99fe2fe7c2c59de3addfeb73f9f15a09f214d064fe342e7",
+      "engine/media-api/src/stream_backend.rs": "a7eef9e042cc2ac22948f978e59380ca76899aac7339f0e0cc014e1e10908011",
+      "engine/media-api/src/stream_primitives.rs": "8e9c4e98e04323c6d77fff56ccb88584c32b5ccb86704945aa30f64cae642983",
+      "engine/media-api/src/stream_v2.rs": "9a324a384c132e10e58ff12395b490116ab665d97b85ac7ad3ec0219d3e37c71",
+      "engine/media-api/src/stream_validation.rs": "ab269458a001cdd23e2fafdd92007715962da1dd569dca52c9135bb16351821d",
+      "engine/media-api/src/types.rs": "a781fd8e023398d1e4f53b8440b7af3a5430ad057c7e401090d3a9b3d6f5432e",
+      "engine/media-api/src/validation.rs": "3b69f75ac41611d07a8ec47a09db436a406b6b825f187658c642d049c2709e2b",
+      "engine/media-api/tests/stream_v2.rs": "d389b56e4205c344b72120d4844a0c38a499311a8c9ebd758c9abb968695d0d5",
+      "tests/media/manager/cloud_stream_evidence.py": "d4c13aa5da98ee0d5265e235b1073fbb4c117c1bd33ce338bcf7ce51d4a2435e",
+      "tests/media/manager/lifecycle.rs": "7318ac99ad16871b178adb0b3f9ed114f860fd6290b87bed6ddd7ad4e7de5d6e",
+      "tests/media/manager/pairing.rs": "eddf975fe089698f58b7fc230bc62fabf5dab34f13c97689b841a00c8d9b611a",
+      "tests/media/manager/stream_change.rs": "1a5640f4586f0a77050553fe9e0bb5af6e91bbc245d24a3b9b69053137d08a6a",
+      "tests/media/manager/stream_support.rs": "77b41f0feb0fdbe6006db00341e855e75fc6fd062a12943673fffb74b12411dc",
+      "tests/media/manager/stream_wire.rs": "412765585baa3ef18be706b1756b9c65d80f3e6e580273f94f1844d7a4ec31b4",
+      "tests/media/manager/support.rs": "84df5bd0c6b914fa3f8fa8621e5e2e1284079b16417cb7b680fec74bdbd2900d",
+      "tests/media/manager/stream_ack_evidence.rs": "9901e3914d489484cb264ae2f94bcd35ec8540cce93bbe01ece0bda17f7448fc",
+      "tests/media/manager/stream_ack_writer.rs": "7a23bab7c38f20d3f73bf9da59328441c425c7b5a82adcfa7dd3b948f30ab38f",
+      "tests/media/windows-host/run_stream_change.py": "5b6cd510fc7e119e60196c81c0f285c593f8e7e27d3a2ceda37427474dc825f4",
+      "tests/media/windows-host/stream_change_evidence.py": "f4c921d03604ad46eef0cbf140019faf506b471f3079f6ed3614e875c8a58eb0",
+      "tests/media/windows-host/test_stream_change_evidence.py": "3ac75dee8d068d3e61885475d4c189aaf1394e67b75becdbc65bdd6bc7a66d71"
+    },
+    "contract": {
+      "passed": 8,
+      "methods": [
+        "independent_v2_examples_match_rust_and_semantic_contract",
+        "missing_actual_output_or_same_frame_never_becomes_applied",
+        "pending_and_late_measured_values_cannot_claim_success",
+        "rational_fps_and_large_frame_identity_are_preserved",
+        "route_join_proof_binds_resource_identity_and_new_revision",
+        "stopped_without_change_preserves_pending_cleanup_and_closed_identity",
+        "unsupported_options_do_not_change_the_original_start_contract",
+        "versions_ids_unknown_fields_and_required_nulls_stay_strict"
+      ],
+      "sha256": "d128d4784b8c8347e9662b1b0fb15e8d198a29081359f9ee8228e5b0caa63057"
+    },
+    "manager": {
+      "passed": 18,
+      "methods": [
+        "accepted_stop_and_awaiting_receipts_revocation_cannot_publish_applied",
+        "after_drain_restart_failure_closes_session_and_preserves_error",
+        "attempts_are_bounded_without_evicting_old_request_ids",
+        "changed_path_mtu_rejects_before_drain_on_either_endpoint",
+        "final_ack_is_required_and_decoder_recovery_invalidates_collected_frame",
+        "missing_each_receipt_cannot_apply_and_receipt_timeout_stops",
+        "ordinary_stop_without_change_returns_a_valid_stopped_snapshot",
+        "prepare_rejection_syntax_identity_busy_and_stale_are_non_destructive",
+        "prepare_timeout_joins_late_work_and_aborts_without_draining",
+        "route_epoch_errors_ignore_retiring_key_but_stop_current_stream",
+        "stop_retains_hold_and_cleanup_pending_until_real_join_completes",
+        "stop_surface_capture_and_transport_revoke_win_at_each_long_stage",
+        "two_changes_preserve_approval_route_hold_and_retire_old_callbacks",
+        "unconfirmed_prepare_abort_stops_instead_of_reopening_input",
+        "unexpected_host_disconnect_remains_a_session_stop",
+        "features_are_frozen_and_changed_hello_closes_authenticated_session",
+        "legacy_change_sends_zero_bytes_and_missing_adapters_keep_stream",
+        "strict_envelopes_ignore_stale_identity_phase_and_reject_invalid_fields"
+      ],
+      "sha256": "71ad0e775e582279d3b2d6d3abf795ec47cecf51f07e14ffb8ed0985e0e1e2d8"
+    },
+    "legacy_manager": {
+      "passed": 4,
+      "methods": [
+        "cancellation_first_frame_generation_and_retry_keep_ownership",
+        "no_media_consent_and_diagnostic_grant_are_rejected",
+        "revoked_idle_authorization_retains_dispatcher_until_cleanup_retry",
+        "real_authenticated_control_arms_before_pin_wait_and_rejects_completed_replay"
+      ],
+      "sha256": "699bbedd36d1bb0cd218ce164b9ab57342f2e6e3db5cd25bdfc735c9960c3b77"
+    },
+    "ack_reader": {
+      "passed": 4,
+      "methods": [
+        "default_disabled_reader_receives_without_writing",
+        "authenticated_reader_rejects_wrong_identity_and_retains_exact_received_bytes",
+        "enabled_collector_preserves_two_manager_changes_and_closes_on_stop",
+        "writer_open_failure_does_not_change_media_results"
+      ],
+      "sha256": "b6f8080ae8b14aa31e97322e6b0a0a3d050468ffcec7f8f21c8b32271c376bd2"
+    },
+    "ack_writer": {
+      "passed": 2,
+      "methods": [
+        "media::manager::stream_ack_evidence::tests::bounded_queue_never_waits_for_writer_and_marks_loss",
+        "media::manager::stream_ack_evidence::tests::flush_failure_never_produces_complete_summary"
+      ],
+      "sha256": "d65cfc8382619d769598ad58d1063775e999399b3eee69868ffc8136a353ff25"
+    },
+    "ack_verifier": {
+      "passed": 27,
+      "methods": [
+        "test_applied_requires_independent_authenticated_final_ack",
+        "test_audio_release_all_and_full_stop_are_required",
+        "test_event_parser_keeps_only_structured_session_rows",
+        "test_every_missing_actual_field_is_rejected",
+        "test_failed_or_skipped_runner_cannot_reuse_old_success",
+        "test_foreign_frame_or_crop_is_rejected",
+        "test_full_same_approval_two_switches_with_unsigned_pts",
+        "test_host_join_proof_requires_slot_event_and_native_reply",
+        "test_initial_budget_and_pipe_identity_must_be_observed",
+        "test_local_guard_precedes_every_build_or_media_action",
+        "test_missing_finish_ack_cannot_be_hidden_by_applied",
+        "test_old_host_config_cannot_be_relabelled",
+        "test_old_sink_cannot_complete_second_revision",
+        "test_original_bytes_and_closed_manifest_are_both_required",
+        "test_projection_or_raw_byte_tampering_is_rejected",
+        "test_queue_overflow_and_io_flush_failure_are_rejected",
+        "test_raw_configured_event_must_match_the_receipt",
+        "test_request_budget_cannot_replace_encoder_target",
+        "test_runner_seals_capture_including_the_close_file",
+        "test_same_named_status_or_local_finish_never_substitutes_ack",
+        "test_same_process_and_source_are_required",
+        "test_source_run_attempt_and_auth_must_match",
+        "test_statistics_never_replace_first_frame",
+        "test_stop_latched_or_pending_cannot_pass_as_applied",
+        "test_surface_route_and_authorization_must_remain_identical",
+        "test_truncated_bytes_missing_ack_and_reordered_records_are_rejected",
+        "test_two_runners_must_use_identical_candidate_binaries"
+      ],
+      "sha256": "b35391f1d18a501986123eaefa21cf33bd30e7cebb11ea555894c0e8845f02eb"
+    },
+    "ack_captures": [
+      {
+        "file": "ack/ack-0ec5537e534c71896f0bf8bdbf37c5d6.jsonl",
+        "count": 1,
+        "sha256": "62ca43466240c594019863dffc7e0e2ecd8a7801ebfd1a117ae3ffcb04bd6f61",
+        "closed_sha256": "483abc98f324548576ad9e3122fd0cf7cfdf3e06c002c182384b6e62b2e2a8ae"
+      },
+      {
+        "file": "ack/ack-e91c61052e19f04a2fe61e4eb3286f59.jsonl",
+        "count": 2,
+        "sha256": "79aad4926a251793c0c214156afca75c5cd2a24ceb333228288f5f5e0737c535",
+        "closed_sha256": "e1fe151049817805ae4e24e92764e6f89d1b3435118a7d5a1e636f8d740f8414"
+      }
+    ],
+    "status": "passed"
+  },
+  "scope_audit": {
+    "own_paths": [
+      ".github/workflows/stream-manager-control2.yml",
+      "engine/core/Cargo.toml",
+      "engine/core/src/media_manager/control.rs",
+      "engine/core/src/media_manager/control_reader.rs",
+      "engine/core/src/media_manager/mod.rs",
+      "engine/core/src/media_manager/state.rs",
+      "engine/core/src/media_manager/stream_ack_evidence.rs",
+      "tests/media/manager/cloud_stream_evidence.py",
+      "tests/media/manager/stream_ack_evidence.rs",
+      "tests/media/manager/stream_ack_writer.rs",
+      "tests/media/windows-host/run_stream_change.py",
+      "tests/media/windows-host/stream_change_evidence.py",
+      "tests/media/windows-host/test_stream_change_evidence.py"
+    ],
+    "protected_unchanged": [
+      "tests/media/manager/stream_wire.rs",
+      "tests/media/manager/stream_change.rs",
+      "tests/media/manager/stream_support.rs",
+      "tests/media/manager/lifecycle.rs",
+      "tests/media/manager/pairing.rs",
+      "engine/media-api/tests/stream_v2.rs",
+      "engine/Cargo.lock"
+    ],
+    "original_python_methods_preserved": 20,
+    "new_rust_test_methods": {
+      "tests/media/manager/stream_ack_evidence.rs": [
+        "default_disabled_reader_receives_without_writing",
+        "authenticated_reader_rejects_wrong_identity_and_retains_exact_received_bytes",
+        "enabled_collector_preserves_two_manager_changes_and_closes_on_stop",
+        "writer_open_failure_does_not_change_media_results"
+      ],
+      "tests/media/manager/stream_ack_writer.rs": [
+        "bounded_queue_never_waits_for_writer_and_marks_loss",
+        "flush_failure_never_produces_complete_summary"
+      ]
+    }
+  },
+  "initial_static_review": {
+    "checks": [
+      "396旧验证器按集合匹配接受乱序；新验证器按接收顺序拒绝",
+      "真实缺ACK/错tuple/同名状态拒绝",
+      "真实缺ACK/错tuple/同名状态拒绝",
+      "真实缺ACK/错tuple/同名状态拒绝",
+      "实际reader身份/授权检查先于采集且只有一个reader",
+      "有界try_send及真实flush/sync/close后封存",
+      "采集注册绑定当前Auth"
+    ],
+    "files": {
+      ".github/workflows/stream-manager-control2.yml": "9843158eacfe2a6aaa4f2a1f202109214bba3f4c4f30d0773fe5eaec1c04befc",
+      "engine/core/Cargo.toml": "e386b1f86050444f0614f667b1e396ff298c69f18cc3afbad6b67414525deec5",
+      "engine/core/src/media_manager/control.rs": "59a1e64053aa5e9cc35a16ee45acc7e940a6b7c9659f9a5e76f82408e0dbba28",
+      "engine/core/src/media_manager/control_reader.rs": "a08c40ad8df441e1a050d544014a8810f4552f08dc20e6945234a006f5ce5f68",
+      "engine/core/src/media_manager/mod.rs": "4b16389a7d417ca94776b59b788729e43ebe0d3bffc83cdc1ed792397218d721",
+      "engine/core/src/media_manager/state.rs": "cd54feb871c4fac39b22bbf7254bb2de619e137c6989d5124cecfe4cc2c4125a",
+      "tests/media/manager/cloud_stream_evidence.py": "02bfa2743d8c7ab7630577b1186afde3eee51131b26da50d3da0229fd3460bd0",
+      "tests/media/windows-host/run_stream_change.py": "5b6cd510fc7e119e60196c81c0f285c593f8e7e27d3a2ceda37427474dc825f4",
+      "tests/media/windows-host/stream_change_evidence.py": "f4c921d03604ad46eef0cbf140019faf506b471f3079f6ed3614e875c8a58eb0",
+      "tests/media/windows-host/test_stream_change_evidence.py": "3ac75dee8d068d3e61885475d4c189aaf1394e67b75becdbc65bdd6bc7a66d71",
+      "engine/core/src/media_manager/stream_ack_evidence.rs": "35510e8466a0dec7c9e78980c32f706d667fffcc3d1a036072410701871a648c",
+      "tests/media/manager/stream_ack_evidence.rs": "db01f0f398a0b9acc4cb70a1f04ca065fbdae88e07a497917c6a2fad5a07a7ed",
+      "tests/media/manager/stream_ack_writer.rs": "344c4210e2850a5fbe6467335ecc2d4eb5ed02dd8ed163bc2395b6500e5f8f22"
+    }
+  },
+  "final_static_review": {
+    "source_sha": "6031d1d55739eb00a627b4471e58335ea1862ca0",
+    "checks": {
+      "one_reader": true,
+      "identity_before_record": true,
+      "lease_before_record": true,
+      "only_ack": true,
+      "nonblocking_bounded": true,
+      "raw_file_sync_and_close": true,
+      "seal_sync_close_before_publish": true,
+      "new_function_count": true
+    },
+    "files": {
+      ".github/workflows/stream-manager-control2.yml": "87454c2a8bb7faa9525b4506f5a69903bbefbae189d9d8877d06e40b352dc09e",
+      "engine/core/Cargo.toml": "e386b1f86050444f0614f667b1e396ff298c69f18cc3afbad6b67414525deec5",
+      "engine/core/src/media_manager/control.rs": "59a1e64053aa5e9cc35a16ee45acc7e940a6b7c9659f9a5e76f82408e0dbba28",
+      "engine/core/src/media_manager/control_reader.rs": "a08c40ad8df441e1a050d544014a8810f4552f08dc20e6945234a006f5ce5f68",
+      "engine/core/src/media_manager/mod.rs": "4b16389a7d417ca94776b59b788729e43ebe0d3bffc83cdc1ed792397218d721",
+      "engine/core/src/media_manager/state.rs": "37ea20d9891b1b6f7e89c9d56a80386d481172cc5ef93829a61af31f01a79a61",
+      "engine/core/src/media_manager/stream_ack_evidence.rs": "db595d93ea419b46b2caa146c4b2c8dc52bf749d45407a20d13a7c8401b2b03a",
+      "tests/media/manager/cloud_stream_evidence.py": "d4c13aa5da98ee0d5265e235b1073fbb4c117c1bd33ce338bcf7ce51d4a2435e",
+      "tests/media/manager/stream_ack_evidence.rs": "9901e3914d489484cb264ae2f94bcd35ec8540cce93bbe01ece0bda17f7448fc",
+      "tests/media/manager/stream_ack_writer.rs": "7a23bab7c38f20d3f73bf9da59328441c425c7b5a82adcfa7dd3b948f30ab38f",
+      "tests/media/windows-host/run_stream_change.py": "5b6cd510fc7e119e60196c81c0f285c593f8e7e27d3a2ceda37427474dc825f4",
+      "tests/media/windows-host/stream_change_evidence.py": "f4c921d03604ad46eef0cbf140019faf506b471f3079f6ed3614e875c8a58eb0",
+      "tests/media/windows-host/test_stream_change_evidence.py": "3ac75dee8d068d3e61885475d4c189aaf1394e67b75becdbc65bdd6bc7a66d71"
+    }
+  },
+  "raw_negative_replay": {
+    "kind": "file_only_negative_replay_from_actual_cloud_ack",
+    "source_sha": "6031d1d55739eb00a627b4471e58335ea1862ca0",
+    "run_id": "46776222506",
+    "attempt": 1,
+    "original_file": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-b0a83628\\scratch\\run-46776222506-attempt-1\\artifact\\ack\\ack-e91c61052e19f04a2fe61e4eb3286f59.jsonl",
+    "original_sha256": "79aad4926a251793c0c214156afca75c5cd2a24ceb333228288f5f5e0737c535",
+    "checks": [
+      {
+        "case": "missing_ack",
+        "rejected": true,
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\HEI\\\\.fastctx\\\\world\\\\conversations\\\\codex-b0a83628\\\\scratch\\\\negative-replay\\\\missing_ack\\\\ack-e91c61052e19f04a2fe61e4eb3286f59.jsonl'"
+      },
+      {
+        "case": "truncated_body",
+        "rejected": true,
+        "error": "原始ACK文件截断或为空"
+      },
+      {
+        "case": "wrong_auth_generation",
+        "rejected": true,
+        "error": "ACK不属于本次Auth"
+      },
+      {
+        "case": "same_named_status",
+        "rejected": true,
+        "error": "ACK规范化投影与原始envelope不符"
+      },
+      {
+        "case": "queue_saturated",
+        "rejected": true,
+        "error": "ACK采集未关闭、溢出或写入失败"
+      },
+      {
+        "case": "flush_failed",
+        "rejected": true,
+        "error": "ACK采集未关闭、溢出或写入失败"
+      },
+      {
+        "case": "wrong_order",
+        "rejected": true,
+        "error": "ACK接收顺序缺失或乱序"
+      },
+      {
+        "case": "missing_close",
+        "rejected": true,
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\HEI\\\\.fastctx\\\\world\\\\conversations\\\\codex-b0a83628\\\\scratch\\\\negative-replay\\\\missing_close\\\\ack-e91c61052e19f04a2fe61e4eb3286f59.closed.json'"
+      }
+    ]
+  },
+  "new_test_method_counts": {
+    "rust_authenticated_reader_and_manager": 4,
+    "rust_writer": 2,
+    "python": 7
+  },
+  "new_python_methods": [
+    "test_original_bytes_and_closed_manifest_are_both_required",
+    "test_projection_or_raw_byte_tampering_is_rejected",
+    "test_queue_overflow_and_io_flush_failure_are_rejected",
+    "test_runner_seals_capture_including_the_close_file",
+    "test_same_named_status_or_local_finish_never_substitutes_ack",
+    "test_source_run_attempt_and_auth_must_match",
+    "test_truncated_bytes_missing_ack_and_reordered_records_are_rejected"
+  ],
+  "production_collector_function_count": 9,
+  "existing_python_methods_preserved": 20,
+  "ffi_delta": null,
+  "parent_integration": "父只拣入自身提交，396三依赖由435正式整合；父Windows双切runner追加--capture-result-ack并使用runner.json登记的ack_log；平台最终双切媒体由父在整合后同SHA验收。",
+  "capture": {
+    "default": "disabled",
+    "registration": "当前有效客户端StreamV2 Auth创建时冻结配置，复用原唯一认证reader",
+    "env": [
+      "OREACH_STREAM_ACK_DIR",
+      "OREACH_STREAM_ACK_SOURCE_SHA",
+      "OREACH_STREAM_ACK_RUN_ID",
+      "OREACH_STREAM_ACK_RUN_ATTEMPT"
+    ],
+    "queue_capacity": 32,
+    "max_body_bytes": 65536,
+    "auth_close_join_budget_ms": 100,
+    "raw_bytes": "实际解帧后JSON body，base64完整保留空白/字段顺序/转义；未保存4字节u32BE帧头，其值由原始body长度确定。envelope只是该body的解析投影，不是原始字节替代。",
+    "close": "reader退出关闭发送端；写入线程排空有界队列，flush、sync_all并关闭原始文件；封存pending自身flush/sync_all/close后rename为closed.json。队列丢失或I/O失败不改变媒体结果；无成功closed或摘要不符则验收失败。",
+    "file": "<OREACH_STREAM_ACK_DIR>/ack-<Auth独占随机capture_id>.jsonl及同名.closed.json",
+    "privacy": "只保存result_ack及非秘密身份/来源信息，不记录PIN、证书、认证key或其它控制消息。"
+  },
+  "local_execution": "仅Git、Python静态/文件/内存mock/hash/归档/CRC与GitHub编排；未本机Cargo/rustfmt/Rust/媒体/socket/服务/应用/设备。",
+  "cloud_scope": "真实GitHub hosted Ubuntu 24.04认证QUIC和Rust管理链，媒体适配器为受控后端；并非Windows真实视频通过；专属双tsnet场景仍由434负责。",
+  "scratch": "C:/Users/HEI/.fastctx/world/conversations/codex-b0a83628/scratch",
+  "evidence_paths": {
+    "final_run": "C:/Users/HEI/.fastctx/world/conversations/codex-b0a83628/scratch/run-46776222506-attempt-1",
+    "artifact": "C:/Users/HEI/.fastctx/world/conversations/codex-b0a83628/scratch/run-46776222506-attempt-1/artifact",
+    "logs": "C:/Users/HEI/.fastctx/world/conversations/codex-b0a83628/scratch/run-46776222506-attempt-1/logs.zip"
+  },
+  "auxiliary_tools": {
+    "437-cloud-evidence.py": "fa86e2c1448714fd3c6b4d197b38044991c8644fa75642b50a2aae178c5a7acd",
+    "437-deliver.py": "cce5ac2ad07f5bc977de215ee03c700b0933adc4759972d239c0e6857fb09339",
+    "437-raw-negative-replay.py": "ec1c5ae7bf221c48126c73214b41f01a2d0dc72944c5ade1567504da7d1036cc",
+    "437-static-review.py": "d05eb99731a33046e7bb7dcddfac3a918a15f01250a6e82a899cb91d3c41560a",
+    "437-verify-final.py": "250b6dd69f7d3edf15adffbd84b7a071c2629ead257e54489ee1430030bd9bed"
+  }
+}

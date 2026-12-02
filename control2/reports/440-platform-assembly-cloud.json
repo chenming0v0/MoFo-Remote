@@ -1,0 +1,254 @@
+{
+  "run_id": "46776721261",
+  "attempt": 1,
+  "sha": "b9393e137253ca106928c7733be8442873ebe544",
+  "status": "passed",
+  "artifacts": [
+    {
+      "id": 15555208082,
+      "size": 41427,
+      "sha256": "158a3c2c727389b097d58cc1c47c4427970130e0a488d6ba620c7df39a120ae8",
+      "zip": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\440-run46776721261\\15555208082.zip",
+      "target": "x86_64-pc-windows-msvc",
+      "source_files": 673,
+      "checks": [
+        {
+          "name": "rust-version",
+          "command": [
+            "rustc",
+            "+1.100.1",
+            "--version",
+            "--verbose"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "format-check",
+          "command": [
+            "cargo",
+            "+1.100.1",
+            "fmt",
+            "--manifest-path",
+            "engine/Cargo.toml",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "ffi-check",
+          "command": [
+            "cargo",
+            "+1.100.1",
+            "check",
+            "--manifest-path",
+            "engine/Cargo.toml",
+            "--locked",
+            "--target",
+            "x86_64-pc-windows-msvc",
+            "-p",
+            "oreach-ffi",
+            "--all-targets"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "host-tests",
+          "command": [
+            "cargo",
+            "+1.100.1",
+            "test",
+            "--manifest-path",
+            "engine/Cargo.toml",
+            "--locked",
+            "--target",
+            "x86_64-pc-windows-msvc",
+            "-p",
+            "oreach-host-windows",
+            "--lib",
+            "--test",
+            "host_lifecycle",
+            "--",
+            "--test-threads=1"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "client-tests",
+          "command": [
+            "cargo",
+            "+1.100.1",
+            "test",
+            "--manifest-path",
+            "engine/Cargo.toml",
+            "--locked",
+            "--target",
+            "x86_64-pc-windows-msvc",
+            "-p",
+            "oreach-windows-media",
+            "--lib",
+            "--",
+            "--test-threads=1"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "client-native-loading-compile",
+          "command": [
+            "cargo",
+            "+1.100.1",
+            "test",
+            "--manifest-path",
+            "engine/Cargo.toml",
+            "--locked",
+            "--target",
+            "x86_64-pc-windows-msvc",
+            "-p",
+            "oreach-windows-media",
+            "--test",
+            "native_loading",
+            "--no-run"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "test_summaries": {
+        "client-tests.log": [
+          "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+        ],
+        "host-tests.log": [
+          "test result: ok. 24 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.49s",
+          "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+        ]
+      },
+      "required_stream_methods": [
+        "drain_then_encoder_failure_and_timeout_are_terminal",
+        "expected_disconnect_preserves_process_collector_but_clears_stream",
+        "expired_prepare_preserves_old_stream_until_it_really_disconnects",
+        "failed_create_is_not_rebound_and_volume_survives_same_target",
+        "getter_keeps_unsigned_identity_crop_and_same_frame",
+        "joined_slot_and_drain_are_required_before_new_allocation",
+        "old_configured_cannot_claim_new_stream_and_stop_cannot_revive",
+        "old_ticket_cannot_claim_another_created_owner",
+        "receipt_never_fills_missing_actual_from_request",
+        "recovery_empty_is_pending_and_foreign_context_rejected",
+        "two_switches_keep_context_and_require_distinct_serials",
+        "wrong_serial_or_window_external_disconnect_is_terminal"
+      ],
+      "android_check_mode": null,
+      "pending_android_native_link": null
+    },
+    {
+      "id": 15555182886,
+      "size": 36738,
+      "sha256": "77584133d4e0678420ef1de360d65a445e1a99acaaaed2ec9c384b7263e37331",
+      "zip": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\440-run46776721261\\15555182886.zip",
+      "target": "x86_64-linux-android",
+      "source_files": 673,
+      "checks": [
+        {
+          "name": "rust-version",
+          "command": [
+            "rustc",
+            "+1.100.1",
+            "--version",
+            "--verbose"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "format-check",
+          "command": [
+            "cargo",
+            "+1.100.1",
+            "fmt",
+            "--manifest-path",
+            "engine/Cargo.toml",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "ffi-check",
+          "command": [
+            "cargo",
+            "+1.100.1",
+            "check",
+            "--manifest-path",
+            "engine/Cargo.toml",
+            "--locked",
+            "--target",
+            "x86_64-linux-android",
+            "-p",
+            "oreach-ffi",
+            "--all-targets"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "test_summaries": {},
+      "required_stream_methods": [],
+      "android_check_mode": "bindings_metadata_only",
+      "pending_android_native_link": "media-control2 / android-dependencies and android-client"
+    },
+    {
+      "id": 15554669447,
+      "size": 36743,
+      "sha256": "01e0c09e983f31fae59b39bdb766d5d7e1a2e110d96eb119e09c74b569ae28ba",
+      "zip": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\440-run46776721261\\15554669447.zip",
+      "target": "aarch64-linux-android",
+      "source_files": 673,
+      "checks": [
+        {
+          "name": "rust-version",
+          "command": [
+            "rustc",
+            "+1.100.1",
+            "--version",
+            "--verbose"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "format-check",
+          "command": [
+            "cargo",
+            "+1.100.1",
+            "fmt",
+            "--manifest-path",
+            "engine/Cargo.toml",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exit_code": 0
+        },
+        {
+          "name": "ffi-check",
+          "command": [
+            "cargo",
+            "+1.100.1",
+            "check",
+            "--manifest-path",
+            "engine/Cargo.toml",
+            "--locked",
+            "--target",
+            "aarch64-linux-android",
+            "-p",
+            "oreach-ffi",
+            "--all-targets"
+          ],
+          "exit_code": 0
+        }
+      ],
+      "test_summaries": {},
+      "required_stream_methods": [],
+      "android_check_mode": "bindings_metadata_only",
+      "pending_android_native_link": "media-control2 / android-dependencies and android-client"
+    }
+  ],
+  "media_presented": false
+}
