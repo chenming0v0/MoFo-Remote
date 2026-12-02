@@ -1,0 +1,130 @@
+{
+  "source_sha": "91f382479f1686ee037034e2a64adbc6d8a19af3",
+  "run_id": "46782029867",
+  "run_attempt": "1",
+  "scope": "oreach_ticketed_client_loopback",
+  "status": "passed",
+  "public_nat_verified": false,
+  "hardware_media_verified": false,
+  "production_feature_enabled": false,
+  "test_runtime_capabilities": {
+    "punch": true,
+    "relay": false
+  },
+  "engine_exit_code": 0,
+  "engine_diagnostics": {
+    "log_sha256": "9f81739c599b192790b390710a29ab943d9ef7f96a5bfa5fc1634580bed0a05f",
+    "panic_count": 0,
+    "panic_locations": []
+  },
+  "verified": {
+    "positive_sessions": [
+      {
+        "session_sha256": "c43500638a2920a4774fbe0559bb14b634bd5df867afc4f13ec523cd07cc3f6b",
+        "tickets": [
+          "4b5cb297b2f1fb9093f2e0b565979ccff5f7259672f799326477e9ac31fbcac1",
+          "91ed7a358dfd3c7a9c1fa0d5e227882ecd99a49ca60ae4e4b5c4888c82c9ae51"
+        ],
+        "same_socket_quic": [
+          {
+            "source": [
+              "127.0.0.1",
+              46365
+            ],
+            "destination": [
+              "127.0.0.1",
+              46203
+            ],
+            "packets": 9
+          },
+          {
+            "source": [
+              "127.0.0.1",
+              46203
+            ],
+            "destination": [
+              "127.0.0.1",
+              46365
+            ],
+            "packets": 16
+          }
+        ],
+        "mapped_address_source": "real_rust_xor_mapped_equals_loopback_socket"
+      },
+      {
+        "session_sha256": "184c79e060b0e721a3e42aaf61aaa409211fdcc742754aacb04be6094a464a2e",
+        "tickets": [
+          "90339660f5f273e7041acab7ac6960b9ea003286a42ad795700b4608a5f3d22e",
+          "fef9bc1ea207947579af4b2d4f3c2b1cfe2a3c47c6e26098d4d8df9856d26aff"
+        ],
+        "same_socket_quic": [
+          {
+            "source": [
+              "127.0.0.1",
+              58369
+            ],
+            "destination": [
+              "127.0.0.1",
+              40648
+            ],
+            "packets": 11
+          },
+          {
+            "source": [
+              "127.0.0.1",
+              40648
+            ],
+            "destination": [
+              "127.0.0.1",
+              58369
+            ],
+            "packets": 17
+          }
+        ],
+        "mapped_address_source": "real_rust_xor_mapped_equals_loopback_socket"
+      }
+    ],
+    "foreign_response_rejections": 2,
+    "replay_same_socket_quic": [
+      {
+        "source": [
+          "127.0.0.1",
+          55558
+        ],
+        "destination": [
+          "127.0.0.1",
+          52426
+        ],
+        "packets": 13
+      },
+      {
+        "source": [
+          "127.0.0.1",
+          52426
+        ],
+        "destination": [
+          "127.0.0.1",
+          55558
+        ],
+        "packets": 18
+      }
+    ],
+    "loopback_protocol_chain": true,
+    "public_nat_verified": false,
+    "hardware_media_verified": false
+  },
+  "cleanup": {
+    "remaining_process_groups": 0
+  },
+  "task": 445,
+  "artifact_id": 15557647208,
+  "artifact_size": 18815,
+  "artifact_digest": "sha256:fad758b5fe587e3e669b105aef1792660612cf056a1a7253101abd708a39d679",
+  "verified_git_source_files": {
+    "oreach": 79,
+    "onexus": 70
+  },
+  "source_backend": "012538b12decc6b16ce09b2f1e9fbf7b61c7edfe",
+  "source_ornova": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+  "artifact_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\445-ticketed-current\\artifact.zip"
+}
