@@ -3,6 +3,15 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.2.0-control2.1-beta.2] - 2026-12-05
+
+### Changed
+- 重新构建 Android 与 Windows 试用包；Android `versionCode` 提升到 3，版本名保持 `0.2.0-control2.1`。
+- Oreach 子模块锁定 Beta 2 源码提交，包含 Windows 被控端自动选屏修复。
+
+### Notes
+- 超级屏仍为底层实验资产，本版本不提供会话切屏 UI。
+
 ## [0.2.0-control2.1-beta.1] - 2026-12-04
 
 ### Fixed
