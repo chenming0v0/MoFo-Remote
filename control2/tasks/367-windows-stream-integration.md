@@ -1,0 +1,5 @@
+# 367：整合Windows启动配置和AUTO并补云端测试门禁
+
+主代理执行。351完整报告及关键实现已复审，代理已关闭。按完整SHA71849b4顺序整合当前dev，保持单个S0 owner、默认720p30、首次await前冻结、原授权/Surface/音频/释放。正式WindowsSinkOptions采用上游AUTO，仍须真实云端证明实际backend。
+
+补tests/media/app/windows/run_cloud.py的WindowsStreamConfigurationTest过滤项；scripts/release_media/windows_platform_tests.py显式要求新类15个方法，原来源/XML/0skip门槛保留。现有全量desktop源码清单已能枚举69项，但显式类名单防止漏掉新类。根据原测试夹具同步纯文件验收回归，并写针对新类缺失/skip/失败的必要负例。核静态源/格式，不本机运行Kotlin/Rust。推dev后跟同候选云端，不能把Python8项或AUTO请求当高帧率实测。

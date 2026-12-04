@@ -1,0 +1,3 @@
+# 369：核验正式下次配置与扫码接线的共享测试
+
+主代理执行。835d2dca3b2854508043f9711eb36f6aee3704eb的Shared UI push46743573406和PR46743591855均success。下载push精确产物，核API digest/CRC/来源、45类280项0失败/错误/跳过；新增RemoteStreamConfigurationTest7项与已有StreamConfigurationTest12项、ScanPayloadTest4项按同提交源码逐方法核对。关闭364的依赖限流等待，保留7ac旧429记录。该来源尚不包含351的Windows平台实现，Windows69项与真实媒体另验。

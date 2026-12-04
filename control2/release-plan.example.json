@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "approved": false,
+  "version": "v0.1.0-control2.1",
+  "repositories": {
+    "root": {
+      "repository": "chenming0v0/MoFo-Remote",
+      "reviewed_sha": "REPLACE_WITH_REVIEWED_MAIN2_COMMIT",
+      "workflows": {
+        ".github/workflows/control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        },
+        ".github/workflows/prototype-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        }
+      }
+    },
+    "oreach": {
+      "repository": "chenming0v0/Chenova-Oreach",
+      "reviewed_sha": "REPLACE_WITH_REVIEWED_MAIN2_COMMIT",
+      "workflows": {
+        ".github/workflows/engine-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        },
+        ".github/workflows/android-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        },
+        ".github/workflows/windows-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        },
+        ".github/workflows/shared-ui-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        },
+        ".github/workflows/tunnel-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        },
+        ".github/workflows/media-source-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        },
+        ".github/workflows/media-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        },
+        ".github/workflows/media-transport-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        }
+      },
+      "checksum_asset": {
+        "name": "release-SHA256SUMS",
+        "sha256": "REPLACE_WITH_REVIEWED_CHECKSUM_SHA256"
+      }
+    },
+    "onexus": {
+      "repository": "chenming0v0/Chenova-Onexus",
+      "reviewed_sha": "REPLACE_WITH_REVIEWED_MAIN2_COMMIT",
+      "workflows": {
+        ".github/workflows/cf-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        },
+        ".github/workflows/rust-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        }
+      },
+      "checksum_asset": {
+        "name": "release-SHA256SUMS",
+        "sha256": "REPLACE_WITH_REVIEWED_CHECKSUM_SHA256"
+      }
+    },
+    "ornova": {
+      "repository": "chenming0v0/Chenova-Ornova",
+      "reviewed_sha": "REPLACE_WITH_REVIEWED_MAIN2_COMMIT",
+      "workflows": {
+        ".github/workflows/protocol-control2.yml": {
+          "run_id": 0,
+          "run_attempt": 0
+        }
+      },
+      "checksum_asset": {
+        "name": "release-SHA256SUMS",
+        "sha256": "REPLACE_WITH_REVIEWED_CHECKSUM_SHA256"
+      }
+    }
+  },
+  "components": {
+    "Chenova-Oreach-app": {
+      "assets": {
+        "apk": {
+          "name": "Chenova-Oreach-v0.1.0-control2.1-android-arm64.apk",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/android-control2.yml",
+          "target": "arm64-v8a",
+          "adapter": "none",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "Chenova-Oreach-v0.1.0-control2.1-android-arm64.apk"
+          }
+        },
+        "build-record": {
+          "name": "oreach-android-dist.zip",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/android-control2.yml",
+          "target": "arm64-v8a",
+          "adapter": "oreach-android-v1",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "oreach-android-dist.zip"
+          }
+        }
+      },
+      "report": "占位示例：审核时填写实际能力、使用入口与未完成里程碑；所有 SHA、run、artifact 身份必须来自真实审核。"
+    },
+    "Chenova-Oreach-exe": {
+      "assets": {
+        "setup": {
+          "name": "Chenova-Oreach-v0.1.0-control2.1-windows-x64-setup.exe",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/windows-control2.yml",
+          "target": "windows-x64",
+          "adapter": "none",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "Chenova-Oreach-v0.1.0-control2.1-windows-x64-setup.exe"
+          }
+        },
+        "portable": {
+          "name": "Chenova-Oreach-v0.1.0-control2.1-windows-x64-portable.zip",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/windows-control2.yml",
+          "target": "windows-x64",
+          "adapter": "none",
+          "content_root": "ChenovaOreachControl2",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "Chenova-Oreach-v0.1.0-control2.1-windows-x64-portable.zip"
+          }
+        },
+        "source": {
+          "name": "Chenova-Oreach-v0.1.0-control2.1-source.zip",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/windows-control2.yml",
+          "target": "source",
+          "adapter": "none",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "Chenova-Oreach-v0.1.0-control2.1-source.zip"
+          }
+        },
+        "native-source": {
+          "name": "Chenova-Oreach-v0.1.0-control2.1-native-sources.zip",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/windows-control2.yml",
+          "target": "source",
+          "adapter": "none",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "Chenova-Oreach-v0.1.0-control2.1-native-sources.zip"
+          }
+        },
+        "build-record": {
+          "name": "oreach-windows-dist.zip",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/windows-control2.yml",
+          "target": "windows-x64",
+          "adapter": "oreach-windows-v1",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "oreach-windows-dist.zip"
+          }
+        },
+        "transport-quic": {
+          "name": "oreach-transport-quic.zip",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/media-transport-control2.yml",
+          "target": "quic",
+          "adapter": "oreach-transport-v1",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "oreach-transport-quic.zip"
+          }
+        },
+        "transport-tailnet": {
+          "name": "oreach-transport-tailnet.zip",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/media-transport-control2.yml",
+          "target": "tailnet",
+          "adapter": "oreach-transport-v1",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "oreach-transport-tailnet.zip"
+          }
+        }
+      },
+      "report": "占位示例：审核时填写实际能力、使用入口与未完成里程碑；所有 SHA、run、artifact 身份必须来自真实审核。"
+    },
+    "Chenova-Onexus": {
+      "assets": {
+        "linux": {
+          "name": "Chenova-Onexus-0.1.0-control2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/rust-control2.yml",
+          "target": "x86_64-unknown-linux-gnu",
+          "adapter": "onexus-rust-v1",
+          "content_root": "Chenova-Onexus-0.1.0-control2.1-x86_64-unknown-linux-gnu",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "Chenova-Onexus-0.1.0-control2.1-x86_64-unknown-linux-gnu.tar.gz"
+          }
+        },
+        "windows": {
+          "name": "Chenova-Onexus-0.1.0-control2.1-x86_64-pc-windows-msvc.zip",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/rust-control2.yml",
+          "target": "x86_64-pc-windows-msvc",
+          "adapter": "onexus-rust-v1",
+          "content_root": "Chenova-Onexus-0.1.0-control2.1-x86_64-pc-windows-msvc",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "Chenova-Onexus-0.1.0-control2.1-x86_64-pc-windows-msvc.zip"
+          }
+        },
+        "cf": {
+          "name": "onexus-cf-dist.tar.gz",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/cf-control2.yml",
+          "target": "cloudflare-workers",
+          "adapter": "onexus-cf-v1",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "onexus-cf-dist.tar.gz"
+          }
+        },
+        "openapi": {
+          "name": "openapi.yaml",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/cf-control2.yml",
+          "target": "cloudflare-workers",
+          "adapter": "none",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "openapi.yaml"
+          }
+        },
+        "linux-source": {
+          "name": "Chenova-Onexus-0.1.0-control2.1-x86_64-unknown-linux-gnu-source.tar.gz",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/rust-control2.yml",
+          "target": "source",
+          "adapter": "none",
+          "content_root": "Chenova-Onexus-0.1.0-control2.1-x86_64-unknown-linux-gnu-source",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "Chenova-Onexus-0.1.0-control2.1-x86_64-unknown-linux-gnu-source.tar.gz"
+          }
+        },
+        "windows-source": {
+          "name": "Chenova-Onexus-0.1.0-control2.1-x86_64-pc-windows-msvc-source.tar.gz",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/rust-control2.yml",
+          "target": "source",
+          "adapter": "none",
+          "content_root": "Chenova-Onexus-0.1.0-control2.1-x86_64-pc-windows-msvc-source",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "Chenova-Onexus-0.1.0-control2.1-x86_64-pc-windows-msvc-source.tar.gz"
+          }
+        },
+        "cf-source": {
+          "name": "corresponding-source.tar.gz",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/cf-control2.yml",
+          "target": "source",
+          "adapter": "none",
+          "content_root": "",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "corresponding-source.tar.gz"
+          }
+        }
+      },
+      "report": "占位示例：审核时填写实际能力、使用入口与未完成里程碑；所有 SHA、run、artifact 身份必须来自真实审核。"
+    },
+    "Chenova-Ornova": {
+      "assets": {
+        "linux": {
+          "name": "ornova-linux-dist.tar.gz",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/protocol-control2.yml",
+          "target": "x86_64-unknown-linux-gnu",
+          "adapter": "ornova-v1",
+          "content_root": "ornova-0.1.0-control2.1-x86_64-unknown-linux-gnu",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "ornova-linux-dist.tar.gz"
+          }
+        },
+        "windows": {
+          "name": "ornova-windows-dist.zip",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/protocol-control2.yml",
+          "target": "x86_64-pc-windows-msvc",
+          "adapter": "ornova-v1",
+          "content_root": "ornova-0.1.0-control2.1-x86_64-pc-windows-msvc",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "ornova-windows-dist.zip"
+          }
+        },
+        "android": {
+          "name": "ornova-android-dist.tar.gz",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/protocol-control2.yml",
+          "target": "aarch64-linux-android",
+          "adapter": "ornova-v1",
+          "content_root": "ornova-0.1.0-control2.1-aarch64-linux-android",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "ornova-android-dist.tar.gz"
+          }
+        },
+        "source": {
+          "name": "ornova-0.1.0-control2.1-source.tar.gz",
+          "sha256": "REPLACE_WITH_REVIEWED_RELEASE_ASSET_SHA256",
+          "workflow": ".github/workflows/protocol-control2.yml",
+          "target": "source",
+          "adapter": "none",
+          "content_root": "ornova-0.1.0-control2.1",
+          "artifact": {
+            "id": 0,
+            "name": "REPLACE_WITH_ACTIONS_ARTIFACT_NAME",
+            "archive_sha256": "REPLACE_WITH_ORIGINAL_ACTIONS_ZIP_SHA256",
+            "member": "ornova-0.1.0-control2.1-source.tar.gz"
+          }
+        }
+      },
+      "report": "占位示例：审核时填写实际能力、使用入口与未完成里程碑；所有 SHA、run、artifact 身份必须来自真实审核。"
+    }
+  }
+}

@@ -1,0 +1,2710 @@
+{
+  "task": 372,
+  "status": "completed",
+  "verdict": "ticketed_client_loopback_passed",
+  "whole_engine_passed": false,
+  "generated_at": "2026-12-01T21:17:50.684585+00:00",
+  "primary_evidence": "push",
+  "scope": {
+    "environment": "GitHub-hosted Ubuntu 24.04 loopback",
+    "local_execution": "Git/GitHub只读；Python文件/归档/hash/静态/内存/mock",
+    "allowed_writes": [
+      "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/372-ticketed-client-success-evidence.md",
+      "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/372-ticketed-client-success-evidence.json",
+      "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch"
+    ],
+    "production_code_modified": false,
+    "agents_spawned_or_contacted": false,
+    "local_services_or_network_e2e_run": false,
+    "public_nat_verified": false,
+    "hardware_media_verified": false,
+    "production_feature_enabled": false,
+    "temporary_worker_punch_enabled": true,
+    "deployed": false
+  },
+  "prerequisites_read": [
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/tasks/372-ticketed-client-success-evidence.md",
+      "sha256": "01cdc425bbe451f057210aaf36a35349ff0b36fee405469fdea9951b1eaca2f0"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/CLOUD-ONLY.md",
+      "sha256": "e3488c14d7b781c07be200cd630572cd33ad440704252edb477fd36d79c8b5d9"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/329-ticketed-client-e2e.md",
+      "sha256": "f7a2eca040b366e93db12863b039fde284b7faf19ff9aef071a856c5dc75a083"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/337-ticketed-e2e-review.md",
+      "sha256": "cbcbcd944b3627cdc74c302320c6d43f6e53c71656026e25aa142e9c94116bc9"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/342-ticketed-optin-integration.md",
+      "sha256": "5ed7d53e8f422c839d5c737eac58ec222d60b30bedf8bf3c408f84034a64a2ec"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/356-ticketed-client-cloud-failure.md",
+      "sha256": "e3a3ecf16c765852cca2087b8ce4cff0cccc7cad40ff1d1f54d8469b902a1771"
+    },
+    {
+      "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/tasks/356-ticketed-client-cloud-failure.md",
+      "sha256": "220d6b7c65a2f6ccefe1bf57ea12cdf4e722ba27f668dc36097361acd35e5529"
+    }
+  ],
+  "source_verification": {
+    "oreach": {
+      "repository_path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "count": 68,
+      "tracked_manifest_complete": true,
+      "files": {
+        ".github/workflows/engine-control2.yml": {
+          "git_blob": "cf1f2550694524872b3f0437262561b9c6213fd9",
+          "sha256": "6f94c588be1a45d6b49fafb5679481b7b506a7f183e195f07cc74ea677fcffdf",
+          "bytes": 18980,
+          "matched": true
+        },
+        "engine/Cargo.lock": {
+          "git_blob": "9f162e8aab07fb0dc4fab1001d882566d893f55a",
+          "sha256": "14caf93efa31bd2446d6c1c13ea4f457975b00bf97626f7f7f22f1d670e6554e",
+          "bytes": 80238,
+          "matched": true
+        },
+        "engine/Cargo.toml": {
+          "git_blob": "6e6b35c785a48fde148306a480838a4609d67204",
+          "sha256": "4a631466b8595dc644709adb8d96450506aad262cf8dba512a1539f8b30ae7e8",
+          "bytes": 1294,
+          "matched": true
+        },
+        "engine/core/Cargo.toml": {
+          "git_blob": "21b8b5e4baa95989d7d383aabdbc4ba895436bab",
+          "sha256": "803e02d8e95375d6c461c349dbca1aa7b0fd2ae75dc9a57b66ad0451cac76697",
+          "bytes": 1165,
+          "matched": true
+        },
+        "engine/core/src/backend.rs": {
+          "git_blob": "436cf039e93fdd487494dd4d3d903f4320b9ce44",
+          "sha256": "d64d4b325155c4b30d1472c43eee36ffda811c812e822ba436c3668af5fdfe37",
+          "bytes": 9913,
+          "matched": true
+        },
+        "engine/core/src/control_plane/candidates.rs": {
+          "git_blob": "5f1cda601c8026050abbf1d252883629932e9744",
+          "sha256": "b64f6988f21254d8b74883f08958c4a1723088686b8acc87035b30020c89ddb6",
+          "bytes": 13070,
+          "matched": true
+        },
+        "engine/core/src/control_plane/candidates_tests.rs": {
+          "git_blob": "f137f66f357c46bc820e6d0f5d369398b4977088",
+          "sha256": "5b637f3b60edbdffeb6f90a7c066b7c5a50e067aa343d1e2d3984b0b3927ef35",
+          "bytes": 9812,
+          "matched": true
+        },
+        "engine/core/src/control_plane/established.rs": {
+          "git_blob": "976c6d1d05a77cc63bd114997db125f573eb775c",
+          "sha256": "4befc93991515143fb1692c1b251996edaf6ec0a3fc39f24e3ad39b7d087a871",
+          "bytes": 6625,
+          "matched": true
+        },
+        "engine/core/src/control_plane/grant.rs": {
+          "git_blob": "edf626bbea83c220217e8f528075a25e88e19857",
+          "sha256": "0e566cc3afd84091e2bfd0c0ca092d31c16ba211118793051a912cfaa3370edc",
+          "bytes": 3674,
+          "matched": true
+        },
+        "engine/core/src/control_plane/lease_state.rs": {
+          "git_blob": "93b6b81156237cf524075cb7a105df3571110381",
+          "sha256": "c535d26f7fac511aef6e334f5ec85c5b100e53971c5e8b04ae9b116b2abc2bfa",
+          "bytes": 10409,
+          "matched": true
+        },
+        "engine/core/src/control_plane/lease_tests.rs": {
+          "git_blob": "a7d2ad2f41dff65593ab941e0113069ad69b9bfb",
+          "sha256": "15c087f33d816833dc5d4c0f6f38bb24c3c9dcbfee987f57e0bc3c6733e8ce14",
+          "bytes": 8205,
+          "matched": true
+        },
+        "engine/core/src/control_plane/material.rs": {
+          "git_blob": "63c67871ab3dcd4460763a5e2397e46ba0fbdfd2",
+          "sha256": "bba6c4e514c42d0534287b4980e8a9dae1e32958266861dd450968c1e612cdf0",
+          "bytes": 8710,
+          "matched": true
+        },
+        "engine/core/src/control_plane/material_tests.rs": {
+          "git_blob": "47dac8182988f6e90e1b4275e120640b0d097d60",
+          "sha256": "5e6050a17484018ff6f8b8e117681345bc85afad4c2c99a4ab845906f1c25d49",
+          "bytes": 5765,
+          "matched": true
+        },
+        "engine/core/src/control_plane/mod.rs": {
+          "git_blob": "bc69da885d9f61d8fca64d6fe54f96c887e2073f",
+          "sha256": "452411d1994544e1515cf154f4e2a4217defdec8335a1a95a337d21bfa5d5c3e",
+          "bytes": 10724,
+          "matched": true
+        },
+        "engine/core/src/control_plane/polling.rs": {
+          "git_blob": "26190e966c072d1894532bd191c33aa0a3f328ab",
+          "sha256": "ac23c1ebd80cda3b367c4d674dc64ddb70bdec824f318b66a5dc3d2b9e58f05b",
+          "bytes": 10740,
+          "matched": true
+        },
+        "engine/core/src/control_plane/profile.rs": {
+          "git_blob": "32cd2f2aa0d7e47f0999ebf73a45a512b628ada0",
+          "sha256": "62f4a30258d4236fa54c08262a05a587a170a8cb405d077a2e583fd328cef11c",
+          "bytes": 12835,
+          "matched": true
+        },
+        "engine/core/src/control_plane/reference.rs": {
+          "git_blob": "bd4fe03c8547411cd23d4157db88f9548f0505cc",
+          "sha256": "73a5d32699f30e682b5b703e19ae9f03020f1aa24dea7d5e2d71cc6fabc550fc",
+          "bytes": 2946,
+          "matched": true
+        },
+        "engine/core/src/control_plane/registration.rs": {
+          "git_blob": "d0800b17200faecae84642217bc888d73c8df614",
+          "sha256": "309f301940e092680b9e4bf645be909c3bc752aef07473c5cc9a56afa58cfeb7",
+          "bytes": 5410,
+          "matched": true
+        },
+        "engine/core/src/control_plane/relay/credentials.rs": {
+          "git_blob": "2897065959c5f1eac07933bcfffea4964726b67b",
+          "sha256": "75355dfa082fda768c15709f1118d0959536ca6de7ebc4b0833b05a48a03dd3d",
+          "bytes": 5172,
+          "matched": true
+        },
+        "engine/core/src/control_plane/relay/mod.rs": {
+          "git_blob": "f6e3063764656b54eb1c793c5e1564d636c36dfa",
+          "sha256": "ecf44f03f2fda76b74b89ad916699741f6e0b60b98ca0ba19562986d08b8b4d7",
+          "bytes": 4335,
+          "matched": true
+        },
+        "engine/core/src/control_plane/renewal.rs": {
+          "git_blob": "33c96f60a3e80a437a11b358a5829938205e95cf",
+          "sha256": "ca306297759567ceddc2e7f9264afb13f162aed3229821e0d4945a777fdc6b6f",
+          "bytes": 6087,
+          "matched": true
+        },
+        "engine/core/src/control_plane/signaling.rs": {
+          "git_blob": "0a7c3fe4ec9b4dfd70ece22503f416dfc40ed9fb",
+          "sha256": "5cff10ac0eb37934d69814385801cf2ea246e566b33f1676953e44df0cc8626b",
+          "bytes": 6595,
+          "matched": true
+        },
+        "engine/core/src/control_plane/transport.rs": {
+          "git_blob": "e57ea84e6aaadb2caca8be3c7d1370e027cdff6a",
+          "sha256": "34aa6fc2d83eebf445abc88f5d4eca90a56f443369a5ed732e99ebfd2a8e383f",
+          "bytes": 19052,
+          "matched": true
+        },
+        "engine/core/src/coordination.rs": {
+          "git_blob": "f78a1ca7995894071e5a497d20d8f5f28085569b",
+          "sha256": "34b7140c0063f2078b23d17707d984bfb5e6b336b14a75c10a77baa13573881f",
+          "bytes": 4625,
+          "matched": true
+        },
+        "engine/core/src/devices.rs": {
+          "git_blob": "900fb6230875685d782026470246cab8d5c58ec0",
+          "sha256": "1cb0f7dfa2ea82c954431209f5d680b6f3ad19bdd4f7c74d407de223e72fcfa8",
+          "bytes": 9725,
+          "matched": true
+        },
+        "engine/core/src/diagnostic.rs": {
+          "git_blob": "4ae5c18146bb0489b163f69e3f33e375521374b1",
+          "sha256": "6a9bf4ce1df20f3fa407c9124ef444e84d227823168b8c132cb35bf9fa3b6dca",
+          "bytes": 1812,
+          "matched": true
+        },
+        "engine/core/src/error.rs": {
+          "git_blob": "82a81f5e70cdfbff058f0da1977494b5c851c89b",
+          "sha256": "cc27f43c7be72e16b89482c145ab7fa8a86fe63e5c5339e986b6a807b98aadaf",
+          "bytes": 2194,
+          "matched": true
+        },
+        "engine/core/src/lib.rs": {
+          "git_blob": "3dfccedc44b383bf7ba4e4b1dd1f5835fd12cce1",
+          "sha256": "de6aae26f0851ad37c46ce16c92db978eaa9c0ba8474abecd098c167e6402a67",
+          "bytes": 18107,
+          "matched": true
+        },
+        "engine/core/src/lifecycle.rs": {
+          "git_blob": "1005ed4ab3cf3db78cbc4f0db28f7e905abce0b4",
+          "sha256": "d3c35983cc5f9efedd8d98fb1c0d4d89fc6f9c2a7291b38479bea37fc7250181",
+          "bytes": 3824,
+          "matched": true
+        },
+        "engine/core/src/media.rs": {
+          "git_blob": "7cb4a347d00e767a316556ec8a80096b34d18aa3",
+          "sha256": "956100c3b6ae09eac44f1bd636dffe0eb2af5f37ddbf30f93568e8d374f1c851",
+          "bytes": 4758,
+          "matched": true
+        },
+        "engine/core/src/media_connection.rs": {
+          "git_blob": "1409c310c52b11a4d5ba24dde573206d4e42f352",
+          "sha256": "f18a4e0e810e1e6ca9c226d0cf054044dd3fdade5a1db29a856a7de9d2c53622",
+          "bytes": 2388,
+          "matched": true
+        },
+        "engine/core/src/media_manager/authorization.rs": {
+          "git_blob": "4e4065524ef29d6846bf27de578ed387e21520f1",
+          "sha256": "6ba23a58c12b6807e0e5c32036c87dbb9429e76f1e93f562cc460455502a9720",
+          "bytes": 11381,
+          "matched": true
+        },
+        "engine/core/src/media_manager/cancellation.rs": {
+          "git_blob": "5458a287c9dbcef205fabf317fcf1abca520257a",
+          "sha256": "b785fcec19592f7d27515659bb55be0c92343552b5ffe9b584b0cba913795deb",
+          "bytes": 776,
+          "matched": true
+        },
+        "engine/core/src/media_manager/control.rs": {
+          "git_blob": "4c2c3e88b2d4e25d47429f72c259453a4e388231",
+          "sha256": "88689526f3bec5352dadf9dce85850649399b94602bdf2fc5e48de211624c6d2",
+          "bytes": 9185,
+          "matched": true
+        },
+        "engine/core/src/media_manager/control_reader.rs": {
+          "git_blob": "d018069b17cefa96312f841334b451e98363af28",
+          "sha256": "cf897c4e31ecf7e39aebc872b8d0d42eac6447c2b3f53c2c48d69146a3053d2d",
+          "bytes": 1849,
+          "matched": true
+        },
+        "engine/core/src/media_manager/dependencies.rs": {
+          "git_blob": "2e4bf55fe3dce165ad64b472a63830957a79766d",
+          "sha256": "e31660d4c5ca76c7ce82fe9f063391316857f53f4522cc712ec580094e1e02c7",
+          "bytes": 2628,
+          "matched": true
+        },
+        "engine/core/src/media_manager/events.rs": {
+          "git_blob": "5c02b3bddebff7e033189e3847a663df6342133e",
+          "sha256": "bab77493b44817bdcc0d8506340c915aedc3c419862a9071576b54f20312b2bc",
+          "bytes": 9542,
+          "matched": true
+        },
+        "engine/core/src/media_manager/mod.rs": {
+          "git_blob": "00a6ef30cb987a143cf10119e2c03cf1cd0b7a6e",
+          "sha256": "fde2d6d4c8682e1f60c174b75dbca266b271cee39b7b202e407ba9d1a5ced129",
+          "bytes": 1801,
+          "matched": true
+        },
+        "engine/core/src/media_manager/operations.rs": {
+          "git_blob": "3f5b201435c260a5eb7d9492b1bafcc67b1027e0",
+          "sha256": "9ea6db58e73a1f284daba63f020f5f7424bbda3b5f3fbb3b639ba66b5d319864",
+          "bytes": 10010,
+          "matched": true
+        },
+        "engine/core/src/media_manager/pairing.rs": {
+          "git_blob": "4446aaf8b28e8678f4881c68a7f143c02b09949b",
+          "sha256": "0ce626c5f1e4672a931281ccb8b9c679ea1fdc5da5a353ce9cdf20ebe6268d36",
+          "bytes": 11725,
+          "matched": true
+        },
+        "engine/core/src/media_manager/requests.rs": {
+          "git_blob": "83efd43e14e416690587da3bb0b0e8334221587a",
+          "sha256": "533f9a6305a67416b90d88d57c69c2e362023757164b751329e1a2547a826bfe",
+          "bytes": 10012,
+          "matched": true
+        },
+        "engine/core/src/media_manager/retirement.rs": {
+          "git_blob": "136cafc8d3439670deb546a662339dc4c02919cb",
+          "sha256": "509d0d18da943fc3cad94fd98d4388093f19a0863519cb4b98f6ec35fe7df707",
+          "bytes": 3419,
+          "matched": true
+        },
+        "engine/core/src/media_manager/state.rs": {
+          "git_blob": "87db0e9ed4ac4536dc4d5e55d8526c5fbceafb6f",
+          "sha256": "68673880132499dbcd4186c8da17dab9ce5afdfeb79c3e3900b03be7be9b36a9",
+          "bytes": 15397,
+          "matched": true
+        },
+        "engine/core/src/media_manager/worker.rs": {
+          "git_blob": "0d5c8c3d77bb660d00298544578ce625c3472830",
+          "sha256": "82d58bcc08ab0072fccb58956b5b223801be86ecd47883af30d55099ff448ffa",
+          "bytes": 15335,
+          "matched": true
+        },
+        "engine/core/src/routes.rs": {
+          "git_blob": "5ab08ba6b07ae45f81ef3c4816188877d395ca45",
+          "sha256": "f73b2814403df601131549ef9e3a90fc2b7fee576a8b45dd7c9622a2eb3aa20e",
+          "bytes": 21251,
+          "matched": true
+        },
+        "engine/core/src/session.rs": {
+          "git_blob": "0633c17cc5e56b8bc145a83f3709a18bd0128fdf",
+          "sha256": "d19ffcb634dc8109d2466c37afa869797c00df1b25bf01164f2debe73b8bb3af",
+          "bytes": 6252,
+          "matched": true
+        },
+        "engine/core/src/tailnet_media/control.rs": {
+          "git_blob": "bab748be11572211bebafe83f6984ff4720bb399",
+          "sha256": "1a4b6c3cd22c3ed712aaf0426a6b7dbc9758d46dbfe9993acf92cdbeb747e2db",
+          "bytes": 1153,
+          "matched": true
+        },
+        "engine/core/src/tailnet_media/handshake.rs": {
+          "git_blob": "45a91312f99e6e80446b8b756b2300b7e4aa5bf4",
+          "sha256": "30463226e96ad0e7def14b6e046fc23b2709f59b065c420dfa9e7626cfc0d479",
+          "bytes": 9982,
+          "matched": true
+        },
+        "engine/core/src/tailnet_media/identity.rs": {
+          "git_blob": "a0994b60b872dd1aa212ff1a1d963f8e1be794e8",
+          "sha256": "9ecc4917c61586f12d46a8849d8c6f71592961b93f48f70c365c45663deae66b",
+          "bytes": 2752,
+          "matched": true
+        },
+        "engine/core/src/tailnet_media/mod.rs": {
+          "git_blob": "b52df4eab86e6600dca3bf66db086c6af97cdd05",
+          "sha256": "09fa199e94591a34407bff5b675118fc5f182d519aa2606c24cd51fae23e366d",
+          "bytes": 5015,
+          "matched": true
+        },
+        "engine/core/src/tailnet_media/protocol.rs": {
+          "git_blob": "4e954febe1d2e80a256fc275260015e5cf9a6d8f",
+          "sha256": "a38463e5411500e1a5ee20f01904d16ef0e65fd1a5e620dc3080c0f6596278ba",
+          "bytes": 1887,
+          "matched": true
+        },
+        "engine/core/src/tailnet_media/service.rs": {
+          "git_blob": "e89503550b73b0bc16257885817cf0d25063d1aa",
+          "sha256": "46c18eccc371e8c5432d7b527edf24b5a8e095d9321c98e4d1ebb44d799c6366",
+          "bytes": 13827,
+          "matched": true
+        },
+        "engine/core/src/tailnet_media/session/terminal.rs": {
+          "git_blob": "c8ffc8598d6031f7fc8035735a37c8c6950aaba3",
+          "sha256": "ecba781b0b29f58508e09510ceae59b1b9bab00adecbdd7aca9ef55c7aaa9ba5",
+          "bytes": 4995,
+          "matched": true
+        },
+        "engine/core/src/tailnet_media/session.rs": {
+          "git_blob": "8363e68039afb555fa8270740c0c5264bf082d6e",
+          "sha256": "e6003501def4f5fba1bfa83ccb76cb2d39be21a45de0513e5aafae291d579f5d",
+          "bytes": 10957,
+          "matched": true
+        },
+        "engine/core/src/tailnet_media/wire.rs": {
+          "git_blob": "4ee85e30e6eafa14edbe71b09e746f5b3d796e77",
+          "sha256": "5b671f467c5a3e2379486376093a7c2f57126396aa01180da1b89cd4ff033baf",
+          "bytes": 7262,
+          "matched": true
+        },
+        "engine/core/src/tailnet_reference.rs": {
+          "git_blob": "8395158d126d9af2fc871409510287e656cd30c2",
+          "sha256": "bc176f0cc2b0e471d36227cb2a5aabe87d8d0c965bd22171449a2777717f47b9",
+          "bytes": 2137,
+          "matched": true
+        },
+        "engine/core/src/trust.rs": {
+          "git_blob": "9b556e061c95544ccdfddefcd016a7da3c982f75",
+          "sha256": "3e9eff6da91fb64229df415882aad529d3593b64a9c564e185e14caa9d3d9522",
+          "bytes": 5068,
+          "matched": true
+        },
+        "engine/core/src/tunnel.rs": {
+          "git_blob": "180fd780861b50be9bed93f06de4a8f06dfa7c45",
+          "sha256": "ce428c8007f95c833a6922d44f975704311c0fa83b4cc7deeb57bf454e504772",
+          "bytes": 13387,
+          "matched": true
+        },
+        "engine/core/tests/support/control_media.rs": {
+          "git_blob": "71c7486b17408822f0e9abecba57959f5fec5438",
+          "sha256": "5db769a86c703ca84b616de47f9805786258f27e14b84f24907d4e1e3a553a03",
+          "bytes": 8710,
+          "matched": true
+        },
+        "engine/core/tests/ticketed_punch.rs": {
+          "git_blob": "3a5c31f7845e14a609cfbea1d7ba7c43ac96ef3d",
+          "sha256": "8d2686a0daa03e1d8936553a59db06f760829285b94a3963466cf2357ad1612e",
+          "bytes": 8490,
+          "matched": true
+        },
+        "tests/media/manager/support.rs": {
+          "git_blob": "5dd4f1536aeccda8479d0a3f45a753607d138ffd",
+          "sha256": "84df5bd0c6b914fa3f8fa8621e5e2e1284079b16417cb7b680fec74bdbd2900d",
+          "bytes": 12813,
+          "matched": true
+        },
+        "tests/transport/TICKETED_PUNCH.md": {
+          "git_blob": "fcd1701ac21594586710ace98a3b93494928d3c7",
+          "sha256": "e651ae67296592316c939cdda292dc5604f4c9e37a7b3d050f6845218000075a",
+          "bytes": 6630,
+          "matched": true
+        },
+        "tests/transport/test_ticketed_punch.py": {
+          "git_blob": "65c1a60c43ede7071ea435f2f655a8396886bace",
+          "sha256": "931f8f4e042ba73bb2433b4d3a5cc4125ddc4e22bb404b5f8064c3f2b7a8b19a",
+          "bytes": 32225,
+          "matched": true
+        },
+        "tests/transport/ticketed_punch_capture.py": {
+          "git_blob": "f108ef55f7d98d5368b3086852d88e62b1923e2a",
+          "sha256": "0b0696c814d2d93ec53765340e94e0f8e1afb0d8e1e1dc3cd194d954ef9688dd",
+          "bytes": 3986,
+          "matched": true
+        },
+        "tests/transport/ticketed_punch_checks.py": {
+          "git_blob": "0198deed7aeb52c64796f691e373f78896154da3",
+          "sha256": "05edc1d4d4e11aef199ce6425b6c24d638c3140349777e7789a402cdac258862",
+          "bytes": 12403,
+          "matched": true
+        },
+        "tests/transport/ticketed_punch_diagnostics.py": {
+          "git_blob": "95ed5b5574e6d296cf37d71109990718a5fc7a60",
+          "sha256": "8a8b2a24ef546ef1930626a668f71093965659bf34e7c4e650d09db97acad0cb",
+          "bytes": 1206,
+          "matched": true
+        },
+        "tests/transport/ticketed_punch_proxy.py": {
+          "git_blob": "9613d1f026eeddb406178d3243c295669b772b51",
+          "sha256": "be57e0121ef6fad0e90fe8c57fa20bd84b658766733be18e21c064379564b7d7",
+          "bytes": 8102,
+          "matched": true
+        },
+        "tests/transport/ticketed_punch_run.py": {
+          "git_blob": "d57d31cd1ca71a0729975d2f053de539ee57e22d",
+          "sha256": "ecc586a179dc859286340e6dbfb26616a033c1e8c2eca8b854eaad86485d1326",
+          "bytes": 13248,
+          "matched": true
+        }
+      }
+    },
+    "onexus": {
+      "repository_path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Onexus",
+      "source_sha": "012538b12decc6b16ce09b2f1e9fbf7b61c7edfe",
+      "count": 70,
+      "tracked_manifest_complete": true,
+      "files": {
+        ".github/workflows/cf-punch-udp-control2.yml": {
+          "git_blob": "223bd914c858ab6911ff27cd7b22559350b5cc40",
+          "sha256": "43f1702ab49249968d9b54643e15193d69999210756e7bf3d81bb4f0244efe23",
+          "bytes": 2354,
+          "matched": true
+        },
+        "Cargo.lock": {
+          "git_blob": "9cea1ec963a726a3edc3196f9fa4895697c49248",
+          "sha256": "9fae1db105991eb3797bc5d26f0c8a60ae478f2b5c87d74ce8204b97adacaaa2",
+          "bytes": 72334,
+          "matched": true
+        },
+        "cf-edge/migrations/0001_initial.sql": {
+          "git_blob": "c8e81ee5071fb045e4f7e0ff69533aecd98ed809",
+          "sha256": "bc9ed2dfd9efb51a73b3996b2e33acfb6ebfdb793a12ddb3a294b413aa8284a1",
+          "bytes": 7604,
+          "matched": true
+        },
+        "cf-edge/migrations/0002_transport_identity.sql": {
+          "git_blob": "7f17f9ce5b6a86e978125d9c120e74d78f3f979f",
+          "sha256": "ec9298e53789d4ecfc5e948d846ea4bc792b50e286de577e5cc160b6a7a20d6e",
+          "bytes": 496,
+          "matched": true
+        },
+        "cf-edge/migrations/0003_session_grant.sql": {
+          "git_blob": "869ae52c3d268f043e5c60cb4cc6f5227a55f35e",
+          "sha256": "1f58c5c7438901000572ddc6c608c96d8ab43550f1591ae772547154151288dc",
+          "bytes": 1689,
+          "matched": true
+        },
+        "cf-edge/migrations/0004_media_lease.sql": {
+          "git_blob": "bc980ef47d55cc19a40ca16248f2c072245e99f9",
+          "sha256": "af93d7a11758a6c11a8a1bb451bef651d24e84ec6a66cb923943f088ba3ea6d9",
+          "bytes": 1462,
+          "matched": true
+        },
+        "cf-edge/package-lock.json": {
+          "git_blob": "131ce6ee534ca8f139267cd799a74b4c8877b36b",
+          "sha256": "fced9622bb10c78831be4c650dc201102bae2183807cbb0e9eb996d696d4197a",
+          "bytes": 122304,
+          "matched": true
+        },
+        "cf-edge/package.json": {
+          "git_blob": "6f071773a25cba789d9a9faa197ede70f46a8f44",
+          "sha256": "5ebeb206558a2319e91b1c49c7deca11229e134eece4ca6ed5fe976a0720dfa4",
+          "bytes": 803,
+          "matched": true
+        },
+        "cf-edge/src/auth.ts": {
+          "git_blob": "a68c7e8b582534d153cd82158734c2a198eee65b",
+          "sha256": "3188d1569c3947c459083ebd2b3f7095194bf87951bad1a2e3ff90744eefdeef",
+          "bytes": 4873,
+          "matched": true
+        },
+        "cf-edge/src/candidates.ts": {
+          "git_blob": "f7ae1ad9cf401fa705ada9fef787d7259616f5c5",
+          "sha256": "7c3819c12767cd8aee41b2804f1a77d379c1800828de44c4c2de22e3b02fd5ba",
+          "bytes": 3472,
+          "matched": true
+        },
+        "cf-edge/src/contract.json": {
+          "git_blob": "4ca7aaeea701190bb88e6f5be83d746607df02b0",
+          "sha256": "14a6e8ba98c0290d3b5541f9e5093e8ab70d6f948d96d746ef9e3ebc515248a5",
+          "bytes": 103461,
+          "matched": true
+        },
+        "cf-edge/src/crypto.ts": {
+          "git_blob": "3c2aeb4edb94b5ea370d748e502d22be9cf5a1c7",
+          "sha256": "db4a06847b72ad122ce9ec7c3ff387c2a08d94e909edce76e97144f25de19dde",
+          "bytes": 3068,
+          "matched": true
+        },
+        "cf-edge/src/cursor.ts": {
+          "git_blob": "ecb4fe2d9af9c551bd3ce649658324c029a33d04",
+          "sha256": "132cf3b56328f5c39d866793689ec8d1ed30fe18f33f9f4384b12e38ca4ba1fb",
+          "bytes": 1571,
+          "matched": true
+        },
+        "cf-edge/src/db.ts": {
+          "git_blob": "03f66733a87bda89399e6ea38427bad5bb671107",
+          "sha256": "dcce87b70a19d83b02f692b3fce22df6b107f4de3f9b360d274f167b629c9a48",
+          "bytes": 2673,
+          "matched": true
+        },
+        "cf-edge/src/devices.ts": {
+          "git_blob": "0f9799d6dec7a3a8865fe78633fd418371da91e3",
+          "sha256": "85b5f707bbc542d5780ba0b27d34b02bff6b4fdc2cf43801f49264cedcf860dc",
+          "bytes": 8925,
+          "matched": true
+        },
+        "cf-edge/src/errors.ts": {
+          "git_blob": "23236221aaba6b862f8a555a7237dc82cbce5116",
+          "sha256": "138dba80be62629091fff57a9cb3377f4f0dc059b948551928eafd3a33e184e0",
+          "bytes": 459,
+          "matched": true
+        },
+        "cf-edge/src/index.ts": {
+          "git_blob": "28378b0ab9b781ce8f29f49e9fede24599371ea6",
+          "sha256": "0eabca3b661b555b94ed7e6611347d78287bb093bd215012254f3df01fff9ee2",
+          "bytes": 3059,
+          "matched": true
+        },
+        "cf-edge/src/mailbox.ts": {
+          "git_blob": "95ad4d40b9788e15cc5619c69000b314241f1cc6",
+          "sha256": "0e0e6a774a83bbf9732e46c71e6faffe62f5ba558586abb87737a7f6e1b922a1",
+          "bytes": 1701,
+          "matched": true
+        },
+        "cf-edge/src/maintenance.ts": {
+          "git_blob": "c5bc988f0a474fc9d137da7652d66119155e3da4",
+          "sha256": "18fb4d4deb1e58e518544569ce344c0ddb0ce0a339129391d37ad6fb77beb032",
+          "bytes": 1762,
+          "matched": true
+        },
+        "cf-edge/src/media-lease.ts": {
+          "git_blob": "ff4b0f87e9f707ad13f5cd4381094bb4e119443a",
+          "sha256": "aac1d0852e3f79e3a5492693f540d30dbf02675c44977c4e016bb7ad27b22d2f",
+          "bytes": 4008,
+          "matched": true
+        },
+        "cf-edge/src/meta.ts": {
+          "git_blob": "f8a3eb6916fce029078ff7eb8dc951c0aaff983f",
+          "sha256": "24523d6df07a7ef2c4ef1dc76aa50980eee272bb0f98a9adfc33cecf0f87251e",
+          "bytes": 1791,
+          "matched": true
+        },
+        "cf-edge/src/openapi.ts": {
+          "git_blob": "bd706a27f720c9961601ea677ddfc12a020b4673",
+          "sha256": "d47e3ef6c59031700fabe07c46b01371f3a4a081abe573692471c2de31c488ec",
+          "bytes": 152231,
+          "matched": true
+        },
+        "cf-edge/src/punch-config.ts": {
+          "git_blob": "b9ca4d6cfc72a1958add3b2387e46b9b922e8747",
+          "sha256": "c7b5709b91f8d81625e417a16bcaed6616a0857fa2a28cc5e4789c918979c3d4",
+          "bytes": 2200,
+          "matched": true
+        },
+        "cf-edge/src/punch-ticket.ts": {
+          "git_blob": "5659200131c5f2c3d029a0a1a970e908196f325e",
+          "sha256": "c3bf6d22c00bf36a62a57a77b8bb8cd6d2a4ae6470432f7165508d511d3e2816",
+          "bytes": 1484,
+          "matched": true
+        },
+        "cf-edge/src/punch.ts": {
+          "git_blob": "ca02a158ed26bc9dedb2bd9570a61aef89404414",
+          "sha256": "8e668c1c88c6f06704d6c943338e56320f39aaf10bfceea2d37b4297b9c44335",
+          "bytes": 1807,
+          "matched": true
+        },
+        "cf-edge/src/rate.ts": {
+          "git_blob": "e0c7b69ea7b751c1fea86ac5a0505642a602d13c",
+          "sha256": "14c87771d6634d08c0ee24017ca5bce68f619fd44ded6738d5e57c44a052ea00",
+          "bytes": 918,
+          "matched": true
+        },
+        "cf-edge/src/relay.ts": {
+          "git_blob": "6e21957c9777c9ac76302421d97758314f957a4a",
+          "sha256": "b49b088bee5dbea576a240b9cc17894c3f5d48485170d22bf795c7059b73e586",
+          "bytes": 2889,
+          "matched": true
+        },
+        "cf-edge/src/router.ts": {
+          "git_blob": "9189e434f71853a31b032731fb691c8218a30182",
+          "sha256": "34ca030d53ca967e77fd5428942ce3762047d39054d7082a506369629e716a26",
+          "bytes": 4993,
+          "matched": true
+        },
+        "cf-edge/src/session-capacity.ts": {
+          "git_blob": "cd2f38cc8b5bd3b2270343872f0d56f304e0d88c",
+          "sha256": "37fef898ffa68b51d50041fc488ac8763bc6529d1fe6c596100bed3a3af07154",
+          "bytes": 1437,
+          "matched": true
+        },
+        "cf-edge/src/session-store.ts": {
+          "git_blob": "f63e719e6a3b1f91a7a73c61540bffb163334b52",
+          "sha256": "4fe4e33969602ce866a5a1857846527bba5fee1464ecc1082e076a0f6b11968b",
+          "bytes": 5261,
+          "matched": true
+        },
+        "cf-edge/src/sessions.ts": {
+          "git_blob": "3af0b49aed54a182070df674be7ec3a965c1c214",
+          "sha256": "73268ac13fd80d714c00a27a431085c94030674ba46a5c0aa3e398d50a14ea9e",
+          "bytes": 5958,
+          "matched": true
+        },
+        "cf-edge/src/types.ts": {
+          "git_blob": "bf340d148cec489482d5ffec673600e3a276e8a6",
+          "sha256": "2193c880eec2cca56d7060c4ea511661414aaf22f16e5bf3f6b9be38a8272a35",
+          "bytes": 2579,
+          "matched": true
+        },
+        "cf-edge/src/validation.ts": {
+          "git_blob": "261fef4ba61ecd8048f2f7dc40e81d4247bcc994",
+          "sha256": "7ea61ff033e842c4fd4759145d101bf686100e35aed10ca69a6b7f0e22f9753f",
+          "bytes": 5599,
+          "matched": true
+        },
+        "cf-edge/wrangler.jsonc": {
+          "git_blob": "727f05f494c8ec0645d8eec7a940df4a8909d03a",
+          "sha256": "ec8668175ca28ba3213da0aa28ce2c7412ae5ac99e16ed654546e34dab97085b",
+          "bytes": 907,
+          "matched": true
+        },
+        "server/src/api/auth.rs": {
+          "git_blob": "8d0be100c676bd9c6ac1b1304f315554bc07d67e",
+          "sha256": "ae7c8621c987fa9f2810cff66ff219555aae92af48c26710d7565e00b4a104b0",
+          "bytes": 7981,
+          "matched": true
+        },
+        "server/src/api/cursor.rs": {
+          "git_blob": "3cb1c58d7dab422cf1da9d3a9b081b7e33c16d15",
+          "sha256": "884802dd9d0f9914c3e191bb581a13839ac9ff8f69ca67a609ac19b717ffc0fd",
+          "bytes": 2140,
+          "matched": true
+        },
+        "server/src/api/devices.rs": {
+          "git_blob": "a68788e460e20f7f72e2e8d3a6a0b55e1f777649",
+          "sha256": "bc24fd0d14d82dff9e3061583cdd5d342fce55081098fc9a68f5cc7912938f7b",
+          "bytes": 9941,
+          "matched": true
+        },
+        "server/src/api/input.rs": {
+          "git_blob": "3256ae69bba42d8716b5469c85e4a77b7847f790",
+          "sha256": "7155b7fef42781d0990a34f03291a865d63963d7d2449f6ed62836f70817aa7a",
+          "bytes": 6836,
+          "matched": true
+        },
+        "server/src/api/mailbox.rs": {
+          "git_blob": "2f248f313fbc63ba11df1b5a708a4365ea9a75a3",
+          "sha256": "e09c795253b16287a1af4fd6eaf5e85a22b507b1bcc9f0f21425f2ef5f13ebc9",
+          "bytes": 1945,
+          "matched": true
+        },
+        "server/src/api/media_lease.rs": {
+          "git_blob": "8cc18a6a5983719811fe6f009c8a33c69deaa388",
+          "sha256": "8e14001cb769a3bf196073eabe9619795a5ed785eecdd3ae6bdcae868221cacd",
+          "bytes": 4557,
+          "matched": true
+        },
+        "server/src/api/meta.rs": {
+          "git_blob": "6a4f5136e6f3be8caa957e0696453c18f8298bdb",
+          "sha256": "877d298b4ccb2e94e406ffd5adba067ae98a80d8a1996f19659be32deac708db",
+          "bytes": 1747,
+          "matched": true
+        },
+        "server/src/api/mod.rs": {
+          "git_blob": "deaa878f342eb4be6f2b12f513a6ed31e6577d52",
+          "sha256": "705928c77d84b7502bca89cd97a42e690b290a311a349625dc8ef3dafac9ad51",
+          "bytes": 16826,
+          "matched": true
+        },
+        "server/src/api/punch.rs": {
+          "git_blob": "d9e85b0ef89eb33dbfe665f20940103305691274",
+          "sha256": "d821f2d54fc15478adddb971131406163561d412767686da91d26b9ed23bfcad",
+          "bytes": 472,
+          "matched": true
+        },
+        "server/src/api/relay.rs": {
+          "git_blob": "b78bd9025d5b5fd90bc3748efd321d355f431cd8",
+          "sha256": "f0ea004a09322e594566c7f846189b94796a72d4371627f435d5d36513ba3a84",
+          "bytes": 2060,
+          "matched": true
+        },
+        "server/src/api/sessions.rs": {
+          "git_blob": "a95bce3825d234805d1d44201d3917abeadbac48",
+          "sha256": "b60db61934def791ff9e4b06b3bdb05382eb75a6672fd3324a63ca9ff68daf79",
+          "bytes": 12265,
+          "matched": true
+        },
+        "server/src/api/snapshot.rs": {
+          "git_blob": "9c87be3cd47c7fd5eca88aad56d4a51560cd2627",
+          "sha256": "f9b862fc7d9b707024572b0d2bb7ed313422f1314a586bfdf53792881f74c5aa",
+          "bytes": 5372,
+          "matched": true
+        },
+        "server/src/cli.rs": {
+          "git_blob": "62ee8b973385bbe4090920303639b743b8abccef",
+          "sha256": "b3a9c964ddd20342d718f356f044d37101df8be497f22a268de5045b499250e6",
+          "bytes": 14148,
+          "matched": true
+        },
+        "server/src/config.rs": {
+          "git_blob": "5b57f2ecd4bda92a884275f7b1d04edef1a3a831",
+          "sha256": "aae8fcd4772c83f069bd8416b951503d164c98c55ee10369cd7ae032ebaddaac",
+          "bytes": 4218,
+          "matched": true
+        },
+        "server/src/crypto.rs": {
+          "git_blob": "7ba99ac3cbfdb92e76e9e17390694dfeae97c249",
+          "sha256": "1427040422df61b0bf2ec6511054f3015cb4c1f200ce56da11fa1b13a71dd0d9",
+          "bytes": 4412,
+          "matched": true
+        },
+        "server/src/dataplane.rs": {
+          "git_blob": "199368872c1da5c01874c8754534b61172a39747",
+          "sha256": "07b802a66b048c7c44ffae35fd2caf5b133d934f2326f0702897f92eb15f3a74",
+          "bytes": 3103,
+          "matched": true
+        },
+        "server/src/error.rs": {
+          "git_blob": "bc9d47a1939e5a912f301cf274832fa56e978ee5",
+          "sha256": "00b56c7486cdd7929336a3ac7d46a000a0319d2017cc8c613b747c613429be92",
+          "bytes": 3153,
+          "matched": true
+        },
+        "server/src/lib.rs": {
+          "git_blob": "3069a5c35582fd2ebecb5a8ef93e568e656f80a2",
+          "sha256": "36724ab17a749adb2e24cd5633a04aa4fee2a780434af84eaaecea190a5eb019",
+          "bytes": 339,
+          "matched": true
+        },
+        "server/src/main.rs": {
+          "git_blob": "c89c9a61d9b7511b9744b63a675e6b55bd322c51",
+          "sha256": "5caf8b9461bc13dc048eb455b1001270c04f8c8d49ca28c49b512c9b80c694f0",
+          "bytes": 210,
+          "matched": true
+        },
+        "server/src/punch/config.rs": {
+          "git_blob": "85300f9057f4c689e85730a4444685eda3b9b5ba",
+          "sha256": "b0b919bfe452e389374c8cee4dfb64392ce87070b7225a4f11d7b0f09828ae24",
+          "bytes": 2192,
+          "matched": true
+        },
+        "server/src/punch/config_tests.rs": {
+          "git_blob": "201833a1db0af3f4826beb74af7a70ea1af51036",
+          "sha256": "2da5f9c808245536c9e8acd7559918057a231a17d6d0cb8122d857b070cf9542",
+          "bytes": 2503,
+          "matched": true
+        },
+        "server/src/punch/mod.rs": {
+          "git_blob": "f76e8a5cea6da2f22386d53470db3915ebe604ef",
+          "sha256": "14716ce16a7cf0dc4096dd03f8eade81da0fa17b4f776e86af33c04df71c9453",
+          "bytes": 4226,
+          "matched": true
+        },
+        "server/src/punch/stun.rs": {
+          "git_blob": "b715052e51ea172c0b851bd92441caae2cce543d",
+          "sha256": "8ea7a5e3968ed5b3509eea1f04ee575a1d2af2a41a48b1bde6a87d15fa49c555",
+          "bytes": 2859,
+          "matched": true
+        },
+        "server/src/punch/tests.rs": {
+          "git_blob": "47c26e98d2025e115b2e8f93cc3a92e827307e15",
+          "sha256": "ea64584533c4b6738250f8b0cf44f755418542fe3927ec2fe7118aac11cd4b98",
+          "bytes": 9614,
+          "matched": true
+        },
+        "server/src/punch/ticket.rs": {
+          "git_blob": "2706871c9fae407efc24d12f4a4e70e2f1bf364b",
+          "sha256": "c54cfd8908f729dce4f38e36bf2c9c0a8b608314d629c897b799d500d57b5781",
+          "bytes": 2258,
+          "matched": true
+        },
+        "server/src/relay/config.rs": {
+          "git_blob": "0650d6321b4848332821cf3df77dbe8f4e6a5ff4",
+          "sha256": "5169225ef49c6383b48bb74806e615127c21e03e67d8d0b349817cab3a865a1e",
+          "bytes": 2948,
+          "matched": true
+        },
+        "server/src/relay/mod.rs": {
+          "git_blob": "8d4d0b67987c4ff54089d7e1ad5c19e1d700b312",
+          "sha256": "6aa8fb470bf4738f111fede0bb4aa2034c98468b1a84ae4e07d05461ae051865",
+          "bytes": 13231,
+          "matched": true
+        },
+        "server/src/relay/policy.rs": {
+          "git_blob": "e920b97a13317ebf280798d238efbfdba380b644",
+          "sha256": "de3ab71366b0adf30f89ea0d6303f86e0e61221baf27a815bd36d89002357f16",
+          "bytes": 3079,
+          "matched": true
+        },
+        "server/src/relay/socket.rs": {
+          "git_blob": "92f9f9e2501edfdc63b087c4192c26e62a98dd73",
+          "sha256": "38cc2d219f5395ced1351ee8afbff460c8184911878d8f02374bc2132fbee8bb",
+          "bytes": 11529,
+          "matched": true
+        },
+        "server/src/relay/udp.rs": {
+          "git_blob": "ab67ab7d00ec651252e875dfdbf95abd30753d0c",
+          "sha256": "d2091c82a263296e3f8ff707ba8405d5c21bcf876f720e9cfb15981a5e5b2d4a",
+          "bytes": 4241,
+          "matched": true
+        },
+        "server/src/store.rs": {
+          "git_blob": "4bc3bf280afb6adafd93aecac3b8c7286d8a0327",
+          "sha256": "6970124455393afaa0f36fcb5abffdd8b0477e222abd095f2f2e41893056dcb5",
+          "bytes": 7790,
+          "matched": true
+        },
+        "server/src/tls.rs": {
+          "git_blob": "84a4e583d6333fbfa75049d6861773d0384e10c2",
+          "sha256": "e73dcd5ee07fc4827164fc3b12e53f6f21b6fb40f7678915d9e89af8e59c79b3",
+          "bytes": 4029,
+          "matched": true
+        },
+        "server/src/web.rs": {
+          "git_blob": "287413073858cd8c1327df3cef74fd7ac85a0bec",
+          "sha256": "11f7cebdd52e041ed779f085a0452609102fc9fe5fe1802cff0d479eaa1e3bdb",
+          "bytes": 1128,
+          "matched": true
+        },
+        "tests/cf_punch_checks.py": {
+          "git_blob": "a40c547be9fcd4bdf6b87cc0d05b747deb25b186",
+          "sha256": "160854d3b6e3eb5bd0596235cd8bc742ae7ffb0820e38b2495247c92db805b1a",
+          "bytes": 6966,
+          "matched": true
+        },
+        "tests/cf_punch_runtime.py": {
+          "git_blob": "7cb70a73abab7d761a01e444fb95f31d114d4429",
+          "sha256": "ee081fa62d21bc5f31bfd6e698a1b03a7e9675f0c581bc50e67b80b0f9a95713",
+          "bytes": 10744,
+          "matched": true
+        },
+        "tests/cf_punch_udp.py": {
+          "git_blob": "69a610e6808f6b21e877fa5a7df0a8b29c06289b",
+          "sha256": "641a36b63c6d23ee263afc8840ec04c4f5b0876bbf5daf2e2681a2b30546cb04",
+          "bytes": 12289,
+          "matched": true
+        }
+      }
+    },
+    "pr_same_oreach_source_map": true,
+    "pr_same_backend_source_map": true
+  },
+  "cloud_runs": {
+    "push": {
+      "run_id": 46743573371,
+      "job_id": 142989246156,
+      "run_attempt": 1,
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "event_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "run_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46743573371",
+      "job_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46743573371/job/142989246156",
+      "artifact_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46743573371/artifacts/15537704748",
+      "artifact_metadata": {
+        "id": 15537704748,
+        "node_id": "MDg6QXJ0aWZhY3QxNTUzNzcwNDc0OA==",
+        "name": "engine-ticketed-client-46743573371-1",
+        "size_in_bytes": 18060,
+        "url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15537704748",
+        "archive_download_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15537704748/zip",
+        "expired": false,
+        "digest": "sha256:dec68bd4f3f2d657ef4b24495483dcfdb5f3dad650fd302212fc831e60b074df",
+        "created_at": "2026-12-01T21:06:54Z",
+        "updated_at": "2026-12-01T21:06:54Z",
+        "expires_at": "2026-12-15T21:06:53Z",
+        "workflow_run": {
+          "id": 46743573371,
+          "repository_id": 1475747495,
+          "head_repository_id": 1475747495,
+          "head_branch": "dev",
+          "head_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb"
+        }
+      },
+      "zip_sha256": "dec68bd4f3f2d657ef4b24495483dcfdb5f3dad650fd302212fc831e60b074df",
+      "zip_bytes": 18060,
+      "zip_crc_ok": true,
+      "json_crc32": "d9c253cf",
+      "evidence_json_sha256": "b24fed09489139ed738a36cc841e3c35c7809edfcda59b03974a09ee69f33fc3",
+      "evidence_json_bytes": 81316,
+      "log_sha256": "0ff394c9399ea645956674630be312f0e65d790db2664c7a81c4ea6bfc21053f",
+      "engine_diagnostics": {
+        "log_sha256": "4df364dcc0f0a62d5760f2dd017baf8d21eec798222245e8f5dabc2027de6de1",
+        "panic_count": 0,
+        "panic_locations": []
+      },
+      "engine_exit_code": 0,
+      "cleanup": {
+        "remaining_process_groups": 0
+      },
+      "status": "passed",
+      "phase": "complete",
+      "test_runtime_capabilities": {
+        "punch": true,
+        "relay": false
+      },
+      "checkpoints": [
+        {
+          "session_sha256": "2ed27938e654daff659c2abd48f5e991430238e1b84ada2f97b4c54ecc1dbd8d",
+          "stage": "pending_cancelled",
+          "time": 1796159164.256099
+        },
+        {
+          "session_sha256": "5dc19c4ada7c9b13366987ef39df81f38fcd886fd5ef3fc0fd7ab4817b2fb847",
+          "stage": "primary_authorized",
+          "time": 1796159196.6692066
+        },
+        {
+          "session_sha256": "5dc19c4ada7c9b13366987ef39df81f38fcd886fd5ef3fc0fd7ab4817b2fb847",
+          "stage": "primary_closed",
+          "time": 1796159196.7357647
+        },
+        {
+          "session_sha256": "1323a62c8b7dbc5e88e74116236909fe3afe3b8510ac6725825839a3bb905d9f",
+          "stage": "replay_fallback_authorized",
+          "time": 1796159204.781152
+        },
+        {
+          "session_sha256": "1323a62c8b7dbc5e88e74116236909fe3afe3b8510ac6725825839a3bb905d9f",
+          "stage": "replay_closed",
+          "time": 1796159204.8474529
+        },
+        {
+          "session_sha256": "3c94dd2b123e0d8697cc663afdb4c307ad7d75636eed0a09a2fec91a00fbcf8b",
+          "stage": "revoke_authorized",
+          "time": 1796159212.8025212
+        },
+        {
+          "session_sha256": "3c94dd2b123e0d8697cc663afdb4c307ad7d75636eed0a09a2fec91a00fbcf8b",
+          "stage": "device_revoked",
+          "time": 1796159212.8651414
+        },
+        {
+          "session_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stage": "engines_shutdown",
+          "time": 1796159212.966013
+        }
+      ],
+      "verified": {
+        "positive_sessions": [
+          {
+            "session_sha256": "5dc19c4ada7c9b13366987ef39df81f38fcd886fd5ef3fc0fd7ab4817b2fb847",
+            "tickets": [
+              "4efb0693a2910c98c8eb16d54d920f9d16e1eb63537e82bdf11bd153d8023c90",
+              "718e7c00877c2bc6b0b8ed2b8d475441735697faebb0f19a486f98e16f72e6e8"
+            ],
+            "same_socket_quic": [
+              {
+                "source": [
+                  "127.0.0.1",
+                  36887
+                ],
+                "destination": [
+                  "127.0.0.1",
+                  34364
+                ],
+                "packets": 11
+              },
+              {
+                "source": [
+                  "127.0.0.1",
+                  34364
+                ],
+                "destination": [
+                  "127.0.0.1",
+                  36887
+                ],
+                "packets": 13
+              }
+            ],
+            "mapped_address_source": "real_rust_xor_mapped_equals_loopback_socket"
+          },
+          {
+            "session_sha256": "3c94dd2b123e0d8697cc663afdb4c307ad7d75636eed0a09a2fec91a00fbcf8b",
+            "tickets": [
+              "b4a3064e0dcbcf3cc29316825a475f7ce77d9c4b34bcc1fb17547b7699478f6d",
+              "dfeb1d46253a6429ded637d0019ba75fd6edb12f28922b0b0bc51502b8b6a2af"
+            ],
+            "same_socket_quic": [
+              {
+                "source": [
+                  "127.0.0.1",
+                  37778
+                ],
+                "destination": [
+                  "127.0.0.1",
+                  49264
+                ],
+                "packets": 12
+              },
+              {
+                "source": [
+                  "127.0.0.1",
+                  49264
+                ],
+                "destination": [
+                  "127.0.0.1",
+                  37778
+                ],
+                "packets": 15
+              }
+            ],
+            "mapped_address_source": "real_rust_xor_mapped_equals_loopback_socket"
+          }
+        ],
+        "foreign_response_rejections": 2,
+        "replay_same_socket_quic": [
+          {
+            "source": [
+              "127.0.0.1",
+              60770
+            ],
+            "destination": [
+              "127.0.0.1",
+              49075
+            ],
+            "packets": 11
+          },
+          {
+            "source": [
+              "127.0.0.1",
+              49075
+            ],
+            "destination": [
+              "127.0.0.1",
+              60770
+            ],
+            "packets": 20
+          }
+        ],
+        "loopback_protocol_chain": true,
+        "public_nat_verified": false,
+        "hardware_media_verified": false
+      },
+      "correlation": {
+        "devices": {
+          "7eb4fb8495e923726d221720ace69ee2a0fa5b5935461ac2fb2565f0b87e4ed7": "client",
+          "a7f6dcb3e192b34e7a799bce98f84bbb42df06f137de6b6a125389c5a342f71e": "host"
+        },
+        "sessions": [
+          {
+            "stage": "pending_cancelled",
+            "session_sha256": "2ed27938e654daff659c2abd48f5e991430238e1b84ada2f97b4c54ecc1dbd8d",
+            "counts": {
+              "created": 1,
+              "closed": 1
+            },
+            "http_event_indexes": [
+              6,
+              7
+            ],
+            "authorized_at": 1796159164.256099,
+            "terminal_at": 1796159164.256099
+          },
+          {
+            "stage": "primary_authorized",
+            "session_sha256": "5dc19c4ada7c9b13366987ef39df81f38fcd886fd5ef3fc0fd7ab4817b2fb847",
+            "counts": {
+              "created": 1,
+              "accepted": 1,
+              "grant": 2,
+              "candidates": 2,
+              "closed": 1
+            },
+            "http_event_indexes": [
+              9,
+              10,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "authorized_at": 1796159196.6692066,
+            "terminal_at": 1796159196.7357647
+          },
+          {
+            "stage": "replay_fallback_authorized",
+            "session_sha256": "1323a62c8b7dbc5e88e74116236909fe3afe3b8510ac6725825839a3bb905d9f",
+            "counts": {
+              "created": 1,
+              "accepted": 1,
+              "grant": 2,
+              "candidates": 2,
+              "closed": 1
+            },
+            "http_event_indexes": [
+              18,
+              19,
+              21,
+              22,
+              23,
+              24,
+              25
+            ],
+            "authorized_at": 1796159204.781152,
+            "terminal_at": 1796159204.8474529
+          },
+          {
+            "stage": "revoke_authorized",
+            "session_sha256": "3c94dd2b123e0d8697cc663afdb4c307ad7d75636eed0a09a2fec91a00fbcf8b",
+            "counts": {
+              "created": 1,
+              "accepted": 1,
+              "grant": 2,
+              "candidates": 2
+            },
+            "http_event_indexes": [
+              27,
+              28,
+              30,
+              31,
+              32,
+              33
+            ],
+            "authorized_at": 1796159212.8025212,
+            "terminal_at": 1796159212.8651414
+          }
+        ],
+        "positive_stun_links": [
+          {
+            "stage": "primary_authorized",
+            "session_sha256": "5dc19c4ada7c9b13366987ef39df81f38fcd886fd5ef3fc0fd7ab4817b2fb847",
+            "role": "host",
+            "device_sha256": "a7f6dcb3e192b34e7a799bce98f84bbb42df06f137de6b6a125389c5a342f71e",
+            "ticket_sha256": "4efb0693a2910c98c8eb16d54d920f9d16e1eb63537e82bdf11bd153d8023c90",
+            "response_sha256": "58e5ad45aab119653138432e3e53a0bb14f4bd7394d36e8675ea3867955173cc",
+            "grant_event_index": 12,
+            "candidate_event_index": 13,
+            "request_packet_index": 0,
+            "response_packet_index": 1,
+            "transaction": "8155898654e866c5337e7a1d",
+            "source": [
+              "127.0.0.1",
+              36887
+            ],
+            "destination": [
+              "127.0.0.1",
+              58843
+            ],
+            "mapped": [
+              "127.0.0.1",
+              36887
+            ],
+            "approved_at": 1796159192.5114932,
+            "grant_at": 1796159192.556772,
+            "sent_at": 1796159192.557628,
+            "reply_at": 1796159192.557715,
+            "candidate_at": 1796159192.5722506,
+            "authorized_at": 1796159196.6692066,
+            "expires_at": 1796159220,
+            "request_payload_sha256": "3078f0e881a631db9566b7df35c4b65ab50f9bcd1b1be628da578a7bec803a52",
+            "reply_payload_sha256": "76ea89d7d9e84e8d891a6cc8604c985c87a38688d1d0811bedd6eb6cbe1d86a9"
+          },
+          {
+            "stage": "primary_authorized",
+            "session_sha256": "5dc19c4ada7c9b13366987ef39df81f38fcd886fd5ef3fc0fd7ab4817b2fb847",
+            "role": "client",
+            "device_sha256": "7eb4fb8495e923726d221720ace69ee2a0fa5b5935461ac2fb2565f0b87e4ed7",
+            "ticket_sha256": "718e7c00877c2bc6b0b8ed2b8d475441735697faebb0f19a486f98e16f72e6e8",
+            "response_sha256": "af5008b0034364eca84cfbb8d96dcb40f1c3f3c98fea7b951fe619a977630d87",
+            "grant_event_index": 14,
+            "candidate_event_index": 15,
+            "request_packet_index": 2,
+            "response_packet_index": 3,
+            "transaction": "2af7e41cbae5734f323ed1ff",
+            "source": [
+              "127.0.0.1",
+              34364
+            ],
+            "destination": [
+              "127.0.0.1",
+              58843
+            ],
+            "mapped": [
+              "127.0.0.1",
+              34364
+            ],
+            "approved_at": 1796159192.5114932,
+            "grant_at": 1796159194.1791778,
+            "sent_at": 1796159194.180163,
+            "reply_at": 1796159194.180242,
+            "candidate_at": 1796159194.1969151,
+            "authorized_at": 1796159196.6692066,
+            "expires_at": 1796159220,
+            "request_payload_sha256": "07e42ff668e074af381df5456f40a54f97302d84afde27c4bcd83b5f9ab2a141",
+            "reply_payload_sha256": "0f6fd517ccf7a74015cf03b9f71a44b3240347b8a7baf35678988c0cbd822f10"
+          },
+          {
+            "stage": "revoke_authorized",
+            "session_sha256": "3c94dd2b123e0d8697cc663afdb4c307ad7d75636eed0a09a2fec91a00fbcf8b",
+            "role": "host",
+            "device_sha256": "a7f6dcb3e192b34e7a799bce98f84bbb42df06f137de6b6a125389c5a342f71e",
+            "ticket_sha256": "b4a3064e0dcbcf3cc29316825a475f7ce77d9c4b34bcc1fb17547b7699478f6d",
+            "response_sha256": "ae789d16dea80ef88823048e6db847e433c73801eeac045a908b8689b01b78f1",
+            "grant_event_index": 30,
+            "candidate_event_index": 31,
+            "request_packet_index": 89,
+            "response_packet_index": 90,
+            "transaction": "feb3a13726544f2710a54ef3",
+            "source": [
+              "127.0.0.1",
+              37778
+            ],
+            "destination": [
+              "127.0.0.1",
+              58843
+            ],
+            "mapped": [
+              "127.0.0.1",
+              37778
+            ],
+            "approved_at": 1796159208.6993895,
+            "grant_at": 1796159208.7389765,
+            "sent_at": 1796159208.739742,
+            "reply_at": 1796159208.739821,
+            "candidate_at": 1796159208.7512681,
+            "authorized_at": 1796159212.8025212,
+            "expires_at": 1796159220,
+            "request_payload_sha256": "f752647bb55270f7e95363fe636e4fa12ac4e481018659620317d98b0df1e006",
+            "reply_payload_sha256": "1878beea58e4249562b569acac16f6e0def42578a59cdb2cf56911a6afe4a81e"
+          },
+          {
+            "stage": "revoke_authorized",
+            "session_sha256": "3c94dd2b123e0d8697cc663afdb4c307ad7d75636eed0a09a2fec91a00fbcf8b",
+            "role": "client",
+            "device_sha256": "7eb4fb8495e923726d221720ace69ee2a0fa5b5935461ac2fb2565f0b87e4ed7",
+            "ticket_sha256": "dfeb1d46253a6429ded637d0019ba75fd6edb12f28922b0b0bc51502b8b6a2af",
+            "response_sha256": "e85eac73b48a5a8e966e1aa13e3f3df01151134dcd9fd452d6660510653f1c1c",
+            "grant_event_index": 32,
+            "candidate_event_index": 33,
+            "request_packet_index": 91,
+            "response_packet_index": 92,
+            "transaction": "3ef2caa38ce5281e976dcaf1",
+            "source": [
+              "127.0.0.1",
+              49264
+            ],
+            "destination": [
+              "127.0.0.1",
+              58843
+            ],
+            "mapped": [
+              "127.0.0.1",
+              49264
+            ],
+            "approved_at": 1796159208.6993895,
+            "grant_at": 1796159208.9441822,
+            "sent_at": 1796159208.945038,
+            "reply_at": 1796159208.945114,
+            "candidate_at": 1796159208.9578755,
+            "authorized_at": 1796159212.8025212,
+            "expires_at": 1796159220,
+            "request_payload_sha256": "d27b824f686773610809e0231b7159e4b6467ce3fae26cd9fabd3153bda396f2",
+            "reply_payload_sha256": "be98d2043120ff60b93134014974246fbf8583f60f9f07dd78cf74e8491edfb7"
+          }
+        ],
+        "replay_links": [
+          {
+            "role": "host",
+            "device_sha256": "a7f6dcb3e192b34e7a799bce98f84bbb42df06f137de6b6a125389c5a342f71e",
+            "session_sha256": "1323a62c8b7dbc5e88e74116236909fe3afe3b8510ac6725825839a3bb905d9f",
+            "original_event_index": 12,
+            "replay_event_index": 21,
+            "original_session_sha256": "5dc19c4ada7c9b13366987ef39df81f38fcd886fd5ef3fc0fd7ab4817b2fb847",
+            "delivered_response_sha256": "58e5ad45aab119653138432e3e53a0bb14f4bd7394d36e8675ea3867955173cc",
+            "fresh_response_sha256": "2b478d17d82afc8a6baf2915da5c768c67f6da9532b1d5b6116e491f9f250353",
+            "delivered_ticket_sha256": "4efb0693a2910c98c8eb16d54d920f9d16e1eb63537e82bdf11bd153d8023c90",
+            "withheld_fresh_ticket_sha256": "3ca41c685785de92964b43e14f4341bec59ac7803f1c8c61e16c17aa2abbb025",
+            "time": 1796159200.6691484,
+            "original_expires_at": 1796159220,
+            "remaining_seconds": 19.330851554870605,
+            "candidate_at": 1796159200.6828318,
+            "host_candidate": {
+              "address": "127.0.0.1",
+              "expires_at": 1796159255,
+              "kind": "host",
+              "port": 60770,
+              "transport": "udp"
+            },
+            "original_ticket_requests_after_replay": 0,
+            "fresh_ticket_requests_entire_capture": 0
+          },
+          {
+            "role": "client",
+            "device_sha256": "7eb4fb8495e923726d221720ace69ee2a0fa5b5935461ac2fb2565f0b87e4ed7",
+            "session_sha256": "1323a62c8b7dbc5e88e74116236909fe3afe3b8510ac6725825839a3bb905d9f",
+            "original_event_index": 14,
+            "replay_event_index": 23,
+            "original_session_sha256": "5dc19c4ada7c9b13366987ef39df81f38fcd886fd5ef3fc0fd7ab4817b2fb847",
+            "delivered_response_sha256": "af5008b0034364eca84cfbb8d96dcb40f1c3f3c98fea7b951fe619a977630d87",
+            "fresh_response_sha256": "8e806faae116d0eadcc26ef62fccb7077196399b0d1f2ad341f06914a66e0947",
+            "delivered_ticket_sha256": "718e7c00877c2bc6b0b8ed2b8d475441735697faebb0f19a486f98e16f72e6e8",
+            "withheld_fresh_ticket_sha256": "34453ae64e43878f04ee84b01f379ffd0ce7bac9d5c0d98274fe8bb9bf2e1549",
+            "time": 1796159200.836513,
+            "original_expires_at": 1796159220,
+            "remaining_seconds": 19.16348695755005,
+            "candidate_at": 1796159200.8505647,
+            "host_candidate": {
+              "address": "127.0.0.1",
+              "expires_at": 1796159255,
+              "kind": "host",
+              "port": 49075,
+              "transport": "udp"
+            },
+            "original_ticket_requests_after_replay": 0,
+            "fresh_ticket_requests_entire_capture": 0
+          }
+        ],
+        "http_event_counts": {
+          "capabilities": 11,
+          "registered": 2,
+          "created": 4,
+          "closed": 3,
+          "accepted": 3,
+          "grant": 6,
+          "candidates": 6,
+          "device_revoked": 1,
+          "http_error": 1
+        },
+        "packet_counts": {
+          "stun_request": 4,
+          "stun_response": 4,
+          "stun_indication": 45,
+          "quic": 85
+        },
+        "target_device_revocation": {
+          "kind": "device_revoked",
+          "time": 1796159212.8141446,
+          "device_sha256": "a7f6dcb3e192b34e7a799bce98f84bbb42df06f137de6b6a125389c5a342f71e"
+        },
+        "http_errors": [
+          {
+            "kind": "http_error",
+            "time": 1796159212.8383362,
+            "method": "DELETE",
+            "path_sha256": "960d3560ba041f5c08e0ae35995648f0dba7e6773b685177cfee28cac7437a32",
+            "status": 401
+          }
+        ],
+        "checkpoint_count": 8,
+        "total_packets": 138
+      },
+      "steps": [
+        {
+          "name": "Verify ticketed orchestration and evidence regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-01T21:01:23Z",
+          "completed_at": "2026-12-01T21:01:24Z"
+        },
+        {
+          "name": "Prepare pinned real runtimes and passive capture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-01T21:01:24Z",
+          "completed_at": "2026-12-01T21:01:56Z"
+        },
+        {
+          "name": "Build fixed Onexus signer runtime and UDP service",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-01T21:01:56Z",
+          "completed_at": "2026-12-01T21:05:05Z"
+        },
+        {
+          "name": "Build actual Oreach client integration binary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-01T21:05:05Z",
+          "completed_at": "2026-12-01T21:05:57Z"
+        },
+        {
+          "name": "Actual ticketed clients and same socket QUIC authorization",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-01T21:05:57Z",
+          "completed_at": "2026-12-01T21:06:53Z"
+        },
+        {
+          "name": "Preserve redacted ticketed client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-01T21:06:53Z",
+          "completed_at": "2026-12-01T21:06:54Z"
+        }
+      ],
+      "binary_hashes": {
+        "client": "a4922fd116d9ae494310e39b62fbe0c1689f9a8baf12c562e73306a1663d520a",
+        "onexus-server": "64539dd918608522b939afa5cd6a4b13500b8a711213a6311446be8c5153e19a",
+        "onexus-setup": "794c10d9ca540469ce7936406b0ba446126f378cd702a8f5c38c76124c7a346e"
+      },
+      "build_messages_sha256": "c7c1f11b1c566596402ffb7187f075b303065edfe7cb3cdf4171403b10a2e0cc",
+      "runtime_versions": {
+        "wrangler": "4.169.0",
+        "miniflare": "5.20261127.0-beta",
+        "workerd": "1.20261127.1"
+      },
+      "whole_workflow_snapshot": {
+        "observed_at": "2026-12-01T21:14:18.838454+00:00",
+        "status": "completed",
+        "conclusion": "failure",
+        "jobs": [
+          {
+            "id": 142989154339,
+            "name": "branch-policy",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 142989246115,
+            "name": "linux",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 142989246156,
+            "name": "ticketed-punch",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 142996604105,
+            "name": "android",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 142996604421,
+            "name": "windows",
+            "status": "completed",
+            "conclusion": "skipped"
+          }
+        ]
+      }
+    },
+    "pr": {
+      "run_id": 46743591612,
+      "job_id": 142990162634,
+      "run_attempt": 1,
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "event_sha": "c4980a18a1f6985708275bbed233982ae2a2a2d8",
+      "run_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46743591612",
+      "job_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46743591612/job/142990162634",
+      "artifact_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46743591612/artifacts/15537519429",
+      "artifact_metadata": {
+        "id": 15537519429,
+        "node_id": "MDg6QXJ0aWZhY3QxNTUzNzUxOTQyOQ==",
+        "name": "engine-ticketed-client-46743591612-1",
+        "size_in_bytes": 18292,
+        "url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15537519429",
+        "archive_download_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15537519429/zip",
+        "expired": false,
+        "digest": "sha256:610a96fbfcea592b1a1cfa3826aeaf62bd2b401f44a3e12523b48abc8c396def",
+        "created_at": "2026-12-01T21:07:26Z",
+        "updated_at": "2026-12-01T21:07:26Z",
+        "expires_at": "2026-12-15T21:07:24Z",
+        "workflow_run": {
+          "id": 46743591612,
+          "repository_id": 1475747495,
+          "head_repository_id": 1475747495,
+          "head_branch": "dev",
+          "head_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb"
+        }
+      },
+      "zip_sha256": "610a96fbfcea592b1a1cfa3826aeaf62bd2b401f44a3e12523b48abc8c396def",
+      "zip_bytes": 18292,
+      "zip_crc_ok": true,
+      "json_crc32": "ca61e400",
+      "evidence_json_sha256": "d546583b52ef55aa84d8b61bac11c96b824a19950d6b5ed03767bef505ca6c13",
+      "evidence_json_bytes": 81827,
+      "log_sha256": "07eaf90c9db3b3436edfbd36578c8cadb45e226380c2ae4358b0fc87dcc7eefa",
+      "engine_diagnostics": {
+        "log_sha256": "4c521eaaf57b9ff27964a7f12eac9553e23c20ef7bf26befa4bf2ece52468b82",
+        "panic_count": 0,
+        "panic_locations": []
+      },
+      "engine_exit_code": 0,
+      "cleanup": {
+        "remaining_process_groups": 0
+      },
+      "status": "passed",
+      "phase": "complete",
+      "test_runtime_capabilities": {
+        "punch": true,
+        "relay": false
+      },
+      "checkpoints": [
+        {
+          "session_sha256": "0b899ad1bb7f332b775c93df806f2fe15a103febd56dc27c12d355d7778aa3bf",
+          "stage": "pending_cancelled",
+          "time": 1796159215.7490149
+        },
+        {
+          "session_sha256": "7c914a965b62add085cd958e2c99c1a0f2ec44db2e1b1e1311588bbb60ea6854",
+          "stage": "primary_authorized",
+          "time": 1796159227.9476595
+        },
+        {
+          "session_sha256": "7c914a965b62add085cd958e2c99c1a0f2ec44db2e1b1e1311588bbb60ea6854",
+          "stage": "primary_closed",
+          "time": 1796159228.010282
+        },
+        {
+          "session_sha256": "9316db73db9c604727a3319ed059a5cebf5ded6648230316dbdd0719e9e2775d",
+          "stage": "replay_fallback_authorized",
+          "time": 1796159236.0012844
+        },
+        {
+          "session_sha256": "9316db73db9c604727a3319ed059a5cebf5ded6648230316dbdd0719e9e2775d",
+          "stage": "replay_closed",
+          "time": 1796159236.0634546
+        },
+        {
+          "session_sha256": "97125d33ebe083e86f0de57af01ab755d4fe2a7040456bbc4bcd287dd1fa2ceb",
+          "stage": "revoke_authorized",
+          "time": 1796159244.0670028
+        },
+        {
+          "session_sha256": "97125d33ebe083e86f0de57af01ab755d4fe2a7040456bbc4bcd287dd1fa2ceb",
+          "stage": "device_revoked",
+          "time": 1796159244.1250606
+        },
+        {
+          "session_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stage": "engines_shutdown",
+          "time": 1796159244.225772
+        }
+      ],
+      "verified": {
+        "positive_sessions": [
+          {
+            "session_sha256": "7c914a965b62add085cd958e2c99c1a0f2ec44db2e1b1e1311588bbb60ea6854",
+            "tickets": [
+              "f0df6fb5132d542973428feefd906dc6fa7dee7d25524ea0e32f62a069764cf7",
+              "133eb7f4778e56981396f38be1ae742a340d04d97da29bc94bd75e37a25ac6f2"
+            ],
+            "same_socket_quic": [
+              {
+                "source": [
+                  "127.0.0.1",
+                  58946
+                ],
+                "destination": [
+                  "127.0.0.1",
+                  41823
+                ],
+                "packets": 12
+              },
+              {
+                "source": [
+                  "127.0.0.1",
+                  41823
+                ],
+                "destination": [
+                  "127.0.0.1",
+                  58946
+                ],
+                "packets": 13
+              }
+            ],
+            "mapped_address_source": "real_rust_xor_mapped_equals_loopback_socket"
+          },
+          {
+            "session_sha256": "97125d33ebe083e86f0de57af01ab755d4fe2a7040456bbc4bcd287dd1fa2ceb",
+            "tickets": [
+              "acee529e441a013de1c4fd38072f75a760e663e745f97e2b039abd503427cdb6",
+              "7ba2091c51574dd14503fdf98fc88812cdde22b9c5d69f466bad0eabfcc63085"
+            ],
+            "same_socket_quic": [
+              {
+                "source": [
+                  "127.0.0.1",
+                  56198
+                ],
+                "destination": [
+                  "127.0.0.1",
+                  47840
+                ],
+                "packets": 8
+              },
+              {
+                "source": [
+                  "127.0.0.1",
+                  47840
+                ],
+                "destination": [
+                  "127.0.0.1",
+                  56198
+                ],
+                "packets": 14
+              }
+            ],
+            "mapped_address_source": "real_rust_xor_mapped_equals_loopback_socket"
+          }
+        ],
+        "foreign_response_rejections": 2,
+        "replay_same_socket_quic": [
+          {
+            "source": [
+              "127.0.0.1",
+              40046
+            ],
+            "destination": [
+              "127.0.0.1",
+              35889
+            ],
+            "packets": 11
+          },
+          {
+            "source": [
+              "127.0.0.1",
+              35889
+            ],
+            "destination": [
+              "127.0.0.1",
+              40046
+            ],
+            "packets": 16
+          }
+        ],
+        "loopback_protocol_chain": true,
+        "public_nat_verified": false,
+        "hardware_media_verified": false
+      },
+      "correlation": {
+        "devices": {
+          "4a366658fe8f3b82cad8016b868c1bdbcecc8ae5e8114a632aaee78662e82664": "client",
+          "a0a38a77d037e208e6c5032036d2b0d75a7e514b691434d54264946db5aec2c4": "host"
+        },
+        "sessions": [
+          {
+            "stage": "pending_cancelled",
+            "session_sha256": "0b899ad1bb7f332b775c93df806f2fe15a103febd56dc27c12d355d7778aa3bf",
+            "counts": {
+              "created": 1,
+              "closed": 1
+            },
+            "http_event_indexes": [
+              6,
+              7
+            ],
+            "authorized_at": 1796159215.7490149,
+            "terminal_at": 1796159215.7490149
+          },
+          {
+            "stage": "primary_authorized",
+            "session_sha256": "7c914a965b62add085cd958e2c99c1a0f2ec44db2e1b1e1311588bbb60ea6854",
+            "counts": {
+              "created": 1,
+              "accepted": 1,
+              "grant": 2,
+              "candidates": 2,
+              "closed": 1
+            },
+            "http_event_indexes": [
+              9,
+              10,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "authorized_at": 1796159227.9476595,
+            "terminal_at": 1796159228.010282
+          },
+          {
+            "stage": "replay_fallback_authorized",
+            "session_sha256": "9316db73db9c604727a3319ed059a5cebf5ded6648230316dbdd0719e9e2775d",
+            "counts": {
+              "created": 1,
+              "accepted": 1,
+              "grant": 2,
+              "candidates": 2,
+              "closed": 1
+            },
+            "http_event_indexes": [
+              18,
+              19,
+              21,
+              22,
+              23,
+              24,
+              25
+            ],
+            "authorized_at": 1796159236.0012844,
+            "terminal_at": 1796159236.0634546
+          },
+          {
+            "stage": "revoke_authorized",
+            "session_sha256": "97125d33ebe083e86f0de57af01ab755d4fe2a7040456bbc4bcd287dd1fa2ceb",
+            "counts": {
+              "created": 1,
+              "accepted": 1,
+              "grant": 2,
+              "candidates": 2
+            },
+            "http_event_indexes": [
+              27,
+              28,
+              30,
+              31,
+              32,
+              33
+            ],
+            "authorized_at": 1796159244.0670028,
+            "terminal_at": 1796159244.1250606
+          }
+        ],
+        "positive_stun_links": [
+          {
+            "stage": "primary_authorized",
+            "session_sha256": "7c914a965b62add085cd958e2c99c1a0f2ec44db2e1b1e1311588bbb60ea6854",
+            "role": "host",
+            "device_sha256": "a0a38a77d037e208e6c5032036d2b0d75a7e514b691434d54264946db5aec2c4",
+            "ticket_sha256": "f0df6fb5132d542973428feefd906dc6fa7dee7d25524ea0e32f62a069764cf7",
+            "response_sha256": "b1a50ae155b3e8213c31ee0a8ae77b211d13939864188a02869219d6e1d87561",
+            "grant_event_index": 12,
+            "candidate_event_index": 13,
+            "request_packet_index": 0,
+            "response_packet_index": 1,
+            "transaction": "cafac530fa9826b0cfba8b02",
+            "source": [
+              "127.0.0.1",
+              58946
+            ],
+            "destination": [
+              "127.0.0.1",
+              37026
+            ],
+            "mapped": [
+              "127.0.0.1",
+              58946
+            ],
+            "approved_at": 1796159223.8167963,
+            "grant_at": 1796159223.8461413,
+            "sent_at": 1796159223.846731,
+            "reply_at": 1796159223.846816,
+            "candidate_at": 1796159223.8577235,
+            "authorized_at": 1796159227.9476595,
+            "expires_at": 1796159250,
+            "request_payload_sha256": "bd74a70b41926e218fc172082d59a71d0b065e7429aeba28d12adfd4d3809a6a",
+            "reply_payload_sha256": "2ac3b113f82fb1143154f3ba7e9c5bbbc8e15a31b63481ca39ccd9077860fc07"
+          },
+          {
+            "stage": "primary_authorized",
+            "session_sha256": "7c914a965b62add085cd958e2c99c1a0f2ec44db2e1b1e1311588bbb60ea6854",
+            "role": "client",
+            "device_sha256": "4a366658fe8f3b82cad8016b868c1bdbcecc8ae5e8114a632aaee78662e82664",
+            "ticket_sha256": "133eb7f4778e56981396f38be1ae742a340d04d97da29bc94bd75e37a25ac6f2",
+            "response_sha256": "71060756c4ad301ba24c9dc90facf3826a7fce62cb436ad0af80202de5beec96",
+            "grant_event_index": 14,
+            "candidate_event_index": 15,
+            "request_packet_index": 2,
+            "response_packet_index": 3,
+            "transaction": "c2953f868e1e749786fa5c64",
+            "source": [
+              "127.0.0.1",
+              41823
+            ],
+            "destination": [
+              "127.0.0.1",
+              37026
+            ],
+            "mapped": [
+              "127.0.0.1",
+              41823
+            ],
+            "approved_at": 1796159223.8167963,
+            "grant_at": 1796159224.1312284,
+            "sent_at": 1796159224.131828,
+            "reply_at": 1796159224.131911,
+            "candidate_at": 1796159224.142689,
+            "authorized_at": 1796159227.9476595,
+            "expires_at": 1796159250,
+            "request_payload_sha256": "7b50ef7a039c5a16e315997c690c5841717319f785cc8198cfea8c9090e2a85c",
+            "reply_payload_sha256": "a3110cdad1b41fc989eac3a4f65b010262713339d13c46b4e0ebce1f6e9c209e"
+          },
+          {
+            "stage": "revoke_authorized",
+            "session_sha256": "97125d33ebe083e86f0de57af01ab755d4fe2a7040456bbc4bcd287dd1fa2ceb",
+            "role": "host",
+            "device_sha256": "a0a38a77d037e208e6c5032036d2b0d75a7e514b691434d54264946db5aec2c4",
+            "ticket_sha256": "acee529e441a013de1c4fd38072f75a760e663e745f97e2b039abd503427cdb6",
+            "response_sha256": "2ba5395a05fe836d280bd8273dc8500db4ad63c1907790bc437fb5826021f820",
+            "grant_event_index": 30,
+            "candidate_event_index": 31,
+            "request_packet_index": 94,
+            "response_packet_index": 95,
+            "transaction": "f94e1be3894d15db191401bb",
+            "source": [
+              "127.0.0.1",
+              56198
+            ],
+            "destination": [
+              "127.0.0.1",
+              37026
+            ],
+            "mapped": [
+              "127.0.0.1",
+              56198
+            ],
+            "approved_at": 1796159239.986544,
+            "grant_at": 1796159240.017542,
+            "sent_at": 1796159240.018087,
+            "reply_at": 1796159240.018168,
+            "candidate_at": 1796159240.0277064,
+            "authorized_at": 1796159244.0670028,
+            "expires_at": 1796159250,
+            "request_payload_sha256": "a287b2e7a1f4a6948c03c19911c56776cdc27351b82a200da23e043368aa482b",
+            "reply_payload_sha256": "8034b64fa0020819109df1dd780494569cd12d71b553f307b6827cf96c63c274"
+          },
+          {
+            "stage": "revoke_authorized",
+            "session_sha256": "97125d33ebe083e86f0de57af01ab755d4fe2a7040456bbc4bcd287dd1fa2ceb",
+            "role": "client",
+            "device_sha256": "4a366658fe8f3b82cad8016b868c1bdbcecc8ae5e8114a632aaee78662e82664",
+            "ticket_sha256": "7ba2091c51574dd14503fdf98fc88812cdde22b9c5d69f466bad0eabfcc63085",
+            "response_sha256": "37092038c4d7559020edb190573351f4a2b6df32f3db547d10391ca50d13fcde",
+            "grant_event_index": 32,
+            "candidate_event_index": 33,
+            "request_packet_index": 96,
+            "response_packet_index": 97,
+            "transaction": "11a4d573edfe31966cea7de6",
+            "source": [
+              "127.0.0.1",
+              47840
+            ],
+            "destination": [
+              "127.0.0.1",
+              37026
+            ],
+            "mapped": [
+              "127.0.0.1",
+              47840
+            ],
+            "approved_at": 1796159239.986544,
+            "grant_at": 1796159240.137468,
+            "sent_at": 1796159240.138035,
+            "reply_at": 1796159240.138108,
+            "candidate_at": 1796159240.147687,
+            "authorized_at": 1796159244.0670028,
+            "expires_at": 1796159250,
+            "request_payload_sha256": "ca3789d79229e46662ce0166c362a27ac7388f6d2835c926283c137cdf9271cf",
+            "reply_payload_sha256": "0b34ec35c3a2fc7c7dda9a435e0fedcd27b8af246b4e05e35ca08853fd373715"
+          }
+        ],
+        "replay_links": [
+          {
+            "role": "host",
+            "device_sha256": "a0a38a77d037e208e6c5032036d2b0d75a7e514b691434d54264946db5aec2c4",
+            "session_sha256": "9316db73db9c604727a3319ed059a5cebf5ded6648230316dbdd0719e9e2775d",
+            "original_event_index": 12,
+            "replay_event_index": 21,
+            "original_session_sha256": "7c914a965b62add085cd958e2c99c1a0f2ec44db2e1b1e1311588bbb60ea6854",
+            "delivered_response_sha256": "b1a50ae155b3e8213c31ee0a8ae77b211d13939864188a02869219d6e1d87561",
+            "fresh_response_sha256": "a2b87bb05bc844dfd535dc1c78ee3c04befd5445ae123fe7f160e1c5d10f56a7",
+            "delivered_ticket_sha256": "f0df6fb5132d542973428feefd906dc6fa7dee7d25524ea0e32f62a069764cf7",
+            "withheld_fresh_ticket_sha256": "c5571abb64a96f45c42cef0bad2d896bd0a7c1224c0a4a262940b057c0f75f7c",
+            "time": 1796159231.9030032,
+            "original_expires_at": 1796159250,
+            "remaining_seconds": 18.096996784210205,
+            "candidate_at": 1796159231.9129968,
+            "host_candidate": {
+              "address": "127.0.0.1",
+              "expires_at": 1796159286,
+              "kind": "host",
+              "port": 40046,
+              "transport": "udp"
+            },
+            "original_ticket_requests_after_replay": 0,
+            "fresh_ticket_requests_entire_capture": 0
+          },
+          {
+            "role": "client",
+            "device_sha256": "4a366658fe8f3b82cad8016b868c1bdbcecc8ae5e8114a632aaee78662e82664",
+            "session_sha256": "9316db73db9c604727a3319ed059a5cebf5ded6648230316dbdd0719e9e2775d",
+            "original_event_index": 14,
+            "replay_event_index": 23,
+            "original_session_sha256": "7c914a965b62add085cd958e2c99c1a0f2ec44db2e1b1e1311588bbb60ea6854",
+            "delivered_response_sha256": "71060756c4ad301ba24c9dc90facf3826a7fce62cb436ad0af80202de5beec96",
+            "fresh_response_sha256": "ac3e1ff43b5391add43613e4824ed009c7ba6409b769195513a80b7c1d80864b",
+            "delivered_ticket_sha256": "133eb7f4778e56981396f38be1ae742a340d04d97da29bc94bd75e37a25ac6f2",
+            "withheld_fresh_ticket_sha256": "9207595327a1ff5f2115784b9e23108494be17513c198938075bab4777a541b9",
+            "time": 1796159232.082465,
+            "original_expires_at": 1796159250,
+            "remaining_seconds": 17.917535066604614,
+            "candidate_at": 1796159232.0925872,
+            "host_candidate": {
+              "address": "127.0.0.1",
+              "expires_at": 1796159287,
+              "kind": "host",
+              "port": 35889,
+              "transport": "udp"
+            },
+            "original_ticket_requests_after_replay": 0,
+            "fresh_ticket_requests_entire_capture": 0
+          }
+        ],
+        "http_event_counts": {
+          "capabilities": 11,
+          "registered": 2,
+          "created": 4,
+          "closed": 3,
+          "accepted": 3,
+          "grant": 6,
+          "candidates": 6,
+          "device_revoked": 1,
+          "http_error": 1
+        },
+        "packet_counts": {
+          "stun_request": 4,
+          "stun_response": 4,
+          "stun_indication": 50,
+          "quic": 81
+        },
+        "target_device_revocation": {
+          "kind": "device_revoked",
+          "time": 1796159244.074426,
+          "device_sha256": "a0a38a77d037e208e6c5032036d2b0d75a7e514b691434d54264946db5aec2c4"
+        },
+        "http_errors": [
+          {
+            "kind": "http_error",
+            "time": 1796159244.1019104,
+            "method": "DELETE",
+            "path_sha256": "4e198ce709d6b9133cc5384356e444ba326d27a3fa9d8def931b514bd144bb5b",
+            "status": 401
+          }
+        ],
+        "checkpoint_count": 8,
+        "total_packets": 139
+      },
+      "steps": [
+        {
+          "name": "Verify ticketed orchestration and evidence regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-01T21:02:59Z",
+          "completed_at": "2026-12-01T21:03:04Z"
+        },
+        {
+          "name": "Prepare pinned real runtimes and passive capture",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-01T21:03:04Z",
+          "completed_at": "2026-12-01T21:03:59Z"
+        },
+        {
+          "name": "Build fixed Onexus signer runtime and UDP service",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-01T21:03:59Z",
+          "completed_at": "2026-12-01T21:06:16Z"
+        },
+        {
+          "name": "Build actual Oreach client integration binary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-01T21:06:16Z",
+          "completed_at": "2026-12-01T21:06:50Z"
+        },
+        {
+          "name": "Actual ticketed clients and same socket QUIC authorization",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-01T21:06:50Z",
+          "completed_at": "2026-12-01T21:07:24Z"
+        },
+        {
+          "name": "Preserve redacted ticketed client evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-01T21:07:24Z",
+          "completed_at": "2026-12-01T21:07:26Z"
+        }
+      ],
+      "binary_hashes": {
+        "client": "a4922fd116d9ae494310e39b62fbe0c1689f9a8baf12c562e73306a1663d520a",
+        "onexus-server": "64539dd918608522b939afa5cd6a4b13500b8a711213a6311446be8c5153e19a",
+        "onexus-setup": "794c10d9ca540469ce7936406b0ba446126f378cd702a8f5c38c76124c7a346e"
+      },
+      "build_messages_sha256": "73b32c5c6d685b371f9f656653ccffcb8224b170a53aedfe7a4b66b22aaa417f",
+      "runtime_versions": {
+        "wrangler": "4.169.0",
+        "miniflare": "5.20261127.0-beta",
+        "workerd": "1.20261127.1"
+      },
+      "whole_workflow_snapshot": {
+        "observed_at": "2026-12-01T21:14:18.886561+00:00",
+        "status": "in_progress",
+        "conclusion": null,
+        "jobs": [
+          {
+            "id": 142990115582,
+            "name": "branch-policy",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 142990162634,
+            "name": "ticketed-punch",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 142990162670,
+            "name": "linux",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      }
+    }
+  },
+  "pr_event_commit": {
+    "sha": "c4980a18a1f6985708275bbed233982ae2a2a2d8",
+    "tree": "53fffd9d9668167d4804b73c95f83ac24c228620",
+    "parents": [
+      "79cebcf1763058a877c4a862f7e2fc867ead072e",
+      "835d2dca3b2854508043f9711eb36f6aee3704eb"
+    ]
+  },
+  "offline_validation": {
+    "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/372-offline-validation.json",
+    "sha256": "de459acec5979df62a0d97fcbe0fa2eddd9223a63b6f548357d99d621c34a774",
+    "status": "passed",
+    "regression": {
+      "tests_run": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "negative_cases_count": 34,
+    "negative_cases": [
+      {
+        "name": "错误撤销设备",
+        "result": "rejected",
+        "code": "wrong_device_revoked",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "关闭checkpoint错会话",
+        "result": "rejected",
+        "code": "revoked_wrong_session",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "创建目标错设备",
+        "result": "rejected",
+        "code": "session_device_pair_mismatch",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "缺少第四会话",
+        "result": "rejected",
+        "code": "four_client_sessions_required",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "缺少批准回执",
+        "result": "rejected",
+        "code": "three_approved_sessions_required",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "正向响应被改写",
+        "result": "rejected",
+        "code": "positive_response_modified",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "候选代数错配",
+        "result": "rejected",
+        "code": "candidate_contract",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "STUN来源端口错配",
+        "result": "rejected",
+        "code": "stun_not_candidate_socket",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "STUN目的端口错配",
+        "result": "rejected",
+        "code": "stun_wrong_destination",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "STUN事务错配",
+        "result": "rejected",
+        "code": "stun_success_missing",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "XOR映射错配",
+        "result": "rejected",
+        "code": "stun_mapping_not_observed_socket",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "STUN使用过期票",
+        "result": "rejected",
+        "code": "stun_outside_ticket_lifetime",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "同socket缺少一个方向QUIC",
+        "result": "rejected",
+        "code": "quic_did_not_reuse_candidate_socket",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "重放早于批准",
+        "result": "rejected",
+        "code": "replay_outside_approved_session",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "重放晚于授权",
+        "result": "rejected",
+        "code": "replay_outside_approved_session",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "重放原票已过期",
+        "result": "rejected",
+        "code": "replay_ticket_already_expired",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "重放候选早于原响应",
+        "result": "rejected",
+        "code": "replay_candidate_order",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "重放来源会话错配",
+        "result": "rejected",
+        "code": "replay_not_from_other_real_session",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "重放完整原响应被改写",
+        "result": "rejected",
+        "code": "replay_response_not_original",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "重放会话关闭后迟发被截留新票",
+        "result": "rejected",
+        "code": "unattributed_or_replay_ticket_sent",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "重放原票被再次发送",
+        "result": "rejected",
+        "code": "client_ticket_not_sent_once",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "合法host回退socket错配",
+        "result": "rejected",
+        "code": "quic_did_not_reuse_candidate_socket",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "缺少关闭checkpoint",
+        "result": "rejected",
+        "code": "engine_checkpoints_incomplete",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "非零退出伪装passed",
+        "result": "rejected",
+        "code": "engine_test_failed",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "存在残留进程组",
+        "result": "rejected",
+        "code": "process_cleanup_not_zero",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "门控关闭仅有普通host成功",
+        "result": "rejected",
+        "code": "production_punch_gate_disabled",
+        "basis": "mutated_copy_of_push_evidence"
+      },
+      {
+        "name": "单项测试非零退出",
+        "result": "rejected",
+        "code": "engine_test_failed",
+        "basis": "synthetic_log_memory_only"
+      },
+      {
+        "name": "零项测试",
+        "result": "rejected",
+        "code": "engine_exact_test_count",
+        "basis": "synthetic_log_memory_only"
+      },
+      {
+        "name": "单项被ignored跳过",
+        "result": "rejected",
+        "code": "engine_exact_test_count",
+        "basis": "synthetic_log_memory_only"
+      },
+      {
+        "name": "错误测试名",
+        "result": "rejected",
+        "code": "engine_exact_test_name",
+        "basis": "synthetic_log_memory_only"
+      },
+      {
+        "name": "缺少测试汇总",
+        "result": "rejected",
+        "code": "engine_exact_test_count",
+        "basis": "synthetic_log_memory_only"
+      },
+      {
+        "name": "抓包存在丢包",
+        "result": "rejected",
+        "code": "capture_dropped_packets_or_missing_statistics",
+        "basis": "mock_capture_only"
+      },
+      {
+        "name": "抓包缺少丢包统计",
+        "result": "rejected",
+        "code": "capture_dropped_packets_or_missing_statistics",
+        "basis": "mock_capture_only"
+      },
+      {
+        "name": "抓包进程非零退出",
+        "result": "rejected",
+        "code": "capture_failed",
+        "basis": "mock_capture_only"
+      }
+    ],
+    "network_or_process_audit_events": []
+  },
+  "source_gate_review": {
+    "actual_rust_case": "ticketed_punch_clients_approve_quic_cancel_revoke_and_replay",
+    "command_arguments": [
+      "--exact",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "required_count": {
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0
+    },
+    "capture_required_exit_code": 0,
+    "capture_required_kernel_drops": 0,
+    "fixed_close_wait_for_both_references": true,
+    "evidence_basis": "来源hash匹配的云端必经校验、实际步骤成功、完整checkpoint与退出码；原始engine/capture日志已按设计回收"
+  },
+  "source_references": [
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "tests/transport/ticketed_punch_run.py",
+      "start": 37,
+      "end": 64,
+      "meaning": "固定来源、锁文件、实际compiler-artifact与二进制摘要",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/tests/transport/ticketed_punch_run.py",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/tests/transport/ticketed_punch_run.py#L37-L64"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "tests/transport/ticketed_punch_run.py",
+      "start": 123,
+      "end": 129,
+      "meaning": "抓包进程退出0及kernel丢包精确为0，随后解析PCAP",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/tests/transport/ticketed_punch_run.py",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/tests/transport/ticketed_punch_run.py#L123-L129"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "tests/transport/ticketed_punch_run.py",
+      "start": 132,
+      "end": 149,
+      "meaning": "实际可执行文件按exact/ignored执行指定单项测试",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/tests/transport/ticketed_punch_run.py",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/tests/transport/ticketed_punch_run.py#L132-L149"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "tests/transport/ticketed_punch_run.py",
+      "start": 199,
+      "end": 227,
+      "meaning": "退出码/诊断/抓包/测试计数/跨层校验/清理均成功后才写passed",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/tests/transport/ticketed_punch_run.py",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/tests/transport/ticketed_punch_run.py#L199-L227"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "tests/transport/ticketed_punch_checks.py",
+      "start": 27,
+      "end": 31,
+      "meaning": "实际日志必须为1 passed、0 failed、0 ignored及精确测试名",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/tests/transport/ticketed_punch_checks.py",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/tests/transport/ticketed_punch_checks.py#L27-L31"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "tests/transport/ticketed_punch_checks.py",
+      "start": 39,
+      "end": 79,
+      "meaning": "四会话、三批准、同一对已注册设备与目标撤销",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/tests/transport/ticketed_punch_checks.py",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/tests/transport/ticketed_punch_checks.py#L39-L79"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "tests/transport/ticketed_punch_checks.py",
+      "start": 95,
+      "end": 185,
+      "meaning": "完整checkpoint、真实票据、同socket、原响应重放和host回退",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/tests/transport/ticketed_punch_checks.py",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/tests/transport/ticketed_punch_checks.py#L95-L185"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "tests/transport/ticketed_punch_proxy.py",
+      "start": 31,
+      "end": 98,
+      "meaning": "创建/批准/候选/关闭回执绑定与原始响应观察",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/tests/transport/ticketed_punch_proxy.py",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/tests/transport/ticketed_punch_proxy.py#L31-L98"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "tests/transport/ticketed_punch_capture.py",
+      "start": 11,
+      "end": 43,
+      "meaning": "STUN事务、USERNAME摘要、FINGERPRINT与XOR映射解析",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/tests/transport/ticketed_punch_capture.py",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/tests/transport/ticketed_punch_capture.py#L11-L43"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "engine/core/tests/ticketed_punch.rs",
+      "start": 36,
+      "end": 114,
+      "meaning": "明确申请/批准、真实TLS身份、租约会话与双向数据报",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/engine/core/tests/ticketed_punch.rs",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/engine/core/tests/ticketed_punch.rs#L36-L114"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "engine/core/tests/ticketed_punch.rs",
+      "start": 116,
+      "end": 161,
+      "meaning": "356关闭等待与旧租约/引用/transport/route拒绝",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/engine/core/tests/ticketed_punch.rs",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/engine/core/tests/ticketed_punch.rs#L116-L161"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "engine/core/tests/ticketed_punch.rs",
+      "start": 163,
+      "end": 225,
+      "meaning": "四会话顺序、取消、关闭、重放、设备撤销和shutdown",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/engine/core/tests/ticketed_punch.rs",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/engine/core/tests/ticketed_punch.rs#L163-L225"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "engine/core/src/control_plane/candidates.rs",
+      "start": 61,
+      "end": 134,
+      "meaning": "客户端拒绝错会话/设备/期限的真实PunchGrant",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/engine/core/src/control_plane/candidates.rs",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/engine/core/src/control_plane/candidates.rs#L61-L134"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "engine/core/src/control_plane/candidates.rs",
+      "start": 193,
+      "end": 287,
+      "meaning": "真实Ornova携票探测与loopback映射去重",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/engine/core/src/control_plane/candidates.rs",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/engine/core/src/control_plane/candidates.rs#L193-L287"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "engine/core/src/control_plane/transport.rs",
+      "start": 161,
+      "end": 229,
+      "meaning": "真实设备请求签票与拒绝响应后的合法回退",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/engine/core/src/control_plane/transport.rs",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/engine/core/src/control_plane/transport.rs#L161-L229"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "engine/core/src/control_plane/transport.rs",
+      "start": 337,
+      "end": 381,
+      "meaning": "同UDP socket采集票据候选及候选回执校验",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/engine/core/src/control_plane/transport.rs",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/engine/core/src/control_plane/transport.rs#L337-L381"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "engine/core/src/control_plane/transport.rs",
+      "start": 462,
+      "end": 514,
+      "meaning": "同socket QUIC与TLS grant/session/peer校验",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/engine/core/src/control_plane/transport.rs",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/engine/core/src/control_plane/transport.rs#L462-L514"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "engine/core/src/control_plane/established.rs",
+      "start": 36,
+      "end": 46,
+      "meaning": "认证引用来自DirectSession的真实TLS身份",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/engine/core/src/control_plane/established.rs",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/engine/core/src/control_plane/established.rs#L36-L46"
+    },
+    {
+      "repository": "Oreach",
+      "source_sha": "835d2dca3b2854508043f9711eb36f6aee3704eb",
+      "path": "engine/core/src/control_plane/established.rs",
+      "start": 128,
+      "end": 140,
+      "meaning": "25ms生命周期轮询后撤销引用并取消transport",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/oreach/engine/core/src/control_plane/established.rs",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/blob/835d2dca3b2854508043f9711eb36f6aee3704eb/engine/core/src/control_plane/established.rs#L128-L140"
+    },
+    {
+      "repository": "Onexus",
+      "source_sha": "012538b12decc6b16ce09b2f1e9fbf7b61c7edfe",
+      "path": "tests/cf_punch_checks.py",
+      "start": 88,
+      "end": 108,
+      "meaning": "CF响应及票据claims的session/device/peer/probe/期限/端点绑定",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/onexus/tests/cf_punch_checks.py",
+      "url": "https://github.com/chenming0v0/Chenova-Onexus/blob/012538b12decc6b16ce09b2f1e9fbf7b61c7edfe/tests/cf_punch_checks.py#L88-L108"
+    },
+    {
+      "repository": "Onexus",
+      "source_sha": "012538b12decc6b16ce09b2f1e9fbf7b61c7edfe",
+      "path": "tests/cf_punch_runtime.py",
+      "start": 96,
+      "end": 128,
+      "meaning": "整组TERM/KILL、wait与清理失败传播",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/onexus/tests/cf_punch_runtime.py",
+      "url": "https://github.com/chenming0v0/Chenova-Onexus/blob/012538b12decc6b16ce09b2f1e9fbf7b61c7edfe/tests/cf_punch_runtime.py#L96-L128"
+    },
+    {
+      "repository": "Onexus",
+      "source_sha": "012538b12decc6b16ce09b2f1e9fbf7b61c7edfe",
+      "path": "cf-edge/src/punch-config.ts",
+      "start": 14,
+      "end": 22,
+      "meaning": "默认关闭，仅显式true并配置有效时声明能力",
+      "snapshot_path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source/onexus/cf-edge/src/punch-config.ts",
+      "url": "https://github.com/chenming0v0/Chenova-Onexus/blob/012538b12decc6b16ce09b2f1e9fbf7b61c7edfe/cf-edge/src/punch-config.ts#L14-L22"
+    }
+  ],
+  "materials": {
+    "collect_sources.py": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/collect_sources.py",
+      "sha256": "1e1f7eac80bb0cb2168ec6185f2531c96025c8de3026ee3a77e5c66a9d38fbc8",
+      "bytes": 3770
+    },
+    "audit_protocol.py": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/audit_protocol.py",
+      "sha256": "7d8a4ba79351d80892db3cc75b3fbefbd1a3b7dde65c5020a49bbcdd27ed1089",
+      "bytes": 11026
+    },
+    "verify_372.py": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/verify_372.py",
+      "sha256": "614af2a3e9c710c3e092aa05f524a848620f3c386d620e2587c8a6d5aaf867cb",
+      "bytes": 14063
+    },
+    "write_reports.py": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/write_reports.py",
+      "sha256": "4091fe4e8242b2aa4e6b9483442f54104dab12231280fd036c847a101b73c67c",
+      "bytes": 22852
+    },
+    "372-offline-validation.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/372-offline-validation.json",
+      "sha256": "de459acec5979df62a0d97fcbe0fa2eddd9223a63b6f548357d99d621c34a774",
+      "bytes": 51364
+    },
+    "source-verification.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/source-verification.json",
+      "sha256": "d11c4bb2065a6ce348afff23cbeb6637a65294ef691d2b9921adc18013098f9a",
+      "bytes": 35721
+    },
+    "regression-24.log": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/regression-24.log",
+      "sha256": "7d891c854c02f51fc577e1038379522f870d9013f714491e65f781cf082a1f8c",
+      "bytes": 3623
+    },
+    "push-artifact-15537704748.zip": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/push-artifact-15537704748.zip",
+      "sha256": "dec68bd4f3f2d657ef4b24495483dcfdb5f3dad650fd302212fc831e60b074df",
+      "bytes": 18060
+    },
+    "push-ticketed-client-evidence.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/push-ticketed-client-evidence.json",
+      "sha256": "b24fed09489139ed738a36cc841e3c35c7809edfcda59b03974a09ee69f33fc3",
+      "bytes": 81316
+    },
+    "push-protocol-detail.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/push-protocol-detail.json",
+      "sha256": "64b8adfc5a77a40b13b3fddc817f683f3aa8c91bb8feaad627a514c1a95d06dc",
+      "bytes": 19221
+    },
+    "push-job.log": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/push-job.log",
+      "sha256": "0ff394c9399ea645956674630be312f0e65d790db2664c7a81c4ea6bfc21053f",
+      "bytes": 86352
+    },
+    "push-run.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/push-run.json",
+      "sha256": "11d1f88cbe52fb09825623eb072e78b08d96e944588f848f87212ae43ac7200a",
+      "bytes": 13746
+    },
+    "push-job.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/push-job.json",
+      "sha256": "41497c518791f7c1fdaa921d08b6bf30e7a679efa0b0c417c8ce60695319eeab",
+      "bytes": 3717
+    },
+    "push-artifacts.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/push-artifacts.json",
+      "sha256": "484f79ba00e8dd67382d62a497193d28ba735f5ddfe0283a2752bf006590760d",
+      "bytes": 1445
+    },
+    "push-final-run.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/push-final-run.json",
+      "sha256": "d0f3551da2e35b5cdb8f6b0da67e141a7ca072020ec00b1b64dd86d9b5ff6660",
+      "bytes": 13749
+    },
+    "push-final-jobs.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/push-final-jobs.json",
+      "sha256": "731254f8308a83a9fbe3f736d4e87a7732ea164b847b9b39e6b4202f94e8a551",
+      "bytes": 12479
+    },
+    "pr-artifact-15537519429.zip": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/pr-artifact-15537519429.zip",
+      "sha256": "610a96fbfcea592b1a1cfa3826aeaf62bd2b401f44a3e12523b48abc8c396def",
+      "bytes": 18292
+    },
+    "pr-ticketed-client-evidence.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/pr-ticketed-client-evidence.json",
+      "sha256": "d546583b52ef55aa84d8b61bac11c96b824a19950d6b5ed03767bef505ca6c13",
+      "bytes": 81827
+    },
+    "pr-job.log": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/pr-job.log",
+      "sha256": "07eaf90c9db3b3436edfbd36578c8cadb45e226380c2ae4358b0fc87dcc7eefa",
+      "bytes": 87555
+    },
+    "pr-run.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/pr-run.json",
+      "sha256": "24e6c07b301d1d3b0ce18bbe229d54ce47aadaacbd3069d4a214c7a6b49d283c",
+      "bytes": 13752
+    },
+    "pr-job.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/pr-job.json",
+      "sha256": "430a38a69972ebd6e3c0fb1ec5ab682ec50315c58fca228d4aa36ce929e47450",
+      "bytes": 3717
+    },
+    "pr-artifacts.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/pr-artifacts.json",
+      "sha256": "9f271e2139dddfc8f9cabaa61f113ef3bf4e4891cc0408af1d1e803fc957cd9d",
+      "bytes": 1445
+    },
+    "pr-final-run.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/pr-final-run.json",
+      "sha256": "02ffe9ae88ecbc85303f28af0fe5d82586f20c32ecdb3b462457b7704518cc16",
+      "bytes": 13752
+    },
+    "pr-final-jobs.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/pr-final-jobs.json",
+      "sha256": "4723ad19ffb00765611776d0ed92c62f04ca765441da075863441f9a02a6ecd8",
+      "bytes": 10099
+    },
+    "pr-event-commit.json": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/pr-event-commit.json",
+      "sha256": "be07ac8a5b8faccbac9f987a20b36c2990204350d67595b1c491ffc69566fb01",
+      "bytes": 2709
+    },
+    "initial-parent-status.txt": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/initial-parent-status.txt",
+      "sha256": "9869f33fcac6c4042ede3aef197852b499bfa5cc98f39b8557b57fbee2401dc5",
+      "bytes": 490
+    }
+  },
+  "evidence_retention": {
+    "directly_rechecked": [
+      "GitHub元数据与job日志",
+      "ZIP SHA256/CRC",
+      "138项来源文件摘要及清单完整性",
+      "HTTP/UDP/checkpoint摘要跨层关联"
+    ],
+    "source_bound_cloud_gates": [
+      "原始票据claims和FINGERPRINT",
+      "engine.log精确1项执行汇总",
+      "capture.log零丢包统计",
+      "真实TLS身份和DATAGRAM payload断言"
+    ],
+    "not_archived": [
+      "原始票据/HTTP正文/PCAP",
+      "engine.log/capture.log",
+      "客户端及服务端二进制",
+      "Cargo构建JSONL"
+    ],
+    "note": "源端只封存去敏JSON；这些必经门槛由固定源码、实际成功job与完整产物共同证明，本次未用合成日志冒充云端原日志。"
+  },
+  "reproduction_commands": [
+    "python -B \"C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/collect_sources.py\"",
+    "python -B \"C:/Users/HEI/.fastctx/world/conversations/codex-58df51fb/scratch/verify_372.py\""
+  ]
+}

@@ -1,0 +1,5 @@
+# 308：移除携票候选的多余八参包装并提前云端Clippy
+
+主代理先核对current candidates.rs/transport.rs/candidates_tests.rs与engine-control2.yml后执行。当前append_ticketed_candidate只有把ticketed_candidate返回Option推入Vec的作用，新增第八个参数触发默认Clippy too_many_arguments门槛；仓库未配置更高阈值，CI使用-D warnings。无需引入允许注解：直接将既有七参函数暴露给同模块调用方，由调用方扩展现有候选；保留全部取消、票据过期、host去重、预算和恢复socket超时逻辑。既有三项真实socket回归改为调用同一个生产函数并保留候选与超时断言，不新增镜像测试。
+
+写集仅 engine/core/src/control_plane/candidates.rs、transport.rs、candidates_tests.rs，以及engine-control2.yml中将现有Clippy原样前移到既有Rust测试之后、长HTTPS真实集成之前。主代理先核对LF/diff。不得改features.punch、票据合同、锁或正在运行代理的文件。Python仅作AST/文本和函数体一致性核对，本机不运行cargo/rustfmt/服务/媒体；完整Clippy和socket测试由新云端候选证明。当前没有拿到Clippy失败日志，应表述为源码确定的参数门槛修复，不能谎报已执行Clippy。

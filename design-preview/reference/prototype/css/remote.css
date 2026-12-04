@@ -1,0 +1,1073 @@
+/* 远控相关：被控中横幅（桌面 + 手机）、手机横屏远控画面（布局参照 UU 手机端）、小窗 */
+
+/* —— 被控中 —— */
+.ctl-bar {
+  margin-bottom: 14px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--primary) 11%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+}
+
+.ctl-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 7px 8px 7px 14px;
+  font-size: 14px;
+}
+
+.ctl-ic {
+  flex: none;
+  display: grid;
+  color: var(--primary);
+}
+
+.ctl-t {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ctl-t b {
+  flex: none;
+  font-weight: 650;
+  color: var(--primary);
+}
+
+.ctl-sep {
+  flex: none;
+  width: 1px;
+  height: 14px;
+  background: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.ctl-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--primary) 70%, var(--on-surface));
+}
+
+.ctl-btn {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--divider);
+}
+
+.ctl-more {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  transition: transform .2s;
+}
+
+.ctl-bar.open .ctl-more {
+  transform: rotate(180deg);
+}
+
+.ctl-list {
+  padding: 0 14px 6px 44px;
+}
+
+.ctl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  font-size: 13.5px;
+  border-top: 1px solid var(--divider);
+}
+
+.ctl-who {
+  flex: none;
+  font-weight: 500;
+}
+
+.ctl-meta {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--on-surface-2);
+}
+
+.ctl-row .link {
+  flex: none;
+  font-size: 13.5px;
+}
+
+/* 手机上横幅窄：标题和说明上下排 */
+.phone .ctl-t {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.phone .ctl-sep {
+  display: none;
+}
+
+.phone .ctl-text {
+  max-width: 100%;
+  font-size: 12.5px;
+}
+
+.phone .ctl-list {
+  padding-left: 14px;
+}
+
+.phone .ctl-row {
+  flex-wrap: wrap;
+  row-gap: 0;
+  padding: 6px 0;
+}
+
+.phone .ctl-meta {
+  order: 3;
+  flex-basis: 100%;
+  font-size: 12.5px;
+}
+
+/* 本机正在远控（窗口在后台）时盖在设备画面上 */
+.ctl-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 14px;
+  background: rgba(6, 10, 24, .6);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  cursor: default;
+}
+
+.ctl-cover .btn {
+  width: auto;
+  height: 38px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+
+.si-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 55%, transparent);
+}
+
+.dk-row-state.ctl {
+  color: var(--primary);
+}
+
+.online-badge.ctl i {
+  background: var(--primary);
+}
+
+/* —— 手机横屏远控 —— */
+.phone.land {
+  width: 844px;
+  height: 390px;
+}
+
+.psess {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-size: 13px;
+}
+
+/* 远控画面始终是深色，开关在半透明面板上用浅色底 */
+.psess .switch {
+  background: rgba(255, 255, 255, .2);
+}
+
+.psess .switch.on {
+  background: var(--primary);
+}
+
+.psess .switch:disabled {
+  opacity: .4;
+}
+
+.psess .sq {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--c, var(--off));
+}
+
+.ps-stage {
+  position: absolute;
+  inset: 0 72px 0 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ps-stage.full {
+  right: 0;
+  justify-content: center;
+}
+
+.ps-stats {
+  position: absolute;
+  left: 26px;
+  top: 26px;
+  z-index: 1;
+  font: 10.5px/1.6 "Cascadia Mono", Consolas, monospace;
+  color: rgba(255, 255, 255, .8);
+  white-space: nowrap;
+}
+
+.ps-stage.full .ps-stats {
+  display: none;
+}
+
+.ps-desk {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0b1230;
+}
+
+.ps-desk > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ps-taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(20, 22, 30, .72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.ps-taskbar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .75);
+}
+
+.ps-taskbar i:first-child {
+  background: #3b82f6;
+}
+
+.ps-taskbar span {
+  position: absolute;
+  right: 10px;
+  font-size: 9.5px;
+}
+
+.ps-cursor {
+  position: absolute;
+  left: 56%;
+  top: 40%;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .4));
+}
+
+/* 鼠标左右键 + 滚轮 */
+.ps-mouse {
+  position: absolute;
+  right: 16px;
+  bottom: 34px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ps-mbtn,
+.ps-wheel {
+  color: #fff;
+  background: rgba(36, 36, 42, .55);
+  border: 1px solid rgba(255, 255, 255, .2);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.ps-mbtn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.ps-mbtn:active,
+.ps-wheel button:active {
+  background: rgba(52, 130, 255, .45);
+}
+
+.ps-wheel {
+  width: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 0;
+  border-radius: 15px;
+}
+
+.ps-wheel button {
+  width: 28px;
+  height: 26px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.ps-wheel i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.ps-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 32px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: rgba(0, 0, 0, .55);
+}
+
+/* 发出去的按键回显 */
+.ps-echo {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  z-index: 7;
+  padding: 7px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  white-space: nowrap;
+  background: rgba(20, 20, 24, .84);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  transform: translateX(-50%);
+  animation: toast-in .2s var(--ease-rise);
+  pointer-events: none;
+}
+
+/* 展示所有窗口（任务视图示意） */
+.ps-tasks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 34px;
+  background: rgba(8, 12, 28, .55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.ps-task-row {
+  display: flex;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(30, 32, 40, .7);
+}
+
+.ps-task {
+  width: 104px;
+  font-size: 10.5px;
+}
+
+.ps-task small {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ps-task img,
+.ps-task i {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.ps-task.on img {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.ps-task i {
+  background: rgba(255, 255, 255, .1);
+}
+
+/* 右侧工具条 */
+.ps-rail {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 12px 0;
+  background: #0d0d10;
+  border-left: 1px solid rgba(255, 255, 255, .06);
+}
+
+.ps-rail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, .86);
+}
+
+.ps-rail-item.on {
+  color: var(--primary);
+}
+
+.ps-handle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 22px;
+  height: 56px;
+  margin-top: -28px;
+  border-radius: 12px 0 0 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(40, 40, 46, .72);
+}
+
+/* 「操作」面板：贴着工具条从右侧滑出 */
+.ps-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.ps-panel {
+  position: absolute;
+  top: 0;
+  right: 72px;
+  bottom: 0;
+  z-index: 5;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(34, 34, 38, .86);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: blur(26px) saturate(150%);
+  border-left: 1px solid rgba(255, 255, 255, .07);
+}
+
+.ps-panel.enter {
+  animation: ps-in .26s var(--ease-rise);
+}
+
+@keyframes ps-in {
+  from { opacity: 0; transform: translateX(24px); }
+}
+
+.ps-phead {
+  flex: none;
+  position: relative;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.ps-back {
+  position: absolute;
+  left: 6px;
+  top: 7px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.ps-pbody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 12px 12px 18px;
+}
+
+.ps-pbody::-webkit-scrollbar {
+  display: none;
+}
+
+.ps-phead + .ps-pbody {
+  padding-top: 0;
+}
+
+.ps-tiles {
+  display: flex;
+  gap: 8px;
+  margin: 0 -12px;
+  padding: 0 12px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ps-tiles::-webkit-scrollbar {
+  display: none;
+}
+
+.ps-tile {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #fff;
+  background: rgba(255, 255, 255, .1);
+}
+
+.ps-tile.on {
+  background: var(--primary);
+}
+
+.ps-line,
+.ps-row,
+.ps-opt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  color: #fff;
+}
+
+.ps-line {
+  margin-top: 12px;
+  padding: 10px 10px 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .08);
+}
+
+.ps-rt {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.ps-rt small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .55);
+}
+
+.psess .lat {
+  flex: none;
+  font-size: 12px;
+}
+
+.ps-chev {
+  flex: none;
+  display: grid;
+  color: rgba(255, 255, 255, .4);
+}
+
+.ps-sec {
+  padding: 14px 6px 8px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, .55);
+}
+
+.ps-card {
+  margin-top: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .08);
+}
+
+.ps-sec + .ps-card,
+.ps-sec + .ps-seg {
+  margin-top: 0;
+}
+
+.ps-row,
+.ps-opt {
+  min-height: 50px;
+  padding: 8px 14px;
+}
+
+.ps-row + .ps-row,
+.ps-opt + .ps-opt {
+  border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+.ps-row em {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-style: normal;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, .55);
+}
+
+.ps-row.dis > svg,
+.ps-row.dis .ps-rt {
+  opacity: .6;
+}
+
+.ps-opt .ps-ck {
+  flex: none;
+  display: grid;
+  color: var(--primary);
+  opacity: 0;
+}
+
+.ps-opt.sel .ps-ck {
+  opacity: 1;
+}
+
+.ps-seg {
+  display: flex;
+  gap: 2px;
+  margin-top: 10px;
+  padding: 3px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, .3);
+}
+
+.ps-card > .ps-seg {
+  margin: 8px 8px 2px;
+}
+
+.ps-seg button {
+  flex: 1;
+  height: 34px;
+  border-radius: 11px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, .8);
+}
+
+.ps-seg.tall button {
+  height: 44px;
+  line-height: 1.2;
+}
+
+.ps-seg button small {
+  display: block;
+  font-size: 10.5px;
+  opacity: .7;
+}
+
+.ps-seg button.on {
+  color: #fff;
+  font-weight: 600;
+  background: var(--primary);
+}
+
+.ps-hint {
+  padding: 10px 6px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .55);
+}
+
+.ps-hint b {
+  font-weight: 600;
+  color: #fff;
+}
+
+.ps-radio {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 5px solid var(--primary);
+  background: #fff;
+}
+
+.ps-range input {
+  display: block;
+  width: calc(100% - 28px);
+  margin: 0 14px 14px;
+  accent-color: var(--primary);
+}
+
+/* 键盘面板：输入法 / 快捷键 / 电脑键盘 */
+.ps-kb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  height: 74%;
+  display: flex;
+  flex-direction: column;
+  background: #161618;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.ps-kb.enter {
+  animation: ps-up .26s var(--ease-rise);
+}
+
+@keyframes ps-up {
+  from { opacity: 0; transform: translateY(40px); }
+}
+
+.ps-kb-head {
+  flex: none;
+  position: relative;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  background: #1f1f22;
+}
+
+.ps-kb-tab {
+  position: relative;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, .75);
+}
+
+.ps-kb-tab.on {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.ps-kb-tab.on::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+
+.ps-kb-x {
+  position: absolute;
+  right: 34px;
+  top: 7px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #161618;
+  background: #e9e9ec;
+}
+
+.ps-kb-body {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 34px 10px;
+}
+
+.pc,
+.ime {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pc-row,
+.ime-row {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 6px;
+}
+
+.pc-k,
+.ime-k {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #2c2c30;
+}
+
+.pc-k {
+  border-radius: 8px;
+  font-size: 13.5px;
+}
+
+.pc-k:active,
+.ime-k:active,
+.sc-tile:active {
+  background: #45454c;
+}
+
+.pc-k.gap {
+  background: none;
+}
+
+.pc-k.mod {
+  flex: 2;
+}
+
+.pc-k.mod.on {
+  background: var(--primary);
+}
+
+.pc-combo {
+  flex: 1.7;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #fff;
+}
+
+.pc-combo i {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  border: 1.6px solid rgba(255, 255, 255, .7);
+}
+
+.pc-combo.on i {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.pc-dots {
+  flex: none;
+  height: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.pc-dots button {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .3);
+}
+
+.pc-dots button.on {
+  width: 26px;
+  background: #fff;
+}
+
+.sc-grid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sc-tile {
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #fff;
+  background: #2c2c30;
+}
+
+.sc-tile b {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sc-tile span {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, .6);
+}
+
+.sc-tile.edit {
+  color: var(--primary);
+  background: none;
+  border: 1.5px dashed color-mix(in srgb, var(--primary) 55%, transparent);
+}
+
+.sc-tile.edit span {
+  color: var(--primary);
+}
+
+/* 手机输入法（示意，真机上调起系统输入法） */
+.ime-bar {
+  flex: none;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .6);
+}
+
+.ime-tools {
+  display: flex;
+  gap: 18px;
+  color: rgba(255, 255, 255, .78);
+}
+
+.ime-bar button {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, .85);
+}
+
+.ime-row.in {
+  padding: 0 4.5%;
+}
+
+.ime-k {
+  border-radius: 9px;
+  font-size: 16px;
+  background: #3a3a3f;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .45);
+}
+
+.ime-k sup {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, .5);
+}
+
+.ime-k.fn {
+  flex: 1.4;
+  font-size: 13px;
+  background: #2a2a2e;
+}
+
+.ime-k.space {
+  flex: 3.4;
+  font-size: 13px;
+}
+
+.ime-k.go {
+  background: var(--primary);
+}
+
+/* 小窗：回到应用时悬浮在右下角（不挡页面顶部的标题和“被控中”），点一下回到远控 */
+.ps-pip {
+  position: absolute;
+  bottom: 96px;
+  right: 12px;
+  z-index: 18;
+  width: 176px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .14);
+  animation: fade .2s ease;
+}
+
+.ps-pip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ps-pip-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  font-size: 11px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .72));
+}
+
+.ps-pip-bar i {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3ee07f;
+}
+
+.ps-pip-bar .num {
+  margin-left: auto;
+}

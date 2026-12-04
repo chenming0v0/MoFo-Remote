@@ -1,0 +1,7 @@
+# 414：Ornova云端格式结果与重跑
+
+404已整合7e2bb8266b4779e5f5e7a2f3663a0bbd68edafe1并推dev。实际run46762100873/job143053886847在cargo fmt --check失败，锁和源码包步骤成功；报告不能把此轮称编译通过。
+
+任务先行，主集成按实际完整111行日志逐hunk唯一匹配回填3个文件7处换行，无功能/测试语义修改，tree-sitter Rust及原check_transport/LF检查通过。日志SHA7124c4ea4aa2272cb73472477eac5af24ad0309abf35ccc33a158a4f7c9e9a97。提交73d5bd3d1b03d756addfb58aeb238d81abfdf8dd已推；新run46763051127的Linux格式/实际Tests/Clippy成功，Windows与Android后续继续，以最终API状态和产物为准。
+
+本机未执行rustfmt/Cargo。主scratch/414-format-applied.json保留来源、7个hunk位置和新文件hash，414-ornova-format.log保留实际日志。Oreach升级锁见418。

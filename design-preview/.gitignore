@@ -1,0 +1,9 @@
+.gradle/
+.kotlin/
+build/
+dist/
+node_modules/
+qa/node_modules/
+qa/test-results/
+qa/playwright-report/
+__pycache__/

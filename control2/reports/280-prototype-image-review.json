@@ -1,0 +1,4146 @@
+{
+  "title": "280：高保真原型52组三联图只读审阅",
+  "date": "2026-12-02",
+  "read_only": true,
+  "inspection_method": "逐组三张原始PNG由 fastctx view 实际呈现并人工目视核对；没有浏览器、应用、编译或图片编辑。",
+  "evidence": {
+    "run_id": 46665203259,
+    "run_attempt": 1,
+    "run_status": "completed",
+    "run_conclusion": "failure",
+    "run_head_sha": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+    "artifact_id": 15501418043,
+    "artifact_name": "oreach-prototype-failure-0acf092b8616b517e8f6cdcba02e3738e7107cae",
+    "artifact_sha256": "330f93b5000982b2aaf10b4b56c136c533825073022c5986dfea8fa57e271c9a",
+    "artifact_bytes": 49147299,
+    "archive_entries": 1484,
+    "archive_crc": "passed",
+    "indexed_images": 326,
+    "image_sha256_verified": 326,
+    "planned_groups": 64,
+    "complete_groups_viewed": 52,
+    "pending_groups": 12,
+    "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+    "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+    "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+    "prototype_root": "C:/Users/HEI/Desktop/MoFo-Remote(3)",
+    "shared_jvm_screenshot_run_status": "not claimed by this review; separate test report records 93 passed / 55 failed in preview run"
+  },
+  "summary": {
+    "visual_acceptance": "未通过：目视发现多处真实状态错误和布局偏差。",
+    "blocking_findings": [
+      "8组完整成功态设备三联图（手机竖屏、Android横屏、Windows桌面、紧凑窗口各深浅主题）均显示reference列设备、app呈现‘还没有可控设备’空态；手机深色组demo DTO记录了设备注册成功及含设备列表的响应。",
+      "signed-out服务器页在已完整审阅的手机与横屏深浅主题4组三联图中显示Ornova直连及测速状态，reference显示暂无可用线路。桌面/紧凑服务器组缺图，保留待验。"
+    ],
+    "high_priority_findings": [
+      "Windows桌面设置中开机自启/防休眠显示为可操作开关且为关闭，原型参考显示开启；平台动作当前未接入，状态应明确标注未接入并禁用控件。",
+      "Windows桌面1440视口内容列约732px，原型约820px；由共享DPageColumn内边距造成。",
+      "手机服务器页添加按钮在390px视口被测量为长条并挤占标题空间。",
+      "协助页设备ID在手机/紧凑窗口中溢出卡片并被裁切。"
+    ],
+    "approved_business_differences": [
+      "应用协助页显示账号选择、设备ID请求与明确批准；原型旧验证码流程属于D025允许替换的业务差异，已从缺陷中排除。",
+      "成功态‘我的’页密码默认遮蔽并提供主动查看入口，符合D019；app与reference的账号名称不同，仅凭截图不能判定身份选择错误，列为场景fixture核验建议。"
+    ],
+    "scope_boundary": "缺失12组没有reference/app/difference完整成套原图；其中8组完全无图、4组仅有app图。报告不对这些组作视觉判定，保留待新云端run。"
+  },
+  "blocking_file_ownership": [
+    {
+      "issue": "成功态空设备及成功态/未登录态线路错配",
+      "inspect_first": [
+        "design-preview fixture/adapter and scenario data flow",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/integration/UiProjection.kt",
+        "PhoneModel.kt / DesktopModel.kt"
+      ],
+      "conflict": "PhoneModel.kt and DesktopModel.kt are in the active 276 account/device work; wait for that work to close before assigning changes there."
+    },
+    {
+      "issue": "手机标题/添加按钮尺寸",
+      "inspect_first": [
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneComponents.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneServersPage.kt"
+      ],
+      "conflict": "Review current 276 changes first; its dialog modules are separate, but avoid shared model or auth/route files."
+    },
+    {
+      "issue": "桌面内容列宽与设置对照",
+      "inspect_first": [
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopComponents.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopSettingsPage.kt"
+      ],
+      "conflict": "DesktopSettingsPage is visually separate; DesktopModel prefs getter is part of 276-owned model work."
+    },
+    {
+      "issue": "协助ID溢出/状态文案",
+      "inspect_first": [
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneAssistPage.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopAssistPage.kt"
+      ],
+      "conflict": "DesktopAssistPage and PhoneModel are modified by 276; wait for that work to close."
+    }
+  ],
+  "groups": [
+    {
+      "name": "phone-Dark-signed-out-devices",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-devices-原型对照/phone-Dark-signed-out-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\444f26d4-phone-Dark-signed-out-devices-reference.png",
+          "sha256": "be07c7d90ac2c2e052c020e6e1687ff1ff936946710778a839cc1c49369cf723",
+          "bytes": 125537,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-devices-原型对照/phone-Dark-signed-out-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\64e7fbee-phone-Dark-signed-out-devices-app.png",
+          "sha256": "991db03659134a1f529c58cb9311f555394ffd9a3b6245832e7606b374fbc08f",
+          "bytes": 135853,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-devices-原型对照/phone-Dark-signed-out-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\f1fd8b3a-phone-Dark-signed-out-devices-difference.png",
+          "sha256": "fa7638a7d043b73f2a81a8be19545201952596a126bce72739b764991cde8158",
+          "bytes": 131463,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-devices-原型对照/phone-Dark-signed-out-devices-comparison.json",
+        "comparison_sha256": "4b90201a670ca47b6a956492f8af2195369a8b4a23b76d30a3a3f626a05dee8f",
+        "changed_pixels": 161175,
+        "mean_absolute_rgb_error": 14.372409567788715,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "空状态主文案相同；app多出“如何添加设备”链接，reference没有。手机玻璃卡片偏灰、边界较暗，reference为更亮的蓝色玻璃效果。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneDevicesPage.kt",
+          "line": "36-53, 88-117",
+          "reason": "设备页空态、额外入口与插画玻璃卡片"
+        }
+      ]
+    },
+    {
+      "name": "phone-Dark-signed-out-assist",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-assist-原型对照/phone-Dark-signed-out-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\8e3921e4-phone-Dark-signed-out-assist-reference.png",
+          "sha256": "ccfa30482fff23b3aa52568ac0162019d6260427fdb887b067261e0710e7558e",
+          "bytes": 49533,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-assist-原型对照/phone-Dark-signed-out-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\4477b04d-phone-Dark-signed-out-assist-app.png",
+          "sha256": "02b3937882785b040f31cbecb2a45e4f84a3557e73425228efbe756abd77d98d",
+          "bytes": 42545,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-assist-原型对照/phone-Dark-signed-out-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\b9148d41-phone-Dark-signed-out-assist-difference.png",
+          "sha256": "8d84254b7fd3f2f42065ed5abdb64543e7e0b58e23d5a8e3a8608eedb0782e3b",
+          "bytes": 47934,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-assist-原型对照/phone-Dark-signed-out-assist-comparison.json",
+        "comparison_sha256": "ad21de7f715ac369612fdd98d0efc555897d6cd8bef588957fbf0676e538e761",
+        "changed_pixels": 89253,
+        "mean_absolute_rgb_error": 15.691565398792887,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋布局差异",
+      "severity": "中",
+      "observations": [
+        "应用使用账号来源、发起请求和明确批准，并提供协助请求入口；原型旧验证码流程是D025确认允许替换的业务差异。",
+
+        "协助卡片/请求按钮纵向占用多于reference，部分视口内容在底部导航前被截；深色卡片灰度和磨砂边界也有差异。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneAssistPage.kt",
+          "line": "33",
+          "reason": "手机协助说明与页面布局"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "278",
+          "reason": "监听状态/动作"
+        }
+      ]
+    },
+    {
+      "name": "phone-Dark-signed-out-servers",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-servers-原型对照/phone-Dark-signed-out-servers-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\04c4d9f6-phone-Dark-signed-out-servers-reference.png",
+          "sha256": "4a31050350b199c387a0991dc8d0f5c53db5daca7ad2fa7eab21a85568f50ddb",
+          "bytes": 96254,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-servers-原型对照/phone-Dark-signed-out-servers-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\6a51d41a-phone-Dark-signed-out-servers-app.png",
+          "sha256": "30dbb850c7c8708b1fefbe547fff7275e62a80fbf9e9e6eabcff53eb3840ae55",
+          "bytes": 62692,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-servers-原型对照/phone-Dark-signed-out-servers-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\c55ac616-phone-Dark-signed-out-servers-difference.png",
+          "sha256": "562978b879b57e428aea8909358f7a4dcca309f2f0c1b8bd2308e5436ae2fb2e",
+          "bytes": 103301,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-servers-原型对照/phone-Dark-signed-out-servers-comparison.json",
+        "comparison_sha256": "fadd33ec102f90a6e29eefe79cd1e69f1dc75d501d07e432420a0b39dacf67d1",
+        "changed_pixels": 135659,
+        "mean_absolute_rgb_error": 14.025613683315106,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：未登录场景显示可用线路",
+      "severity": "阻断",
+      "observations": [
+        "reference为“暂无可用线路”，app却显示“Ornova 直连”、自动默认线路及刷新/测速状态；场景标记signed-out，状态不一致。先查preview场景数据和route target初始化。",
+        "“添加”pill在390px视口扩展成横向长条，挤压“服务器”标题；登录行状态副标题也比reference少。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneServersPage.kt",
+          "line": "38, 45-47",
+          "reason": "服务器页根据currentLine选择空态/线路卡"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "441",
+          "reason": "currentLine投影"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneComponents.kt",
+          "line": "365-383",
+          "reason": "LargeTitle与PillButton测量"
+        }
+      ]
+    },
+    {
+      "name": "phone-Dark-signed-out-mine",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-mine-原型对照/phone-Dark-signed-out-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\d07a275d-phone-Dark-signed-out-mine-reference.png",
+          "sha256": "96860514a4b9b9d6950f54d53503e0601c5236e13aa3c6e7d5f22cfeebc19dc4",
+          "bytes": 37212,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-mine-原型对照/phone-Dark-signed-out-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\c26edc73-phone-Dark-signed-out-mine-app.png",
+          "sha256": "4cb54dec7ddae06edc3a328e9bb93195db08a01ce2294379e58334ca2b6da177",
+          "bytes": 33344,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-mine-原型对照/phone-Dark-signed-out-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\9c566a45-phone-Dark-signed-out-mine-difference.png",
+          "sha256": "c55a8ef823b758869f33eb6f97bb8fb9796d17b824aa9e24572c424982203186",
+          "bytes": 30382,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Dark-signed-out-mine-原型对照/phone-Dark-signed-out-mine-comparison.json",
+        "comparison_sha256": "600c48d72b29915cdf8d29a271f6692ed1cd4192d56d313fc6673d8b4e039fd7",
+        "changed_pixels": 22232,
+        "mean_absolute_rgb_error": 4.516815530441123,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "菜单项目和登录状态基本对应；差异主要在图标线型、字体栅格、卡片分割线对比与少量行距。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneMinePage.kt",
+          "line": "26",
+          "reason": "我的页"
+        }
+      ]
+    },
+    {
+      "name": "phone-Dark-success-devices",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-success-devices-原型对照/phone-Dark-success-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\8308b104-phone-Dark-success-devices-reference.png",
+          "sha256": "399066570b2e09f33bf9eeebcce717c75a2099ba7e75749c4bb26241c214ca08",
+          "bytes": 95291,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-success-devices-原型对照/phone-Dark-success-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\619a2919-phone-Dark-success-devices-app.png",
+          "sha256": "e02b43031ef2aec665b0392debc80332fc73933cb0ce5f372bdb480e53197308",
+          "bytes": 137907,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-success-devices-原型对照/phone-Dark-success-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\3c7b57c2-phone-Dark-success-devices-difference.png",
+          "sha256": "cb8fd763bb9fbdcf7aeaa1a1073927afff4ce1622d3586b918a5db6ef30d9b57",
+          "bytes": 127369,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Dark-success-devices-原型对照/phone-Dark-success-devices-comparison.json",
+        "comparison_sha256": "57c5726cf7dccdaefb483393db887371b55a41e81262e168bbabfaeb0525a450",
+        "changed_pixels": 206738,
+        "mean_absolute_rgb_error": 36.113507109004736,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：success设备列表呈空态",
+      "severity": "阻断",
+      "observations": [
+        "reference显示设备卡片；app却显示“还没有可控设备”，与success场景冲突。",
+        "同组demo DTO记录了control_plane.register成功和含设备的control_plane.list响应，需查预览fixture至真实设备投影的状态链。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneDevicesPage.kt",
+          "line": "36",
+          "reason": "设备状态渲染与空态"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "306, 446",
+          "reason": "PhoneDevice列表投影入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiProjection.kt",
+          "line": "20",
+          "reason": "共享UI状态投影，需与preview DTO连通关系核对"
+        }
+      ]
+    },
+    {
+      "name": "phone-Dark-success-assist",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-success-assist-原型对照/phone-Dark-success-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\e40f241c-phone-Dark-success-assist-reference.png",
+          "sha256": "cc0644e2d37308b4f48d2e3155a5002501ce273c294d5b009818b6ff7bfd5714",
+          "bytes": 55393,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-success-assist-原型对照/phone-Dark-success-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\526d07c9-phone-Dark-success-assist-app.png",
+          "sha256": "ee3727d3c761a7194c91e4e23432e7a87f7b4cbdc40300c7acc7013b332edb0a",
+          "bytes": 41823,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-success-assist-原型对照/phone-Dark-success-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\2719fa9f-phone-Dark-success-assist-difference.png",
+          "sha256": "92dfc195880b8596f8862e1121ff7b8330b5721952952cbc462243b4f34033b3",
+          "bytes": 51423,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Dark-success-assist-原型对照/phone-Dark-success-assist-comparison.json",
+        "comparison_sha256": "bb0978f93bf62a6bc69f4062fd5c5070c25960d012596f456e02f61df9b7efa3",
+        "changed_pixels": 139138,
+        "mean_absolute_rgb_error": 16.576032932312554,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋ID可读性问题",
+      "severity": "中",
+      "observations": [
+        "app展示本机监听、设备ID及协助请求/批准入口；reference展示旧验证码方案。D025允许此业务替换。",
+        "本机设备ID长字符串延伸出卡片右边界并被裁切，无法从画面读全；应折行、分组或提供清晰复制控件。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneAssistPage.kt",
+          "line": "33",
+          "reason": "本机ID显示与协助入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "278",
+          "reason": "监听状态/动作"
+        }
+      ]
+    },
+    {
+      "name": "phone-Dark-success-servers",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-success-servers-原型对照/phone-Dark-success-servers-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\6c332f38-phone-Dark-success-servers-app.png",
+          "sha256": "40e3736d5af7cee7402b89f193531b236d46d4548ee0be4ab2b81df34380a58b",
+          "bytes": 66337,
+          "width": 390,
+          "height": 844
+        },
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "目前仅有app原图，缺reference和difference；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "phone-Dark-success-mine",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-success-mine-原型对照/phone-Dark-success-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\6e41b47d-phone-Dark-success-mine-reference.png",
+          "sha256": "154a1c789977aa42afce5f34cf324c25c3c7b81973d99b0ec671a5948e4f1116",
+          "bytes": 46930,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-success-mine-原型对照/phone-Dark-success-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\6e1f900c-phone-Dark-success-mine-app.png",
+          "sha256": "92c79eb360c61d33370ddf580dac369da90d94439d1e913f25d3fc4479bc0a13",
+          "bytes": 45383,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Dark-success-mine-原型对照/phone-Dark-success-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\617441e5-phone-Dark-success-mine-difference.png",
+          "sha256": "f81e27fd68ba195c9951d16fc64f224b764299302c6f58c5a85d6e86e665f5d6",
+          "bytes": 40838,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Dark-success-mine-原型对照/phone-Dark-success-mine-comparison.json",
+        "comparison_sha256": "68e975c781b4e4660004dd81f116721253df16d530efb7b891bf6fb47eb8517d",
+        "changed_pixels": 66066,
+        "mean_absolute_rgb_error": 10.27696358407259,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "身份来源需核对；密码主动查看已获批准",
+      "severity": "中",
+      "observations": [
+        "reference显示官方演示账号，app显示家庭演示账号；app密码默认遮蔽并提供主动查看入口，符合D019。账号标签差异仅凭截图不能判定为身份选择错误，列为scenario fixture核验建议。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneMinePage.kt",
+          "line": "26",
+          "reason": "我的页显示身份入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "442-443",
+          "reason": "shownIdentity选择"
+        }
+      ]
+    },
+    {
+      "name": "phone-Light-signed-out-devices",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-devices-原型对照/phone-Light-signed-out-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\811affe9-phone-Light-signed-out-devices-reference.png",
+          "sha256": "14d9e8ee8c347246455082af63adc67be8843580bd80e6fe9c861d22d0c828bc",
+          "bytes": 128280,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-devices-原型对照/phone-Light-signed-out-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\91477c92-phone-Light-signed-out-devices-app.png",
+          "sha256": "5d1ab815dc80449511af222d51652bad30ddd73b5141d28d5db99dd938fd437f",
+          "bytes": 138789,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-devices-原型对照/phone-Light-signed-out-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\8b239221-phone-Light-signed-out-devices-difference.png",
+          "sha256": "0f829a23179550f248710f0123049c3d44130aef58f4bb74f0667396ac6d23fb",
+          "bytes": 131615,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Light-signed-out-devices-原型对照/phone-Light-signed-out-devices-comparison.json",
+        "comparison_sha256": "1b5444c0d851daaf13d00ee85b5d8896f8f1014ecf8dc3a78f16558ab3a87de5",
+        "changed_pixels": 186438,
+        "mean_absolute_rgb_error": 14.980318588730912,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "空状态主文案相同；app多出“如何添加设备”链接，reference没有。手机玻璃卡片偏灰、边界较暗，reference为更亮的蓝色玻璃效果。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneDevicesPage.kt",
+          "line": "36-53, 88-117",
+          "reason": "设备页空态、额外入口与插画玻璃卡片"
+        }
+      ]
+    },
+    {
+      "name": "phone-Light-signed-out-assist",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-assist-原型对照/phone-Light-signed-out-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\17fae144-phone-Light-signed-out-assist-reference.png",
+          "sha256": "321af56667cf6ca720b7f157ca01df41815fae80e6af51fb7e0473b60a5c4a14",
+          "bytes": 49553,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-assist-原型对照/phone-Light-signed-out-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\e1e869e4-phone-Light-signed-out-assist-app.png",
+          "sha256": "9fbbc238d2e160d03ddf1bcbe4a0beb8085c3d5a0bbadf24fdd35107905ae751",
+          "bytes": 45746,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-assist-原型对照/phone-Light-signed-out-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\e8675e7c-phone-Light-signed-out-assist-difference.png",
+          "sha256": "570e603e8b07101e0ff7859276d30018486806f3439e3d0cf3a9f9c5166d52e1",
+          "bytes": 49837,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Light-signed-out-assist-原型对照/phone-Light-signed-out-assist-comparison.json",
+        "comparison_sha256": "a97c2b5794708519964e7360ab376483c7e7bd605b248d044f0259df5b830985",
+        "changed_pixels": 114231,
+        "mean_absolute_rgb_error": 12.59531534815895,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋布局差异",
+      "severity": "中",
+      "observations": [
+        "应用使用账号来源、发起请求和明确批准，并提供协助请求入口；原型旧验证码流程是D025确认允许替换的业务差异。",
+
+        "协助卡片/请求按钮纵向占用多于reference，部分视口内容在底部导航前被截；深色卡片灰度和磨砂边界也有差异。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneAssistPage.kt",
+          "line": "33",
+          "reason": "手机协助说明与页面布局"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "278",
+          "reason": "监听状态/动作"
+        }
+      ]
+    },
+    {
+      "name": "phone-Light-signed-out-servers",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-servers-原型对照/phone-Light-signed-out-servers-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\51be7e69-phone-Light-signed-out-servers-reference.png",
+          "sha256": "efbfeb21d5ca2896a212ca246bc514b5b34a26027eb94503f881e7eca1cdf474",
+          "bytes": 100234,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-servers-原型对照/phone-Light-signed-out-servers-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\b779a879-phone-Light-signed-out-servers-app.png",
+          "sha256": "58f08b90bd00018249ff07253ab3059cee92cf4941ddaa6fc371828144a84373",
+          "bytes": 64194,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-servers-原型对照/phone-Light-signed-out-servers-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\cf4fc7a9-phone-Light-signed-out-servers-difference.png",
+          "sha256": "d32bf7150267c1fce50eb0987a39fb3a90ec598f987a02bd25c1d224fed61e58",
+          "bytes": 104658,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Light-signed-out-servers-原型对照/phone-Light-signed-out-servers-comparison.json",
+        "comparison_sha256": "51afb8ff14565b8b034983cabe1695a695d8ffa6a2c83efdce3d7b3139642a86",
+        "changed_pixels": 158412,
+        "mean_absolute_rgb_error": 11.987465062583546,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：未登录场景显示可用线路",
+      "severity": "阻断",
+      "observations": [
+        "reference为“暂无可用线路”，app却显示“Ornova 直连”、自动默认线路及刷新/测速状态；场景标记signed-out，状态不一致。先查preview场景数据和route target初始化。",
+        "“添加”pill在390px视口扩展成横向长条，挤压“服务器”标题；登录行状态副标题也比reference少。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneServersPage.kt",
+          "line": "38, 45-47",
+          "reason": "服务器页根据currentLine选择空态/线路卡"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "441",
+          "reason": "currentLine投影"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneComponents.kt",
+          "line": "365-383",
+          "reason": "LargeTitle与PillButton测量"
+        }
+      ]
+    },
+    {
+      "name": "phone-Light-signed-out-mine",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-mine-原型对照/phone-Light-signed-out-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\393d01dc-phone-Light-signed-out-mine-reference.png",
+          "sha256": "7c85682097c71eefe8214332a5e910cc3b41449fcd9991a240f598b54cbc6d99",
+          "bytes": 37430,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-mine-原型对照/phone-Light-signed-out-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\5827a7f6-phone-Light-signed-out-mine-app.png",
+          "sha256": "79a828541bbd6c749a545fdf61f6df253194dbdfdf3741dcc65ffd50e4e301dc",
+          "bytes": 34745,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-signed-out-mine-原型对照/phone-Light-signed-out-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\bee5af1d-phone-Light-signed-out-mine-difference.png",
+          "sha256": "90477d9db827a102c655403f669c2650f9fbe06664ea632e6047ee5b1b641545",
+          "bytes": 31262,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Light-signed-out-mine-原型对照/phone-Light-signed-out-mine-comparison.json",
+        "comparison_sha256": "873d581202d104779e6e0522c8536f67134dbe76b0c8f734811ca45340a86427",
+        "changed_pixels": 47233,
+        "mean_absolute_rgb_error": 3.9992485923765546,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "菜单项目和登录状态基本对应；差异主要在图标线型、字体栅格、卡片分割线对比与少量行距。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneMinePage.kt",
+          "line": "26",
+          "reason": "我的页"
+        }
+      ]
+    },
+    {
+      "name": "phone-Light-success-devices",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-success-devices-原型对照/phone-Light-success-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\7677b603-phone-Light-success-devices-reference.png",
+          "sha256": "5c453daba1f5410becadc1aef9281b79a75c6a567f2c6f35a6080e46ee4b65d3",
+          "bytes": 95766,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-success-devices-原型对照/phone-Light-success-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\bfd38413-phone-Light-success-devices-app.png",
+          "sha256": "e367ab6766df6aa10f88b407ff56d1633f32f3a03d1f8e5459c89ecda4cfd37e",
+          "bytes": 140790,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-success-devices-原型对照/phone-Light-success-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\037aa61d-phone-Light-success-devices-difference.png",
+          "sha256": "61c500e1a1756e09d360d65e75db55181bb95871ee50d9157e44f87b9cbe1e03",
+          "bytes": 63253,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Light-success-devices-原型对照/phone-Light-success-devices-comparison.json",
+        "comparison_sha256": "3aad4aa5b1fd55b73d7b7fe8a3370de1171fca70ace1c98e22b6d27ba624fa46",
+        "changed_pixels": 225622,
+        "mean_absolute_rgb_error": 82.40924170616114,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：success设备列表呈空态",
+      "severity": "阻断",
+      "observations": [
+        "reference显示设备卡片；app却显示“还没有可控设备”，与success场景冲突。",
+        "同组demo DTO记录了control_plane.register成功和含设备的control_plane.list响应，需查预览fixture至真实设备投影的状态链。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneDevicesPage.kt",
+          "line": "36",
+          "reason": "设备状态渲染与空态"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "306, 446",
+          "reason": "PhoneDevice列表投影入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiProjection.kt",
+          "line": "20",
+          "reason": "共享UI状态投影，需与preview DTO连通关系核对"
+        }
+      ]
+    },
+    {
+      "name": "phone-Light-success-assist",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-success-assist-原型对照/phone-Light-success-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\1639c03d-phone-Light-success-assist-reference.png",
+          "sha256": "458661a78f94af21b65c77823e76a8b4f654c959ca947c037fd571ed5438099a",
+          "bytes": 55529,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-success-assist-原型对照/phone-Light-success-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\83396c30-phone-Light-success-assist-app.png",
+          "sha256": "11ff50d26351f4306653ee6cf32d4554d58ef4cd7ef5efdf6cb853c279ea960f",
+          "bytes": 44826,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-success-assist-原型对照/phone-Light-success-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\f7cc3454-phone-Light-success-assist-difference.png",
+          "sha256": "d4c42d4851cd04628a42487ea864d5166fe942a1ca72ad629863e9e2f56fc5bd",
+          "bytes": 53466,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Light-success-assist-原型对照/phone-Light-success-assist-comparison.json",
+        "comparison_sha256": "913966d325c37734ffcedaffe2ffee23fc9bfebad065f6cb07db8a765623039d",
+        "changed_pixels": 155757,
+        "mean_absolute_rgb_error": 10.855753027909426,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋ID可读性问题",
+      "severity": "中",
+      "observations": [
+        "app展示本机监听、设备ID及协助请求/批准入口；reference展示旧验证码方案。D025允许此业务替换。",
+        "本机设备ID长字符串延伸出卡片右边界并被裁切，无法从画面读全；应折行、分组或提供清晰复制控件。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneAssistPage.kt",
+          "line": "33",
+          "reason": "本机ID显示与协助入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "278",
+          "reason": "监听状态/动作"
+        }
+      ]
+    },
+    {
+      "name": "phone-Light-success-servers",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-success-servers-原型对照/phone-Light-success-servers-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\73190a5e-phone-Light-success-servers-app.png",
+          "sha256": "5c5ea880d7b425091d3468b1871acefe6e040fc9b2dc0c917fe367b4dc98b37b",
+          "bytes": 68816,
+          "width": 390,
+          "height": 844
+        },
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "目前仅有app原图，缺reference和difference；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "phone-Light-success-mine",
+      "platform": "android",
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-success-mine-原型对照/phone-Light-success-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\7ec421e2-phone-Light-success-mine-reference.png",
+          "sha256": "dfd8d80637865c97182f333b78f992b4ab2f168c26fffc203122fb7304deccbb",
+          "bytes": 46835,
+          "width": 390,
+          "height": 844
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-success-mine-原型对照/phone-Light-success-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\3b204d7e-phone-Light-success-mine-app.png",
+          "sha256": "712d78c0dc54c33acc94e710ad8aa1eeb31d515221ffdb7cbb4c3ec1349c4a1b",
+          "bytes": 47065,
+          "width": 390,
+          "height": 844
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-phone-Light-success-mine-原型对照/phone-Light-success-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\51736d05-phone-Light-success-mine-difference.png",
+          "sha256": "31d4211fe89f1606f0ac5d05d00b9173ac8a46502943f6da3045ffde6f0f2b4e",
+          "bytes": 42204,
+          "width": 390,
+          "height": 844
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-phone-Light-success-mine-原型对照/phone-Light-success-mine-comparison.json",
+        "comparison_sha256": "a7791614028b43d8ec2b45b0d43a06fc2821c3d85fbb6debef0a4cb8f99e2788",
+        "changed_pixels": 91084,
+        "mean_absolute_rgb_error": 6.931105440110179,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "身份来源需核对；密码主动查看已获批准",
+      "severity": "中",
+      "observations": [
+        "reference显示官方演示账号，app显示家庭演示账号；app密码默认遮蔽并提供主动查看入口，符合D019。账号标签差异仅凭截图不能判定为身份选择错误，列为scenario fixture核验建议。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneMinePage.kt",
+          "line": "26",
+          "reason": "我的页显示身份入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "442-443",
+          "reason": "shownIdentity选择"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Dark-signed-out-devices",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-devices-原型对照/landscape-Dark-signed-out-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\0fc2af14-landscape-Dark-signed-out-devices-reference.png",
+          "sha256": "9962aadb606a1629a8a83a0452d3b6a637b4bf5ec51bf4a2e9344613b1d98b95",
+          "bytes": 129403,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-devices-原型对照/landscape-Dark-signed-out-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\a732a0df-landscape-Dark-signed-out-devices-app.png",
+          "sha256": "b16d0e67f7447b021af3d96835bb00064713e552d2a2836ea03425187a199197",
+          "bytes": 138956,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-devices-原型对照/landscape-Dark-signed-out-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\f750d8e0-landscape-Dark-signed-out-devices-difference.png",
+          "sha256": "84269cb183d20101bc3508f97169db6a40583371705b4ad10d9b18e3928aa87c",
+          "bytes": 140762,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-devices-原型对照/landscape-Dark-signed-out-devices-comparison.json",
+        "comparison_sha256": "b3aa89830c20d68b212ba289999d43ec661583ab200cfb4241f5aed0a750bcdd",
+        "changed_pixels": 194745,
+        "mean_absolute_rgb_error": 8.339338518248471,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "空状态主文案相同；app多出“如何添加设备”链接，reference没有。手机玻璃卡片偏灰、边界较暗，reference为更亮的蓝色玻璃效果。",
+        "横屏左右边距约16px，reference约42px，hero更宽。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneDevicesPage.kt",
+          "line": "36-53, 88-117",
+          "reason": "设备页空态、额外入口与插画玻璃卡片"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Dark-signed-out-assist",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-assist-原型对照/landscape-Dark-signed-out-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\247f9686-landscape-Dark-signed-out-assist-reference.png",
+          "sha256": "54fe68ad969efb442910160cdd211c42b05ad7ae4b00c50c2cc3a8a71e06fb01",
+          "bytes": 32522,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-assist-原型对照/landscape-Dark-signed-out-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\e70a7c06-landscape-Dark-signed-out-assist-app.png",
+          "sha256": "7f32778bf0ec25e16c43a2f3ebef5c722c25cb04d4f8bde161c387a54e4d34b1",
+          "bytes": 28807,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-assist-原型对照/landscape-Dark-signed-out-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\a1f4adbc-landscape-Dark-signed-out-assist-difference.png",
+          "sha256": "0754183bfcd55d3739021fcbfe72f6f582f7cd17c1de766ef3a27aca55ff4885",
+          "bytes": 29523,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-assist-原型对照/landscape-Dark-signed-out-assist-comparison.json",
+        "comparison_sha256": "69c844214646dfe5813b073b8dfa66393eabaf256978432500a6bb2183f642db",
+        "changed_pixels": 44224,
+        "mean_absolute_rgb_error": 7.71185644266213,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋布局差异",
+      "severity": "中",
+      "observations": [
+        "应用使用账号来源、发起请求和明确批准，并提供协助请求入口；原型旧验证码流程是D025确认允许替换的业务差异。",
+
+        "协助卡片/请求按钮纵向占用多于reference，部分视口内容在底部导航前被截；深色卡片灰度和磨砂边界也有差异。",
+        "横屏正文左右边距约16px，reference约42px。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneAssistPage.kt",
+          "line": "33",
+          "reason": "手机协助说明与页面布局"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "278",
+          "reason": "监听状态/动作"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Dark-signed-out-servers",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-servers-原型对照/landscape-Dark-signed-out-servers-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\e0072432-landscape-Dark-signed-out-servers-reference.png",
+          "sha256": "e73e786c649f89d388335951d84333c2c4ec68484c6e6acc0316c90bdfc968bf",
+          "bytes": 117710,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-servers-原型对照/landscape-Dark-signed-out-servers-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\057d93d0-landscape-Dark-signed-out-servers-app.png",
+          "sha256": "19977afa24d59e49d9abcdde8069dde6359d678c970a5632d1e97904ce9ce202",
+          "bytes": 63086,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-servers-原型对照/landscape-Dark-signed-out-servers-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\59560c11-landscape-Dark-signed-out-servers-difference.png",
+          "sha256": "f0f4f8444abc462e49ffd3eff6625cc8ee1fab7604ad7d260a58412cc63923df",
+          "bytes": 153261,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-servers-原型对照/landscape-Dark-signed-out-servers-comparison.json",
+        "comparison_sha256": "e61c2bb23841d48082062a9d4681f894ebd505355b0b065d467c4bd781cb1d2f",
+        "changed_pixels": 190953,
+        "mean_absolute_rgb_error": 15.519033296876898,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：未登录场景显示可用线路",
+      "severity": "阻断",
+      "observations": [
+        "reference为“暂无可用线路”，app却显示“Ornova 直连”、自动默认线路及刷新/测速状态；场景标记signed-out，状态不一致。先查preview场景数据和route target初始化。",
+        "横屏正文左右贴边，标题添加控件占宽明显大于reference。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneServersPage.kt",
+          "line": "38, 45-47",
+          "reason": "服务器页根据currentLine选择空态/线路卡"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "441",
+          "reason": "currentLine投影"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Dark-signed-out-mine",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-mine-原型对照/landscape-Dark-signed-out-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\9ef9a08e-landscape-Dark-signed-out-mine-reference.png",
+          "sha256": "ceea9a32374e04c8ed220ad56e918f139c48a2676b405897234fc8f634148b0c",
+          "bytes": 25379,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-mine-原型对照/landscape-Dark-signed-out-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\84b0ca6b-landscape-Dark-signed-out-mine-app.png",
+          "sha256": "95641888aaa1ca8d15969a6eb7a89c4bba5f9b78938a2dcb87ca36c0ae5e99ee",
+          "bytes": 24020,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-mine-原型对照/landscape-Dark-signed-out-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\f77e2863-landscape-Dark-signed-out-mine-difference.png",
+          "sha256": "1b128db185d551210988a83abe96aedc13254588332010d96c58a98ab2285720",
+          "bytes": 22585,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Dark-signed-out-mine-原型对照/landscape-Dark-signed-out-mine-comparison.json",
+        "comparison_sha256": "6f29bfdccc1dec9b7620a978033da6c1e92e89277b5eff936ef51e31664fe32a",
+        "changed_pixels": 28907,
+        "mean_absolute_rgb_error": 5.438192165917284,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "菜单项目和登录状态基本对应；差异主要在图标线型、字体栅格、卡片分割线对比与少量行距。",
+        "横屏左右边距约16px，reference约42px，且底部导航遮住较低菜单项。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneMinePage.kt",
+          "line": "26",
+          "reason": "我的页"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Dark-success-devices",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-success-devices-原型对照/landscape-Dark-success-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\27047a68-landscape-Dark-success-devices-reference.png",
+          "sha256": "cb3f9cf9809a847f9c86ec9e55b9be0e1efe4f95b5b867873809ab823f7c62d8",
+          "bytes": 83480,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-success-devices-原型对照/landscape-Dark-success-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\7be10cea-landscape-Dark-success-devices-app.png",
+          "sha256": "b16d0e67f7447b021af3d96835bb00064713e552d2a2836ea03425187a199197",
+          "bytes": 138956,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-success-devices-原型对照/landscape-Dark-success-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\6e62ceef-landscape-Dark-success-devices-difference.png",
+          "sha256": "6d88dfd1ed550f197600dbef48fdf249b779ae0c6cb1890928122ce1dc6664d2",
+          "bytes": 131857,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Dark-success-devices-原型对照/landscape-Dark-success-devices-comparison.json",
+        "comparison_sha256": "f594bb11032e1785a5cf5458aa2e34e66fdf5008bc5ac8aaea324b196a2bd068",
+        "changed_pixels": 205250,
+        "mean_absolute_rgb_error": 23.004819338113176,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：success设备列表呈空态",
+      "severity": "阻断",
+      "observations": [
+        "reference显示设备卡片；app却显示“还没有可控设备”，与success场景冲突。",
+        "同组demo DTO记录了control_plane.register成功和含设备的control_plane.list响应，需查预览fixture至真实设备投影的状态链。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneDevicesPage.kt",
+          "line": "36",
+          "reason": "设备状态渲染与空态"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "306, 446",
+          "reason": "PhoneDevice列表投影入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiProjection.kt",
+          "line": "20",
+          "reason": "共享UI状态投影，需与preview DTO连通关系核对"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Dark-success-assist",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-success-assist-原型对照/landscape-Dark-success-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\122f8e20-landscape-Dark-success-assist-reference.png",
+          "sha256": "88d5ad02f3a74761a586fc427d150a45f41f35a40d67fdfedb99d7b7ce96b500",
+          "bytes": 31599,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-success-assist-原型对照/landscape-Dark-success-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\0716b772-landscape-Dark-success-assist-app.png",
+          "sha256": "10e3937b74b87afde970454c50deee31fa896523b896235fff54a27ce8901c90",
+          "bytes": 28063,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-success-assist-原型对照/landscape-Dark-success-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\c7c758c1-landscape-Dark-success-assist-difference.png",
+          "sha256": "a74f40ee7769c994412d68fc790ff8bd2fcf4ce64e60a4cb4d41d8c25a0e06be",
+          "bytes": 28576,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Dark-success-assist-原型对照/landscape-Dark-success-assist-comparison.json",
+        "comparison_sha256": "0fca9ac8b5f2a89fcd6e7c448e326fd5336213b82fb6645871c747d6cc493206",
+        "changed_pixels": 69677,
+        "mean_absolute_rgb_error": 6.8087424555434035,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋ID可读性问题",
+      "severity": "中",
+      "observations": [
+        "app展示本机监听、设备ID及协助请求/批准入口；reference展示旧验证码方案。D025允许此业务替换。",
+        "844×390横屏截图中协助内容被底部导航覆盖，host ID区未完整入画；需按可滚动状态补验。",
+        "横屏正文左右边距约16px，reference约42px。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneAssistPage.kt",
+          "line": "33",
+          "reason": "本机ID显示与协助入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "278",
+          "reason": "监听状态/动作"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Dark-success-servers",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-success-servers-原型对照/landscape-Dark-success-servers-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\82821656-landscape-Dark-success-servers-app.png",
+          "sha256": "19977afa24d59e49d9abcdde8069dde6359d678c970a5632d1e97904ce9ce202",
+          "bytes": 63086,
+          "width": 844,
+          "height": 390
+        },
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "目前仅有app原图，缺reference和difference；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "landscape-Dark-success-mine",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-success-mine-原型对照/landscape-Dark-success-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\7a73babd-landscape-Dark-success-mine-reference.png",
+          "sha256": "170874abff39dfda7db8858a632af00e9184716d3c9382f6912b87a4b6b6b555",
+          "bytes": 35113,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-success-mine-原型对照/landscape-Dark-success-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\6c98c621-landscape-Dark-success-mine-app.png",
+          "sha256": "bb4afc8cac8901a0da4742e21440052385e60d8b2bb4ed427210d9b5d2eabbb1",
+          "bytes": 33650,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Dark-success-mine-原型对照/landscape-Dark-success-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\6c3829df-landscape-Dark-success-mine-difference.png",
+          "sha256": "a0a555e54be4ee542377b94efb803bda94d7244816f6d515d5e5011ea4156313",
+          "bytes": 26591,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Dark-success-mine-原型对照/landscape-Dark-success-mine-comparison.json",
+        "comparison_sha256": "1d510b9ecfaf5bd23967ea8a69072f4f92a5d4ff0589881cb65f54f7750535f7",
+        "changed_pixels": 70096,
+        "mean_absolute_rgb_error": 11.960480212257464,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "身份来源需核对；密码主动查看已获批准",
+      "severity": "中",
+      "observations": [
+        "reference显示官方演示账号，app显示家庭演示账号；app密码默认遮蔽并提供主动查看入口，符合D019。账号标签差异仅凭截图不能判定为身份选择错误，列为scenario fixture核验建议。",
+        "横屏卡片左右更贴边，菜单垂直位置低于reference。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneMinePage.kt",
+          "line": "26",
+          "reason": "我的页显示身份入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "442-443",
+          "reason": "shownIdentity选择"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Light-signed-out-devices",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-devices-原型对照/landscape-Light-signed-out-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\111f06a9-landscape-Light-signed-out-devices-reference.png",
+          "sha256": "7e1843ccc376c70bc5fecc41fd4a1923a99a404e2f377e1e8545725b0a88a14c",
+          "bytes": 130649,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-devices-原型对照/landscape-Light-signed-out-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\bfbf102f-landscape-Light-signed-out-devices-app.png",
+          "sha256": "7f47ddbcc1cf9ff3f8df331fc7199f748c6b1a1f6df6e40ec73daebd7b6ea2d5",
+          "bytes": 139668,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-devices-原型对照/landscape-Light-signed-out-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\9e2a7bdf-landscape-Light-signed-out-devices-difference.png",
+          "sha256": "292f9791d8047db574de4d8d7773b92d7221f605600593b237456132d73ceb38",
+          "bytes": 134683,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-devices-原型对照/landscape-Light-signed-out-devices-comparison.json",
+        "comparison_sha256": "68372b902d328268bc4f29bcc0ac9f651deca1a8de5623ad2ea93f5b918c65fa",
+        "changed_pixels": 255885,
+        "mean_absolute_rgb_error": 16.60746648033378,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "空状态主文案相同；app多出“如何添加设备”链接，reference没有。手机玻璃卡片偏灰、边界较暗，reference为更亮的蓝色玻璃效果。",
+        "横屏左右边距约16px，reference约42px，hero更宽。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneDevicesPage.kt",
+          "line": "36-53, 88-117",
+          "reason": "设备页空态、额外入口与插画玻璃卡片"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Light-signed-out-assist",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-assist-原型对照/landscape-Light-signed-out-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\e7c7dc4e-landscape-Light-signed-out-assist-reference.png",
+          "sha256": "66e754fe5c3e1d5571ead30837f612f39f065106530801c5549cbad263411a22",
+          "bytes": 32760,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-assist-原型对照/landscape-Light-signed-out-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\4d564351-landscape-Light-signed-out-assist-app.png",
+          "sha256": "ef27c2d1d2d1aa1d740eb05a4a2dd1a2c882442a48ec4c75e9d03c2bfc4b0ae2",
+          "bytes": 30929,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-assist-原型对照/landscape-Light-signed-out-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\771b90e6-landscape-Light-signed-out-assist-difference.png",
+          "sha256": "4a91c41bf35d79010cfa95f5e89a86be7904163a541586e19efc486ae482a94f",
+          "bytes": 30496,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-assist-原型对照/landscape-Light-signed-out-assist-comparison.json",
+        "comparison_sha256": "37f587470bae2af3b953523a0cf74280c00f959210e5479c2467a093c1f124ee",
+        "changed_pixels": 105155,
+        "mean_absolute_rgb_error": 6.436722769068741,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋布局差异",
+      "severity": "中",
+      "observations": [
+        "应用使用账号来源、发起请求和明确批准，并提供协助请求入口；原型旧验证码流程是D025确认允许替换的业务差异。",
+
+        "协助卡片/请求按钮纵向占用多于reference，部分视口内容在底部导航前被截；深色卡片灰度和磨砂边界也有差异。",
+        "横屏正文左右边距约16px，reference约42px。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneAssistPage.kt",
+          "line": "33",
+          "reason": "手机协助说明与页面布局"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "278",
+          "reason": "监听状态/动作"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Light-signed-out-servers",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-servers-原型对照/landscape-Light-signed-out-servers-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\4c2e9e2c-landscape-Light-signed-out-servers-reference.png",
+          "sha256": "b2bbb424ee899a58d2806c1469bd659ddfe2b8795a84816c218f7ea4fd6d9bdf",
+          "bytes": 120495,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-servers-原型对照/landscape-Light-signed-out-servers-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\83a29a53-landscape-Light-signed-out-servers-app.png",
+          "sha256": "942159d3bd99685a245768fe144125b7482ab4d265c7920a05af362fb49f026f",
+          "bytes": 64296,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-servers-原型对照/landscape-Light-signed-out-servers-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\44641fe7-landscape-Light-signed-out-servers-difference.png",
+          "sha256": "dc5c213e0f2acb9c4f2aeeab98424637f201abb9104ca38a649a9f31609286bf",
+          "bytes": 148459,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-servers-原型对照/landscape-Light-signed-out-servers-comparison.json",
+        "comparison_sha256": "9570e563e993704d74390422159d25e9ce4fff3708ddba4c1e2e9b7b0135f5b9",
+        "changed_pixels": 252135,
+        "mean_absolute_rgb_error": 19.08664884352088,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：未登录场景显示可用线路",
+      "severity": "阻断",
+      "observations": [
+        "reference为“暂无可用线路”，app却显示“Ornova 直连”、自动默认线路及刷新/测速状态；场景标记signed-out，状态不一致。先查preview场景数据和route target初始化。",
+        "横屏正文左右贴边，标题添加控件占宽明显大于reference。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneServersPage.kt",
+          "line": "38, 45-47",
+          "reason": "服务器页根据currentLine选择空态/线路卡"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "441",
+          "reason": "currentLine投影"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Light-signed-out-mine",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-mine-原型对照/landscape-Light-signed-out-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\ff23ec5c-landscape-Light-signed-out-mine-reference.png",
+          "sha256": "77838b4b5fec92808d7bac3db96654a0f2e6274574b1b84505d3c3c68501269c",
+          "bytes": 25465,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-mine-原型对照/landscape-Light-signed-out-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\27d17630-landscape-Light-signed-out-mine-app.png",
+          "sha256": "db51626a18cbef4c21098f10bc0f7f5921a528df993bda67d1029abd87ee168a",
+          "bytes": 24654,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-mine-原型对照/landscape-Light-signed-out-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\f76a7927-landscape-Light-signed-out-mine-difference.png",
+          "sha256": "e23b13108c1a4da82dcf3e3d5eff985596d1822770de16512fe9df24b26f4879",
+          "bytes": 23201,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Light-signed-out-mine-原型对照/landscape-Light-signed-out-mine-comparison.json",
+        "comparison_sha256": "7b3c5524d7d6f3ed5a0a63f19fed4b7381cccdacceaba64ce397e986354756ab",
+        "changed_pixels": 89861,
+        "mean_absolute_rgb_error": 3.94585308056872,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "菜单项目和登录状态基本对应；差异主要在图标线型、字体栅格、卡片分割线对比与少量行距。",
+        "横屏左右边距约16px，reference约42px，且底部导航遮住较低菜单项。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneMinePage.kt",
+          "line": "26",
+          "reason": "我的页"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Light-success-devices",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-success-devices-原型对照/landscape-Light-success-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\0f2d7afa-landscape-Light-success-devices-reference.png",
+          "sha256": "672a997051556e7666ae6f2aef44dc192406aefcbd6e972f42519573a2fa643e",
+          "bytes": 83332,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-success-devices-原型对照/landscape-Light-success-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\380ef253-landscape-Light-success-devices-app.png",
+          "sha256": "7f47ddbcc1cf9ff3f8df331fc7199f748c6b1a1f6df6e40ec73daebd7b6ea2d5",
+          "bytes": 139668,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-success-devices-原型对照/landscape-Light-success-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\2d70526d-landscape-Light-success-devices-difference.png",
+          "sha256": "3f5f7ad26926b731f28beb1a43fcc4a05da96fc2a48f8645659f742a1a85e1cf",
+          "bytes": 63773,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Light-success-devices-原型对照/landscape-Light-success-devices-comparison.json",
+        "comparison_sha256": "d85c3cbd2cf95c142343748aaec480d6b3cfc1bfa079f0d2e42ea4677c13d3ad",
+        "changed_pixels": 266175,
+        "mean_absolute_rgb_error": 97.84064993721393,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：success设备列表呈空态",
+      "severity": "阻断",
+      "observations": [
+        "reference显示设备卡片；app却显示“还没有可控设备”，与success场景冲突。",
+        "同组demo DTO记录了control_plane.register成功和含设备的control_plane.list响应，需查预览fixture至真实设备投影的状态链。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneDevicesPage.kt",
+          "line": "36",
+          "reason": "设备状态渲染与空态"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "306, 446",
+          "reason": "PhoneDevice列表投影入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiProjection.kt",
+          "line": "20",
+          "reason": "共享UI状态投影，需与preview DTO连通关系核对"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Light-success-assist",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-success-assist-原型对照/landscape-Light-success-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\71c0e62e-landscape-Light-success-assist-reference.png",
+          "sha256": "a1bf8773f949b8bb6d0408ee58c1077cdd19d19352311b8db588c1ce7831c1e1",
+          "bytes": 31627,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-success-assist-原型对照/landscape-Light-success-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\13dbc4c7-landscape-Light-success-assist-app.png",
+          "sha256": "b39f12a45d78df7c562b24d2c516442ab5272c5e845f39ab1d35f2e42c9973a9",
+          "bytes": 29978,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-success-assist-原型对照/landscape-Light-success-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\d4924320-landscape-Light-success-assist-difference.png",
+          "sha256": "98df94766ea418624b719f017469d237fff4cb5e541c8ba153a74a79955ee2ea",
+          "bytes": 29464,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Light-success-assist-原型对照/landscape-Light-success-assist-comparison.json",
+        "comparison_sha256": "8c9d780ebecd0386f48a5bec02eb7edb42018e4894f1dd02345c85b4ef635d3f",
+        "changed_pixels": 104414,
+        "mean_absolute_rgb_error": 5.395149268845952,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋ID可读性问题",
+      "severity": "中",
+      "observations": [
+        "app展示本机监听、设备ID及协助请求/批准入口；reference展示旧验证码方案。D025允许此业务替换。",
+        "844×390横屏截图中协助内容被底部导航覆盖，host ID区未完整入画；需按可滚动状态补验。",
+        "横屏正文左右边距约16px，reference约42px。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneAssistPage.kt",
+          "line": "33",
+          "reason": "本机ID显示与协助入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "278",
+          "reason": "监听状态/动作"
+        }
+      ]
+    },
+    {
+      "name": "landscape-Light-success-servers",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-success-servers-原型对照/landscape-Light-success-servers-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\17e9289d-landscape-Light-success-servers-app.png",
+          "sha256": "942159d3bd99685a245768fe144125b7482ab4d265c7920a05af362fb49f026f",
+          "bytes": 64296,
+          "width": 844,
+          "height": 390
+        },
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "目前仅有app原图，缺reference和difference；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "landscape-Light-success-mine",
+      "platform": "android",
+      "viewport": [
+        844,
+        390
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-success-mine-原型对照/landscape-Light-success-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\9627e43e-landscape-Light-success-mine-reference.png",
+          "sha256": "d46ae74f77fa102a0b125c2f172caf4421e1619c648ed430ebde4d93e7ebc7d5",
+          "bytes": 34951,
+          "width": 844,
+          "height": 390
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-success-mine-原型对照/landscape-Light-success-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\cbbbbf80-landscape-Light-success-mine-app.png",
+          "sha256": "d84d5c5dc404ad398ba9388c9c4812c47362f9f6c645a6c53f523acb626aee8f",
+          "bytes": 34538,
+          "width": 844,
+          "height": 390
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-landscape-Light-success-mine-原型对照/landscape-Light-success-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\b7ecabb2-landscape-Light-success-mine-difference.png",
+          "sha256": "f0203fd430dd61f621be02e51943505762f04c0e744634248013d1b0e9e6df28",
+          "bytes": 31046,
+          "width": 844,
+          "height": 390
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-landscape-Light-success-mine-原型对照/landscape-Light-success-mine-comparison.json",
+        "comparison_sha256": "8d7050b993ceee70851a0ebc24ae82f560f8a2f90e89f8fc5e1b57fedc7aa255",
+        "changed_pixels": 131069,
+        "mean_absolute_rgb_error": 6.457540405881638,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "身份来源需核对；密码主动查看已获批准",
+      "severity": "中",
+      "observations": [
+        "reference显示官方演示账号，app显示家庭演示账号；app密码默认遮蔽并提供主动查看入口，符合D019。账号标签差异仅凭截图不能判定为身份选择错误，列为scenario fixture核验建议。",
+        "横屏卡片左右更贴边，菜单垂直位置低于reference。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneMinePage.kt",
+          "line": "26",
+          "reason": "我的页显示身份入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\phone\\PhoneModel.kt",
+          "line": "442-443",
+          "reason": "shownIdentity选择"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Dark-signed-out-devices",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-devices-原型对照/desktop-Dark-signed-out-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\e6f010c4-desktop-Dark-signed-out-devices-reference.png",
+          "sha256": "1aa10ab23e3e2e459b830dbf625f744f335ee7cb93eb450604c6d9ea9f57edc3",
+          "bytes": 288680,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-devices-原型对照/desktop-Dark-signed-out-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\4da5309a-desktop-Dark-signed-out-devices-app.png",
+          "sha256": "d685d8cb3bae1caf23383313487f023585e8b2fa960d6303727ba1a6f8eeb369",
+          "bytes": 349042,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-devices-原型对照/desktop-Dark-signed-out-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\066aa8d1-desktop-Dark-signed-out-devices-difference.png",
+          "sha256": "69f1ce51465cf60b210d6431310667ccaddb4fc78fc9a4f71136f93b9bf9d2ee",
+          "bytes": 294631,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-devices-原型对照/desktop-Dark-signed-out-devices-comparison.json",
+        "comparison_sha256": "1e0139fe2045f39e6d927a2427f345610e79efe5c0a5e5789a9ea2be6bd0db93",
+        "changed_pixels": 360156,
+        "mean_absolute_rgb_error": 5.923537808641975,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "空状态主文案相同；app多出“如何添加设备”链接，reference没有。手机玻璃卡片偏灰、边界较暗，reference为更亮的蓝色玻璃效果。",
+        "桌面reference主内容约820px，app约732px，空态卡整体偏窄且右移。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopDevicesPage.kt",
+          "line": "50-62, 212-249",
+          "reason": "桌面空态结构"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Dark-signed-out-assist",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-assist-原型对照/desktop-Dark-signed-out-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\a5cc792b-desktop-Dark-signed-out-assist-reference.png",
+          "sha256": "bd7bf84b499df69e76b53b409952804f21bb8491ad16a0933b8e6d4b84421844",
+          "bytes": 72137,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-assist-原型对照/desktop-Dark-signed-out-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\9763d6d9-desktop-Dark-signed-out-assist-app.png",
+          "sha256": "2f7d960a529f506c2bda36a26302d2d420c404c56d6134c7745b0d9bd0755a08",
+          "bytes": 67301,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-assist-原型对照/desktop-Dark-signed-out-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\32a7ca03-desktop-Dark-signed-out-assist-difference.png",
+          "sha256": "18b20d546500db77b7a437e88d9c47fbed2e4dd9f1b67d070642c6aa2abf32d0",
+          "bytes": 61354,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-assist-原型对照/desktop-Dark-signed-out-assist-comparison.json",
+        "comparison_sha256": "0960f1444221c355689dd2d929d3a4dd1fc94201ad8dff0a053a8af4559915f2",
+        "changed_pixels": 145600,
+        "mean_absolute_rgb_error": 5.228664866255144,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋布局差异",
+      "severity": "中",
+      "observations": [
+        "应用使用账号来源、发起请求和明确批准，并提供协助请求入口；原型旧验证码流程是D025确认允许替换的业务差异。",
+
+        "1440桌面reference主列约820px，app约732px；卡片和操作区跟随窄列。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopAssistPage.kt",
+          "line": "35",
+          "reason": "桌面协助页"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Dark-signed-out-servers",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": null,
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "reference、app、difference原图均缺；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "desktop-Dark-signed-out-mine",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-mine-原型对照/desktop-Dark-signed-out-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\6e49bf0e-desktop-Dark-signed-out-mine-reference.png",
+          "sha256": "edd80774c3a770ad5a04361927493fe391fb11b43ce740e75ef5710167f3f157",
+          "bytes": 78739,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-mine-原型对照/desktop-Dark-signed-out-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\f587f44f-desktop-Dark-signed-out-mine-app.png",
+          "sha256": "e190ac3e2551a4b27b433b9a0a8fcbfb29281a210ec7b6a516326f797b9b6182",
+          "bytes": 70935,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-mine-原型对照/desktop-Dark-signed-out-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\c395945c-desktop-Dark-signed-out-mine-difference.png",
+          "sha256": "c90a4ff4ad75c57d2211854b7ee4f2cda01c47428c0cb28872eaecfe0349bbe6",
+          "bytes": 65561,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Dark-signed-out-mine-原型对照/desktop-Dark-signed-out-mine-comparison.json",
+        "comparison_sha256": "8bed9f65aab6a07e00bb2ae1d3ec8919487dffe9ab12c919b1b1b4255717c7f2",
+        "changed_pixels": 160181,
+        "mean_absolute_rgb_error": 5.633920267489712,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "设置状态与原型不符",
+      "severity": "高",
+      "observations": [
+        "reference把开机自启和防止休眠显示为开启，app均显示关闭；DesktopModel将未接入平台偏好固定为false。建议显示未接入/禁用状态，不能伪装开启。",
+        "app外观段额外提供“跟随系统”，reference只有浅色/深色；控件宽度和定位也不同。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopSettingsPage.kt",
+          "line": "31-58",
+          "reason": "设置控件及外观选项"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "331-333",
+          "reason": "未接入的平台prefs固定值"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Dark-success-devices",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-success-devices-原型对照/desktop-Dark-success-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\c4204ca3-desktop-Dark-success-devices-reference.png",
+          "sha256": "a1db44c481c60157f6d6b44ef2f74bb39a6408e23001e9823930b2d74a203022",
+          "bytes": 104307,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-success-devices-原型对照/desktop-Dark-success-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\06edfe40-desktop-Dark-success-devices-app.png",
+          "sha256": "2b4c39e4746527d32c8c19d2d5319f5dcd5347a5e88f113ff2f306d009de9e09",
+          "bytes": 353375,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-success-devices-原型对照/desktop-Dark-success-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\1cede732-desktop-Dark-success-devices-difference.png",
+          "sha256": "e4e9168f490f6b42783641e48a57eff7dfa795bf13dd7b0dcc4cdf46151d9374",
+          "bytes": 225977,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Dark-success-devices-原型对照/desktop-Dark-success-devices-comparison.json",
+        "comparison_sha256": "fabb871f2364e01f1b6d0de8b498b18f9b555f1fd6c9e0d57d15a3ec4b609358",
+        "changed_pixels": 450697,
+        "mean_absolute_rgb_error": 22.320683127572018,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：success设备列表呈空态",
+      "severity": "阻断",
+      "observations": [
+        "reference显示设备卡片；app却显示“还没有可控设备”，与success场景冲突。",
+        "同组demo DTO记录了control_plane.register成功和含设备的control_plane.list响应，需查预览fixture至真实设备投影的状态链。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopDevicesPage.kt",
+          "line": "50",
+          "reason": "桌面设备列表/空态选择"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "356, 436",
+          "reason": "DesktopDevice列表投影入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiProjection.kt",
+          "line": "20",
+          "reason": "共享UI状态投影，需与preview DTO连通关系核对"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度也偏窄"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Dark-success-assist",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-success-assist-原型对照/desktop-Dark-success-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\69481273-desktop-Dark-success-assist-reference.png",
+          "sha256": "53d190ba7e8be7a0ad31ad284b08c0f3e72dfbe806e8cb6fb278ac8ca26c08a7",
+          "bytes": 93167,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-success-assist-原型对照/desktop-Dark-success-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\a45961df-desktop-Dark-success-assist-app.png",
+          "sha256": "1aa335a6deec8675b4e9b29061649f4d4644c552949636fdd7e8f1779dff8d71",
+          "bytes": 67873,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-success-assist-原型对照/desktop-Dark-success-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\f7d8225d-desktop-Dark-success-assist-difference.png",
+          "sha256": "1f217cb145df60d0d6b15ad7d83cffaf0090c1ed4a363f2d02103082377236b7",
+          "bytes": 75480,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Dark-success-assist-原型对照/desktop-Dark-success-assist-comparison.json",
+        "comparison_sha256": "7201fc3504f9cf0dd47acb2642e7f3429dd9f791f939989a2590a00f7c83841b",
+        "changed_pixels": 234091,
+        "mean_absolute_rgb_error": 6.988308384773663,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋ID可读性问题",
+      "severity": "中",
+      "observations": [
+        "app展示本机监听、设备ID及协助请求/批准入口；reference展示旧验证码方案。D025允许此业务替换。",
+        "1440桌面内容列约732px，reference约820px；本机ID在紧凑宽度下需确认不溢出。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopAssistPage.kt",
+          "line": "35",
+          "reason": "host ID与协助页"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "317",
+          "reason": "host状态投影"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Dark-success-servers",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": null,
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "reference、app、difference原图均缺；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "desktop-Dark-success-mine",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-success-mine-原型对照/desktop-Dark-success-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\cc2f90ea-desktop-Dark-success-mine-reference.png",
+          "sha256": "1f923982bebb122b135c1ea5ea6531f551fa888490c2dde51680d6485ed90c26",
+          "bytes": 90969,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-success-mine-原型对照/desktop-Dark-success-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\49487ab5-desktop-Dark-success-mine-app.png",
+          "sha256": "3207a00a9fb6308e9e4b2b5b1e9727590d8383b97cee162d90b789f5cafb637e",
+          "bytes": 72056,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Dark-success-mine-原型对照/desktop-Dark-success-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\1d191102-desktop-Dark-success-mine-difference.png",
+          "sha256": "7fca43682983c8360b21be09611b62a843dccda3e63046af7335d2d5d9bc58db",
+          "bytes": 72660,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Dark-success-mine-原型对照/desktop-Dark-success-mine-comparison.json",
+        "comparison_sha256": "17c48cf8ac158acb4b3cbf01a3392874a0941571097e90b9f4e8ea3fe02e47ef",
+        "changed_pixels": 167436,
+        "mean_absolute_rgb_error": 6.322474794238683,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "设置状态与原型不符",
+      "severity": "高",
+      "observations": [
+        "reference把开机自启和防止休眠显示为开启，app均显示关闭；DesktopModel将未接入平台偏好固定为false。建议显示未接入/禁用状态，不能伪装开启。",
+        "app外观段额外提供“跟随系统”，reference只有浅色/深色；控件宽度和定位也不同。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopSettingsPage.kt",
+          "line": "31-58",
+          "reason": "设置控件及外观选项"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "331-333",
+          "reason": "未接入的平台prefs固定值"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Light-signed-out-devices",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-devices-原型对照/desktop-Light-signed-out-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\f3469e5b-desktop-Light-signed-out-devices-reference.png",
+          "sha256": "55687b4637667ec55874339666f6cab68cfd46956d7bc205030b20be4240581f",
+          "bytes": 289428,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-devices-原型对照/desktop-Light-signed-out-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\0fdf9a3a-desktop-Light-signed-out-devices-app.png",
+          "sha256": "90d41846ac17c4ff5f094851729ecab401d2472a843c35016640f41d5a81f9a1",
+          "bytes": 351448,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-devices-原型对照/desktop-Light-signed-out-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\ddb18e35-desktop-Light-signed-out-devices-difference.png",
+          "sha256": "2e991ce473408b6b1045b90681736148562dc94cf090b1b4c0d0a3901425e561",
+          "bytes": 284920,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-devices-原型对照/desktop-Light-signed-out-devices-comparison.json",
+        "comparison_sha256": "a20d4e0a2db0cbf14ee07a490f15075982ac163b266f4a3246e86e79057579e7",
+        "changed_pixels": 360213,
+        "mean_absolute_rgb_error": 8.091324588477367,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "空状态主文案相同；app多出“如何添加设备”链接，reference没有。手机玻璃卡片偏灰、边界较暗，reference为更亮的蓝色玻璃效果。",
+        "桌面reference主内容约820px，app约732px，空态卡整体偏窄且右移。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopDevicesPage.kt",
+          "line": "50-62, 212-249",
+          "reason": "桌面空态结构"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Light-signed-out-assist",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-assist-原型对照/desktop-Light-signed-out-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\1432f80f-desktop-Light-signed-out-assist-reference.png",
+          "sha256": "b1f41b5ac37f09c62c3e99991f501cff26c89cd4edc54703d750044e35786ac8",
+          "bytes": 72482,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-assist-原型对照/desktop-Light-signed-out-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\222a2323-desktop-Light-signed-out-assist-app.png",
+          "sha256": "85b6bd40a84ffd8a012671a1c9197882cdabcbd1cc214df0e728e052a4cf231b",
+          "bytes": 70185,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-assist-原型对照/desktop-Light-signed-out-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\09376658-desktop-Light-signed-out-assist-difference.png",
+          "sha256": "a7c96c7e8db31c0fdbb5401b421affd20ad66505c0fc7c717b04d3f3959899b2",
+          "bytes": 66269,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-assist-原型对照/desktop-Light-signed-out-assist-comparison.json",
+        "comparison_sha256": "8dc4d26d87828a4fd28f2cb31d1ab83e556cc44e22c67b0f563e9385b7013fc4",
+        "changed_pixels": 145277,
+        "mean_absolute_rgb_error": 3.947096965020576,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋布局差异",
+      "severity": "中",
+      "observations": [
+        "应用使用账号来源、发起请求和明确批准，并提供协助请求入口；原型旧验证码流程是D025确认允许替换的业务差异。",
+
+        "1440桌面reference主列约820px，app约732px；卡片和操作区跟随窄列。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopAssistPage.kt",
+          "line": "35",
+          "reason": "桌面协助页"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Light-signed-out-servers",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": null,
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "reference、app、difference原图均缺；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "desktop-Light-signed-out-mine",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-mine-原型对照/desktop-Light-signed-out-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\cdd3e3da-desktop-Light-signed-out-mine-reference.png",
+          "sha256": "88f437aa5007a7b3aad02ced92122149a242d5e531e9d526b54bc83f59c15e54",
+          "bytes": 78137,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-mine-原型对照/desktop-Light-signed-out-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\3439433f-desktop-Light-signed-out-mine-app.png",
+          "sha256": "0c8138b9dab1a9eb799f9e650e50337e6e9492f0584a523dc353a58c083418cd",
+          "bytes": 73252,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-mine-原型对照/desktop-Light-signed-out-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\a2c1b80f-desktop-Light-signed-out-mine-difference.png",
+          "sha256": "411c8c27a4685f968064291d595095b969b332bc5b8f228175b20bb065c511c6",
+          "bytes": 71020,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Light-signed-out-mine-原型对照/desktop-Light-signed-out-mine-comparison.json",
+        "comparison_sha256": "2fb6a4920ede2474d7c2941229384b59ce1ea5c95bc4eeeae5c17a99c55634e8",
+        "changed_pixels": 158972,
+        "mean_absolute_rgb_error": 3.239485596707819,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "设置状态与原型不符",
+      "severity": "高",
+      "observations": [
+        "reference把开机自启和防止休眠显示为开启，app均显示关闭；DesktopModel将未接入平台偏好固定为false。建议显示未接入/禁用状态，不能伪装开启。",
+        "app外观段额外提供“跟随系统”，reference只有浅色/深色；控件宽度和定位也不同。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopSettingsPage.kt",
+          "line": "31-58",
+          "reason": "设置控件及外观选项"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "331-333",
+          "reason": "未接入的平台prefs固定值"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Light-success-devices",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-success-devices-原型对照/desktop-Light-success-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\bfbdf13a-desktop-Light-success-devices-reference.png",
+          "sha256": "77fe2e27ffbaed03711d99940856340e8df47c58fbbd1d2c9f2b6b2394ae31f9",
+          "bytes": 103475,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-success-devices-原型对照/desktop-Light-success-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\2661f9c4-desktop-Light-success-devices-app.png",
+          "sha256": "82f1c87345f82af838763b3929111da3f20c8e0d23c50a093b54a155fb9c665b",
+          "bytes": 355891,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-success-devices-原型对照/desktop-Light-success-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\b4693889-desktop-Light-success-devices-difference.png",
+          "sha256": "8b0f53dda2b39b92a748d1c3ec6aa3b18c89f6e069270089ebfd0fe3ce80cb7f",
+          "bytes": 93839,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Light-success-devices-原型对照/desktop-Light-success-devices-comparison.json",
+        "comparison_sha256": "864ebfe6e5ff28922936a34c848723dab782895115ff3f47406f7ad4af114252",
+        "changed_pixels": 437518,
+        "mean_absolute_rgb_error": 43.490525205761315,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：success设备列表呈空态",
+      "severity": "阻断",
+      "observations": [
+        "reference显示设备卡片；app却显示“还没有可控设备”，与success场景冲突。",
+        "同组demo DTO记录了control_plane.register成功和含设备的control_plane.list响应，需查预览fixture至真实设备投影的状态链。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopDevicesPage.kt",
+          "line": "50",
+          "reason": "桌面设备列表/空态选择"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "356, 436",
+          "reason": "DesktopDevice列表投影入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiProjection.kt",
+          "line": "20",
+          "reason": "共享UI状态投影，需与preview DTO连通关系核对"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度也偏窄"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Light-success-assist",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-success-assist-原型对照/desktop-Light-success-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\09f27307-desktop-Light-success-assist-reference.png",
+          "sha256": "2394fe358b1091aeb84dd2632ee920ba73ebb1a96f2898b25089b07dcbb37e53",
+          "bytes": 93662,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-success-assist-原型对照/desktop-Light-success-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\09eeeaef-desktop-Light-success-assist-app.png",
+          "sha256": "5a0fb38243a445a1818d641ca53ddab6689522435d7947118f84d063394cee20",
+          "bytes": 70325,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-success-assist-原型对照/desktop-Light-success-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\6fa5966e-desktop-Light-success-assist-difference.png",
+          "sha256": "df56caf16b127787d547bc2fd76c55058b557727fe6f30ba72cd6c21b73e6b8a",
+          "bytes": 80471,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Light-success-assist-原型对照/desktop-Light-success-assist-comparison.json",
+        "comparison_sha256": "6f29aee71c97e6a802a1494b0a53152bc10b9686648032e1024e513fbafccf50",
+        "changed_pixels": 233451,
+        "mean_absolute_rgb_error": 4.9576247427983535,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋ID可读性问题",
+      "severity": "中",
+      "observations": [
+        "app展示本机监听、设备ID及协助请求/批准入口；reference展示旧验证码方案。D025允许此业务替换。",
+        "1440桌面内容列约732px，reference约820px；本机ID在紧凑宽度下需确认不溢出。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopAssistPage.kt",
+          "line": "35",
+          "reason": "host ID与协助页"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "317",
+          "reason": "host状态投影"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "desktop-Light-success-servers",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": null,
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "reference、app、difference原图均缺；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "desktop-Light-success-mine",
+      "platform": "windows",
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-success-mine-原型对照/desktop-Light-success-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\657c5fd0-desktop-Light-success-mine-reference.png",
+          "sha256": "6dbdfd1dd17eebaaeda25adacea038bb9cd38b279dfd9e18f481064c594d36e7",
+          "bytes": 90248,
+          "width": 1440,
+          "height": 900
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-success-mine-原型对照/desktop-Light-success-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\c35736d2-desktop-Light-success-mine-app.png",
+          "sha256": "7bc18b20feb198cded4af536ba209fd4b7b6504aa5c2c95bac21d6c4af34d4db",
+          "bytes": 74415,
+          "width": 1440,
+          "height": 900
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-desktop-Light-success-mine-原型对照/desktop-Light-success-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\dc8bae19-desktop-Light-success-mine-difference.png",
+          "sha256": "1d168c62b54366cc68c5ec82ee1c3533345e250d91d14de169a7bdf4883ed03c",
+          "bytes": 78962,
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-desktop-Light-success-mine-原型对照/desktop-Light-success-mine-comparison.json",
+        "comparison_sha256": "b4f534e833dc2b3463925f42b3a3ae40fdf4c686c74e1ae37db5711b9c16aba4",
+        "changed_pixels": 166062,
+        "mean_absolute_rgb_error": 3.75777237654321,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "设置状态与原型不符",
+      "severity": "高",
+      "observations": [
+        "reference把开机自启和防止休眠显示为开启，app均显示关闭；DesktopModel将未接入平台偏好固定为false。建议显示未接入/禁用状态，不能伪装开启。",
+        "app外观段额外提供“跟随系统”，reference只有浅色/深色；控件宽度和定位也不同。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopSettingsPage.kt",
+          "line": "31-58",
+          "reason": "设置控件及外观选项"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "331-333",
+          "reason": "未接入的平台prefs固定值"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "compact-Dark-signed-out-devices",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-devices-原型对照/compact-Dark-signed-out-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\ce83f89e-compact-Dark-signed-out-devices-reference.png",
+          "sha256": "dbe67ff3b0dd542dd5edb85da6b711fc84641e3f892f714daa8ab617fd380557",
+          "bytes": 230397,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-devices-原型对照/compact-Dark-signed-out-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\43999b1f-compact-Dark-signed-out-devices-app.png",
+          "sha256": "4b890d754bbf2a83c5a227287a3bbcdf86636db2c5ffb77862a7a079e538de56",
+          "bytes": 297788,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-devices-原型对照/compact-Dark-signed-out-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\08f73553-compact-Dark-signed-out-devices-difference.png",
+          "sha256": "c28673956a3c082fb9060011702f88d78f2263c7b277241742ecfc7743808271",
+          "bytes": 236436,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-devices-原型对照/compact-Dark-signed-out-devices-comparison.json",
+        "comparison_sha256": "73f8cdcb0ffb3ffed069099d6b1b1fa147a6de1a781afc71b5e14c551a76efbf",
+        "changed_pixels": 272330,
+        "mean_absolute_rgb_error": 5.6007861328125,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "空状态主文案相同；app多出“如何添加设备”链接，reference没有。手机玻璃卡片偏灰、边界较暗，reference为更亮的蓝色玻璃效果。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopDevicesPage.kt",
+          "line": "50-62, 212-249",
+          "reason": "桌面空态结构"
+        }
+      ]
+    },
+    {
+      "name": "compact-Dark-signed-out-assist",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-assist-原型对照/compact-Dark-signed-out-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\793ee9c0-compact-Dark-signed-out-assist-reference.png",
+          "sha256": "dc4bd75553accfdb37cb5e45dbf1408edcf6a32fdf1516dd074050e6ccaa9f76",
+          "bytes": 67407,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-assist-原型对照/compact-Dark-signed-out-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\fb34afc6-compact-Dark-signed-out-assist-app.png",
+          "sha256": "bfb3ceee4884bcb6b8df1acf3b32aae4393d8e60d42c5ba34da69ad5fa5d8a18",
+          "bytes": 61499,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-assist-原型对照/compact-Dark-signed-out-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\80e92a0f-compact-Dark-signed-out-assist-difference.png",
+          "sha256": "2754c9557f0e6c7faf9d4381b442640714dfb309626a0b7e612fea19a9bd19e1",
+          "bytes": 55886,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-assist-原型对照/compact-Dark-signed-out-assist-comparison.json",
+        "comparison_sha256": "3206aec3dbef662f3cd249e36c18c99ea7c9bd389caeb6713b9dde21a721a253",
+        "changed_pixels": 100516,
+        "mean_absolute_rgb_error": 8.511136067708334,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋布局差异",
+      "severity": "中",
+      "observations": [
+        "应用使用账号来源、发起请求和明确批准，并提供协助请求入口；原型旧验证码流程是D025确认允许替换的业务差异。",
+
+        "1440桌面reference主列约820px，app约732px；卡片和操作区跟随窄列。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopAssistPage.kt",
+          "line": "35",
+          "reason": "桌面协助页"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "compact-Dark-signed-out-servers",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": null,
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "reference、app、difference原图均缺；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "compact-Dark-signed-out-mine",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Dark",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-mine-原型对照/compact-Dark-signed-out-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\2dd7084f-compact-Dark-signed-out-mine-reference.png",
+          "sha256": "af76e7e2d9125b3a4c1c4f692110de93a70024ec5c4fad11aa090f2cc765f893",
+          "bytes": 73569,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-mine-原型对照/compact-Dark-signed-out-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\6339518d-compact-Dark-signed-out-mine-app.png",
+          "sha256": "bedc5a1e88e5c7360491dee7d048b1e716961215883a9e4517f3a7275b8a1019",
+          "bytes": 64987,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-mine-原型对照/compact-Dark-signed-out-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\f09a8501-compact-Dark-signed-out-mine-difference.png",
+          "sha256": "900eee50806e9bdb381307a57fc2ba3ecfd97ab4da900ca0c0afd1c71e485c45",
+          "bytes": 60405,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Dark-signed-out-mine-原型对照/compact-Dark-signed-out-mine-comparison.json",
+        "comparison_sha256": "ee5d4488ba1e0d48d1ae3e187c8eac15e1783a36f785fb3c50668f5f867acd53",
+        "changed_pixels": 121802,
+        "mean_absolute_rgb_error": 9.790704210069444,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "设置状态与原型不符",
+      "severity": "高",
+      "observations": [
+        "reference把开机自启和防止休眠显示为开启，app均显示关闭；DesktopModel将未接入平台偏好固定为false。建议显示未接入/禁用状态，不能伪装开启。",
+        "app外观段额外提供“跟随系统”，reference只有浅色/深色；控件宽度和定位也不同。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopSettingsPage.kt",
+          "line": "31-58",
+          "reason": "设置控件及外观选项"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "331-333",
+          "reason": "未接入的平台prefs固定值"
+        }
+      ]
+    },
+    {
+      "name": "compact-Dark-success-devices",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-success-devices-原型对照/compact-Dark-success-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\005318fb-compact-Dark-success-devices-reference.png",
+          "sha256": "f4a24464ab08b9cbac72643a0154494d81e510ea86367a7bcac6aaab97bd92c0",
+          "bytes": 94180,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-success-devices-原型对照/compact-Dark-success-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\6267c6ce-compact-Dark-success-devices-app.png",
+          "sha256": "99407edff7db5eba4dd8ba5a33497d83305175914261b8869230e05ca9a9c9d9",
+          "bytes": 301901,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-success-devices-原型对照/compact-Dark-success-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\2d9eaca6-compact-Dark-success-devices-difference.png",
+          "sha256": "9bd954c637fc798e7932e8bea4d6b05ff9b95a26b8dfebbf3944550ef2f65660",
+          "bytes": 195789,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Dark-success-devices-原型对照/compact-Dark-success-devices-comparison.json",
+        "comparison_sha256": "1bc2c46cb84d9e715afe85af8a7afc89b39482fc421b40498d638bcbd60209d5",
+        "changed_pixels": 337457,
+        "mean_absolute_rgb_error": 38.001422526041665,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：success设备列表呈空态",
+      "severity": "阻断",
+      "observations": [
+        "reference显示设备卡片；app却显示“还没有可控设备”，与success场景冲突。",
+        "同组demo DTO记录了control_plane.register成功和含设备的control_plane.list响应，需查预览fixture至真实设备投影的状态链。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopDevicesPage.kt",
+          "line": "50",
+          "reason": "桌面设备列表/空态选择"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "356, 436",
+          "reason": "DesktopDevice列表投影入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiProjection.kt",
+          "line": "20",
+          "reason": "共享UI状态投影，需与preview DTO连通关系核对"
+        }
+      ]
+    },
+    {
+      "name": "compact-Dark-success-assist",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-success-assist-原型对照/compact-Dark-success-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\26b729a8-compact-Dark-success-assist-reference.png",
+          "sha256": "d71c24d86fc0d03b337106731f172df5e7ae8d6d85d57b040f86818e971be351",
+          "bytes": 87059,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-success-assist-原型对照/compact-Dark-success-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\4de5c14c-compact-Dark-success-assist-app.png",
+          "sha256": "e7c6a48229827a4caec448436360f2800ef321ce5993bef0f489dedfe251716a",
+          "bytes": 62229,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-success-assist-原型对照/compact-Dark-success-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\51b8a004-compact-Dark-success-assist-difference.png",
+          "sha256": "b7f5a2854d883293ec68fd0d003b3df39a0e6536d7ac4cd2c917118f688c3c89",
+          "bytes": 69615,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Dark-success-assist-原型对照/compact-Dark-success-assist-comparison.json",
+        "comparison_sha256": "ec7d14396ee8d2745ce5c86faf1b612044153aeead1f2476bf88ca4ec1fc896c",
+        "changed_pixels": 186109,
+        "mean_absolute_rgb_error": 11.312984483506945,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋ID可读性问题",
+      "severity": "中",
+      "observations": [
+        "app展示本机监听、设备ID及协助请求/批准入口；reference展示旧验证码方案。D025允许此业务替换。",
+        "1440桌面内容列约732px，reference约820px；本机ID在紧凑宽度下需确认不溢出。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopAssistPage.kt",
+          "line": "35",
+          "reason": "host ID与协助页"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "317",
+          "reason": "host状态投影"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "compact-Dark-success-servers",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": null,
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "reference、app、difference原图均缺；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "compact-Dark-success-mine",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Dark",
+      "scenario": "success",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-success-mine-原型对照/compact-Dark-success-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\e5014f5d-compact-Dark-success-mine-reference.png",
+          "sha256": "78152e74ed9f96fad3052d8d62c511044c74dba8160c39e3cd0b6f269c14876d",
+          "bytes": 85502,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-success-mine-原型对照/compact-Dark-success-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\85dc817c-compact-Dark-success-mine-app.png",
+          "sha256": "bedc5a1e88e5c7360491dee7d048b1e716961215883a9e4517f3a7275b8a1019",
+          "bytes": 64987,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Dark-success-mine-原型对照/compact-Dark-success-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\c9527a3f-compact-Dark-success-mine-difference.png",
+          "sha256": "c1f3eb3116d282492d1ac3b21ec28924845730715a87e4e3267b357ed62132fd",
+          "bytes": 66265,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Dark-success-mine-原型对照/compact-Dark-success-mine-comparison.json",
+        "comparison_sha256": "1a1f70ed66834d8725603e11f48ffbc906f7c9adaeeab9ef66868bca5aa09992",
+        "changed_pixels": 128930,
+        "mean_absolute_rgb_error": 11.321432291666667,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "设置状态与原型不符",
+      "severity": "高",
+      "observations": [
+        "reference把开机自启和防止休眠显示为开启，app均显示关闭；DesktopModel将未接入平台偏好固定为false。建议显示未接入/禁用状态，不能伪装开启。",
+        "app外观段额外提供“跟随系统”，reference只有浅色/深色；控件宽度和定位也不同。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopSettingsPage.kt",
+          "line": "31-58",
+          "reason": "设置控件及外观选项"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "331-333",
+          "reason": "未接入的平台prefs固定值"
+        }
+      ]
+    },
+    {
+      "name": "compact-Light-signed-out-devices",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-signed-out-devices-原型对照/compact-Light-signed-out-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\5b2a7e41-compact-Light-signed-out-devices-reference.png",
+          "sha256": "12acdde6da1493cb7fd291ac1a36b578dbdba79c497636cda94b128dafc9d3d6",
+          "bytes": 231288,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-signed-out-devices-原型对照/compact-Light-signed-out-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\19c88127-compact-Light-signed-out-devices-app.png",
+          "sha256": "87d2d8376a51ae06d1fe5acfb9aeb1cc501357fb06e5bbcd14bd6e3aa2785b3e",
+          "bytes": 300930,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-signed-out-devices-原型对照/compact-Light-signed-out-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\8f583621-compact-Light-signed-out-devices-difference.png",
+          "sha256": "22b2bbaa88ab93740f09f3c3ed02ea5940dcbec3e689d6b4bbf389ff355b4f12",
+          "bytes": 237898,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Light-signed-out-devices-原型对照/compact-Light-signed-out-devices-comparison.json",
+        "comparison_sha256": "ca162b8ffeb14d0f9ab440d47b12804510a1416a0970fb9045111f9cb0e08e8a",
+        "changed_pixels": 272390,
+        "mean_absolute_rgb_error": 5.829193793402778,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "轻微视觉差异",
+      "severity": "低",
+      "observations": [
+        "空状态主文案相同；app多出“如何添加设备”链接，reference没有。手机玻璃卡片偏灰、边界较暗，reference为更亮的蓝色玻璃效果。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopDevicesPage.kt",
+          "line": "50-62, 212-249",
+          "reason": "桌面空态结构"
+        }
+      ]
+    },
+    {
+      "name": "compact-Light-signed-out-assist",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-signed-out-assist-原型对照/compact-Light-signed-out-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\caac4a3d-compact-Light-signed-out-assist-reference.png",
+          "sha256": "d25745b3b63f9da6fef0c8359adffd5d87ec88b1a3c8ba7947671a24b6d421f8",
+          "bytes": 67787,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-signed-out-assist-原型对照/compact-Light-signed-out-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\0efad3cf-compact-Light-signed-out-assist-app.png",
+          "sha256": "173b3d7fd6bf4ca027273c5d282c0b9cf6e574931d3b255b533c7f355c7bf3c6",
+          "bytes": 64936,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-signed-out-assist-原型对照/compact-Light-signed-out-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\311e8ba7-compact-Light-signed-out-assist-difference.png",
+          "sha256": "bc2c709e273c7bbb785a8788ebd179ea69e293778f84f2f3df4de6938b61f048",
+          "bytes": 59891,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Light-signed-out-assist-原型对照/compact-Light-signed-out-assist-comparison.json",
+        "comparison_sha256": "a16b3f1ccb0a180214209d1d1703ccff0725b681956a6451bf01dc13efa99516",
+        "changed_pixels": 100176,
+        "mean_absolute_rgb_error": 7.149478624131945,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋布局差异",
+      "severity": "中",
+      "observations": [
+        "应用使用账号来源、发起请求和明确批准，并提供协助请求入口；原型旧验证码流程是D025确认允许替换的业务差异。",
+
+        "1440桌面reference主列约820px，app约732px；卡片和操作区跟随窄列。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopAssistPage.kt",
+          "line": "35",
+          "reason": "桌面协助页"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "compact-Light-signed-out-servers",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": null,
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "reference、app、difference原图均缺；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "compact-Light-signed-out-mine",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Light",
+      "scenario": "signed-out",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-signed-out-mine-原型对照/compact-Light-signed-out-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\0d9b0d9a-compact-Light-signed-out-mine-reference.png",
+          "sha256": "b659663acc873bd51a04412abc91ce85e77ba6a4a06ee7cd4e425b6482a932f9",
+          "bytes": 73164,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-signed-out-mine-原型对照/compact-Light-signed-out-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\74a0bf5c-compact-Light-signed-out-mine-app.png",
+          "sha256": "216c00f073c82a2218584530c2c05bad4882b543e185c4dd055232e81b76f989",
+          "bytes": 67856,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-signed-out-mine-原型对照/compact-Light-signed-out-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\5fd054f7-compact-Light-signed-out-mine-difference.png",
+          "sha256": "55cf78abd2918f19bf7854368ce4195a2b44d01374d2ab4c8ded82deca2ad173",
+          "bytes": 64732,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Light-signed-out-mine-原型对照/compact-Light-signed-out-mine-comparison.json",
+        "comparison_sha256": "84b5f7b0c0534c7a26f779bed7fb40080427aad24276116b60904db05d5339e2",
+        "changed_pixels": 119053,
+        "mean_absolute_rgb_error": 6.132941623263889,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "设置状态与原型不符",
+      "severity": "高",
+      "observations": [
+        "reference把开机自启和防止休眠显示为开启，app均显示关闭；DesktopModel将未接入平台偏好固定为false。建议显示未接入/禁用状态，不能伪装开启。",
+        "app外观段额外提供“跟随系统”，reference只有浅色/深色；控件宽度和定位也不同。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopSettingsPage.kt",
+          "line": "31-58",
+          "reason": "设置控件及外观选项"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "331-333",
+          "reason": "未接入的平台prefs固定值"
+        }
+      ]
+    },
+    {
+      "name": "compact-Light-success-devices",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "devices",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-success-devices-原型对照/compact-Light-success-devices-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\5d27b40c-compact-Light-success-devices-reference.png",
+          "sha256": "c7fd595dcea92836c943182077b3902f9d89d94adfd29a738f76a66de4aa86dd",
+          "bytes": 93616,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-success-devices-原型对照/compact-Light-success-devices-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\38383d78-compact-Light-success-devices-app.png",
+          "sha256": "4127e5590cb4d28476b36d32eb544b636cea69724935feee88540fcbb71f6ef4",
+          "bytes": 305061,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-success-devices-原型对照/compact-Light-success-devices-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\69c784e4-compact-Light-success-devices-difference.png",
+          "sha256": "c1181803191f51cdf26c31185aa743edb813d7f6d22db3bb3ad5796ce08fd327",
+          "bytes": 81011,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Light-success-devices-原型对照/compact-Light-success-devices-comparison.json",
+        "comparison_sha256": "7d35b88f17b45341bb73ebd7ee356823b0fd9ff2053f381dc7b7fa99106d5531",
+        "changed_pixels": 324093,
+        "mean_absolute_rgb_error": 78.38874782986112,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "阻断：success设备列表呈空态",
+      "severity": "阻断",
+      "observations": [
+        "reference显示设备卡片；app却显示“还没有可控设备”，与success场景冲突。",
+        "同组demo DTO记录了control_plane.register成功和含设备的control_plane.list响应，需查预览fixture至真实设备投影的状态链。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopDevicesPage.kt",
+          "line": "50",
+          "reason": "桌面设备列表/空态选择"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "356, 436",
+          "reason": "DesktopDevice列表投影入口"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\integration\\UiProjection.kt",
+          "line": "20",
+          "reason": "共享UI状态投影，需与preview DTO连通关系核对"
+        }
+      ]
+    },
+    {
+      "name": "compact-Light-success-assist",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "assist",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-success-assist-原型对照/compact-Light-success-assist-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\14fd2269-compact-Light-success-assist-reference.png",
+          "sha256": "65b94cccc04d5060efd9032391d52a92aefafbdc115a24607fa15786485fe4b7",
+          "bytes": 87207,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-success-assist-原型对照/compact-Light-success-assist-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\cefe91f3-compact-Light-success-assist-app.png",
+          "sha256": "085e10aa48e02633c6f3b090e75d9d143477d1c8434feff4ecd068e0c8ade46f",
+          "bytes": 65099,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-success-assist-原型对照/compact-Light-success-assist-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\4f1caab9-compact-Light-success-assist-difference.png",
+          "sha256": "09dd774430ede3ed9c00578d43a567bc3b0ac5d8beb4c91327e70601f37d7051",
+          "bytes": 72873,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Light-success-assist-原型对照/compact-Light-success-assist-comparison.json",
+        "comparison_sha256": "634248e836c4ff9ab258c3c1ea92504f950556998dafeb22ba9e566b83f4e256",
+        "changed_pixels": 164835,
+        "mean_absolute_rgb_error": 9.11599338107639,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "批准流程业务差异＋ID可读性问题",
+      "severity": "中",
+      "observations": [
+        "app展示本机监听、设备ID及协助请求/批准入口；reference展示旧验证码方案。D025允许此业务替换。",
+        "1440桌面内容列约732px，reference约820px；本机ID在紧凑宽度下需确认不溢出。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopAssistPage.kt",
+          "line": "35",
+          "reason": "host ID与协助页"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "317",
+          "reason": "host状态投影"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopComponents.kt",
+          "line": "496-504",
+          "reason": "桌面内容列宽度"
+        }
+      ]
+    },
+    {
+      "name": "compact-Light-success-servers",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "servers",
+      "review_status": "pending_new_cloud_run",
+      "images": {
+        "reference": null,
+        "app": null,
+        "difference": null
+      },
+      "comparison": null,
+      "status": "待新云端run补齐三联原图",
+      "severity": "未判定",
+      "observations": [
+        "reference、app、difference原图均缺；不作视觉结论。"
+      ],
+      "formal_source_files": []
+    },
+    {
+      "name": "compact-Light-success-mine",
+      "platform": "windows",
+      "viewport": [
+        960,
+        640
+      ],
+      "theme": "Light",
+      "scenario": "success",
+      "scene": "mine",
+      "review_status": "reviewed_complete_trio",
+      "images": {
+        "reference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-success-mine-原型对照/compact-Light-success-mine-reference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\4fceaedf-compact-Light-success-mine-reference.png",
+          "sha256": "7134f23f534339ee85b1c43d600d42df7896b682295524a9704e9b3a750634e2",
+          "bytes": 84893,
+          "width": 960,
+          "height": 640
+        },
+        "app": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-success-mine-原型对照/compact-Light-success-mine-app.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\790967a3-compact-Light-success-mine-app.png",
+          "sha256": "5351d02e4d81a8a78c0015197c9d8e1fbe8146468324d3f15065fb6c51c2a003",
+          "bytes": 68988,
+          "width": 960,
+          "height": 640
+        },
+        "difference": {
+          "archive_path": "qa/test-results/visual-C10-C11-compact-Light-success-mine-原型对照/compact-Light-success-mine-difference.png",
+          "extracted_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-fa2dda56\\scratch\\267\\46665203259-15501418043\\65ac16ce-compact-Light-success-mine-difference.png",
+          "sha256": "5bc34825a2eecce33dfcbdb2b65ed5a6e18cb491ce498e241ee448fe05f1b485",
+          "bytes": 72959,
+          "width": 960,
+          "height": 640
+        }
+      },
+      "comparison": {
+        "run_id": "46665203259",
+        "run_attempt": 1,
+        "root_commit": "0acf092b8616b517e8f6cdcba02e3738e7107cae",
+        "oreach_commit": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "shared_sources_sha256": "d6e5e3356f6bb19e05e32138fd96f1a5ed704358f2a2e8f1acae143fa2b68951",
+        "prototype_source": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(3)",
+        "prototype_entry": "index.html",
+        "comparison_file": "qa/test-results/visual-C10-C11-compact-Light-success-mine-原型对照/compact-Light-success-mine-comparison.json",
+        "comparison_sha256": "9222259bcc8cbc5de1c753c0390aea63e34b36bb0026450f8aea035847e20c14",
+        "changed_pixels": 126145,
+        "mean_absolute_rgb_error": 7.226202256944444,
+        "pixel_pass": false,
+        "verdict": "review-required"
+      },
+      "status": "设置状态与原型不符",
+      "severity": "高",
+      "observations": [
+        "reference把开机自启和防止休眠显示为开启，app均显示关闭；DesktopModel将未接入平台偏好固定为false。建议显示未接入/禁用状态，不能伪装开启。",
+        "app外观段额外提供“跟随系统”，reference只有浅色/深色；控件宽度和定位也不同。"
+      ],
+      "formal_source_files": [
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopSettingsPage.kt",
+          "line": "31-58",
+          "reason": "设置控件及外观选项"
+        },
+        {
+          "path": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\Chenova-Oreach\\app\\src\\commonMain\\kotlin\\io\\github\\chenming0v0\\oreach\\ui\\desktop\\DesktopModel.kt",
+          "line": "331-333",
+          "reason": "未接入的平台prefs固定值"
+        }
+      ]
+    }
+  ]
+}

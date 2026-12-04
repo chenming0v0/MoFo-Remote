@@ -1,0 +1,7 @@
+# 415：Android真实输出观察云端接线
+
+408最终112行报告及Java/JNI差异已复审，owner已关闭。eceb7c9拣选为c9ab08a，真实MediaCodec输出查询在恢复/Stamp锁外执行，回填前同codec/代次/Surface复核；getter与统计/冻结v1分离。
+
+主集成按精确delta补Java参数类型与测试目录静态扫描、测试CMake的observation_fixture_jni.cpp、两端独立私有导出交付校验、Moonlight源步骤14项观察回归和设备两类七方法名单，提交dc900a0e5c7e79733f580f946cfe52a2ec3be6d4已推dev。源码发现15类66方法，原13类59方法全部保留，原双端13+3场景不变。
+
+本机14项Python观察回归、64文件语法、18JNI descriptor、3冻结ABI通过。check_moonlight首次因未传既有Python parser依赖失败，复用既有pydeps重跑通过：8vendor字节、8私有字段、9Annex-B夹具。无本机编译/设备/媒体执行。实际双ABI、R8、66方法及新恢复场景等待同SHA云端。

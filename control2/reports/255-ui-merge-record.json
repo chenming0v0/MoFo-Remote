@@ -1,0 +1,218 @@
+{
+  "saved_original_commit": "01fc35c",
+  "ui_commit": "5788df18fa9a2ad7736d10d52b6c3ce24a2f93b4",
+  "resolved": [
+    {
+      "path": "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/MainActivity.kt",
+      "saved_old_sha256": "e7716406de2f569504999778b405bee062299f276da48ed27eabfef6f14b2995",
+      "reviewed_ui_sha256": "7d2213e540a8687527c7d4ccec1c4aae2bed8e24712123adbb6792dc13c2e2f1"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopApp.kt",
+      "saved_old_sha256": "d4acc887ea2b7183604729e8ed94c7e1c3b1f3f42908b2954f7a8babe7e238a9",
+      "reviewed_ui_sha256": "f99a0f1c7f1eda67530edc39edb1e34edbddc1e91337a47bcc91cf5ab66d4d14"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopAssistModal.kt",
+      "saved_old_sha256": "8a90f6dc8200d1d311f0115038dcc9f040374c0a9cffd776301f479a93c08e45",
+      "reviewed_ui_sha256": "5524598379b67eb2435df3656432c2e627300b84bc8957f44c14baf2d032a759"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopAssistPage.kt",
+      "saved_old_sha256": "49c8e7ba7a02158a0098094d73b85f350abe003c1dd6332bfe87ccd5df30eb90",
+      "reviewed_ui_sha256": "f68f79f7459f473a9ab4b18521134ae2d7bddb5d7de54a9ad20fc7ab40d4316c"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopComponents.kt",
+      "saved_old_sha256": "c998f20a8d23484e35e67d26b93f011ae2d12095917114586b76c8dad70736d3",
+      "reviewed_ui_sha256": "1fb15e56203d7a5fd66513caadd26530589fc49c5618243b9170b30e1a5baed8"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopConnectModals.kt",
+      "saved_old_sha256": "aea01d8890f05cfe0101233bbaa7e31fe9513f5c7bc5238848fe1b80f8f6c2df",
+      "reviewed_ui_sha256": "19f905616684900b21ed72d1ec3b6fc1aa4255cf2ff6e8eac54a0a544bb60b0d"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopDevicePage.kt",
+      "saved_old_sha256": "06b08444fc58d913a39131053ea64677c797a8f963c91cd0a6391e3e7010a1df",
+      "reviewed_ui_sha256": "b5e10288903b10bfba7c7f0cf7c1badf0b34380e200a2aada5d5f48a6958bc26"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopDevicesPage.kt",
+      "saved_old_sha256": "d069ca622e38d0128dd5079f154a5a370e1348758418980099565e77f975a1a8",
+      "reviewed_ui_sha256": "9742b4ba757d975149b7c68aaecca0baa0d330d5a680a38803f62edb4f600266"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopGuide.kt",
+      "saved_old_sha256": "2bf5420082f4f8ceaf179400f0d117bceec982fbd2764dfc355492590ef2833c",
+      "reviewed_ui_sha256": "94aef3a4021f3900626380a5b292d18aad9a8866a34d6dc8b493faf4b6bdfb80"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopIcons.kt",
+      "saved_old_sha256": "cc6e25987f3bb617fd94fe1e6ea84d8e9e66530a7269707702a1fc591c456cb2",
+      "reviewed_ui_sha256": "916a22a655de78911fbfb55caacfd5dc46fe6389a993312e6866b33892494c2b"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopModals.kt",
+      "saved_old_sha256": "ca1efbe9b7f833d50cc8a97a9bfb649d5900be6c02f4889a60f33d99e97e1e5f",
+      "reviewed_ui_sha256": "64b504561f7542476265f20fa612ebbe6b2ef531e70042040b85ef03feee8d17"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopModel.kt",
+      "saved_old_sha256": "6c1050f75635cfdc291bcde1e8416e6806f8a617898ed3ff774c5b40042b7cfc",
+      "reviewed_ui_sha256": "12ab816dc641e7b5c94d5997adc04d6cb1d2065409925b1e71a9c7b972e34221"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopPopovers.kt",
+      "saved_old_sha256": "3c6ce9eec665be74dd52eaa1c7152d0e4b2d7dd23bdeec875de0fe00343b2b52",
+      "reviewed_ui_sha256": "6d720bcd3236c9d6dc583873548c2837973f35446efcfc8bd6e413c93e4bd827"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopRemoteWindow.kt",
+      "saved_old_sha256": "3903a949a8dbcd5fb2f0c1552c89bf24fe8a6fc2403d40e64132031bd73d8cfd",
+      "reviewed_ui_sha256": "4152474f9aef9ecdad18c3b2014e3cce29b1cbfbb4c4f64aedc65785f512d589"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopServersPage.kt",
+      "saved_old_sha256": "9d25116313a931fabc4ce03fd5c098b427d14b2ecdbb923b674e04345377bab6",
+      "reviewed_ui_sha256": "2d31a430bc6196f0511f18aa0cdb530e38a2c3cc4cd8fa301a031b5280d8b9f5"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopSettingsPage.kt",
+      "saved_old_sha256": "797de900236bbcd55ac83bcc4915e9fc36f6c8759c43ba89db924d38f71515f9",
+      "reviewed_ui_sha256": "16dbe610c4c6cf2b53c07c230fe59fac6f8d83f0e0dfa2855f5673725810d9ca"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopShell.kt",
+      "saved_old_sha256": "428275cc6c73ea1ddeddbd3ba864e050040edf306506dc2c26a786226d777594",
+      "reviewed_ui_sha256": "1541b9e9c7fbbfb7dd64589ebea125ed16dc756c9b41b485e84c21013fc80cad"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/guide/GuideOverlay.kt",
+      "saved_old_sha256": "9a1f3505644da19a6855d4cabfd3bbbfbf95cb43d1d7d8b75e8845d0629f8c02",
+      "reviewed_ui_sha256": "225a7cf80c40619763f42f704b9e8f6501a53fe166d4f1569da6e996d111f690"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/guide/GuideRegistry.kt",
+      "saved_old_sha256": "96736c47eaef029345bc2162607758fd69a5c7927a4340b0d55c702770b39533",
+      "reviewed_ui_sha256": "a245abb5501a773412ed3dee4dcce5b1efab764864b9f37d935dac5d6b4dcf95"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/keymap/KeymapLayer.kt",
+      "saved_old_sha256": "8e57a467130f50ddca1a98bec8365bb7587256c654e471319d11f0c1892f9933",
+      "reviewed_ui_sha256": "11c9c1e6f6b023fb06f5bc3ea9289b87d0d43f27e4c2eaa082963a757a2b8b1d"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/keymap/KeymapModels.kt",
+      "saved_old_sha256": "f96a3470b7bb4ed733149581258d179ff31f37778513abbc4c038ac5d0d06806",
+      "reviewed_ui_sha256": "6bc323b0e26cf56b17b11df2a759557a1a587e373ef9bcf955f82fa45467901a"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/keymap/KeymapPanel.kt",
+      "saved_old_sha256": "87a3732fe3150022b2d604b624248b1fd2610d02b9070a04cfed34a0af4960e9",
+      "reviewed_ui_sha256": "987d1c5f9dcf379864f3c7960e9abffdf8292f397c8b49e18cfde083e38557cc"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneAssistPage.kt",
+      "saved_old_sha256": "a8d0f0f438a0bc53e5fd022751b9f6e14feaf9ed9caf709b531658e27e0331c9",
+      "reviewed_ui_sha256": "4f9b5c57b09e48db426c5df57432fc3a3ca26a91114b9a1d614ef892ca96bcdb"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneComponents.kt",
+      "saved_old_sha256": "18dcc45eca90f0b7443d130b1b648ab56df104003eab024caa0a26ec5b811a02",
+      "reviewed_ui_sha256": "ef80f788079ff3102ce4fb9629746378145431988770cacf0168eb9fbc06d078"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneDevicePage.kt",
+      "saved_old_sha256": "cd3063cc1a080b925ac603a7b479eb30565bae6a0dfe2194b87c9b8ddf1a57fd",
+      "reviewed_ui_sha256": "5926801d5a4d6eb3293b6886c91907d8cd32f89ada9c80492d5b95d6b98ffd97"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneDevicesPage.kt",
+      "saved_old_sha256": "ea12de6ee87f027b65b0b04ff2884c95fcc5b5f231752c84a682ba118fc7b0b5",
+      "reviewed_ui_sha256": "6e9c3495899a03157cc29c301179dea0e7071e7c31e06b10d5af266b13804fde"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneMinePage.kt",
+      "saved_old_sha256": "88ca54a356d693f3b2c1e71c1b730f0544bb379a419a2dd0b2b918981f06be93",
+      "reviewed_ui_sha256": "acb7a95a83ee8bb57f6cc2a80fcf8054646cbf1b6153fba19eddae69f16c1c07"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneModals.kt",
+      "saved_old_sha256": "947490f9b36da7764ce55821f6bd47f6a70f86e85754df3fe799bd2432598bb7",
+      "reviewed_ui_sha256": "f6a0a07848ad5b31ac95074cd98b772bf651a62e1301ee8d16ea3c4064c3d044"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneModel.kt",
+      "saved_old_sha256": "224d7551d32f154dfa931500254af8bed48eb8880a58742cbe9ccc8d0615c44e",
+      "reviewed_ui_sha256": "b62654ad0c008362b161639410af97a188ecca77a9c3de0b7b8038479726ba26"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneScanPage.kt",
+      "saved_old_sha256": "114a6971513a3b8d648bf2e52fac3e0a8077dc87d9a2ac5c7bcc445d34710f2d",
+      "reviewed_ui_sha256": "f88fd58d81663978980e2bc763bea092a6ca20e318adc7b5f80db7dbf31abe7b"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneServersPage.kt",
+      "saved_old_sha256": "041b35045109a287f8c11b17f62552252197ac9959d24df1b25c1f70cc60eb23",
+      "reviewed_ui_sha256": "23190a030dbce1e0dfd7a3dff5e8e135bc233429172f72cfc81de5be03919319"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/phone/PhoneShell.kt",
+      "saved_old_sha256": "c1f642bc7fde751d94ec407b2b13e6d170ae31813e0748a4166af27a354f8d31",
+      "reviewed_ui_sha256": "0b716c01c8ffd2c1a021eb31dea5023ccaae54499c9c7499261bbd5ab087bc27"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/scan/ScanScreen.kt",
+      "saved_old_sha256": "cbc1c62976f0acb17b72406819ee7a0b024c996c8c48e9fc4af24ae307721a59",
+      "reviewed_ui_sha256": "46e9f351d6ee3653b80f44e7029deca5880cd86588d9ff433c23394f848b5bfc"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/Controls.kt",
+      "saved_old_sha256": "6f38cdd9d6709414ab9b8023cf66873cf98b7e8efa2315d2663c534d9a22d12e",
+      "reviewed_ui_sha256": "f6893dcc3b449bedb6d95812ccc603dfcdc0873f72c6dc8034239ffdbdeb3d34"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/Glyphs.kt",
+      "saved_old_sha256": "c0ac7b946fb3cef1ccee13cdc015e54540dbd6ca09481e5f5f5eead21eb6d54f",
+      "reviewed_ui_sha256": "d6a37273d75d65846b2cce1b0a21a3f110064059107b980cde2b3c4fedb78fd0"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteControlCenter.kt",
+      "saved_old_sha256": "9bda5d05de3f8b83f08938b31d0601052757deb901f178fd452b287c6a01380d",
+      "reviewed_ui_sha256": "c58ff1bf964534883190b72195e1e48daa9bde92ee4d18791e2b99f75306a031"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteOperationPanel.kt",
+      "saved_old_sha256": "9706464928f9d58faad6999774f3ab9a96db5ce3670dcf2efd2df45dc9833ecb",
+      "reviewed_ui_sha256": "43b824e415ccfdfe92c02e33eb860855de52224f7262260bddeff1ca492fef0c"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteSessionModels.kt",
+      "saved_old_sha256": "e83b9901289fcf772e00aee011772b00dd2fd241c6d3c585a1ffecbe6329d72e",
+      "reviewed_ui_sha256": "960a87e0091000d8d8bdc498ff5b63be2f52e9b4b62dbff116cef7b858c00959"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteSessionScreen.kt",
+      "saved_old_sha256": "da014ef8cca5db322cb8860fc33694f5d04204da939554de1db2a9c910fe2ce3",
+      "reviewed_ui_sha256": "f9d2db432c6044cebaf3493284894a0895c2950c7824bdeec2e37350b49b7f3c"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteToolbar.kt",
+      "saved_old_sha256": "1d6ffa9a1df6aa0916c0a567ee5c6c8a783d2547c3eb0a8e2471327e6605824c",
+      "reviewed_ui_sha256": "de0f3594966d23e47683a8128ba87aa632d4420cb7b3b27a7eadd228904b1fc4"
+    },
+    {
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/theme/OreachTheme.kt",
+      "saved_old_sha256": "0a262785b65aa5a6a32814682749a4d1f9df72af18b6847da918622582bfc3b2",
+      "reviewed_ui_sha256": "fc2aaa0312d1a7c143abea713ce309e639f564578b5410d10e9c1049fccf7b51"
+    },
+    {
+      "path": "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/DesktopWindow.kt",
+      "saved_old_sha256": "fc1ac2287c19a501b21edfeb0efa262a66ff5bd066e2143295d3ca2552ea281a",
+      "reviewed_ui_sha256": "a68f44e4bea466996028b95a6d45871d7e847d4b0268991b36442601b8423ac8"
+    }
+  ],
+  "ui_files_checked": 146,
+  "dev_only_files_checked": 25
+}

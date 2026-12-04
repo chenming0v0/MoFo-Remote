@@ -1,0 +1,359 @@
+{
+  "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46247583329",
+  "artifact_id": 15304524125,
+  "artifact_api_size": 165484444,
+  "artifact_api_digest": "sha256:01bb9c63c7f1e20c86276649837cd386de8ad2a2fcbc6d232be3b54de525dcb2",
+  "download": "原始 gh ZIP 下载在50秒超时前收到113868800字节；HTTP Range提取108个成员并由zipfile校验成员CRC。完整ZIP摘要未验证，artifact_api_digest为GitHub元数据。",
+  "baseline_result": {
+    "passed": 3,
+    "failed": 14
+  },
+  "compose_source_url": "https://repo.maven.apache.org/maven2/org/jetbrains/compose/ui/ui-wasm-js/1.12.2/ui-wasm-js-1.12.2-sources.jar",
+  "compose_source_sha256": "edc73421631aef501cb27e492e7010492465655d045e8bcfc909047b1a27cea1",
+  "cases": [
+    {
+      "case": "accounts-android：双身份自动优先级、置顶与注销隔离",
+      "target": "验证账号会话",
+      "box": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "scroll_region": {
+        "x": 0.0,
+        "y": 126.0,
+        "width": 390.0,
+        "height": 653.0
+      },
+      "last_visible_before": [
+        "https://home.preview.example.invalid",
+        "信任模式：公共 CA 与主机名验证"
+      ],
+      "direction": "down",
+      "old_wheel_delta": -180,
+      "cause": "clipped-zero-bounds-reversed-wheel",
+      "trace_sha256": "ce5451e6a19d927108118f020450d6f69502f8a9bfa783e6229bb5d3e0e096ec",
+      "artifact_directory": "qa/test-results/accounts-android：双身份自动优先级、置顶与注销隔离"
+    },
+    {
+      "case": "accounts-android：四导航、在线离线设备、分页与收藏",
+      "target": "收藏设备",
+      "box": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "scroll_region": {
+        "x": 0.0,
+        "y": 126.0,
+        "width": 390.0,
+        "height": 653.0
+      },
+      "last_visible_before": [
+        "设备 ID 可选填，用于核对对端身份。完整邀请包含短期连接凭据。",
+        "请先粘贴伙伴提供的完整邀请；手动邀请直连无需登录账号。"
+      ],
+      "direction": "down",
+      "old_wheel_delta": -180,
+      "cause": "clipped-zero-bounds-reversed-wheel",
+      "trace_sha256": "133ac14b862a22d08bd753bd4f7ed78a1fd800e164cb058c19934cdf16cdae06",
+      "artifact_directory": "qa/test-results/accounts-android：四导航、在线离线设备、分页与收藏"
+    },
+    {
+      "case": "accounts-android：未登录、登录与刷新重置",
+      "target": "账号用户名输入框",
+      "box": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "scroll_region": {
+        "x": 0.0,
+        "y": 126.0,
+        "width": 390.0,
+        "height": 653.0
+      },
+      "last_visible_before": [
+        "https://official.preview.example.invalid",
+        "信任模式：公共 CA 与主机名验证"
+      ],
+      "direction": "down",
+      "old_wheel_delta": -180,
+      "cause": "clipped-zero-bounds-reversed-wheel",
+      "trace_sha256": "23e3a8b8be37c6da92b0003f97fb7c828a98fe54b770ef4c7505f7a4bc0bc54f",
+      "artifact_directory": "qa/test-results/accounts-android：未登录、登录与刷新重置"
+    },
+    {
+      "case": "accounts-android：线路弹层和不可用线路拒选",
+      "target": "TailscaleTailscale · 进程内 tsnet当前引擎尚未提供进程内 Tailscale当前不可选择到设备 · 加密 RTT · 待测速",
+      "box": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "scroll_region": {
+        "x": 36.0,
+        "y": 328.0,
+        "width": 318.0,
+        "height": 480.0
+      },
+      "last_visible_before": [
+        "演示家庭服务器自建 · https://home.preview.example.invalid服务器支持中继，当前引擎尚未提供线路拨号接口当前不可选择到服务器 · HTTPS 请求：180.6 ms测量对象：1测量时间：2026-11-29 09:33:39.700 UTC",
+        "官方演示服务官方 · https://official.preview.example.invalid已登录；公益服务无中继，设备协调拨号尚未接入当前不可选择到服务器 · HTTPS 请求：180.6 ms测量对象：demo-official测量时间：2026-11-29 09:33:40.243 UTC"
+      ],
+      "direction": "down",
+      "old_wheel_delta": -180,
+      "cause": "clipped-zero-bounds-reversed-wheel",
+      "trace_sha256": "8b72fa8894efa225a659f4170e7e61b7c15b46b045f83207666b3610f76ef6be",
+      "artifact_directory": "qa/test-results/accounts-android：线路弹层和不可用线路拒选"
+    },
+    {
+      "case": "accounts-windows：双身份自动优先级、置顶与注销隔离",
+      "target": "验证账号会话",
+      "box": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "scroll_region": {
+        "x": 241.0,
+        "y": 126.0,
+        "width": 1199.0,
+        "height": 774.0
+      },
+      "last_visible_before": [
+        "高级 · 添加服务器",
+        "编辑当前服务器"
+      ],
+      "direction": "down",
+      "old_wheel_delta": -180,
+      "cause": "clipped-zero-bounds-reversed-wheel",
+      "trace_sha256": "bb468fec339fdb153810fa1f2a80e349ac137b86d56c9f5a7cf62e31e1882033",
+      "artifact_directory": "qa/test-results/accounts-windows：双身份自动优先级、置顶与注销隔离"
+    },
+    {
+      "case": "accounts-windows：四导航、在线离线设备、分页与收藏",
+      "target": "加载更多 · 官方演示服务",
+      "box": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "scroll_region": {
+        "x": 241.0,
+        "y": 126.0,
+        "width": 1199.0,
+        "height": 774.0
+      },
+      "last_visible_before": [
+        "离线设备  2",
+        "演示租约过期设备windows · 演示家庭服务器离线›"
+      ],
+      "direction": "down",
+      "old_wheel_delta": -180,
+      "cause": "clipped-zero-bounds-reversed-wheel",
+      "trace_sha256": "24456f6c1b9d9eaf8f9f52be2e32361a05dcd1dd93486cd0ab900e5c7cf1b048",
+      "artifact_directory": "qa/test-results/accounts-windows：四导航、在线离线设备、分页与收藏"
+    },
+    {
+      "case": "accounts-windows：未登录、登录与刷新重置",
+      "target": "账号用户名输入框",
+      "box": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "scroll_region": {
+        "x": 241.0,
+        "y": 126.0,
+        "width": 1199.0,
+        "height": 774.0
+      },
+      "last_visible_before": [
+        "高级 · 添加服务器",
+        "账号"
+      ],
+      "direction": "down",
+      "old_wheel_delta": -180,
+      "cause": "clipped-zero-bounds-reversed-wheel",
+      "trace_sha256": "474746b08aa6aa7f34bcb3eac07700dd01fa5fa16d6e43b02c875d0ea458e0be",
+      "artifact_directory": "qa/test-results/accounts-windows：未登录、登录与刷新重置"
+    },
+    {
+      "case": "accounts-windows：线路弹层和不可用线路拒选",
+      "target": "TailscaleTailscale · 进程内 tsnet当前引擎尚未提供进程内 Tailscale当前不可选择到设备 · 加密 RTT · 待测速",
+      "box": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "scroll_region": {
+        "x": 534.0,
+        "y": 223.0,
+        "width": 372.0,
+        "height": 480.0
+      },
+      "last_visible_before": [
+        "演示家庭服务器自建 · https://home.preview.example.invalid服务器支持中继，当前引擎尚未提供线路拨号接口当前不可选择到服务器 · HTTPS 请求：180.6 ms测量对象：1测量时间：2026-11-29 09:32:29.688 UTC",
+        "官方演示服务官方 · https://official.preview.example.invalid已登录；公益服务无中继，设备协调拨号尚未接入当前不可选择到服务器 · HTTPS 请求：180.5 ms测量对象：demo-official测量时间：2026-11-29 09:32:30.230 UTC"
+      ],
+      "direction": "down",
+      "old_wheel_delta": -180,
+      "cause": "clipped-zero-bounds-reversed-wheel",
+      "trace_sha256": "0e8d92e794fc0fbfc09f17e8e9f2e92a05a5601931d782333a5513807eccd99d",
+      "artifact_directory": "qa/test-results/accounts-windows：线路弹层和不可用线路拒选"
+    },
+    {
+      "case": "preview-android：超时与取消",
+      "trace_sha256": "85af9caa856eec452450ad4774b9d2f66533d16d51f86711058150653b3525a1",
+      "artifact_directory": "qa/test-results/preview-android：超时与取消",
+      "last_click": {
+        "callId": "call@108",
+        "method": "mouseClick",
+        "params": {
+          "x": 195,
+          "y": 748.5
+        },
+        "startTime": 225281.813
+      },
+      "cause": "absent-optional-public-key-treated-as-empty-string",
+      "actual_diagnostic": "identity_changed",
+      "expected_diagnostic": "timeout"
+    },
+    {
+      "case": "preview-android：邀请、显式直连、诊断和目标变更",
+      "target": "开启监听并创建邀请",
+      "box": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "scroll_region": {
+        "x": 0.0,
+        "y": 126.0,
+        "width": 390.0,
+        "height": 653.0
+      },
+      "last_visible_before": [
+        "",
+        "查看连接凭据"
+      ],
+      "direction": "down",
+      "old_wheel_delta": -180,
+      "cause": "clipped-zero-bounds-reversed-wheel",
+      "trace_sha256": "48ddf774e973ad8822836b671f752b06b3f5e387d2ee1779d3066f857b1c85e7",
+      "artifact_directory": "qa/test-results/preview-android：邀请、显式直连、诊断和目标变更"
+    },
+    {
+      "case": "preview-android：邀请过期、身份错误和账号失败",
+      "trace_sha256": "ab2356884e1c890ff1cd01da33ff10fd6e6c44825a916bbc0d68570739da2e46",
+      "artifact_directory": "qa/test-results/preview-android：邀请过期、身份错误和账号失败",
+      "last_click": {
+        "callId": "call@98",
+        "method": "mouseClick",
+        "params": {
+          "x": 195,
+          "y": 748.5
+        },
+        "startTime": 251609.034
+      },
+      "cause": "absent-optional-public-key-treated-as-empty-string",
+      "actual_diagnostic": "identity_changed",
+      "expected_diagnostic": "invitation_expired"
+    },
+    {
+      "case": "preview-windows：超时与取消",
+      "trace_sha256": "cbe332b3a940016fcd2a7725ce3699de4fbdd54aab23756c3a50ca7d2cbfec5d",
+      "artifact_directory": "qa/test-results/preview-windows：超时与取消",
+      "last_click": {
+        "callId": "call@88",
+        "method": "mouseClick",
+        "params": {
+          "x": 547.5,
+          "y": 775.5
+        },
+        "startTime": 158584.775
+      },
+      "cause": "stale-semantic-bounds-after-input",
+      "old_button_box": {
+        "x": 289,
+        "y": 750,
+        "width": 517,
+        "height": 51
+      },
+      "settled_button_box": {
+        "x": 289,
+        "y": 709,
+        "width": 517,
+        "height": 51
+      },
+      "input_retained": true
+    },
+    {
+      "case": "preview-windows：邀请、显式直连、诊断和目标变更",
+      "target": "开启监听并创建邀请",
+      "box": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 0.0,
+        "height": 0.0
+      },
+      "scroll_region": {
+        "x": 241.0,
+        "y": 126.0,
+        "width": 1199.0,
+        "height": 774.0
+      },
+      "last_visible_before": [
+        "重新读取引擎状态",
+        "当前可验证设备身份和加密通路；远程画面、声音与输入控制正在接入。"
+      ],
+      "direction": "down",
+      "old_wheel_delta": -180,
+      "cause": "clipped-zero-bounds-reversed-wheel",
+      "trace_sha256": "62125de51b100c6b41b82e4f5bd5e274194dbf84bdacf5f6d6c3e77e1822dad4",
+      "artifact_directory": "qa/test-results/preview-windows：邀请、显式直连、诊断和目标变更"
+    },
+    {
+      "case": "preview-windows：邀请过期、身份错误和账号失败",
+      "trace_sha256": "d5e66ecb90d68f68b54cc03d1e8fc9b0ab6ecb49eb4d115f5b92e01aad990e25",
+      "artifact_directory": "qa/test-results/preview-windows：邀请过期、身份错误和账号失败",
+      "last_click": {
+        "callId": "call@88",
+        "method": "mouseClick",
+        "params": {
+          "x": 547.5,
+          "y": 775.5
+        },
+        "startTime": 185016.986
+      },
+      "cause": "stale-semantic-bounds-after-input",
+      "old_button_box": {
+        "x": 289,
+        "y": 750,
+        "width": 517,
+        "height": 51
+      },
+      "settled_button_box": {
+        "x": 289,
+        "y": 709,
+        "width": 517,
+        "height": 51
+      },
+      "input_retained": true
+    }
+  ],
+  "validation_status": "已完成源码修改及静态检查，修改后交互结果待下一轮GitHub验收。",
+  "source_head": "5fde4c7121925157629d7e6408d13f1be06f9801",
+  "oreach_gitlink": "40cc107617b2ce7764b11a12585174207d8a9a9f",
+  "run_attempt": 1
+}

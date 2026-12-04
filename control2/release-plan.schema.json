@@ -1,0 +1,854 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Control2 审核发布计划",
+  "description": "审核后冻结文件 SHA256；运行时 delivery_policy.py 另查跨字段关联、唯一性、固定角色及原始构建证据。",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^(?!0{64}$)[0-9a-f]{64}$"
+    },
+    "sha": {
+      "type": "string",
+      "pattern": "^(?!0{40}$)[0-9a-f]{40}$"
+    },
+    "filename": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^/\\\\:*?\\[\\]\\r\\n]+$"
+    },
+    "member": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)[^\\\\:*?\\[\\]\\r\\n]+$"
+    },
+    "workflow": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "run_attempt": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "run_id",
+        "run_attempt"
+      ],
+      "additionalProperties": false
+    },
+    "checksum": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/filename"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "name",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "archive_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "member": {
+          "$ref": "#/$defs/member"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "archive_sha256",
+        "member"
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/filename"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "workflow": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "adapter": {
+          "type": "string"
+        },
+        "content_root": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "$ref": "#/$defs/member"
+            }
+          ]
+        },
+        "artifact": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "workflow",
+        "target",
+        "adapter",
+        "content_root",
+        "artifact"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "approved": {
+      "const": true
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+    },
+    "repositories": {
+      "type": "object",
+      "properties": {
+        "root": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "const": "chenming0v0/MoFo-Remote"
+            },
+            "reviewed_sha": {
+              "$ref": "#/$defs/sha"
+            },
+            "workflows": {
+              "type": "object",
+              "properties": {
+                ".github/workflows/control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/prototype-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                }
+              },
+              "required": [
+                ".github/workflows/control2.yml",
+                ".github/workflows/prototype-control2.yml"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "repository",
+            "reviewed_sha",
+            "workflows"
+          ],
+          "additionalProperties": false
+        },
+        "oreach": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "const": "chenming0v0/Chenova-Oreach"
+            },
+            "reviewed_sha": {
+              "$ref": "#/$defs/sha"
+            },
+            "workflows": {
+              "type": "object",
+              "properties": {
+                ".github/workflows/engine-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/android-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/windows-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/shared-ui-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/tunnel-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/media-source-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/media-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/media-transport-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                }
+              },
+              "required": [
+                ".github/workflows/engine-control2.yml",
+                ".github/workflows/android-control2.yml",
+                ".github/workflows/windows-control2.yml",
+                ".github/workflows/shared-ui-control2.yml",
+                ".github/workflows/tunnel-control2.yml",
+                ".github/workflows/media-source-control2.yml",
+                ".github/workflows/media-control2.yml",
+                ".github/workflows/media-transport-control2.yml"
+              ],
+              "additionalProperties": false
+            },
+            "checksum_asset": {
+              "$ref": "#/$defs/checksum"
+            }
+          },
+          "required": [
+            "repository",
+            "reviewed_sha",
+            "workflows",
+            "checksum_asset"
+          ],
+          "additionalProperties": false
+        },
+        "onexus": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "const": "chenming0v0/Chenova-Onexus"
+            },
+            "reviewed_sha": {
+              "$ref": "#/$defs/sha"
+            },
+            "workflows": {
+              "type": "object",
+              "properties": {
+                ".github/workflows/cf-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                },
+                ".github/workflows/rust-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                }
+              },
+              "required": [
+                ".github/workflows/cf-control2.yml",
+                ".github/workflows/rust-control2.yml"
+              ],
+              "additionalProperties": false
+            },
+            "checksum_asset": {
+              "$ref": "#/$defs/checksum"
+            }
+          },
+          "required": [
+            "repository",
+            "reviewed_sha",
+            "workflows",
+            "checksum_asset"
+          ],
+          "additionalProperties": false
+        },
+        "ornova": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "const": "chenming0v0/Chenova-Ornova"
+            },
+            "reviewed_sha": {
+              "$ref": "#/$defs/sha"
+            },
+            "workflows": {
+              "type": "object",
+              "properties": {
+                ".github/workflows/protocol-control2.yml": {
+                  "$ref": "#/$defs/workflow"
+                }
+              },
+              "required": [
+                ".github/workflows/protocol-control2.yml"
+              ],
+              "additionalProperties": false
+            },
+            "checksum_asset": {
+              "$ref": "#/$defs/checksum"
+            }
+          },
+          "required": [
+            "repository",
+            "reviewed_sha",
+            "workflows",
+            "checksum_asset"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "root",
+        "oreach",
+        "onexus",
+        "ornova"
+      ],
+      "additionalProperties": false
+    },
+    "components": {
+      "type": "object",
+      "properties": {
+        "Chenova-Oreach-app": {
+          "type": "object",
+          "properties": {
+            "assets": {
+              "type": "object",
+              "properties": {
+                "apk": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/android-control2.yml"
+                        },
+                        "target": {
+                          "const": "arm64-v8a"
+                        },
+                        "adapter": {
+                          "const": "none"
+                        },
+                        "content_root": {
+                          "const": ""
+                        }
+                      }
+                    }
+                  ]
+                },
+                "build-record": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/android-control2.yml"
+                        },
+                        "target": {
+                          "const": "arm64-v8a"
+                        },
+                        "adapter": {
+                          "const": "oreach-android-v1"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "apk",
+                "build-record"
+              ],
+              "additionalProperties": false
+            },
+            "report": {
+              "type": "string",
+              "minLength": 21
+            }
+          },
+          "required": [
+            "assets",
+            "report"
+          ],
+          "additionalProperties": false
+        },
+        "Chenova-Oreach-exe": {
+          "type": "object",
+          "properties": {
+            "assets": {
+              "type": "object",
+              "properties": {
+                "setup": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/windows-control2.yml"
+                        },
+                        "target": {
+                          "const": "windows-x64"
+                        },
+                        "adapter": {
+                          "const": "none"
+                        },
+                        "content_root": {
+                          "const": ""
+                        }
+                      }
+                    }
+                  ]
+                },
+                "portable": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/windows-control2.yml"
+                        },
+                        "target": {
+                          "const": "windows-x64"
+                        },
+                        "adapter": {
+                          "const": "none"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "source": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/windows-control2.yml"
+                        },
+                        "target": {
+                          "const": "source"
+                        },
+                        "adapter": {
+                          "const": "none"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "native-source": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/windows-control2.yml"
+                        },
+                        "target": {
+                          "const": "source"
+                        },
+                        "adapter": {
+                          "const": "none"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "build-record": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/windows-control2.yml"
+                        },
+                        "target": {
+                          "const": "windows-x64"
+                        },
+                        "adapter": {
+                          "const": "oreach-windows-v1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "transport-quic": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/media-transport-control2.yml"
+                        },
+                        "target": {
+                          "const": "quic"
+                        },
+                        "adapter": {
+                          "const": "oreach-transport-v1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "transport-tailnet": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/media-transport-control2.yml"
+                        },
+                        "target": {
+                          "const": "tailnet"
+                        },
+                        "adapter": {
+                          "const": "oreach-transport-v1"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "setup",
+                "portable",
+                "source",
+                "native-source",
+                "build-record",
+                "transport-quic",
+                "transport-tailnet"
+              ],
+              "additionalProperties": false
+            },
+            "report": {
+              "type": "string",
+              "minLength": 21
+            }
+          },
+          "required": [
+            "assets",
+            "report"
+          ],
+          "additionalProperties": false
+        },
+        "Chenova-Onexus": {
+          "type": "object",
+          "properties": {
+            "assets": {
+              "type": "object",
+              "properties": {
+                "linux": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/rust-control2.yml"
+                        },
+                        "target": {
+                          "const": "x86_64-unknown-linux-gnu"
+                        },
+                        "adapter": {
+                          "const": "onexus-rust-v1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "windows": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/rust-control2.yml"
+                        },
+                        "target": {
+                          "const": "x86_64-pc-windows-msvc"
+                        },
+                        "adapter": {
+                          "const": "onexus-rust-v1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "cf": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/cf-control2.yml"
+                        },
+                        "target": {
+                          "const": "cloudflare-workers"
+                        },
+                        "adapter": {
+                          "const": "onexus-cf-v1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "openapi": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/cf-control2.yml"
+                        },
+                        "target": {
+                          "const": "cloudflare-workers"
+                        },
+                        "adapter": {
+                          "const": "none"
+                        },
+                        "content_root": {
+                          "const": ""
+                        }
+                      }
+                    }
+                  ]
+                },
+                "linux-source": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/rust-control2.yml"
+                        },
+                        "target": {
+                          "const": "source"
+                        },
+                        "adapter": {
+                          "const": "none"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "windows-source": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/rust-control2.yml"
+                        },
+                        "target": {
+                          "const": "source"
+                        },
+                        "adapter": {
+                          "const": "none"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "cf-source": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/cf-control2.yml"
+                        },
+                        "target": {
+                          "const": "source"
+                        },
+                        "adapter": {
+                          "const": "none"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "linux",
+                "windows",
+                "cf",
+                "openapi",
+                "linux-source",
+                "windows-source",
+                "cf-source"
+              ],
+              "additionalProperties": false
+            },
+            "report": {
+              "type": "string",
+              "minLength": 21
+            }
+          },
+          "required": [
+            "assets",
+            "report"
+          ],
+          "additionalProperties": false
+        },
+        "Chenova-Ornova": {
+          "type": "object",
+          "properties": {
+            "assets": {
+              "type": "object",
+              "properties": {
+                "linux": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/protocol-control2.yml"
+                        },
+                        "target": {
+                          "const": "x86_64-unknown-linux-gnu"
+                        },
+                        "adapter": {
+                          "const": "ornova-v1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "windows": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/protocol-control2.yml"
+                        },
+                        "target": {
+                          "const": "x86_64-pc-windows-msvc"
+                        },
+                        "adapter": {
+                          "const": "ornova-v1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "android": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/protocol-control2.yml"
+                        },
+                        "target": {
+                          "const": "aarch64-linux-android"
+                        },
+                        "adapter": {
+                          "const": "ornova-v1"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "source": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/asset"
+                    },
+                    {
+                      "properties": {
+                        "workflow": {
+                          "const": ".github/workflows/protocol-control2.yml"
+                        },
+                        "target": {
+                          "const": "source"
+                        },
+                        "adapter": {
+                          "const": "none"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "linux",
+                "windows",
+                "android",
+                "source"
+              ],
+              "additionalProperties": false
+            },
+            "report": {
+              "type": "string",
+              "minLength": 21
+            }
+          },
+          "required": [
+            "assets",
+            "report"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "Chenova-Oreach-app",
+        "Chenova-Oreach-exe",
+        "Chenova-Onexus",
+        "Chenova-Ornova"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "approved",
+    "version",
+    "repositories",
+    "components"
+  ],
+  "additionalProperties": false
+}

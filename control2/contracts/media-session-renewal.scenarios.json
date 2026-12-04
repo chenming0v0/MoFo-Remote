@@ -1,0 +1,60 @@
+{
+  "task": "69-backend-media-session-renewal",
+  "contract": "Chenova-Onexus/openapi.yaml",
+  "shared_http_scenario": "Chenova-Onexus/cf-edge/scripts/media-lease-scenario.mjs",
+  "backends": {
+    "cf": "Chenova-Onexus/cf-edge/test/media-lease.spec.ts",
+    "rust": "Chenova-Onexus/tests/shared_contract.py:media_lease"
+  },
+  "cases": [
+    {
+      "id": "bilateral_renewal",
+      "assertion": "双方分别确认后有效期限=min(两端期限,固定上限)；超过原协调窗口仍可运行"
+    },
+    {
+      "id": "single_participant_stops",
+      "assertion": "单端续租不推动对端期限；对端期限到达后会话expired，不能恢复"
+    },
+    {
+      "id": "same_generation_retry",
+      "assertion": "重放不重复延期、revision或通知；旧代与跳代409"
+    },
+    {
+      "id": "concurrent_renewals",
+      "assertion": "同端同代并发只写一次；两端并发分别保留最新代数"
+    },
+    {
+      "id": "participant_acl",
+      "assertion": "同账号第三设备和跨账号设备404；账号令牌403"
+    },
+    {
+      "id": "explicit_approval",
+      "assertion": "未批准409；媒体批准必须显式确认原grant"
+    },
+    {
+      "id": "coordination_and_admission",
+      "assertion": "续租不刷新准入或候选窗口；窗口结束后候选PUT 410且快照省略材料"
+    },
+    {
+      "id": "absolute_cap",
+      "assertion": "双端期限不超过8小时授权上限；到期只可新建并重新批准"
+    },
+    {
+      "id": "revocation",
+      "assertion": "两端均可DELETE撤销；重试不重复通知；与续租并发最终closed"
+    },
+    {
+      "id": "diagnostic_isolation",
+      "assertion": "诊断不能获取媒体租约，PUT及DELETE lease均409，旧诊断语义保留"
+    },
+    {
+      "id": "device_credential_lifecycle",
+      "assertion": "双方凭据都须有效；设备恢复或注销后旧token401、会话closed且无法续期"
+    },
+    {
+      "id": "legacy_v2_v3_upgrade",
+      "assertion": "保留记录、grant、期限、事件水位、材料、幂等；旧accepted媒体不自动加入滚动续租"
+    }
+  ],
+  "execution": "仅真正GitHub云端；本机只解析合同、SQL、格式与hash，不执行上述应用场景"
+}

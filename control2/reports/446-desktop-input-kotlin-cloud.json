@@ -1,0 +1,1159 @@
+{
+  "task": 446,
+  "status": "passed",
+  "owner": "codex-91e745f0",
+  "baseline": "ac94767cf3ff850fbe13a6885c845d7493f07a4a",
+  "worktree": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-446-kotlin-input",
+  "branch": "codex/desktop-input-kotlin-cloud",
+  "source_sha": "8c2ddd7581918c5674095db1611ed67b4e7c3e12",
+  "worktree_clean": true,
+  "remote_head": "8c2ddd7581918c5674095db1611ed67b4e7c3e12",
+  "self_commits": [
+    {
+      "sha": "8c2ddd7581918c5674095db1611ed67b4e7c3e12",
+      "subject": "test: 接入桌面输入真实 Kotlin 云端回归",
+      "body": "独立模块继续编译完整 desktop/media/client，直接加入公共 domain 和\nEnginePort.kt，引用正式 DesktopInputQueueTest 八项及 Mapper 两项，\n保留原公共控制器、输入屏障、传输 fixture 和断言。\n\n新增仅允许 dev、main 与指定独立分支的 hosted Linux/Xvfb 工作流，\n固定 Action SHA 和只读权限，保持 Kotlin 2.4.21、Compose 1.12.2、\nJDK 21 与 Gradle 9.7.0。记录实际源集、Git blob、完整命令日志和退出码，\n严格要求十项 JUnit 方法全部通过且无失败、错误或跳过。\n\n本机已通过 Python AST、UTF-8/LF、引用闭包及二十五项证据拒绝反例；\n真实编译与测试由该分支的专用 GitHub-hosted workflow 执行。",
+      "changes": [
+        {
+          "path": ".github/workflows/desktop-input-kotlin-control2.yml",
+          "bytes": 2290,
+          "sha256": "f9e62d863cf6970290fe3a8b1e6383485d6286015dac1550a70a0d67b63d8ad8",
+          "git_blob": "db7ce7f4dc27724d5f388da4549fb9cbad12648a"
+        },
+        {
+          "path": "tests/media/windows-client/kotlin/build.gradle.kts",
+          "bytes": 2585,
+          "sha256": "23a52deec4257b07290e537542641d2c92520c5003f68ad3e16116cff7b8f6d6",
+          "git_blob": "6d81d87aaaf7140a7869fa8ef7996656a02bbf9a"
+        },
+        {
+          "path": "tests/media/windows-client/kotlin/cloud_run.py",
+          "bytes": 5579,
+          "sha256": "d9e5e7936573d5babe422f3e47d86815161b7482df392e4c8a6c69e45b7fde45",
+          "git_blob": "190653579ede2a4b02dd54897c770b5d84c3e8fd"
+        },
+        {
+          "path": "tests/media/windows-client/kotlin/input_evidence.py",
+          "bytes": 5681,
+          "sha256": "7e5bd367c2b131e8cb1784d74719238c09339a96edff27c5d835659e2a840c75",
+          "git_blob": "84a022d47ec17e59f2e2924507d6de447e9f42e4"
+        }
+      ]
+    }
+  ],
+  "production_and_formal_tests_equal_baseline": true,
+  "source_manifest": {
+    "main": [
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/EnginePort.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/AccountControl.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/AccountState.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/AccountStore.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/BackendClient.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ConnectionState.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ConnectionStore.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ControlPlaneClient.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ControlPlaneModels.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ControlSessionStore.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamConfiguration.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamController.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamInputBarrier.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamJson.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamObservation.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamOptions.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamState.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamStatus.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamStatusJson.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/DeviceLibrary.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Devices.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/EngineJson.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Identities.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Latency.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/MediaPlatformPort.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/MediaState.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/MediaStore.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/PasswordDisplayResult.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/PeerTrustStore.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Preferences.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/PresentedFrameRate.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/RouteDiscovery.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Routes.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ServerProfiles.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfiguration.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfigurationOwner.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfigurationPolicy.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfigurationStore.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailnetApprovalStore.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailnetMediaSession.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailscaleState.kt",
+      "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailscaleStore.kt",
+      "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopImeRequests.kt",
+      "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputMapper.kt",
+      "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputQueue.kt",
+      "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaFullscreen.kt",
+      "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaLifecycle.kt",
+      "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaRegistry.kt",
+      "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaView.kt"
+    ],
+    "test": [
+      "desktopApp/src/test/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputMapperTest.kt",
+      "desktopApp/src/test/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputQueueTest.kt"
+    ]
+  },
+  "source_records": [
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/EnginePort.kt",
+      "git_blob": "d3e824756e632228fc40de1cc1fc18beeec48e4b",
+      "sha256": "c6f336557f5818c0f04bba18aab6f42c48b5b9b129c8a1d1c3db476ec3b3aa81",
+      "bytes": 503
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/AccountControl.kt",
+      "git_blob": "3b5385a2752ed302f3be4d01b3192a4c445e49c8",
+      "sha256": "732bfbc82b76f7670c7abdf3b35e4e98ffc6509a4cc01fdb49d21053e8cd45e7",
+      "bytes": 1906
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/AccountState.kt",
+      "git_blob": "5cab35f51f757a194961f6a34c992bbd09113577",
+      "sha256": "54990599d9da23222441cebc73765dc7a93b9790b3fc55c9d7e1e181d9f674e6",
+      "bytes": 1669
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/AccountStore.kt",
+      "git_blob": "f6e2b5efa722627c912605c7bc5446280d55dbb8",
+      "sha256": "7c6eb8da9b1635297d513697ece6efa4b61e10e8b51f9b12b9cb06be34532a0d",
+      "bytes": 35113
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/BackendClient.kt",
+      "git_blob": "6fe1ed6683192cc75c32cfcb324fbed689b1cf7b",
+      "sha256": "8ebc57ba4307179ccabf4144a01592d794304b5523d0a4c9b4eba7de90bae147",
+      "bytes": 1286
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ConnectionState.kt",
+      "git_blob": "d9cc5f3cbb3ebb49dbb5c1254398ca6b37cfe624",
+      "sha256": "3d88169b758944032db8d1da5cef8e75f33456f13e473d20bb9980854b6fd8f4",
+      "bytes": 7225
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ConnectionStore.kt",
+      "git_blob": "1a61b2a97c7e368dec792aabf02392bce23e8949",
+      "sha256": "35a6dfd3aa6dfb543435042b201a8f4aafb5cba18f07c680a371b3f7148d8b15",
+      "bytes": 33994
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ControlPlaneClient.kt",
+      "git_blob": "ec85acd087803059b92392b6fa43bb8c7a335cc1",
+      "sha256": "050a643e9f358eaf3b62e4ea9de8762eb435d0e57ec0395a09ea1b8b30409aef",
+      "bytes": 2101
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ControlPlaneModels.kt",
+      "git_blob": "0ac5cda8cb4a7e9cc37fac9992cac2aa60a2d94e",
+      "sha256": "126a93a2f3d70bdb665acc3ac5f46ea7f679fc75703b6c0ba979fed738ec8a77",
+      "bytes": 6408
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ControlSessionStore.kt",
+      "git_blob": "e5007b7f0eca9274ec297d69bc41a7b5618196c7",
+      "sha256": "186f201e211a014f71955c0820f5b24bfc17381a657e4144ae8e7f22642634a5",
+      "bytes": 3834
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamConfiguration.kt",
+      "git_blob": "e57a57562c2d6ca3498dd412a9de19a17a6d25de",
+      "sha256": "24f19b024a78acd49fe893ffd4caf705c83752468fcad2d1eda54a08646df498",
+      "bytes": 2638
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamController.kt",
+      "git_blob": "a727d072506de415b0070bc536a2053b28eb239a",
+      "sha256": "a246dc3972d1654871ec160341e6508f4da20a5980aee2dd50e230ebb3f5791b",
+      "bytes": 7740
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamInputBarrier.kt",
+      "git_blob": "540e30d6aa702ce4d9651b8b973311be7a314c08",
+      "sha256": "f63c2bf0e4061bd78b358307c62e87faf73032c240aef3383f4f519536bc6464",
+      "bytes": 2640
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamJson.kt",
+      "git_blob": "f40cf99469a4c6c73eff2af68cedac25072ff322",
+      "sha256": "edfab3c2a0b0c82f4eca5cb5609836b0780a303a49927154cc3be53a7cb85f95",
+      "bytes": 4351
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamObservation.kt",
+      "git_blob": "31d6eec7061c41a49ecfc29bde467ee5c98a19b2",
+      "sha256": "da76c535b374d50882c9af5d0166bbb421e49a4e968afdacd34125f4ca1f0a77",
+      "bytes": 5176
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamOptions.kt",
+      "git_blob": "2b74a9548e0254eb0089d026b26fd09ef90fa14d",
+      "sha256": "247a0a18c9b465c31d94246181ae75d1820149c931ceae314853af14de030489",
+      "bytes": 1491
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamState.kt",
+      "git_blob": "468c4ba9d0056b49895499c64ff19da67092730b",
+      "sha256": "578ca61259d4d037935f93590b2b2d7231886e3421a8ff1d78ecd6830828d63e",
+      "bytes": 5274
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamStatus.kt",
+      "git_blob": "c6fa2f66a231af911df7fa22fac4474796ede4f7",
+      "sha256": "e3cff727bcd45408442642523376c0e29b0aee6a95d48d59ae0015da895b0c9b",
+      "bytes": 8019
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamStatusJson.kt",
+      "git_blob": "d87b36c6ba27d48be47fbc25e582d16f9ad30a77",
+      "sha256": "2bb5912e90cba5574d6bef69184ee60653a1967c02959a89f78928958232b372",
+      "bytes": 5790
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/DeviceLibrary.kt",
+      "git_blob": "e1b570509bd1a9a39f4d9542fd75051d6f349c3f",
+      "sha256": "76fa15949c02f66da1ab47769de399ebae61d2c04b4806c209a87a96030fac0c",
+      "bytes": 4690
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Devices.kt",
+      "git_blob": "83ce9563e10ca7ceb1ab0ecad5d736625147901c",
+      "sha256": "6c0ed6c090297cd1d833fe6ebc1c6910e6b2e3ec195db55f72f6782e41d3f626",
+      "bytes": 1845
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/EngineJson.kt",
+      "git_blob": "8508d018fa594b09fa9742a7409d8b23c925c53c",
+      "sha256": "b76ad4317f2c09d89747dccb6527066f456909628b71d9370b9e73412366b89d",
+      "bytes": 5696
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Identities.kt",
+      "git_blob": "84a46667bc37673bcb039d6222fa1f849cf73ddc",
+      "sha256": "eb37102ce72640bd2d140e064845be5a2d95c136390646cda8e30357ea9319e5",
+      "bytes": 1540
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Latency.kt",
+      "git_blob": "15441ff28ee393a79d66e1ba6c3e73d6a53cefe0",
+      "sha256": "e129ab987e6890dd89a6f2375afa2e77b56384cde0ccf8c0145be3eb1cb4308f",
+      "bytes": 1265
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/MediaPlatformPort.kt",
+      "git_blob": "354ffb8f53cf1c3500360407e415e9225728c607",
+      "sha256": "75d29dcf76c6ca08a3b67a9d6ee86ae7195486fb6bd4d28b6e1e056099e274c0",
+      "bytes": 3398
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/MediaState.kt",
+      "git_blob": "178b4db3494dbbea571083669883dd8aaf9cf0e5",
+      "sha256": "97501606e2cbf57a8854a73f98616b7a5ee31222319c10c44201b3d79745607a",
+      "bytes": 7824
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/MediaStore.kt",
+      "git_blob": "76b6baf51866199b228d0a4f54778995c488a510",
+      "sha256": "413aeff370a6fabd82df5bd921bc5f539ed88fb499639519000f029f42573a12",
+      "bytes": 11695
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/PasswordDisplayResult.kt",
+      "git_blob": "4d0dbbde7fbb4dbfe48795bc5ab6ee8a6b282323",
+      "sha256": "627ac084448962a902d0a46f09cfbc9fb4390f362b233ddc4933e0997245685d",
+      "bytes": 514
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/PeerTrustStore.kt",
+      "git_blob": "8d193446e5c6b4b0a6c21f185d414c3dbfd5932f",
+      "sha256": "a12b6e7430d3d46cf08557553760225eac24131eb9ed8dbc59829f4d122fc736",
+      "bytes": 3489
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Preferences.kt",
+      "git_blob": "ff002205650ac4942f1cf532e798acac036133ac",
+      "sha256": "b53415a32e60c9f6d2445fab19d3fc5a3b7377535e8d2983b822f3f8788cb596",
+      "bytes": 520
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/PresentedFrameRate.kt",
+      "git_blob": "86f55974ffd80272eeea58b2e9e726fbba76737c",
+      "sha256": "938477b0293f8b92b095c6d5ec39fb1e5ebafa5b093149eb0e0f0c27c02bbd2a",
+      "bytes": 2629
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/RouteDiscovery.kt",
+      "git_blob": "99c07aba1ade51dd000dd96fe755ec119a5858a7",
+      "sha256": "8636ee154118b799b17c01a5a9f37de0a8fe6b1807bb25241a7b0c0f777170cf",
+      "bytes": 5308
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Routes.kt",
+      "git_blob": "17594fa957dc69eb3bcb438b5f064a30c9faa285",
+      "sha256": "850bbd3dc8054c5d1eeba8859682b773b60731d28cf309643c5b1416afd550df",
+      "bytes": 3759
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ServerProfiles.kt",
+      "git_blob": "9b3ff4bde866b7faee149f52bcbe2b9313b36bf4",
+      "sha256": "f1e1b031d3619199dfb7a946170c3849b21a14fe7555f9f509df38c3d9a84309",
+      "bytes": 4981
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfiguration.kt",
+      "git_blob": "cf60eaff30121e8f8c280657bf92e5552ceece1f",
+      "sha256": "3db936892e7c8d436d9d6e70799aa7116b577d5cd8bf59167636ec56c3ebad96",
+      "bytes": 3901
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfigurationOwner.kt",
+      "git_blob": "e938977aa0ae5776aac919e1abdb019a6c4d198c",
+      "sha256": "95a8dd79ad03c98436563e9006ff077af3d38b71f00f4f5eda7524a14857ca12",
+      "bytes": 7272
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfigurationPolicy.kt",
+      "git_blob": "783bbf9a8ef7b5e464b35a420e429691481a14bd",
+      "sha256": "14795e974c0c37bbeee841285623da1fbdf7a81fc92ca7cabdf774cf2c12999e",
+      "bytes": 2155
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfigurationStore.kt",
+      "git_blob": "ab3ce1f828e38809a0fcf3ef3c9e80e4f8aefc70",
+      "sha256": "f30fc182169d98e47fe37b9153c4ee9f3c8cd8ecbf49d3c5f43ae1e6fc5bc975",
+      "bytes": 1316
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailnetApprovalStore.kt",
+      "git_blob": "b4ca8ce60cf6a061a3ce3291c817e250a398199a",
+      "sha256": "e57a4de44cae566a38084d32390f5f0f38ee7b52880240f04fb53427aaad1713",
+      "bytes": 7658
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailnetMediaSession.kt",
+      "git_blob": "a683abe3e2e126feec9c2ab7fc2488400fba47b7",
+      "sha256": "dc2c6873a004df145a63b62ca4b2b21e2ad65406e2013fdb470ce7e7eeab08b2",
+      "bytes": 6922
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailscaleState.kt",
+      "git_blob": "2fec8f098e2c876b5a059b5a267eab6a6e61ad18",
+      "sha256": "2b15024313f7b7d700dcc6c07af61968c470a6b61dde1166fe526b7896a12ad3",
+      "bytes": 3331
+    },
+    {
+      "role": "main",
+      "path": "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailscaleStore.kt",
+      "git_blob": "9ec3d1a889d7c1a5c858c1fd593947bef4b52254",
+      "sha256": "e550dbaa8a32a62b90e9a1902b1ea90c678fabd7be75501b05b0284a7943c0fa",
+      "bytes": 4134
+    },
+    {
+      "role": "main",
+      "path": "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopImeRequests.kt",
+      "git_blob": "ab5249136494dc4d8ae633555918f8bec62d0906",
+      "sha256": "b472483dafc662a1ad49417e691a6721cc9d27ab671e361d9d883a8f5e295bb3",
+      "bytes": 1441
+    },
+    {
+      "role": "main",
+      "path": "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputMapper.kt",
+      "git_blob": "d1092e7a20d8af5281bc6bc5463c091e130c11aa",
+      "sha256": "234940c43c58ab936bbd7f7f6849083aa6305c2ab81700c06bb3085fc50a7b2c",
+      "bytes": 11844
+    },
+    {
+      "role": "main",
+      "path": "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputQueue.kt",
+      "git_blob": "ff2777473031b1afc5f521a4c9339e93ca197bf8",
+      "sha256": "c8734934cb92ce36c0a133e2b06fb45db57feffb3c1e09ad750199a4a8444416",
+      "bytes": 4365
+    },
+    {
+      "role": "main",
+      "path": "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaFullscreen.kt",
+      "git_blob": "06c96d3c05f24c8c8e609d781cff14bda82cbe16",
+      "sha256": "df9d9037f89d08c68c30472a0904cc73ca60d56fe54718355071ad5db84533cb",
+      "bytes": 1912
+    },
+    {
+      "role": "main",
+      "path": "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaLifecycle.kt",
+      "git_blob": "a3fb7c24d85c5a19932696a21283c1e3a8c4ae3d",
+      "sha256": "aa67d690a75379767d068c355cc2a765a941730bbfa4eb59d1791e8ef7377d7e",
+      "bytes": 3356
+    },
+    {
+      "role": "main",
+      "path": "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaRegistry.kt",
+      "git_blob": "1fa7e9d4b5f10a472d30c902b9c23257bdfeecfc",
+      "sha256": "9058d415495743f6a3b9ebffc03fe3e0e12a5812d3868a6d93fb0e8945557ff8",
+      "bytes": 2544
+    },
+    {
+      "role": "main",
+      "path": "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaView.kt",
+      "git_blob": "808ea771a421aaa8631a971aaf2f7b0aabd9f596",
+      "sha256": "12cfa70b259087c8285e6e075fef15087a084520e3003e57c7a06e5ebf8d8a8f",
+      "bytes": 2010
+    },
+    {
+      "role": "test",
+      "path": "desktopApp/src/test/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputMapperTest.kt",
+      "git_blob": "554c56f1e3f0952bef091f109b1db038d364af3b",
+      "sha256": "d8ed988e0cd2719058bb27f1b19d52d1d06086ed631cc979d705fb9c2a99f36b",
+      "bytes": 3754
+    },
+    {
+      "role": "test",
+      "path": "desktopApp/src/test/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputQueueTest.kt",
+      "git_blob": "92c8c8c7a8c76337061dea6dcf836238c89c2837",
+      "sha256": "be61d81a2671ba33cd59aa0cb7a6848338a94a0aca8d3c93a83562162667e24e",
+      "bytes": 6795
+    },
+    {
+      "role": "build",
+      "path": "tests/media/windows-client/kotlin/build.gradle.kts",
+      "git_blob": "6d81d87aaaf7140a7869fa8ef7996656a02bbf9a",
+      "sha256": "23a52deec4257b07290e537542641d2c92520c5003f68ad3e16116cff7b8f6d6",
+      "bytes": 2585
+    },
+    {
+      "role": "build",
+      "path": "tests/media/windows-client/kotlin/settings.gradle.kts",
+      "git_blob": "bd6389c0686170f00642bed8ac7c0827f37da183",
+      "sha256": "dd7ef653582faf121102aeba3839d899ca2c5dcd27430fc1afa11af94a82d7b7",
+      "bytes": 260
+    },
+    {
+      "role": "build",
+      "path": "tests/media/windows-client/kotlin/cloud_run.py",
+      "git_blob": "190653579ede2a4b02dd54897c770b5d84c3e8fd",
+      "sha256": "d9e5e7936573d5babe422f3e47d86815161b7482df392e4c8a6c69e45b7fde45",
+      "bytes": 5579
+    },
+    {
+      "role": "build",
+      "path": "tests/media/windows-client/kotlin/input_evidence.py",
+      "git_blob": "84a022d47ec17e59f2e2924507d6de447e9f42e4",
+      "sha256": "7e5bd367c2b131e8cb1784d74719238c09339a96edff27c5d835659e2a840c75",
+      "bytes": 5681
+    },
+    {
+      "role": "build",
+      "path": ".github/workflows/desktop-input-kotlin-control2.yml",
+      "git_blob": "db7ce7f4dc27724d5f388da4549fb9cbad12648a",
+      "sha256": "f9e62d863cf6970290fe3a8b1e6383485d6286015dac1550a70a0d67b63d8ad8",
+      "bytes": 2290
+    },
+    {
+      "role": "build",
+      "path": "gradlew",
+      "git_blob": "203529cbc6f40b75a82fe2b6a6e3f8d5bc2efd55",
+      "sha256": "e01b5c97892572c82405c02b96a3382379100e7d825ce7c48883d95c26928750",
+      "bytes": 8678
+    },
+    {
+      "role": "build",
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "git_blob": "eddabd2eef8d94a5437d6168ff9c87a78ff725b3",
+      "sha256": "7a9ce74cff467ca1bf60a4fcd9f05185acceda4d0f382434d393e17864262c5d",
+      "bytes": 47505
+    },
+    {
+      "role": "build",
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "git_blob": "b1c2468dd8de3dc5f933b930bc14b67e3cd52415",
+      "sha256": "fe7efbcfecf51c6f046eeb53d5543e103215db4c160babfc98d6bafef0662e02",
+      "bytes": 339
+    }
+  ],
+  "cloud": {
+    "source_sha": "8c2ddd7581918c5674095db1611ed67b4e7c3e12",
+    "run_id": "46780826226",
+    "attempt": "1",
+    "job_id": 143118268028,
+    "conclusion": "success",
+    "artifact_id": 15556338881,
+    "artifact_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46780826226/artifacts/15556338881",
+    "api_size": 22434,
+    "sha256": "452a871862150b30d36e713177d78e6ec51f5dd610fa6de38fdb3c18d0f71602",
+    "crc": "all_passed",
+    "members": [
+      {
+        "path": "commands.json",
+        "bytes": 1259,
+        "compressed_bytes": 414,
+        "crc32": "879bc6e9"
+      },
+      {
+        "path": "expected-sources.json",
+        "bytes": 4743,
+        "compressed_bytes": 529,
+        "crc32": "cceffb86"
+      },
+      {
+        "path": "files.json",
+        "bytes": 3161,
+        "compressed_bytes": 1151,
+        "crc32": "072459e9"
+      },
+      {
+        "path": "gradle-test.log",
+        "bytes": 4857,
+        "compressed_bytes": 1519,
+        "crc32": "cf588013"
+      },
+      {
+        "path": "gradle-version.log",
+        "bytes": 1099,
+        "compressed_bytes": 557,
+        "crc32": "10a68745"
+      },
+      {
+        "path": "input-source-manifest/test.txt",
+        "bytes": 205,
+        "compressed_bytes": 101,
+        "crc32": "2ef0c5a8"
+      },
+      {
+        "path": "input-source-manifest/main.txt",
+        "bytes": 4146,
+        "compressed_bytes": 462,
+        "crc32": "3f128b2c"
+      },
+      {
+        "path": "java-version.log",
+        "bytes": 205,
+        "compressed_bytes": 135,
+        "crc32": "a7dafdcc"
+      },
+      {
+        "path": "reports/tests/test/css/base-style.css",
+        "bytes": 2819,
+        "compressed_bytes": 846,
+        "crc32": "b62ed825"
+      },
+      {
+        "path": "reports/tests/test/css/style.css",
+        "bytes": 2166,
+        "compressed_bytes": 679,
+        "crc32": "e3b57c54"
+      },
+      {
+        "path": "reports/tests/test/index.html",
+        "bytes": 2812,
+        "compressed_bytes": 883,
+        "crc32": "93804dea"
+      },
+      {
+        "path": "reports/tests/test/io.github.chenming0v0.oreach.desktop.media.client.DesktopInputMapperTest/index.html",
+        "bytes": 2882,
+        "compressed_bytes": 955,
+        "crc32": "91758e45"
+      },
+      {
+        "path": "reports/tests/test/io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest/index.html",
+        "bytes": 4661,
+        "compressed_bytes": 1194,
+        "crc32": "44fdd8ba"
+      },
+      {
+        "path": "reports/tests/test/js/report.js",
+        "bytes": 9362,
+        "compressed_bytes": 2342,
+        "crc32": "eb543010"
+      },
+      {
+        "path": "result.json",
+        "bytes": 4768,
+        "compressed_bytes": 1030,
+        "crc32": "becda3e0"
+      },
+      {
+        "path": "test-results/test/TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputMapperTest.xml",
+        "bytes": 692,
+        "compressed_bytes": 343,
+        "crc32": "b85371aa"
+      },
+      {
+        "path": "source-records.json",
+        "bytes": 16737,
+        "compressed_bytes": 4739,
+        "crc32": "d982fc7d"
+      },
+      {
+        "path": "test-results/test/TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest.xml",
+        "bytes": 1722,
+        "compressed_bytes": 533,
+        "crc32": "6e1a545d"
+      },
+      {
+        "path": "test-results/test/binary/output-events.bin",
+        "bytes": 0,
+        "compressed_bytes": 2,
+        "crc32": "00000000"
+      },
+      {
+        "path": "test-results/test/binary/results-generic.bin",
+        "bytes": 1956,
+        "compressed_bytes": 562,
+        "crc32": "0865c4f0"
+      }
+    ],
+    "local_archive": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-91e745f0\\scratch\\run-46780826226-attempt-1\\artifact.zip",
+    "source_record_count": 59,
+    "commands": [
+      {
+        "name": "java-version",
+        "argv": [
+          "java",
+          "-version"
+        ],
+        "cwd": "/home/runner/work/Chenova-Oreach/Chenova-Oreach",
+        "exit_code": 0,
+        "started_unix": 1796172015.6656604,
+        "ended_unix": 1796172017.1703787,
+        "log": "java-version.log"
+      },
+      {
+        "name": "gradle-version",
+        "argv": [
+          "bash",
+          "./gradlew",
+          "--no-daemon",
+          "--console=plain",
+          "--version"
+        ],
+        "cwd": "/home/runner/work/Chenova-Oreach/Chenova-Oreach",
+        "exit_code": 0,
+        "started_unix": 1796172017.1706715,
+        "ended_unix": 1796172022.839083,
+        "log": "gradle-version.log"
+      },
+      {
+        "name": "gradle-test",
+        "argv": [
+          "bash",
+          "./gradlew",
+          "--no-daemon",
+          "--console=plain",
+          "--stacktrace",
+          "--no-build-cache",
+          "--no-configuration-cache",
+          "--rerun-tasks",
+          "-Dorg.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8",
+          "-Pkotlin.compiler.execution.strategy=in-process",
+          "-p",
+          "tests/media/windows-client/kotlin",
+          "clean",
+          "test"
+        ],
+        "cwd": "/home/runner/work/Chenova-Oreach/Chenova-Oreach",
+        "exit_code": 0,
+        "started_unix": 1796172022.8393612,
+        "ended_unix": 1796172092.0784338,
+        "log": "gradle-test.log"
+      }
+    ],
+    "result": {
+      "status": "passed",
+      "source_sha": "8c2ddd7581918c5674095db1611ed67b4e7c3e12",
+      "repository": "chenming0v0/Chenova-Oreach",
+      "run_id": "46780826226",
+      "run_attempt": "1",
+      "runner": {
+        "RUNNER_ENVIRONMENT": "github-hosted",
+        "RUNNER_OS": "Linux",
+        "RUNNER_ARCH": "X64",
+        "RUNNER_NAME": "GitHub Actions 1000024238",
+        "ImageOS": "ubuntu24",
+        "ImageVersion": "20261122.23.1",
+        "DISPLAY": ":99"
+      },
+      "scope": "正式Kotlin队列和Mapper回归；实际平台媒体另验",
+      "methods": [
+        {
+          "class": "io.github.chenming0v0.oreach.desktop.media.client.DesktopInputMapperTest",
+          "method": "legacyMapperPreservesUnicodeChunksAndFinalRelease",
+          "seconds": 0.012,
+          "xml": "TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputMapperTest.xml",
+          "xml_sha256": "bc3915b7213177830a4e6b5826e91368aa7c659f267e2620d8c42507aeee9a7c",
+          "status": "passed"
+        },
+        {
+          "class": "io.github.chenming0v0.oreach.desktop.media.client.DesktopInputMapperTest",
+          "method": "resumedEpochAllowsHeldKeyAndDropsPausedKey",
+          "seconds": 0.328,
+          "xml": "TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputMapperTest.xml",
+          "xml_sha256": "bc3915b7213177830a4e6b5826e91368aa7c659f267e2620d8c42507aeee9a7c",
+          "status": "passed"
+        },
+        {
+          "class": "io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest",
+          "method": "drainAndReleaseClosesEnqueueWithoutPriorStopCall",
+          "seconds": 0.002,
+          "xml": "TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest.xml",
+          "xml_sha256": "fe58da356a532e1baae59241d31594749fdb8a23206c6713ee82fd5e26cb2d7e",
+          "status": "passed"
+        },
+        {
+          "class": "io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest",
+          "method": "failedSendStillReleasesOriginalTargetOnDrain",
+          "seconds": 0.003,
+          "xml": "TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest.xml",
+          "xml_sha256": "fe58da356a532e1baae59241d31594749fdb8a23206c6713ee82fd5e26cb2d7e",
+          "status": "passed"
+        },
+        {
+          "class": "io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest",
+          "method": "legacyQueueKeepsCoalescingBatchLimitAndFinalRelease",
+          "seconds": 0.004,
+          "xml": "TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest.xml",
+          "xml_sha256": "fe58da356a532e1baae59241d31594749fdb8a23206c6713ee82fd5e26cb2d7e",
+          "status": "passed"
+        },
+        {
+          "class": "io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest",
+          "method": "pauseWaitsForInFlightBatchAndRejectsAlreadyQueuedInput",
+          "seconds": 0.007,
+          "xml": "TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest.xml",
+          "xml_sha256": "fe58da356a532e1baae59241d31594749fdb8a23206c6713ee82fd5e26cb2d7e",
+          "status": "passed"
+        },
+        {
+          "class": "io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest",
+          "method": "queuedInputCannotCrossPauseAndResumeAndFreshBatchSurvives",
+          "seconds": 0.086,
+          "xml": "TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest.xml",
+          "xml_sha256": "fe58da356a532e1baae59241d31594749fdb8a23206c6713ee82fd5e26cb2d7e",
+          "status": "passed"
+        },
+        {
+          "class": "io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest",
+          "method": "queuedReleaseAllCannotCrossEpochButStopStillReleases",
+          "seconds": 0.005,
+          "xml": "TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest.xml",
+          "xml_sha256": "fe58da356a532e1baae59241d31594749fdb8a23206c6713ee82fd5e26cb2d7e",
+          "status": "passed"
+        },
+        {
+          "class": "io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest",
+          "method": "retiredTargetDropsPendingInputWithoutReportingFailure",
+          "seconds": 0.002,
+          "xml": "TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest.xml",
+          "xml_sha256": "fe58da356a532e1baae59241d31594749fdb8a23206c6713ee82fd5e26cb2d7e",
+          "status": "passed"
+        },
+        {
+          "class": "io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest",
+          "method": "stopDuringPauseReleasesWithoutReopeningRetiredInput",
+          "seconds": 0.002,
+          "xml": "TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest.xml",
+          "xml_sha256": "fe58da356a532e1baae59241d31594749fdb8a23206c6713ee82fd5e26cb2d7e",
+          "status": "passed"
+        }
+      ],
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "versions": {
+        "kotlin": "2.4.21",
+        "compose": "1.12.2",
+        "jdk": "21",
+        "gradle": "9.7.0"
+      }
+    }
+  },
+  "artifact_api": {
+    "id": 15556338881,
+    "node_id": "MDg6QXJ0aWZhY3QxNTU1NjMzODg4MQ==",
+    "name": "desktop-input-kotlin-8c2ddd7581918c5674095db1611ed67b4e7c3e12-46780826226-1",
+    "size_in_bytes": 22434,
+    "url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15556338881",
+    "archive_download_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15556338881/zip",
+    "expired": false,
+    "digest": "sha256:452a871862150b30d36e713177d78e6ec51f5dd610fa6de38fdb3c18d0f71602",
+    "created_at": "2026-12-02T00:41:33Z",
+    "updated_at": "2026-12-02T00:41:33Z",
+    "expires_at": "2027-03-02T00:40:08Z",
+    "workflow_run": {
+      "id": 46780826226,
+      "repository_id": 1475747495,
+      "head_repository_id": 1475747495,
+      "head_branch": "codex/desktop-input-kotlin-cloud",
+      "head_sha": "8c2ddd7581918c5674095db1611ed67b4e7c3e12"
+    }
+  },
+  "artifact_files": [
+    {
+      "path": "commands.json",
+      "bytes": 1259,
+      "sha256": "bff57a3102f1177737e3216ab689ce240d324f7f0b8408d77f2cc4d33b61c07e"
+    },
+    {
+      "path": "expected-sources.json",
+      "bytes": 4743,
+      "sha256": "cd9d36b38251df415b9c3711c36785e4b16e03a53c00f0f3c87b8b8d35a1d887"
+    },
+    {
+      "path": "gradle-test.log",
+      "bytes": 4857,
+      "sha256": "b694f0565baebf9aafd392877f4eb1dcf252999941e0f39ccd28b57aa3550e3e"
+    },
+    {
+      "path": "gradle-version.log",
+      "bytes": 1099,
+      "sha256": "dd64b15e9782ca049721bb63e8312e9503d10ea3e89c8828621c661c82d0e1b1"
+    },
+    {
+      "path": "input-source-manifest/main.txt",
+      "bytes": 4146,
+      "sha256": "96b281c4d7b6b1c00435af5c3b5bef10682af9b4217d0ecb58debececfe00a25"
+    },
+    {
+      "path": "input-source-manifest/test.txt",
+      "bytes": 205,
+      "sha256": "204763c001c3d1f21d5b87fb9b8702b65cd6823d4cddfdc17e873acfc6d4cadb"
+    },
+    {
+      "path": "java-version.log",
+      "bytes": 205,
+      "sha256": "8a710a5f14701a0b8dd97ae64ae9e2e7951078fe036190b0b59d37a51fb9ef7c"
+    },
+    {
+      "path": "reports/tests/test/css/base-style.css",
+      "bytes": 2819,
+      "sha256": "57e77adec7c2caa9fea27fe15eb69f426edb930cc59ec48158457d7d07dbe4b5"
+    },
+    {
+      "path": "reports/tests/test/css/style.css",
+      "bytes": 2166,
+      "sha256": "caee7b8535e0ae835c5fa62c7d97d3d79621792a7e626ecf7cab6077db85f9d7"
+    },
+    {
+      "path": "reports/tests/test/index.html",
+      "bytes": 2812,
+      "sha256": "1fee777d82db8d45c04b2608628354df2b9fbc66677cf41ca08b6e3279a53ccc"
+    },
+    {
+      "path": "reports/tests/test/io.github.chenming0v0.oreach.desktop.media.client.DesktopInputMapperTest/index.html",
+      "bytes": 2882,
+      "sha256": "50ae8d50a76a3a4e99abbbcad0a2661b399fa130e402911521e3ecb7c0fc7cfa"
+    },
+    {
+      "path": "reports/tests/test/io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest/index.html",
+      "bytes": 4661,
+      "sha256": "d42b42d36eb7d60d7be0c2131e0c5c50a08acc7d00dad93006f9fed43a35eaf5"
+    },
+    {
+      "path": "reports/tests/test/js/report.js",
+      "bytes": 9362,
+      "sha256": "1bbaf1762dcdd4f5b1f8f7ad9b398d24e53fdf12f9ddcd4c4c785458ecf4badd"
+    },
+    {
+      "path": "result.json",
+      "bytes": 4768,
+      "sha256": "68c9c2cfcd5fd6cd61f9b2dddb7604761b42c729ab788141e8c8886e1de3a3dc"
+    },
+    {
+      "path": "source-records.json",
+      "bytes": 16737,
+      "sha256": "8d84f8a491c0f0ce8b2a275c7e727f400a4115c43945156b763e08b2019a2698"
+    },
+    {
+      "path": "test-results/test/TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputMapperTest.xml",
+      "bytes": 692,
+      "sha256": "bc3915b7213177830a4e6b5826e91368aa7c659f267e2620d8c42507aeee9a7c"
+    },
+    {
+      "path": "test-results/test/TEST-io.github.chenming0v0.oreach.desktop.media.client.DesktopInputQueueTest.xml",
+      "bytes": 1722,
+      "sha256": "fe58da356a532e1baae59241d31594749fdb8a23206c6713ee82fd5e26cb2d7e"
+    },
+    {
+      "path": "test-results/test/binary/output-events.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "test-results/test/binary/results-generic.bin",
+      "bytes": 1956,
+      "sha256": "1045791083ab2e2b20376fab3cd7c2e013979030db844c52b8b4645a1303c5f6"
+    }
+  ],
+  "full_logs": [
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-91e745f0/scratch/run-46780826226-attempt-1/artifact/java-version.log",
+      "bytes": 205,
+      "sha256": "8a710a5f14701a0b8dd97ae64ae9e2e7951078fe036190b0b59d37a51fb9ef7c"
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-91e745f0/scratch/run-46780826226-attempt-1/artifact/gradle-version.log",
+      "bytes": 1099,
+      "sha256": "dd64b15e9782ca049721bb63e8312e9503d10ea3e89c8828621c661c82d0e1b1"
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-91e745f0/scratch/run-46780826226-attempt-1/artifact/gradle-test.log",
+      "bytes": 4857,
+      "sha256": "b694f0565baebf9aafd392877f4eb1dcf252999941e0f39ccd28b57aa3550e3e"
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-91e745f0/scratch/run-46780826226-attempt-1/job.log",
+      "bytes": 31330,
+      "sha256": "22c17cfffb341c7aa6fb827792f5f80e45be20b497421e96fcabd1fe17379f81"
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-91e745f0/scratch/previous-kotlin-job.log",
+      "bytes": 21470,
+      "sha256": "a147f77bc542ca5c5266c8901f22dee67341cb9e99d66e07d5648246a8c74c2d"
+    }
+  ],
+  "static": {
+    "checks": [
+      "全部修改文件UTF-8/LF、Python AST通过",
+      "workflow精确分支、hosted、只读权限、固定Action SHA通过",
+      "YAML解析通过",
+      "全部实际production/test源等于基线blob，正式测试8+2方法完整",
+      "完整client/domain及EnginePort真实源码引用、共享import闭包通过",
+      "合成证据仅验证拒绝逻辑，25项负例全部拒绝；非Kotlin运行"
+    ],
+    "negative_fixtures": [
+      "nonzero-1",
+      "nonzero-137",
+      "compileKotlin-NO-SOURCE",
+      "compileKotlin-UP-TO-DATE",
+      "compileKotlin-FROM-CACHE",
+      "compileKotlin-SKIPPED",
+      "compileTestKotlin-NO-SOURCE",
+      "compileTestKotlin-UP-TO-DATE",
+      "compileTestKotlin-FROM-CACHE",
+      "compileTestKotlin-SKIPPED",
+      "test-NO-SOURCE",
+      "test-UP-TO-DATE",
+      "test-FROM-CACHE",
+      "test-SKIPPED",
+      "prior-HTTP429-log",
+      "suite-failures",
+      "suite-errors",
+      "suite-skipped",
+      "method-failure",
+      "method-error",
+      "method-skipped",
+      "missing",
+      "duplicate",
+      "foreign",
+      "missing-real-source"
+    ],
+    "sources": {
+      "main": [
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/EnginePort.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/AccountControl.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/AccountState.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/AccountStore.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/BackendClient.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ConnectionState.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ConnectionStore.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ControlPlaneClient.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ControlPlaneModels.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ControlSessionStore.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamConfiguration.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamController.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamInputBarrier.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamJson.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamObservation.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamOptions.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamState.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamStatus.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamStatusJson.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/DeviceLibrary.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Devices.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/EngineJson.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Identities.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Latency.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/MediaPlatformPort.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/MediaState.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/MediaStore.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/PasswordDisplayResult.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/PeerTrustStore.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Preferences.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/PresentedFrameRate.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/RouteDiscovery.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/Routes.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/ServerProfiles.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfiguration.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfigurationOwner.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfigurationPolicy.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/StreamConfigurationStore.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailnetApprovalStore.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailnetMediaSession.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailscaleState.kt",
+        "app/src/commonMain/kotlin/io/github/chenming0v0/oreach/domain/TailscaleStore.kt",
+        "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopImeRequests.kt",
+        "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputMapper.kt",
+        "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputQueue.kt",
+        "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaFullscreen.kt",
+        "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaLifecycle.kt",
+        "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaRegistry.kt",
+        "desktopApp/src/main/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopMediaView.kt"
+      ],
+      "test": [
+        "desktopApp/src/test/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputMapperTest.kt",
+        "desktopApp/src/test/kotlin/io/github/chenming0v0/oreach/desktop/media/client/DesktopInputQueueTest.kt"
+      ]
+    },
+    "main_count": 49,
+    "test_file_count": 2,
+    "changes": [
+      {
+        "path": "tests/media/windows-client/kotlin/build.gradle.kts",
+        "sha256": "23a52deec4257b07290e537542641d2c92520c5003f68ad3e16116cff7b8f6d6"
+      },
+      {
+        "path": "tests/media/windows-client/kotlin/input_evidence.py",
+        "sha256": "7e5bd367c2b131e8cb1784d74719238c09339a96edff27c5d835659e2a840c75"
+      },
+      {
+        "path": "tests/media/windows-client/kotlin/cloud_run.py",
+        "sha256": "d9e5e7936573d5babe422f3e47d86815161b7482df392e4c8a6c69e45b7fde45"
+      },
+      {
+        "path": ".github/workflows/desktop-input-kotlin-control2.yml",
+        "sha256": "f9e62d863cf6970290fe3a8b1e6383485d6286015dac1550a70a0d67b63d8ad8"
+      }
+    ]
+  },
+  "prior_failure": {
+    "source_sha": "08fc7ffb3643e3ffbc1120e6a273dde0402476d3",
+    "run_id": 46779059867,
+    "attempt": 1,
+    "job_id": 143113557147,
+    "classification": "Maven插件BOM下载HTTP429，未进入源码编译",
+    "artifact": {
+      "api": {
+        "id": 15555657623,
+        "node_id": "MDg6QXJ0aWZhY3QxNTU1NTY1NzYyMw==",
+        "name": "media-kotlin-46779059867-1",
+        "size_in_bytes": 10140,
+        "url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15555657623",
+        "archive_download_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15555657623/zip",
+        "expired": false,
+        "digest": "sha256:d522fcde59570e022dc65f5d2bf168679c27f447929c8ab5c233ad10793d3aa4",
+        "created_at": "2026-12-02T00:31:43Z",
+        "updated_at": "2026-12-02T00:31:43Z",
+        "expires_at": "2027-03-02T00:27:36Z",
+        "workflow_run": {
+          "id": 46779059867,
+          "repository_id": 1475747495,
+          "head_repository_id": 1475747495,
+          "head_branch": "dev",
+          "head_sha": "08fc7ffb3643e3ffbc1120e6a273dde0402476d3"
+        }
+      },
+      "local_path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-91e745f0\\scratch\\original-artifact.zip",
+      "sha256": "d522fcde59570e022dc65f5d2bf168679c27f447929c8ab5c233ad10793d3aa4",
+      "crc": "all_passed",
+      "members": [
+        {
+          "path": "BUILD-INFO.json",
+          "bytes": 8668,
+          "crc32": "76918fac"
+        },
+        {
+          "path": "SHA256SUMS",
+          "bytes": 250,
+          "crc32": "219f0e20"
+        },
+        {
+          "path": "SUMMARY-BUILD-INFO.json",
+          "bytes": 8668,
+          "crc32": "76918fac"
+        },
+        {
+          "path": "compile.log",
+          "bytes": 2366,
+          "crc32": "9ccba84f"
+        }
+      ]
+    },
+    "log": {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-91e745f0/scratch/previous-kotlin-job.log",
+      "bytes": 21470,
+      "sha256": "a147f77bc542ca5c5266c8901f22dee67341cb9e99d66e07d5648246a8c74c2d"
+    }
+  },
+  "parent_delta": {
+    "pick_commit": "8c2ddd7581918c5674095db1611ed67b4e7c3e12",
+    "prerequisite": "父候选需具备基线ac94767cf3ff850fbe13a6885c845d7493f07a4a中的真实client/domain/EnginePort及正式两测试；无需额外公共依赖提交。",
+    "build": "独立Kotlin模块新增真实domain/EnginePort闭包和正式两测试源集；保留完整client目录。",
+    "new_workflow": ".github/workflows/desktop-input-kotlin-control2.yml",
+    "allowed_branches": [
+      "dev",
+      "main",
+      "codex/desktop-input-kotlin-cloud"
+    ],
+    "media_control2": "原kotlin job的compileKotlin命令保持即可，自动消费修复后的源集；新增独立workflow实际test。",
+    "windows_control2": "正式打包流程的95项普通+1项条件JUnit仍按原流程执行；本任务10项早期回归不能替代。",
+    "source_locks_catalog": "无delta。",
+    "new_candidate": "父集成后的新SHA由新workflow生成对应源码与run/attempt证据。"
+  },
+  "scope": "正式Kotlin生产源码编译与真实Queue/Mapper十项回归；平台媒体、完整95+1测试与真实视频另验。",
+  "local_operations": "Git/Python静态解析、文件/hash/归档验证及GitHub编排；编译与JUnit只在hosted runner运行。",
+  "execution_attempts": [
+    {
+      "run_id": 46780826226,
+      "attempt": 1,
+      "source_sha": "8c2ddd7581918c5674095db1611ed67b4e7c3e12",
+      "conclusion": "success",
+      "trigger": "push"
+    }
+  ],
+  "parent_report_policy": "只新增本MD与JSON，未提交父仓；未派生或联系其他代理。"
+}

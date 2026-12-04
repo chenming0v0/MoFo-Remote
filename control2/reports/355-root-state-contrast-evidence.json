@@ -1,0 +1,354 @@
+{
+  "run_url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46737389459",
+  "run_id": 46737389459,
+  "attempt": 1,
+  "source_sha": "c656c81af5f66fead419fc7805460e054f939512",
+  "oreach_sha": "71a4df200c0598da40a419c9f1cc0418111d10b6",
+  "artifact_id": 15537460025,
+  "artifact_bytes": 149049,
+  "artifact_sha256": "143b3873a6508c0c6a0460799fb0eb9d22ed5e7dc5bc9c56e256ed6d380b22ad",
+  "archive_crc_verified": true,
+  "all_artifact_hashes_verified": true,
+  "tracked_source_files_verified": 2046,
+  "git_attribute_filtered_files": [
+    "design-preview/gradlew.bat",
+    "Chenova-Oreach/gradlew.bat"
+  ],
+  "restoration_verified": true,
+  "positive": {
+    "phase": "positive",
+    "returncode": 0,
+    "counts": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "phoneRootPropagatesTwoAsyncUpdatesAfterFirstComposition[wasmJs, browser, ChromeHeadless145.0.0.0, Linux0.0.0]",
+        "platform": "android",
+        "status": "passed"
+      },
+      {
+        "name": "desktopRootPropagatesTwoAsyncUpdatesAfterFirstComposition[wasmJs, browser, ChromeHeadless145.0.0.0, Linux0.0.0]",
+        "platform": "windows",
+        "status": "passed"
+      }
+    ],
+    "log_sha256": "b9a47a6a84061f3e05ade643167f221eb56fffc8ec1d09ae6e4d21e796708343",
+    "xml_sha256": {
+      "TEST-wasmJsBrowserTest.io.github.chenming0v0.oreach.preview.ComposeRootStateRegressionTest.xml": "40c6cc5560896515f5e51d85eede5446567b448d36a8fdb487bf32a4db256729"
+    }
+  },
+  "negative": {
+    "phase": "negative",
+    "returncode": 1,
+    "counts": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "phoneRootPropagatesTwoAsyncUpdatesAfterFirstComposition[wasmJs, browser, ChromeHeadless145.0.0.0, Linux0.0.0]",
+        "platform": "android",
+        "status": "failed",
+        "assertion": "android：家庭账号 继续传播到正式页面模型槽",
+        "runtime_slot": 1,
+        "stalled_slot": 0,
+        "states": [
+          {
+            "slot": 0,
+            "now_millis": 1796156975796,
+            "account_now_seconds": 1796156975,
+            "account_loaded": false,
+            "account_busy": true,
+            "account_error_code": null,
+            "display_identity_id": null,
+            "ordered_identity_ids": [],
+            "identities": [],
+            "profiles": [],
+            "account_device_count": 0,
+            "projected_device_count": 0,
+            "phone_device_count": 0,
+            "desktop_device_count": 0,
+            "online_device_count": 0,
+            "devices": [],
+            "engine_ready": false,
+            "direct_udp": false,
+            "connection_busy": false,
+            "connection_error_code": null,
+            "routes_busy": false,
+            "route_error_code": null,
+            "route_target": null,
+            "effective_route_id": null,
+            "available_route_count": 0,
+            "dialable_line_count": 0,
+            "tailscale_initialized": false,
+            "tailscale_logged_in": false,
+            "tailscale_error_code": null
+          },
+          {
+            "slot": 1,
+            "now_millis": 1796156978067,
+            "account_now_seconds": 1796156976,
+            "account_loaded": true,
+            "account_busy": true,
+            "account_error_code": null,
+            "display_identity_id": "1",
+            "ordered_identity_ids": [
+              "1"
+            ],
+            "identities": [
+              {
+                "id": "1",
+                "source": "SelfHosted",
+                "status": "Valid",
+                "expires_at_seconds": 1796160575,
+                "valid_at_account_time": true,
+                "valid_at_ui_time": true
+              }
+            ],
+            "profiles": [
+              {
+                "id": "1",
+                "source": "SelfHosted",
+                "server_present": true,
+                "server_device_count": 2,
+                "server_loaded_at_millis": 1796156978066,
+                "server_error_code": null,
+                "control_registered": true,
+                "control_expires_at_seconds": 1796160577,
+                "control_usable": true,
+                "control_error_code": null,
+                "session_count": 0,
+                "account_device_count": 2,
+                "projected_device_count": 2,
+                "devices": [
+                  {
+                    "id": "476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7",
+                    "profile_id": "1",
+                    "online_flag": true,
+                    "lease_expires_at_seconds": 1796157067,
+                    "online_at_ui_time": true
+                  },
+                  {
+                    "id": "235df67be1a03b6ab2e1a6c199258fa809f2fc0e8cf936f55d0d5982471cdc3c",
+                    "profile_id": "1",
+                    "online_flag": true,
+                    "lease_expires_at_seconds": 1796156917,
+                    "online_at_ui_time": false
+                  }
+                ]
+              },
+              {
+                "id": "demo-official",
+                "source": "Official",
+                "server_present": false,
+                "server_device_count": 0,
+                "server_loaded_at_millis": null,
+                "server_error_code": null,
+                "control_registered": false,
+                "control_expires_at_seconds": null,
+                "control_usable": false,
+                "control_error_code": null,
+                "session_count": 0,
+                "account_device_count": 0,
+                "projected_device_count": 0,
+                "devices": []
+              }
+            ],
+            "account_device_count": 2,
+            "projected_device_count": 2,
+            "phone_device_count": 2,
+            "desktop_device_count": 2,
+            "online_device_count": 1,
+            "devices": [
+              {
+                "key": "profile:1:1:64:476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7",
+                "id": "476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7",
+                "profile_id": "1",
+                "online": true,
+                "source_key": "server:1"
+              },
+              {
+                "key": "profile:1:1:64:235df67be1a03b6ab2e1a6c199258fa809f2fc0e8cf936f55d0d5982471cdc3c",
+                "id": "235df67be1a03b6ab2e1a6c199258fa809f2fc0e8cf936f55d0d5982471cdc3c",
+                "profile_id": "1",
+                "online": false,
+                "source_key": "server:1"
+              }
+            ],
+            "engine_ready": true,
+            "direct_udp": false,
+            "connection_busy": false,
+            "connection_error_code": null,
+            "routes_busy": false,
+            "route_error_code": null,
+            "route_target": null,
+            "effective_route_id": null,
+            "available_route_count": 0,
+            "dialable_line_count": 0,
+            "tailscale_initialized": false,
+            "tailscale_logged_in": false,
+            "tailscale_error_code": null
+          }
+        ]
+      },
+      {
+        "name": "desktopRootPropagatesTwoAsyncUpdatesAfterFirstComposition[wasmJs, browser, ChromeHeadless145.0.0.0, Linux0.0.0]",
+        "platform": "windows",
+        "status": "failed",
+        "assertion": "windows：家庭账号 继续传播到正式页面模型槽",
+        "runtime_slot": 1,
+        "stalled_slot": 0,
+        "states": [
+          {
+            "slot": 0,
+            "now_millis": 1796156988415,
+            "account_now_seconds": 1796156988,
+            "account_loaded": false,
+            "account_busy": true,
+            "account_error_code": null,
+            "display_identity_id": null,
+            "ordered_identity_ids": [],
+            "identities": [],
+            "profiles": [],
+            "account_device_count": 0,
+            "projected_device_count": 0,
+            "phone_device_count": 0,
+            "desktop_device_count": 0,
+            "online_device_count": 0,
+            "devices": [],
+            "engine_ready": false,
+            "direct_udp": false,
+            "connection_busy": false,
+            "connection_error_code": null,
+            "routes_busy": false,
+            "route_error_code": null,
+            "route_target": null,
+            "effective_route_id": null,
+            "available_route_count": 0,
+            "dialable_line_count": 0,
+            "tailscale_initialized": false,
+            "tailscale_logged_in": false,
+            "tailscale_error_code": null
+          },
+          {
+            "slot": 1,
+            "now_millis": 1796156989694,
+            "account_now_seconds": 1796156988,
+            "account_loaded": true,
+            "account_busy": true,
+            "account_error_code": null,
+            "display_identity_id": "1",
+            "ordered_identity_ids": [
+              "1"
+            ],
+            "identities": [
+              {
+                "id": "1",
+                "source": "SelfHosted",
+                "status": "Valid",
+                "expires_at_seconds": 1796160588,
+                "valid_at_account_time": true,
+                "valid_at_ui_time": true
+              }
+            ],
+            "profiles": [
+              {
+                "id": "1",
+                "source": "SelfHosted",
+                "server_present": true,
+                "server_device_count": 2,
+                "server_loaded_at_millis": 1796156989693,
+                "server_error_code": null,
+                "control_registered": true,
+                "control_expires_at_seconds": 1796160589,
+                "control_usable": true,
+                "control_error_code": null,
+                "session_count": 0,
+                "account_device_count": 2,
+                "projected_device_count": 2,
+                "devices": [
+                  {
+                    "id": "476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7",
+                    "profile_id": "1",
+                    "online_flag": true,
+                    "lease_expires_at_seconds": 1796157079,
+                    "online_at_ui_time": true
+                  },
+                  {
+                    "id": "235df67be1a03b6ab2e1a6c199258fa809f2fc0e8cf936f55d0d5982471cdc3c",
+                    "profile_id": "1",
+                    "online_flag": true,
+                    "lease_expires_at_seconds": 1796156929,
+                    "online_at_ui_time": false
+                  }
+                ]
+              },
+              {
+                "id": "demo-official",
+                "source": "Official",
+                "server_present": false,
+                "server_device_count": 0,
+                "server_loaded_at_millis": null,
+                "server_error_code": null,
+                "control_registered": false,
+                "control_expires_at_seconds": null,
+                "control_usable": false,
+                "control_error_code": null,
+                "session_count": 0,
+                "account_device_count": 0,
+                "projected_device_count": 0,
+                "devices": []
+              }
+            ],
+            "account_device_count": 2,
+            "projected_device_count": 2,
+            "phone_device_count": 2,
+            "desktop_device_count": 2,
+            "online_device_count": 1,
+            "devices": [
+              {
+                "key": "profile:1:1:64:476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7",
+                "id": "476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7",
+                "profile_id": "1",
+                "online": true,
+                "source_key": "server:1"
+              },
+              {
+                "key": "profile:1:1:64:235df67be1a03b6ab2e1a6c199258fa809f2fc0e8cf936f55d0d5982471cdc3c",
+                "id": "235df67be1a03b6ab2e1a6c199258fa809f2fc0e8cf936f55d0d5982471cdc3c",
+                "profile_id": "1",
+                "online": false,
+                "source_key": "server:1"
+              }
+            ],
+            "engine_ready": true,
+            "direct_udp": false,
+            "connection_busy": false,
+            "connection_error_code": null,
+            "routes_busy": false,
+            "route_error_code": null,
+            "route_target": null,
+            "effective_route_id": null,
+            "available_route_count": 0,
+            "dialable_line_count": 0,
+            "tailscale_initialized": false,
+            "tailscale_logged_in": false,
+            "tailscale_error_code": null
+          }
+        ]
+      }
+    ],
+    "log_sha256": "512280aa9cfa2dfdcd51223b19e8886802021a86e376a37d5287952493f6489b",
+    "xml_sha256": {
+      "TEST-wasmJsBrowserTest.io.github.chenming0v0.oreach.preview.ComposeRootStateRegressionTest.xml": "862bc13a5b4adf6e1379709e8eee4498d6eb709e49572347dab6aab7435b265c"
+    }
+  },
+  "accepted": true,
+  "acceptance_scope": "正式手机与桌面根两轮异步更新及恢复旧根后的双槽停滞对照；完整原型和媒体另验"
+}

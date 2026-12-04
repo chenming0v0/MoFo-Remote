@@ -1,0 +1,113 @@
+{
+  "run_id": 46732594799,
+  "attempt": 1,
+  "source_sha": "012538b12decc6b16ce09b2f1e9fbf7b61c7edfe",
+  "conclusion": "success",
+  "url": "https://github.com/chenming0v0/Chenova-Onexus/actions/runs/46732594799",
+  "artifact_id": 15533747184,
+  "zip_sha256": "ad76b2fba38c8aa3b34b7d45ccc9e6afcbc8f8f7e2f112c888d0ecfc0d23c81e",
+  "crc": "passed",
+  "xml_sha256": "6297befbc9a101de5c4e513f747f1244cb5c422339ade45e15dde121ffca1722",
+  "suite_count": 13,
+  "testcases": 85,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "test/accounts-devices.spec.ts",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/capacity.spec.ts",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/cursors-limits.spec.ts",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/grant-migration.spec.ts",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/lease-migration.spec.ts",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/media-grant.spec.ts",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/media-lease.spec.ts",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/punch-capabilities.spec.ts",
+      "tests": "42",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/punch-ticket.spec.ts",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/punch.spec.ts",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/relay.spec.ts",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/sessions.spec.ts",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "test/shared-contract.spec.ts",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "new_punch_capability_cases": 42,
+  "production_deployed": false,
+  "default_punch_enabled": false,
+  "client_end_to_end": "pending integration"
+}

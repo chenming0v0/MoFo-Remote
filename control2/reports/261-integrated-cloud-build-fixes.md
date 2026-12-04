@@ -1,0 +1,9 @@
+# 261：共享正式界面云端编译与测试通过
+
+Oreach dev f3c2d59134f40d0b750d869f95ec4c6d9b497612 的 Shared UI control2 run 46663207453 成功。下载 artifact 15495772046（shared-ui-test-results，99516 bytes），逐份解析38类JUnit XML：233项通过、0失败、0错误、0跳过。证据摘要及每份XML的SHA-256见261-shared-ui-success.json。
+
+云端真实错误依次修复：71ee673补Canvas rotate导入、PhoneShell回调显式返回Unit；c7ce90d为输入契约测试声明RemoteInputEvent泛型；f3c2d59将RemoteMediaSlotTest从内部ControlledComposition手工applyChanges改为公开Recomposer/Composition驱动，保留画面所有权和禁输入不销毁断言。上一轮224项中唯一失败的该测试，本轮已通过。
+
+f3实际包含16文件：本测试加260任务的15个设备撤销文件。共享index并发暂存导致两部分一起提交，未改写已推历史。260已核对全部15文件hash与交付一致，主代理已全文审阅报告及关键资格、锁内身份复核、真实AccountStore结果与双端确认流程。设备撤销9项、GuideLifecycle 5项、RemoteMountInput 7项、RemoteMountProjection 5项与RemoteMediaSlot 1项均通过。后续使用git commit --only限定自有路径。
+
+这次结果覆盖共享JVM测试，正式desktopApp平台测试由266补入真实发布流程；Wasm浏览器与实际原型审图由264后续云端运行验收；正式PhoneApp双端媒体场景由263补齐。本机仅源码/文件/XML/hash验证，未运行编译或应用。

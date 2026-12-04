@@ -1,0 +1,1403 @@
+{
+  "run_id": 46729564900,
+  "run_attempt": 1,
+  "root_commit": "7dfa21abdbfa941c014e5c1b58c19bd49dd4cdc5",
+  "artifact_id": 15539025329,
+  "cases": [
+    {
+      "name": "phone-devices",
+      "archive_path": "qa/test-results/preview-android-C01-C02-C11-success-正式根与四页面/failure.aria.yml",
+      "sha256": "5ed262324164a68935c87ffc082f33a88e7cf2db257b77c5f8b646c42559f002",
+      "aria": "- text: 可控设备\n- button \"全部设备\"\n- button \"在线设备 2\"\n- button \"在线 演示家庭主机 自有\"\n- button \"在线 演示工作站 官方\"\n- button \"离线设备 2\"\n- button \"演示租约过期设备 自有\"\n- button \"演示手机 官方\"\n- button \"刷新设备\"\n- button \"加载更多 · 官方演示服务\"\n- button \"我的设备\"\n- button \"远程协助\"\n- button \"服务器\"\n- button \"我的\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "可控设备"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": "全部设备"
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": "在线设备 2"
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": "在线 演示家庭主机 自有"
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": "在线 演示工作站 官方"
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": "离线设备 2"
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": "演示租约过期设备 自有"
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": "演示手机 官方"
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "刷新设备"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "加载更多 · 官方演示服务"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "我的"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "expected_controls": {
+        "演示工作站": 1,
+        "演示家庭主机": 1,
+        "演示手机": 1,
+        "演示租约过期设备": 1,
+        "在线设备 2": 1,
+        "演示工作": 0
+      },
+      "route_dialog": false
+    },
+    {
+      "name": "desktop-devices",
+      "archive_path": "qa/test-results/preview-windows-C01-C02-C11-success-正式根与四页面/failure.aria.yml",
+      "sha256": "fff8b239693df477c0be24120f31f73361b4bfc8221f6646bacb14d78f717599",
+      "aria": "- text: 辰夕易达\n- button\n- button\n- button\n- button\n- button\n- button\n- button\n- button \"我的设备\"\n- button \"演示家庭主机\"\n- button \"演示租约过期设备\"\n- button \"演示工作站\"\n- button \"演示手机\"\n- button \"全部设备\"\n- button \"远程协助\"\n- button \"开始协助\"\n- button \"收藏设备\"\n- button \"服务器\"\n- button \"线路与登录 待选设备\"\n- button \"添加服务器\"\n- button \"设置\"\n- text: 全部设备 添加你的其他设备 在另一台设备上安装辰夕易达并登录同一个账号，就能在这里远控它。\n- button \"如何添加设备\"\n- button\n- button \"电脑 4\"\n- text: 演示 Windows 电脑 本机 引擎已就绪\n- button \"演示家庭主机 演示家庭服务器 在线\":\n  - text: 演示家庭主机 演示家庭服务器 在线\n  - button\n- button \"演示租约过期设备 演示家庭服务器 离线\":\n  - text: 演示租约过期设备 演示家庭服务器 离线\n  - button\n- button \"演示工作站 官方 在线\":\n  - text: 演示工作站 官方 在线\n  - button\n- button \"手机与平板 1\"\n- button \"演示手机 官方 离线\":\n  - text: 演示手机 官方 离线\n  - button\n- button \"加载更多设备\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "辰夕易达"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭主机"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "演示租约过期设备"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "演示工作站"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "演示手机"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "全部设备"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "开始协助"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "收藏设备"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "线路与登录 待选设备"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器"
+        },
+        {
+          "id": 20,
+          "parent": null,
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "id": 21,
+          "parent": null,
+          "role": "text",
+          "name": "全部设备 添加你的其他设备 在另一台设备上安装辰夕易达并登录同一个账号，就能在这里远控它。"
+        },
+        {
+          "id": 22,
+          "parent": null,
+          "role": "button",
+          "name": "如何添加设备"
+        },
+        {
+          "id": 23,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 24,
+          "parent": null,
+          "role": "button",
+          "name": "电脑 4"
+        },
+        {
+          "id": 25,
+          "parent": null,
+          "role": "text",
+          "name": "演示 Windows 电脑 本机 引擎已就绪"
+        },
+        {
+          "id": 26,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭主机 演示家庭服务器 在线"
+        },
+        {
+          "id": 27,
+          "parent": 26,
+          "role": "text",
+          "name": "演示家庭主机 演示家庭服务器 在线"
+        },
+        {
+          "id": 28,
+          "parent": 26,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 29,
+          "parent": null,
+          "role": "button",
+          "name": "演示租约过期设备 演示家庭服务器 离线"
+        },
+        {
+          "id": 30,
+          "parent": 29,
+          "role": "text",
+          "name": "演示租约过期设备 演示家庭服务器 离线"
+        },
+        {
+          "id": 31,
+          "parent": 29,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 32,
+          "parent": null,
+          "role": "button",
+          "name": "演示工作站 官方 在线"
+        },
+        {
+          "id": 33,
+          "parent": 32,
+          "role": "text",
+          "name": "演示工作站 官方 在线"
+        },
+        {
+          "id": 34,
+          "parent": 32,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 35,
+          "parent": null,
+          "role": "button",
+          "name": "手机与平板 1"
+        },
+        {
+          "id": 36,
+          "parent": null,
+          "role": "button",
+          "name": "演示手机 官方 离线"
+        },
+        {
+          "id": 37,
+          "parent": 36,
+          "role": "text",
+          "name": "演示手机 官方 离线"
+        },
+        {
+          "id": 38,
+          "parent": 36,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 39,
+          "parent": null,
+          "role": "button",
+          "name": "加载更多设备"
+        },
+        {
+          "id": 40,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "expected_controls": {
+        "演示工作站": 2,
+        "演示家庭主机": 2,
+        "演示手机": 2,
+        "演示租约过期设备": 2,
+        "线路与登录": 1,
+        "服务器": 1
+      },
+      "route_dialog": false
+    },
+    {
+      "name": "phone-servers",
+      "archive_path": "qa/test-results/accounts-android-C03-空表单不请求，真实登录注册后退出/failure.aria.yml",
+      "sha256": "93a5e490cf49e068d8ac5975f45fe938d13bbcb3abb549f820bd0a80f97c565b",
+      "aria": "- text: 服务器\n- button \"添加\"\n- button \"默认线路 暂无可用线路 登录官方账号、自建服务器或 Tailscale 后选择目标 去登录\"\n- text: 登录\n- button \"官方服务器 未登录 · 使用官方账号登录 登录\":\n  - text: 官方服务器 未登录 · 使用官方账号登录\n  - button \"登录\"\n- button \"Tailscale 未登录 · 授权后接入 Tailnet 登录\":\n  - text: Tailscale 未登录 · 授权后接入 Tailnet\n  - button \"登录\"\n- text: 我的服务器 1\n- button \"演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速 登录\":\n  - text: 演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速\n  - button \"登录\"\n- button \"添加服务器 粘贴 TUI 输出的地址和证书指纹，或扫码\"\n- button \"我的设备\"\n- button \"远程协助\"\n- button \"服务器\"\n- button \"我的\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "服务器"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": "添加"
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": "默认线路 暂无可用线路 登录官方账号、自建服务器或 Tailscale 后选择目标 去登录"
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "text",
+          "name": "登录"
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": "官方服务器 未登录 · 使用官方账号登录 登录"
+        },
+        {
+          "id": 5,
+          "parent": 4,
+          "role": "text",
+          "name": "官方服务器 未登录 · 使用官方账号登录"
+        },
+        {
+          "id": 6,
+          "parent": 4,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": "Tailscale 未登录 · 授权后接入 Tailnet 登录"
+        },
+        {
+          "id": 8,
+          "parent": 7,
+          "role": "text",
+          "name": "Tailscale 未登录 · 授权后接入 Tailnet"
+        },
+        {
+          "id": 9,
+          "parent": 7,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "text",
+          "name": "我的服务器 1"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速 登录"
+        },
+        {
+          "id": 12,
+          "parent": 11,
+          "role": "text",
+          "name": "演示家庭服务器 home.preview.example.invalid · 未登录 · 到服务器 · 待测速"
+        },
+        {
+          "id": 13,
+          "parent": 11,
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器 粘贴 TUI 输出的地址和证书指纹，或扫码"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "我的"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "expected_controls": {
+        "官方服务器": 1,
+        "Tailscale": 1,
+        "演示家庭服务器": 1,
+        "添加服务器": 1,
+        "服务器": 1
+      },
+      "route_dialog": false
+    },
+    {
+      "name": "phone-guide",
+      "archive_path": "qa/test-results/guide-android-C09-首次引导跨弹窗后跳过不登录/failure.aria.yml",
+      "sha256": "ae7e1c87bcc178162601b54827258434301686c897d881add8d895760c02436d",
+      "aria": "- text: 可控设备 还没有可控设备 登录后，你名下的设备会出现在这里。\n- button \"去登录\"\n- button \"我的设备\"\n- button \"远程协助\"\n- button \"服务器\"\n- button \"我的\"\n- text: 从登录开始 有三种登录方式，用一种就行，也可以都登录。\n- button \"跳过\"\n- button \"下一步 1/4\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "可控设备 还没有可控设备 登录后，你名下的设备会出现在这里。"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": "去登录"
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": "我的"
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "text",
+          "name": "从登录开始 有三种登录方式，用一种就行，也可以都登录。"
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": "跳过"
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "下一步 1/4"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "expected_controls": {
+        "下一步": 1,
+        "跳过": 1
+      },
+      "route_dialog": false
+    },
+    {
+      "name": "desktop-account",
+      "archive_path": "qa/test-results/passwords-windows-C04-密码显隐、身份隔离和离页清理/failure.aria.yml",
+      "sha256": "bfb2c3372d886eb539c5b7bc11f49bc81a32d890d88b22eb5ae38f639d601359",
+      "aria": "- text: 辰夕易达\n- button\n- button\n- button\n- button\n- button\n- button\n- button\n- button \"我的设备\"\n- button \"演示家庭主机\"\n- button \"演示租约过期设备\"\n- button \"演示工作站\"\n- button \"演示手机\"\n- button \"全部设备\"\n- button \"远程协助\"\n- button \"开始协助\"\n- button \"收藏设备\"\n- button \"服务器\"\n- button \"线路与登录 待选设备\"\n- button \"添加服务器\"\n- button \"设置\"\n- text: 全部设备 添加你的其他设备 在另一台设备上安装辰夕易达并登录同一个账号，就能在这里远控它。\n- button \"如何添加设备\"\n- button\n- button \"电脑 4\"\n- text: 演示 Windows 电脑 本机 引擎已就绪\n- button \"演示家庭主机 演示家庭服务器 在线\":\n  - text: 演示家庭主机 演示家庭服务器 在线\n  - button\n- button \"演示租约过期设备 演示家庭服务器 离线\":\n  - text: 演示租约过期设备 演示家庭服务器 离线\n  - button\n- button \"演示工作站 官方 在线\":\n  - text: 演示工作站 官方 在线\n  - button\n- button \"手机与平板 1\"\n- button \"演示手机 官方 离线\":\n  - text: 演示手机 官方 离线\n  - button\n- button \"加载更多设备\"\n- button\n- button \"官方演示账号 官方演示服务 我的账号 已登录 2 显示哪个身份 自动 线路与登录 退出全部登录\":\n  - text: 官方演示账号 官方演示服务\n  - button \"我的账号 已登录 2\"\n  - button \"显示哪个身份 自动\"\n  - button \"线路与登录\"\n  - button \"退出全部登录\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "辰夕易达"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭主机"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "演示租约过期设备"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "演示工作站"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "演示手机"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "全部设备"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "开始协助"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "收藏设备"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "线路与登录 待选设备"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器"
+        },
+        {
+          "id": 20,
+          "parent": null,
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "id": 21,
+          "parent": null,
+          "role": "text",
+          "name": "全部设备 添加你的其他设备 在另一台设备上安装辰夕易达并登录同一个账号，就能在这里远控它。"
+        },
+        {
+          "id": 22,
+          "parent": null,
+          "role": "button",
+          "name": "如何添加设备"
+        },
+        {
+          "id": 23,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 24,
+          "parent": null,
+          "role": "button",
+          "name": "电脑 4"
+        },
+        {
+          "id": 25,
+          "parent": null,
+          "role": "text",
+          "name": "演示 Windows 电脑 本机 引擎已就绪"
+        },
+        {
+          "id": 26,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭主机 演示家庭服务器 在线"
+        },
+        {
+          "id": 27,
+          "parent": 26,
+          "role": "text",
+          "name": "演示家庭主机 演示家庭服务器 在线"
+        },
+        {
+          "id": 28,
+          "parent": 26,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 29,
+          "parent": null,
+          "role": "button",
+          "name": "演示租约过期设备 演示家庭服务器 离线"
+        },
+        {
+          "id": 30,
+          "parent": 29,
+          "role": "text",
+          "name": "演示租约过期设备 演示家庭服务器 离线"
+        },
+        {
+          "id": 31,
+          "parent": 29,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 32,
+          "parent": null,
+          "role": "button",
+          "name": "演示工作站 官方 在线"
+        },
+        {
+          "id": 33,
+          "parent": 32,
+          "role": "text",
+          "name": "演示工作站 官方 在线"
+        },
+        {
+          "id": 34,
+          "parent": 32,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 35,
+          "parent": null,
+          "role": "button",
+          "name": "手机与平板 1"
+        },
+        {
+          "id": 36,
+          "parent": null,
+          "role": "button",
+          "name": "演示手机 官方 离线"
+        },
+        {
+          "id": 37,
+          "parent": 36,
+          "role": "text",
+          "name": "演示手机 官方 离线"
+        },
+        {
+          "id": 38,
+          "parent": 36,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 39,
+          "parent": null,
+          "role": "button",
+          "name": "加载更多设备"
+        },
+        {
+          "id": 40,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 41,
+          "parent": null,
+          "role": "button",
+          "name": "官方演示账号 官方演示服务 我的账号 已登录 2 显示哪个身份 自动 线路与登录 退出全部登录"
+        },
+        {
+          "id": 42,
+          "parent": 41,
+          "role": "text",
+          "name": "官方演示账号 官方演示服务"
+        },
+        {
+          "id": 43,
+          "parent": 41,
+          "role": "button",
+          "name": "我的账号 已登录 2"
+        },
+        {
+          "id": 44,
+          "parent": 41,
+          "role": "button",
+          "name": "显示哪个身份 自动"
+        },
+        {
+          "id": 45,
+          "parent": 41,
+          "role": "button",
+          "name": "线路与登录"
+        },
+        {
+          "id": 46,
+          "parent": 41,
+          "role": "button",
+          "name": "退出全部登录"
+        },
+        {
+          "id": 47,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "expected_controls": {
+        "我的账号": 1,
+        "显示哪个身份": 1,
+        "退出全部登录": 1
+      },
+      "route_dialog": false
+    },
+    {
+      "name": "desktop-assist-route",
+      "archive_path": "qa/test-results/assistance-windows-C05-协助查询携带指定账号和伙伴ID/failure.aria.yml",
+      "sha256": "48b122e846361b9db2fd6f3ea73554fea187ee30829925712bb58204cb088363",
+      "aria": "- text: 辰夕易达\n- button\n- button\n- button\n- button\n- button\n- button\n- button\n- button \"我的设备\"\n- button \"演示家庭主机\"\n- button \"演示租约过期设备\"\n- button \"演示工作站\"\n- button \"演示手机\"\n- button \"全部设备\"\n- button \"远程协助\"\n- button \"开始协助\"\n- button \"收藏设备\"\n- button \"服务器\"\n- button \"线路与登录 待选设备\"\n- button \"添加服务器\"\n- button \"设置\"\n- text: 远程协助 本设备 允许他人远程协助\n- button\n- text: 本设备 ID 4e89ce7e5a848ed1fbe448ffa92ec7d6fc95aa9b2afdc0da30a046a59ed056d7 此账号的监听已关闭。\n- button \"复制设备 ID\"\n- text: 演示家庭服务器\n- button\n- text: 4e89ce7e5a848ed1fbe448ffa92ec7d6fc95aa9b2afdc0da30a046a59ed056d7 官方演示服务\n- button\n- text: 4e89ce7e5a848ed1fbe448ffa92ec7d6fc95aa9b2afdc0da30a046a59ed056d7\n- button \"协助请求 · 0\"\n- text: 远控伙伴设备 选择伙伴所在账号，通过设备 ID 发起请求 伙伴的设备 ID\n- textbox\n- button \"连接\"\n- text: 最近连接 还没有记录\n- button \"远程控制 · 选择线路 演示家庭主机 · 自有服务器 演示家庭服务器 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速 取消 刷新 连接\":\n  - button \"远程控制 · 选择线路 演示家庭主机 · 自有服务器 演示家庭服务器 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速 取消 刷新 连接\":\n    - text: 远程控制 · 选择线路 演示家庭主机 · 自有服务器 演示家庭服务器 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速\n    - button \"取消\"\n    - button \"刷新\"\n    - button \"连接\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "辰夕易达"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭主机"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "演示租约过期设备"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "演示工作站"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "演示手机"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "全部设备"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "开始协助"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "收藏设备"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "线路与登录 待选设备"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器"
+        },
+        {
+          "id": 20,
+          "parent": null,
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "id": 21,
+          "parent": null,
+          "role": "text",
+          "name": "远程协助 本设备 允许他人远程协助"
+        },
+        {
+          "id": 22,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 23,
+          "parent": null,
+          "role": "text",
+          "name": "本设备 ID 4e89ce7e5a848ed1fbe448ffa92ec7d6fc95aa9b2afdc0da30a046a59ed056d7 此账号的监听已关闭。"
+        },
+        {
+          "id": 24,
+          "parent": null,
+          "role": "button",
+          "name": "复制设备 ID"
+        },
+        {
+          "id": 25,
+          "parent": null,
+          "role": "text",
+          "name": "演示家庭服务器"
+        },
+        {
+          "id": 26,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 27,
+          "parent": null,
+          "role": "text",
+          "name": "4e89ce7e5a848ed1fbe448ffa92ec7d6fc95aa9b2afdc0da30a046a59ed056d7 官方演示服务"
+        },
+        {
+          "id": 28,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 29,
+          "parent": null,
+          "role": "text",
+          "name": "4e89ce7e5a848ed1fbe448ffa92ec7d6fc95aa9b2afdc0da30a046a59ed056d7"
+        },
+        {
+          "id": 30,
+          "parent": null,
+          "role": "button",
+          "name": "协助请求 · 0"
+        },
+        {
+          "id": 31,
+          "parent": null,
+          "role": "text",
+          "name": "远控伙伴设备 选择伙伴所在账号，通过设备 ID 发起请求 伙伴的设备 ID"
+        },
+        {
+          "id": 32,
+          "parent": null,
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "id": 33,
+          "parent": null,
+          "role": "button",
+          "name": "连接"
+        },
+        {
+          "id": 34,
+          "parent": null,
+          "role": "text",
+          "name": "最近连接 还没有记录"
+        },
+        {
+          "id": 35,
+          "parent": null,
+          "role": "button",
+          "name": "远程控制 · 选择线路 演示家庭主机 · 自有服务器 演示家庭服务器 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速 取消 刷新 连接"
+        },
+        {
+          "id": 36,
+          "parent": 35,
+          "role": "button",
+          "name": "远程控制 · 选择线路 演示家庭主机 · 自有服务器 演示家庭服务器 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速 取消 刷新 连接"
+        },
+        {
+          "id": 37,
+          "parent": 36,
+          "role": "text",
+          "name": "远程控制 · 选择线路 演示家庭主机 · 自有服务器 演示家庭服务器 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速"
+        },
+        {
+          "id": 38,
+          "parent": 36,
+          "role": "button",
+          "name": "取消"
+        },
+        {
+          "id": 39,
+          "parent": 36,
+          "role": "button",
+          "name": "刷新"
+        },
+        {
+          "id": 40,
+          "parent": 36,
+          "role": "button",
+          "name": "连接"
+        },
+        {
+          "id": 41,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "expected_controls": {
+        "连接": 2,
+        "取消": 1,
+        "刷新": 1
+      },
+      "route_dialog": true
+    },
+    {
+      "name": "desktop-route",
+      "archive_path": "qa/test-results/control-plane-windows-C05-demo-official-媒体候选缺失不能拨号/failure.aria.yml",
+      "sha256": "eb04131e34d5edfe383b3f662bb980980e91af2e04edc92b3492b5942b6a6437",
+      "aria": "- text: 辰夕易达\n- button\n- button\n- button\n- button\n- button\n- button\n- button\n- button \"我的设备\"\n- button \"演示家庭主机\"\n- button \"演示租约过期设备\"\n- button \"演示工作站\"\n- button \"演示手机\"\n- button \"全部设备\"\n- button \"远程协助\"\n- button \"开始协助\"\n- button \"收藏设备\"\n- button \"服务器\"\n- button \"线路与登录 待选设备\"\n- button \"添加服务器\"\n- button \"设置\"\n- text: 在线 演示工作站\n- button\n- text: 01065ac0f622c3a31da586dbf53494b86ba0164be87db947b0eb35e8710cebdd 官方\n- button\n- button \"文件传输\"\n- button \"观看模式\"\n- button \"终端\"\n- button \"端口映射\"\n- button\n- text: 快速启动\n- button \"添加应用\"\n- button \"远程控制 · 选择线路 演示工作站 · 官方服务器 官方演示服务 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速 取消 刷新 连接\":\n  - button \"远程控制 · 选择线路 演示工作站 · 官方服务器 官方演示服务 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速 取消 刷新 连接\":\n    - text: 远程控制 · 选择线路 演示工作站 · 官方服务器 官方演示服务 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速\n    - button \"取消\"\n    - button \"刷新\"\n    - button \"连接\"\n- text: 演示数据 · 模拟连接",
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "role": "text",
+          "name": "辰夕易达"
+        },
+        {
+          "id": 1,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 2,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 3,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 4,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 5,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 6,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 7,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 8,
+          "parent": null,
+          "role": "button",
+          "name": "我的设备"
+        },
+        {
+          "id": 9,
+          "parent": null,
+          "role": "button",
+          "name": "演示家庭主机"
+        },
+        {
+          "id": 10,
+          "parent": null,
+          "role": "button",
+          "name": "演示租约过期设备"
+        },
+        {
+          "id": 11,
+          "parent": null,
+          "role": "button",
+          "name": "演示工作站"
+        },
+        {
+          "id": 12,
+          "parent": null,
+          "role": "button",
+          "name": "演示手机"
+        },
+        {
+          "id": 13,
+          "parent": null,
+          "role": "button",
+          "name": "全部设备"
+        },
+        {
+          "id": 14,
+          "parent": null,
+          "role": "button",
+          "name": "远程协助"
+        },
+        {
+          "id": 15,
+          "parent": null,
+          "role": "button",
+          "name": "开始协助"
+        },
+        {
+          "id": 16,
+          "parent": null,
+          "role": "button",
+          "name": "收藏设备"
+        },
+        {
+          "id": 17,
+          "parent": null,
+          "role": "button",
+          "name": "服务器"
+        },
+        {
+          "id": 18,
+          "parent": null,
+          "role": "button",
+          "name": "线路与登录 待选设备"
+        },
+        {
+          "id": 19,
+          "parent": null,
+          "role": "button",
+          "name": "添加服务器"
+        },
+        {
+          "id": 20,
+          "parent": null,
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "id": 21,
+          "parent": null,
+          "role": "text",
+          "name": "在线 演示工作站"
+        },
+        {
+          "id": 22,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 23,
+          "parent": null,
+          "role": "text",
+          "name": "01065ac0f622c3a31da586dbf53494b86ba0164be87db947b0eb35e8710cebdd 官方"
+        },
+        {
+          "id": 24,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 25,
+          "parent": null,
+          "role": "button",
+          "name": "文件传输"
+        },
+        {
+          "id": 26,
+          "parent": null,
+          "role": "button",
+          "name": "观看模式"
+        },
+        {
+          "id": 27,
+          "parent": null,
+          "role": "button",
+          "name": "终端"
+        },
+        {
+          "id": 28,
+          "parent": null,
+          "role": "button",
+          "name": "端口映射"
+        },
+        {
+          "id": 29,
+          "parent": null,
+          "role": "button",
+          "name": ""
+        },
+        {
+          "id": 30,
+          "parent": null,
+          "role": "text",
+          "name": "快速启动"
+        },
+        {
+          "id": 31,
+          "parent": null,
+          "role": "button",
+          "name": "添加应用"
+        },
+        {
+          "id": 32,
+          "parent": null,
+          "role": "button",
+          "name": "远程控制 · 选择线路 演示工作站 · 官方服务器 官方演示服务 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速 取消 刷新 连接"
+        },
+        {
+          "id": 33,
+          "parent": 32,
+          "role": "button",
+          "name": "远程控制 · 选择线路 演示工作站 · 官方服务器 官方演示服务 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速 取消 刷新 连接"
+        },
+        {
+          "id": 34,
+          "parent": 33,
+          "role": "text",
+          "name": "远程控制 · 选择线路 演示工作站 · 官方服务器 官方演示服务 direct-quic · 当前引擎尚未实现这项能力。（unsupported） 待测速"
+        },
+        {
+          "id": 35,
+          "parent": 33,
+          "role": "button",
+          "name": "取消"
+        },
+        {
+          "id": 36,
+          "parent": 33,
+          "role": "button",
+          "name": "刷新"
+        },
+        {
+          "id": 37,
+          "parent": 33,
+          "role": "button",
+          "name": "连接"
+        },
+        {
+          "id": 38,
+          "parent": null,
+          "role": "text",
+          "name": "演示数据 · 模拟连接"
+        }
+      ],
+      "expected_controls": {
+        "连接": 1,
+        "取消": 1,
+        "刷新": 1
+      },
+      "route_dialog": true
+    }
+  ]
+}

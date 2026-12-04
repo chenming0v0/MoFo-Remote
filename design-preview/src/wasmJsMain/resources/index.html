@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="Dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>辰夕易达 · 双平台交互预览</title>
+  <link rel="stylesheet" href="preview.css">
+  <script type="module" src="preview.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#devices">跳到交互原型</a>
+  <header class="intro">
+    <div><p class="eyebrow">CHENOVA / OREACH</p><h1>一套界面，两种体验。</h1>
+      <p class="subtitle">在 Windows 与 Android 视口中，体验辰夕易达的连接、账号与外观设置。</p></div>
+    <span class="badge">交互原型 · 演示数据</span>
+  </header>
+  <main>
+    <section class="toolbar" aria-label="原型控制台">
+      <div class="control"><span id="view-label">预览平台</span>
+        <div class="segmented" role="group" aria-labelledby="view-label">
+          <button data-view="both" aria-pressed="true">双平台</button>
+          <button data-view="windows" aria-pressed="false">Windows</button>
+          <button data-view="android" aria-pressed="false">Android</button>
+        </div>
+      </div>
+      <label class="control">演示场景
+        <select id="scenario">
+          <option value="signed-out">未登录</option><option value="success">双身份与设备列表</option>
+          <option value="multi-identity">官方与两个自建身份</option><option value="password-visibility">账号密码显隐</option>
+          <option value="self-only">仅自建身份</option><option value="stale-identity">官方失效回退</option>
+          <option value="devices-empty">已登录但无设备</option><option value="empty">无自建配置</option>
+          <option value="account-error">账号验证失败</option><option value="account-recovery">首次失败后重试成功</option>
+          <option value="tailscale-only">登录 Tailscale</option><option value="tailnet-media">Tailnet 远控申请</option>
+          <option value="tailnet-media-expired">Tailnet 批准过期</option>
+        </select>
+      </label>
+      <label class="control">初始外观
+        <select id="theme"><option value="Dark">深色</option><option value="Light">浅色</option><option value="System">跟随系统</option></select>
+      </label>
+      <button id="reset" class="secondary">重置演示</button>
+    </section>
+    <aside class="guide" aria-label="操作说明">
+      <div><strong>从设备与身份开始</strong><p id="scenario-help">从未登录开始，操作正式手机或桌面页面。</p></div>
+      <nav aria-label="资源对照"><a href="app.html?platform=android&amp;entry=glyphs&amp;theme=Dark&amp;glyphPage=0">图标图集</a> · <a href="app.html?entry=images&amp;theme=Light">原型图片</a> · <a href="reference/index.html?platform=android&amp;scenario=signed-out&amp;theme=Dark">参考原型</a></nav>
+    </aside>
+    <p class="disclosure">正式应用共源界面，设备、连接与账号均为演示数据，刷新后恢复所选场景。登录与 Auth Key 可填写任意非空演示值，授权链接为演示占位。远程画面、声音与输入控制尚未开放。</p>
+    <section id="devices" class="devices" data-view="both" aria-label="双平台交互原型">
+      <article class="device windows" data-platform="windows">
+        <div class="device-label"><h2>Windows</h2><span>1440 × 900 · 应用视口</span></div>
+        <div class="frame-stage"><div class="frame-shell">
+          <div class="window-bar" aria-hidden="true"><span>辰夕易达</span><span>演示窗口</span></div>
+          <iframe id="windows-preview" title="Windows 辰夕易达交互原型（演示数据）" width="1440" height="900"></iframe>
+        </div></div>
+        <a class="open-preview" data-platform="windows" target="_blank" rel="noopener">打开完整视口 ↗</a>
+      </article>
+      <article class="device android" data-platform="android">
+        <div class="device-label"><h2>Android</h2><span>390 × 844 · 应用视口</span></div>
+        <div class="frame-stage"><div class="frame-shell">
+          <div class="phone-safe-top" aria-hidden="true"><span>9:41</span><span class="camera"></span><span>100%</span></div>
+          <iframe id="android-preview" title="Android 辰夕易达交互原型（演示数据）" width="390" height="844"></iframe>
+          <div class="phone-safe-bottom" aria-hidden="true"><span></span></div>
+        </div></div>
+        <a class="open-preview" data-platform="android" target="_blank" rel="noopener">打开完整视口 ↗</a>
+      </article>
+    </section>
+  </main>
+  <footer><p>两种视口共享应用页面、miuix 组件与主题。切换场景或初始外观会重新开始演示；平台切换保留当前操作。</p>
+    <nav aria-label="预览资料"><a href="BUILD-INFO.json">构建版本</a><a href="sources.zip">对应源码</a><a href="legal/THIRD-PARTY-NOTICES.md">许可证与依赖</a></nav>
+  </footer>
+</body>
+</html>

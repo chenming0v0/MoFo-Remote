@@ -1,0 +1,11 @@
+# 359：共享启动配置合同与正式控件接线
+
+主代理实施。已全文复审350及351/352，350完成并关闭。344实际独占phone/desktop/theme和preview，明确不写UiFormalRemoteMount、RemoteSessionContract、domain和平台媒体，因此本任务可直接处理不重叠的domain/ui/session/ui/integration，无须等待344。357独占扫码，356独占ticketed协议；本任务不写它们范围。
+
+从Oreach71a4df2建立.temp/agent-worktrees/oreach-359-stream-contract，分支codex/shared-stream-configuration。源码前先读当前MediaPlatformPort/MediaStore/MediaState、真实双方options和正式UI配置入口，检查LF/diff。第一提交提供稳定应用内部模型、可选port、共用参数策略及状态owner、MediaStore收集/隔离错误和针对性commonTest；现有v1 JSON与冻结ABI不变。确切提交SHA写回351/352后再派两平台，主代理继续第二提交的正式下次连接UI接线与测试，避免平台等待互相写共享文件。
+
+默认H264/720p30/8000kbps、8bit SDR、1024及现有音频不变。候选30/60/90/120/144按整个tuple逐条能力交集；网络预算产品策略2000–20000kbps，自动/高清8000、超清14000，原画30000不可静默裁剪。偏好保存不代表已支持或已生效；启动第一次await之前冻结submitted，之后保存只影响next。OperationAccepted/首帧分别Submitted/StreamingUnconfirmed，缺远端实际参数时confirmed保持null。旧session/generation/attempt/target与关闭后的迟到结果不能写回。当前会话changeCurrent总Unsupported并保持当前流，不进MediaStore通用异常stop。
+
+公共模型/接口按350第7节细化到实际源码，分小文件：StreamConfiguration.kt、StreamConfigurationPolicy.kt、StreamConfigurationOwner.kt、StreamConfigurationStore.kt；MediaPlatformPort新增默认null getter，MediaUiState保存配置观察，MediaStore收集并提供独立操作。使用StateFlow原子更新确保跨线程保存/启动冻结。正式UI显式标“下次连接”，FPS和质量由同一策略目录生成并有逐项禁用原因；实测FPS继续使用PresentedFrameRate。平台实现缺失时入口保持准确不可用。
+
+针对性测试：默认与单位/范围，不能拼接能力，偏好与提交隔离、旧attempt与target拒绝，关闭/失败生命周期，Unsupported不触发stop，双端控件同源目录/范围且无假确认。只写Kotlin测试交云端；本机只允许Python静态/内存/文件/归档/hash、Git/GitHub，禁止编译/应用/媒体/浏览器。提交前精确diff和LF检查；用限定路径commit，保留原WIP。不派生本任务子代理；主代理只通过已持久化351/352派平台任务，不修改运行代理范围。

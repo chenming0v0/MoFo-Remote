@@ -1,0 +1,194 @@
+/* 扫一扫（手机）：整屏取景，扫到后从底部升起预览 */
+
+.scan {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  background: radial-gradient(120% 70% at 50% 40%, #1d2434 0, #0b0d13 60%, #050609 100%);
+  animation: fade .3s var(--ease-out);
+}
+
+.scan.still {
+  animation: none;
+}
+
+.scan .statusbar,
+.scan-head {
+  align-self: stretch;
+}
+
+.scan-head {
+  position: relative;
+  flex: none;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+
+.scan-back {
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+/* 取景框：四个角 + 上下扫的光线，中间是镜头里的示意二维码 */
+.scan-view {
+  position: relative;
+  flex: none;
+  width: 236px;
+  height: 236px;
+  margin-top: 84px;
+}
+
+.scan-view .c {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--primary);
+}
+
+.scan-view .tl { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 12px; }
+.scan-view .tr { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 12px; }
+.scan-view .bl { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 12px; }
+.scan-view .br { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 12px; }
+
+.scan-code {
+  position: absolute;
+  inset: 40px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f4f5f7;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .5);
+  transform: rotate(-4deg);
+  animation: scan-drift 5s var(--ease-io) infinite alternate;
+}
+
+.scan-code svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes scan-drift {
+  to { transform: rotate(-2deg) translate(4px, -3px); }
+}
+
+.scan-line {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary) 30%, #9cc2ff 50%, var(--primary) 70%, transparent);
+  box-shadow: 0 0 14px 1px var(--primary);
+  animation: scan-sweep 2.2s var(--ease-io) infinite;
+}
+
+@keyframes scan-sweep {
+  0% { transform: translateY(0); opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { transform: translateY(214px); opacity: 0; }
+}
+
+.scan-ok {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: 50%;
+  display: none;
+  place-items: center;
+  background: var(--good);
+  box-shadow: 0 0 0 7px rgba(47, 196, 107, .28);
+}
+
+/* 扫到了：光线停下，二维码定住，打勾 */
+.scan.found .scan-line {
+  display: none;
+}
+
+.scan.found .scan-code {
+  animation-play-state: paused;
+}
+
+.scan.found .scan-ok {
+  display: grid;
+  animation: pop .6s var(--ease-bounce);
+}
+
+.scan-hint {
+  margin-top: 28px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, .72);
+}
+
+.scan-tools {
+  margin: auto 0 76px;
+  display: flex;
+  gap: 76px;
+}
+
+.scan-tools button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, .8);
+}
+
+.scan-tools i {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, .13);
+  transition: transform .55s var(--ease-spring), background .2s;
+}
+
+.scan-tools button:active i {
+  transform: scale(.93);
+  background: rgba(255, 255, 255, .22);
+}
+
+.scan.found .scan-tools {
+  visibility: hidden;
+}
+
+/* 预览：和手机上的弹窗一样从底部升起 */
+.scan-sheet {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 18px;
+  padding: 24px 0 20px;
+  border-radius: var(--r-dialog);
+  color: var(--on-surface);
+  background: var(--dialog);
+  box-shadow: var(--shadow-dialog);
+  animation: sheet-up .62s var(--ease-spring);
+}
+
+.scan-sheet .method {
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+[data-motion="off"] .scan-code {
+  animation: none;
+}

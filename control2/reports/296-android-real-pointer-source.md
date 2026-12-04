@@ -1,0 +1,7 @@
+# 296 安卓捕获鼠标系统合同修复
+
+主代理已在Oreach dev修复278复审发现的真实事件来源与坐标轴错误，范围为AndroidMediaView、ClientInputMapper及其两份client instrumentation文件。任务296记录实施前方案。固定Moonlight Android b48494cb 的 AndroidNativePointerCaptureProvider.java:112-140说明：捕获鼠标来源为SOURCE_MOUSE_RELATIVE，使用X/Y位移；触摸板使用RELATIVE轴并累加history。旧SOURCE_MOUSE来源位掩码不接受真实捕获事件，新实现按来源选择轴，保留session、focus、capture与能力检查。
+
+内部private releasePointerCapture辅助函数改名releaseCapturedInput，平台driver继续调用公开View.releasePointerCapture；修正pinch测试的down batch顺序，保留绝对坐标+按钮down两个断言。新增触摸板历史批次回归，鼠标测试使用SOURCE_MOUSE_RELATIVE，失去捕获仍拒绝输入并释放按键。
+
+临时Python脚本 C:/Users/HEI/.fastctx/world/conversations/codex-074a2d7f/scratch/296-pointer-contract.py 复现来源位掩码拒绝、交叉检查固定Moonlight轴选择和history、四文件LF；git diff --check通过。此验证没有编译或执行Kotlin/Android，设备instrumentation须随下一云端run运行。主代理后续检查工作流测试类筛选，确保新类实际执行。

@@ -1,9 +1,9 @@
 [submodule "Chenova-Oreach"]
 	path = Chenova-Oreach
-	url = ./Chenova-Oreach
+	url = ../Chenova-Oreach
 [submodule "Chenova-Onexus"]
 	path = Chenova-Onexus
-	url = ./Chenova-Onexus
+	url = ../Chenova-Onexus
 [submodule "Chenova-Ornova"]
 	path = Chenova-Ornova
-	url = ./Chenova-Ornova
+	url = ../Chenova-Ornova

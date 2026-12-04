@@ -1,0 +1,535 @@
+{
+  "source_sha": "16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e",
+  "run_id": "46718540479",
+  "attempt": 1,
+  "artifact_id": 15525788001,
+  "archive_sha256": "707ffb3a3370deca0d08e80a52c3b8efab4c3fb26e344da55369689a6d32bc6a",
+  "member_hashes_verified": 12,
+  "source_hashes_verified": 17,
+  "test_counts": {
+    "tailnet-terminal-regressions": 6,
+    "tailnet_media_consent": 4,
+    "tailnet_media_control": 1,
+    "tailnet_media_faults": 5,
+    "tailnet_media_transport": 2
+  },
+  "evidence": {
+    "client": {
+      "error_codes": [],
+      "statistics": {
+        "dropped": [
+          0,
+          0,
+          0
+        ],
+        "expired": [
+          0,
+          0,
+          0
+        ],
+        "forwarded": [
+          14,
+          14,
+          14
+        ],
+        "max_queue_age_us": [
+          80,
+          130,
+          131
+        ],
+        "oversize": [
+          0,
+          0,
+          0
+        ],
+        "upstream_dropped_datagrams": 0
+      },
+      "valid": true
+    },
+    "clients": [
+      {
+        "channel": "http",
+        "passed": true
+      },
+      {
+        "channel": "https",
+        "passed": true
+      },
+      {
+        "channel": "rtsp",
+        "passed": true
+      },
+      {
+        "channel": "video",
+        "passed": true
+      },
+      {
+        "channel": "control",
+        "passed": true
+      },
+      {
+        "channel": "audio",
+        "passed": true
+      }
+    ],
+    "host": {
+      "error_codes": [],
+      "statistics": {
+        "dropped": [
+          0,
+          0,
+          0
+        ],
+        "expired": [
+          0,
+          0,
+          0
+        ],
+        "forwarded": [
+          14,
+          14,
+          14
+        ],
+        "max_queue_age_us": [
+          228,
+          126,
+          275
+        ],
+        "oversize": [
+          0,
+          0,
+          0
+        ],
+        "upstream_dropped_datagrams": 0
+      },
+      "valid": true
+    },
+    "lengths": [
+      0,
+      1,
+      512,
+      1024,
+      1320,
+      1400
+    ],
+    "servers": [
+      {
+        "channel": "http",
+        "passed": true
+      },
+      {
+        "channel": "https",
+        "passed": true
+      },
+      {
+        "channel": "rtsp",
+        "passed": true
+      },
+      {
+        "channel": "video",
+        "passed": true
+      },
+      {
+        "channel": "control",
+        "passed": true
+      },
+      {
+        "channel": "audio",
+        "passed": true
+      }
+    ],
+    "udp": {
+      "channel_budget_ms": 10000,
+      "channels": [
+        {
+          "channel": "video",
+          "client": {
+            "completed_lengths": [
+              0,
+              1,
+              512,
+              1024,
+              1320,
+              1400
+            ],
+            "ready": true,
+            "received": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "sent": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "server": {
+            "completed_lengths": [
+              0,
+              1,
+              512,
+              1024,
+              1320,
+              1400
+            ],
+            "ready": true,
+            "received": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "sent": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "channel": "control",
+          "client": {
+            "completed_lengths": [
+              0,
+              1,
+              512,
+              1024,
+              1320,
+              1400
+            ],
+            "ready": true,
+            "received": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "sent": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "server": {
+            "completed_lengths": [
+              0,
+              1,
+              512,
+              1024,
+              1320,
+              1400
+            ],
+            "ready": true,
+            "received": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "sent": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "channel": "audio",
+          "client": {
+            "completed_lengths": [
+              0,
+              1,
+              512,
+              1024,
+              1320,
+              1400
+            ],
+            "ready": true,
+            "received": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "sent": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "server": {
+            "completed_lengths": [
+              0,
+              1,
+              512,
+              1024,
+              1320,
+              1400
+            ],
+            "ready": true,
+            "received": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "sent": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "max_attempts_per_stage": 4,
+      "protocol": "ready-echo/stop-and-wait-v1",
+      "stage_order": [
+        "ready",
+        "0",
+        "1",
+        "512",
+        "1024",
+        "1320",
+        "1400"
+      ]
+    }
+  },
+  "result": {
+    "status": "tailnet_consent_control_transport_passed",
+    "oreach_sha": "16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e",
+    "run_id": "46718540479",
+    "run_attempt": "1",
+    "checks": [
+      {
+        "name": "go-version",
+        "command": [
+          "go",
+          "version"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "rust-version",
+        "command": [
+          "rustc",
+          "+1.100.1",
+          "--version",
+          "--verbose"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "tailnet-terminal-regressions",
+        "command": [
+          "cargo",
+          "+1.100.1",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "/home/runner/work/Chenova-Oreach/Chenova-Oreach/engine/Cargo.toml",
+          "-p",
+          "oreach-core",
+          "--lib",
+          "tailnet_media::session::terminal::tests::",
+          "--",
+          "--show-output",
+          "--test-threads=1"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "compile",
+        "command": [
+          "cargo",
+          "+1.100.1",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "/home/runner/work/Chenova-Oreach/Chenova-Oreach/engine/Cargo.toml",
+          "-p",
+          "oreach-core",
+          "--test",
+          "tailnet_media_consent",
+          "--test",
+          "tailnet_media_control",
+          "--test",
+          "tailnet_media_faults",
+          "--test",
+          "tailnet_media_transport",
+          "--no-run"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "native-build",
+        "command": [
+          "go",
+          "build",
+          "-trimpath",
+          "-buildvcs=false",
+          "-buildmode=c-shared",
+          "-o",
+          "/home/runner/work/_temp/tailnet-media-79/liboreach_tsnet.so",
+          "."
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "tailnet_media_consent",
+        "command": [
+          "cargo",
+          "+1.100.1",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "/home/runner/work/Chenova-Oreach/Chenova-Oreach/engine/Cargo.toml",
+          "-p",
+          "oreach-core",
+          "--test",
+          "tailnet_media_consent",
+          "--",
+          "--include-ignored",
+          "--show-output",
+          "--test-threads=1"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "tailnet_media_control",
+        "command": [
+          "cargo",
+          "+1.100.1",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "/home/runner/work/Chenova-Oreach/Chenova-Oreach/engine/Cargo.toml",
+          "-p",
+          "oreach-core",
+          "--test",
+          "tailnet_media_control",
+          "--",
+          "--include-ignored",
+          "--show-output",
+          "--test-threads=1"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "tailnet_media_faults",
+        "command": [
+          "cargo",
+          "+1.100.1",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "/home/runner/work/Chenova-Oreach/Chenova-Oreach/engine/Cargo.toml",
+          "-p",
+          "oreach-core",
+          "--test",
+          "tailnet_media_faults",
+          "--",
+          "--include-ignored",
+          "--show-output",
+          "--test-threads=1"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "tailnet_media_transport",
+        "command": [
+          "cargo",
+          "+1.100.1",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "/home/runner/work/Chenova-Oreach/Chenova-Oreach/engine/Cargo.toml",
+          "-p",
+          "oreach-core",
+          "--test",
+          "tailnet_media_transport",
+          "--",
+          "--include-ignored",
+          "--show-output",
+          "--test-threads=1"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "go-mod-verify",
+        "command": [
+          "go",
+          "mod",
+          "verify"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "media_presented": false,
+    "input_feedback_verified": false,
+    "source_sha256": {
+      "engine/Cargo.toml": "4a631466b8595dc644709adb8d96450506aad262cf8dba512a1539f8b30ae7e8",
+      "engine/Cargo.lock": "14caf93efa31bd2446d6c1c13ea4f457975b00bf97626f7f7f22f1d670e6554e",
+      "engine/core/Cargo.toml": "803e02d8e95375d6c461c349dbca1aa7b0fd2ae75dc9a57b66ad0451cac76697",
+      "engine/native/tsnet/go.mod": "cb4aa1aa01ff4dfd2a9a12917e97a08e228d623081d618650d5576b974c58558",
+      "engine/native/tsnet/go.sum": "ababe2078cb4318f0cad4c2cf1044033c987a1d101a1aba83cb3bb60beb0478e",
+      "engine/media-api/schema/media-v1.schema.json": "0126f0d3eb8bde732ccd58d13e6aaf21dfec54caa0bd1ae5ba46bbbc85efe4d1",
+      "engine/media-api/src/native.rs": "b7bf876cdfaf8a31077476bc84ee8611eedab050270a46960ecf857074b723a9",
+      "engine/core/src/tailnet_media/session.rs": "e6003501def4f5fba1bfa83ccb76cb2d39be21a45de0513e5aafae291d579f5d",
+      "engine/core/src/tailnet_media/session/terminal.rs": "ecba781b0b29f58508e09510ceae59b1b9bab00adecbdd7aca9ef55c7aaa9ba5",
+      "engine/core/tests/tailnet_media_faults.rs": "c713152e203267b3d5ada730e96d3d2eb319b01f238bcc655251f87b2ced8d7a",
+      "engine/core/tests/support/tailnet_media.rs": "4bb74939041585a1ccf460b215b64153922669f62f35ed7126d25dee0dde884b",
+      "tests/media/transport/tailnet_media_consent.rs": "2fc941857bccde5e67fe9f09942ece80bbd352e40438d494d2043c7714ecebce",
+      "tests/media/transport/approved_transport_evidence.rs": "027d90e65f0a929649c19640a6b0c7ae735372df01510054f0b6db87dc9d5809",
+      "tests/media/transport/approved_udp.rs": "920830422495beff729d7cdeedaf64bdc25cc6e9582779f3150b20f86e4a129a",
+      "tests/media/transport/support.rs": "2a6d936fa9cb191c006d63e9aa53da50fead07fff3d8dd1838d1f5290587a955",
+      "engine/media-transport/src/udp_proxy.rs": "49a031765f099809151c50d4778653ff3f84ca3c5c619274a395108ddd387c4f",
+      "engine/media-transport/src/limits.rs": "c54349ebe839b40aff79b12e6a5130f244d101c93aa17719287c6f0e4d5817e4"
+    },
+    "native_sha256": "7f44e4e6252b0d98af0a197356591f7ef42b1f7b0cdeba61f3c6e8b3ecbbd170",
+    "testcontrol_exit_code": 0
+  }
+}

@@ -1,0 +1,7 @@
+# 355：正式根状态对照通过
+
+root c656c81af5f66fead419fc7805460e054f939512 / Oreach71a4df200c0598da40a419c9f1cc0418111d10b6，云端run46737389459 attempt1实际通过：正式手机与桌面根各完成两轮异步状态更新；隔离副本恢复两处旧collectAsState声明后，两端各在“运行态已前进而正式页面模型槽停滞”的指定断言失败。正向2项、0失败/错误/跳过；负向2项、2预期断言失败、0错误/跳过。两阶段实际执行wasmJsBrowserTest，无缓存/NO-SOURCE/环境错误冒充负向结果。
+
+精确artifact15537460025，149049bytes，ZIP SHA256 `143b3873a6508c0c6a0460799fb0eb9d22ed5e7dc5bc9c56e256ed6d380b22ad`。下载后核验API digest、ZIP CRC、全部产物hash，重新执行纯文件XML/日志校验函数并与云端verified.json一致；2046个来源文件与固定root/Oreach提交内容逐一一致，批处理文件按仓库Git属性还原换行后核对。两处原始备份、恢复hash和四份空Git diff均通过，原checkout及隔离副本恢复完毕。
+
+完整观测与摘要见同名JSON；本机只作Git/Python文件、归档和hash检查。正式根状态停滞回归可关闭；148交互、111业务图、64三联及媒体平台验收仍按各自当前候选继续。

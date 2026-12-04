@@ -1,0 +1,5 @@
+# 320：接通314系统设置的实际云端测试
+
+主代理执行。已完整审阅314报告/生产实现，13文件整合到当前Oreach。新增WindowsSystemSettingsNativeCloudTest共4项默认跳过，需要在windows-control2.yml的Run formal Windows platform tests步骤明确OREACH_WINDOWS_SETTINGS_NATIVE_TEST=1，保留已存在GITHUB_ACTIONS/github-hosted门槛和随机临时HKCU测试键；不对本机或runner设置真实Run项。
+
+写集仅此workflow步骤env、根design-preview/shared-ui-contract.json必需类追加DesktopSystemSettingsTest，以及本任务/状态报告。源码和测试目录已按原动态发现进入完整平台清单，不能降低禁止跳过规则或只运行新增类。新7项commonTest也必须在完整共享和Wasm测试里出现。先确认现有步骤逻辑与LF，修改后Python静态/YAML和路径检查；实际JNA/Gradle/Windows测试仅云端。

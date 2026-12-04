@@ -1,0 +1,98 @@
+{
+  "run_id": 46663207661,
+  "source_sha": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+  "routes": [
+    {
+      "name": "quic",
+      "event_sha": "ee59c1fca1f01168cb2e630066489289a51ffb98",
+      "checksums_verified": 16,
+      "source_revisions": {
+        "Chenova-Oreach": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "Chenova-Ornova": "b48125bf327183d352675bf034823ddd6eb9312f"
+      },
+      "results_sha256": "8db565c7a6db48e74810ce52c0dd43b5899aa6ef29a159ca04a7a76c772ae55b",
+      "unit": {
+        "passed": 1,
+        "ignored": 0,
+        "filtered": 0,
+        "tests": [
+          "tests::mtu_headers_and_queue_budgets_follow_frozen_contract"
+        ]
+      },
+      "tests": {
+        "passed": 13,
+        "ignored": 0,
+        "filtered": 0,
+        "tests": [
+          "authenticated_sessions_reusing_wire_number_remain_isolated",
+          "cancellation_breaks_tcp_backpressure_and_does_not_close_media_session",
+          "conflict_rolls_back_whole_group_and_lease_revocation_releases_ports",
+          "mtu::pmtu_unavailable_returns_bounded_error_with_actual_limit",
+          "mtu::pmtu_wait_is_revocable_and_does_not_take_readers",
+          "mtu::production_1400_packets_cross_all_proxy_channels",
+          "mtu::production_packet_budget_keeps_real_error_boundary",
+          "oversize_is_terminal_and_records_actual_length",
+          "quic_faults::asymmetric_receive_keeps_half_closed_tcp_and_routes_alive",
+          "quic_faults::server_fin_preserves_client_upload_on_all_tcp_channels",
+          "route_ids_source_mappings_and_old_generation_are_isolated",
+          "shutdown_is_final_and_rejects_later_open",
+          "six_channels_fin_boundaries_mtu_and_port_ownership"
+        ]
+      },
+      "pmtu": {
+        "passed": 4,
+        "ignored": 0,
+        "filtered": 0,
+        "tests": [
+          "asymmetric_path_does_not_cap_receive_by_reverse_send_mtu",
+          "default_1500_ipv4_and_ipv6_carry_full_upstream_packets",
+          "live_path_shrink_returns_real_smaller_limit",
+          "lowered_paths_keep_exact_packets_and_reject_1400_plus_envelope"
+        ]
+      },
+      "media_presented": false,
+      "input_feedback_verified": false
+    },
+    {
+      "name": "tailnet",
+      "event_sha": "ee59c1fca1f01168cb2e630066489289a51ffb98",
+      "checksums_verified": 38,
+      "source_revisions": {
+        "Chenova-Oreach": "f3c2d59134f40d0b750d869f95ec4c6d9b497612",
+        "Chenova-Ornova": "b48125bf327183d352675bf034823ddd6eb9312f"
+      },
+      "results_sha256": "99ddfba00383b7e82f8b4e36492750985bdb8d5df702d497048d94d62b10f8a7",
+      "unit": {
+        "passed": 1,
+        "ignored": 0,
+        "filtered": 0,
+        "tests": [
+          "tests::mtu_headers_and_queue_budgets_follow_frozen_contract"
+        ]
+      },
+      "tests": {
+        "passed": 5,
+        "ignored": 0,
+        "filtered": 0,
+        "tests": [
+          "tailnet_fin_contract_gate",
+          "tailnet_limits::tailnet_mtu_and_operation_cancel_release_six_ports",
+          "tailnet_six_channels_native_sockets_and_cancel",
+          "tailnet_socket::tailnet_conflict_rolls_back_and_revocation_releases_ports",
+          "tailnet_socket::tailnet_socket_fin_idempotence_cancel_udp_and_bind"
+        ]
+      },
+      "pmtu": null,
+      "media_presented": false,
+      "input_feedback_verified": false
+    }
+  ],
+  "consent": {
+    "status": "tailnet_consent_control_transport_passed",
+    "log_hashes_verified": 12,
+    "source_hashes_verified": 16,
+    "results_sha256": "d73c3b4b05c12a6cdef595b9155700a9817b69127c9931d2e3db079432e7ca70",
+    "media_presented": false,
+    "input_feedback_verified": false
+  }
+}

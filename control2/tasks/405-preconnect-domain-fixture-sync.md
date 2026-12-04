@@ -1,0 +1,7 @@
+# 405：新增preconnect必需类的验收器测试夹具同步（主代理）
+
+真实云端根81983ef/run46753908563及PR46753919859在preflight的Python测试失败：test_verify_domain.py的成功XML只有AccountStoreTest、UiContractTest、PreviewFinalStateTest、PreviewObservationTest四类，verify_matrix已要求381新增DemoPreconnectRuntimeTest和DemoPreconnectConfigurationTest。当前本地391又新增DemoPreconnectApprovalTest，需在固定成功fixture显式补齐三类，并对每个preview必需类分别验证缺失拒绝。禁止改verify_matrix生产门槛或删除新增必需类。
+
+R=C:/Users/HEI/Desktop/MoFo-Remote(2)，原型只读；本机只Python文件/mock、Git与GitHub。修改目标仅design-preview/scripts/test_verify_domain.py，报告405。375当前拥有旧QA/必要scripts：先在scratch进行只读/内存复现并保存候选补丁，等375最终交付全文读、关闭并检查其实际diff后，才应用本任务单文件增量，避免与运行owner并写。不派代理、不联系375。
+
+编辑前先写方案、实际基线、LF/diff；用当前完整verify_matrix真实函数执行六项回归，旧fixture应复现缺新类，内存替换成功XML及缺失子测试应全过。提交前运行云端相同的纯Python test_*.py集合（已确认仅文件/mock，所有temporary定向scratch），不启动编译、Node/Gradle、浏览器或应用。源码修改精确git add/commit --only，专业中文正文、英文前缀；与402正式UI修复及375最终交付统一推根。

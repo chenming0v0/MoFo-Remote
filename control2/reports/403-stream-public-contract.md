@@ -1,0 +1,18 @@
+# 403：v2公共合同准备与实施记录
+
+主代理任务。固定基线63238f8ff1d4d76fdcfa0412581b7ca5af6b1a70；独占树oreach-403-stream-contract。实施方案见同名任务文件。已读取394当前511行设计及395草案、实际media-api类型/trait/验证/旧生成器；原v1生成器会运行rustfmt，本机不调用。准备工作树，等待394最终交付复审后再修改公共源码。
+
+## 最终设计复审与技术决定
+
+394最终572行合同及最终报告已读，owner已关闭。确认增加的完整Failed例、Ornova真实TLS调用点、Tailnet Reader.source可达性、共享Kotlin owner/input barrier签名及互斥写集。接受ALPN显式profile+Tailnet46981独立server-first入口（已检索当前源码无冲突使用）；保留旧端Legacy默认；接受route epoch/18字节封套及仅公共client已配对身份核验的最小扩展；采用严格Applied，Android缺实际输出继续Pending至超时失败；采用60秒总期及设计分段截止、20秒permit、256次上限。379/387正式配置已合入36ef872，后续平台必须以已含该修复的基线工作。
+
+父代理在403独占树准备Rust/Schema合同；406独占bfc165a基线写共享Kotlin C0，404独占Ornova N0，407/408独占两端真实native输出观察。三份395–397完整任务仍未派发，待公共合同固定SHA后更新其基线并包含输出观察交付。Rust新增StreamRequestId强类型取代草案String，合法JSON字节不变；内部permit/ticket/proof不Deserialize，route证明绑定Arc且按值消费。
+
+已生成6份最终设计完整本地API示例。纯文件JSON Schema检查：6正例、130拒绝例、7类v1引用逐字一致；8文件Rust/Python语法、19份既有media-api冻结文件摘要通过。本机未运行Rust编译或格式器。check_stream_contract首次缺jsonschema依赖，随后复用既有只读contract-validation-deps完成，没有安装或运行编译器。
+
+## Rust合同提交及云端接线
+
+独占树4c17beda2df37ac78b111e4f27e73ec9b08febe6整合为Oreach db481c1，随后58104cb6b7c4966450ef1fe819a3751012935355将两条新v2检查接入现有engine合同步骤，均已推dev。触发现有云端lock/format审阅run46760320219，等待同SHA格式补丁和真实Rust编译/回归；不在本机执行rustfmt。该SHA尚非完整CONTRACT_SHA：Kotlin C0由406返回后集成固定。
+
+
+Rust C0真实云端完成：09c4ea73cc7c7b92481d992887d3e75135aa7272/run46761200839/attempt1/artifact15547797118，原v1四项+v2七项实际全部通过，零失败/忽略。完整来源/摘要和编译日志核验见409报告。旧v1/schema/ABI/锁无内容变化；Kotlin合同仍待406，本轮不宣称完整S1已经实现。

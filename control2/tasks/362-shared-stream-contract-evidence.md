@@ -1,0 +1,3 @@
+# 362：共享流配置合同云端证据
+
+主代理核验。Oreach95cdbe2346bf6edfbac912fbc820a7a5471cef49的Shared UI push46741690266与PR46741711904已success。下载push精确artifact并核API digest/CRC/来源；逐XML核44类273项、0失败/错误/跳过，新增StreamConfigurationTest12项与固定提交源码方法一致。该来源包含公共合同14ef45d和携票验收修复，尚不含后续正式控件7ac9b57；后者另等新候选云端。本机只作文件/Git/hash检查。

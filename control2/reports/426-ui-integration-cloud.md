@@ -1,0 +1,15 @@
+# 426：共享当前流和原型整合验收
+
+Oreach已推b17192d：84608b7许可登记，416原三个提交整合为f612747/66fd5b1/66da701，420整合f7a2564，父复审将DPageTitle的padding改为实际存在的start/end/top/bottom重载，保持几何。
+
+根拣选421为2c9dfad后，复审确认416已修复Tailnet被UDP门控，因此恢复Demo原direct_udp=false，并在完整批准回归显式断言tailscale=true/direct_udp=false。保留421的真实等待阶段诊断、双次批准全路径与15秒超时。当前结果不通过假声明UDP能力绕过正式入口。
+
+420当前流结果新子类已补Demo保存next的穷举异常分支。根required类追加CurrentStreamControllerTest/InputBarrierTest/InputQueueTest三类20项，原必需类与168交互/157业务图/64组三联保持。
+
+实际本机65项Python源码/归档/门禁回归通过，static_qa通过：36原型文件、176共享文件、14源码入口、59可发现测试类、168计划。共享源码摘要2c4a2cf0a27cbe66f522df2d755fc6cb3aa680b9cf66bac12edf1735b7888b40。Kotlin/Wasm及浏览器实际结果待同SHA云端。未在本机编译或运行浏览器/应用/媒体。
+
+423继续负责正式Compose Disabled映射，425继续手机空态/离线缩略图和桌面服务器行高。当前没有新截图，不判像素通过。
+
+后续整合：d44b203将空态图像玻璃拆至独立纯背景模块，原14项素材回归通过。423 Oreach版本来源锁已合c54f1f5，根插件/来源校验与6项无障碍回归已合18a8d1f；原Android/Desktop Compose1.12.2保留，Web专用1.13.0有上游源码/JAR/KLIB精确hash。425已合ad0121b/015d5da（手机竖图玻璃、离线缩略图底色、桌面服务器行框/分隔）；原14项素材门禁及424的4+6项证据脚本回归通过。根required再追加2类，当前预计363共享Kotlin+27预览=390方法，必须实际XML核后再给执行计数。
+旧根0c774dc/run46768497267在Kotlin插件BOM2.4.21依赖解析阶段失败，尚未进入源码编译；不是新源码测试结果。最新候选重新执行。
+本轮两原解码树.local/wt/and、win确认干净后从56cbaae快进到b17192d，无WIP覆盖；后续新SHA可在确认干净后再次快进。

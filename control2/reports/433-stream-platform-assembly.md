@@ -1,0 +1,17 @@
+# 433：父两平台同实例装配与生产输入整合
+
+状态：两端FFI已提交并合入本地dev；Windows正式controller已显式启用，Android最终输入/S0迁移由439独占推进。完整同候选媒体尚未验收。
+
+实现使用同一实际host/client/sink factory/proxy的Arc装配StreamAdaptersV2，初次和切换均复用原批准、route、唯一incoming/datagram读者、Surface及同namespace。Android Host包装在原native上委托六方法，核当前job/context/lease，完整取消后不能复活。两个平台每次创建/回收恢复基准对象；路由错误固定创建时stream key，MTU prepare闭包绑定当前同一proxy。没有新增授权、reader或冻结C ABI字段。
+
+433公共输入兼容提交f85a5f81475989d31e5a9699548e65f83f8ee278（父65fc916）使输入barrier绑定已submitted的attempt+target。旧engine缺v2状态时继续普通输入，晚attach不换epoch或解除暂停；实际canControl仍要求首帧。新增两协程回归源码；实际新候选Kotlin验收交442。Windows435队列在入队冻结token、按token分批、发送前复核，父57eff38显式启用生产Windows适配器并强化既有两回归，适配器默认false保留未装配调用。
+
+FFI自身提交dc15c40e0d2a85c0e3f71d4f6640c640beb712ae（父441ae41）包含8路径；完整记录见git show。来源锁0fbcc7ce305cd87f85e3701953aa58b274c89536（父67f62d2）在429Android锁上只合396四摘要，catalog同步；最终锁SHA256=db4964eed054ffce9e407c2bcdf46bd21729385d031ff1814cea0f5287135d6c。
+
+431以固定源码严格证明video<=1040、audio<=1320（含CBC/RTP/FEC）、control<=900（完整双向ENet）。父对396/397/429新补丁重新在内存精确应用：Windows21份before/after匹配；两平台audio/network/crypto、完整audioBroadcastThread与视频分片/加密段逐字相同，RTSP包长/音频字段赋值与六个pin保持。生产三处要求改为audio1320/control900，保留video_overhead64及packet1024；v2最低应用容量1338，固定Ornova1414留76。未截断或自制分片，也没有一端擅选Legacy。
+
+静态证据：父scratch/verify_433.py/json（10份源码语法、身份接线与异步内存模型）、verify_433_packet_source.py/json（新补丁包化重新审证）、431-parent-reviewed.json（9模型、96源、175锚点）。本机未运行编译/媒体/格式器。
+
+真实云端装配结果见440报告：固定b9393e1，run46776721261/attempt1三目标成功。Windows实际FFI全部targets与8+4项新私有回归通过；Android两ABI仅cargo check元数据模式，完整NDK链接和设备仍待同SHAmedia-control2。
+
+下一步：439完成后收Android独立enable；443接真实Windows同机双进程双切/ACK/生产输入组件；438交生产预算真实门禁；434交真实双tsnet；442独立UI持续验收。最终统一dev候选执行完整媒体、截图/输入/音量/Stop回收，持续120FPS需真实硬件，不能由类型或配置接受推导。

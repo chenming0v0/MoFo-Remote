@@ -1,0 +1,7 @@
+# 380：整合Windows探测/恢复并收口云端门槛
+
+主代理执行。已全文读368/371/372报告并关闭对应代理。先复审368十文件与371七文件diff、实际源码和LF，再分别cherry-pick；368新来源只允许默认30，后续目标FPS接缝由379独占另树。376已commit/push为470f563，需在media-control2新增cargo --lib后立即检查LASTEXITCODE，避免后一条成功覆盖失败。使用run46747373881/attempt1、head470f563的artifact15542156422，核ZIP digest033613fa2f1e282b121f9408b45fa878ad1d2b41ea819b3e8ea4222172290d08与BUILD-INFO、rustfmt.diff hash，只回填实际Rust格式；不采纳无关Cargo.lock变化。本机不运行编译器/媒体/rustfmt。
+
+接WindowsStreamConfigurationTest新增六项为21必需项，保留源码完整发现75项。核原native abi_loader实际日志、AUTO参数及同sink恢复场景已有递归封存，必要补最小AUTO日志与运行证据检查。不得把样本probe=true当目标FPS接受；运行source/静态/Python针对回归后推dev。377负责源码catalog，378负责真实HTTPS失败，374/375仍独占其原写集。
+
+370已最终交付d36ef91081e3d9287435a6bf4194645047824bd1，全文读报告/全部diff后关闭；主代理继续整合其十文件。确认其只保存next、保持submitted/confirmed与明确批准，unknown目标不沿用旧能力；根shared-ui-contract加入三个PreconnectStream必需测试类共14项，保留原46类。381在独立根工作树负责新增云端preconnect用户路径，不改370正式UI；375只维护其既有原型任务路径。

@@ -1,0 +1,5 @@
+# 346：Android后端固定锁修复
+
+实际run46725919702/host-pair142955133214在verify-source拒绝旧锁。将onexus-pin-lock.json与对应测试从7620932更新到012538b，并在moonlight-source-check前移现有一致性回归。11项标准库测试通过，真实本地Onexus Git HEAD/manifest/Ornova锁只读校验通过。
+
+提交`71a4df200c0598da40a419c9f1cc0418111d10b6`已推Oreach dev；新完整media46735646567排队，旧fdd9536媒体仍运行用于取得新Windows/Android独立结果。此处没有启动本机服务/Android/媒体或编译。

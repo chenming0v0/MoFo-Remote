@@ -1,0 +1,223 @@
+/* 设备详情页（仿 UU 布局）：顶栏、画面卡 + 电源键、功能行、快速启动、手机竖屏卡 */
+
+.dd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 16px;
+}
+
+.dd-back {
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  color: var(--on-surface);
+}
+
+.dd-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 15px;
+  font-size: 14px;
+  color: var(--on-surface-2);
+  background: var(--surface-3);
+}
+
+.dd-pill.on {
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 16%, transparent);
+}
+
+.dd-name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dd-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.dd-screen {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  cursor: pointer;
+  background: #0a1230;
+}
+
+.dd-screen.tall {
+  aspect-ratio: auto;
+  height: 470px;
+}
+
+.desktop .dd-screen {
+  max-height: 400px;
+}
+
+.desktop .dd-portrait {
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.dd-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+
+.dd-card.offline .dd-screen > img,
+.dd-card.offline .dd-screen > .shot {
+  filter: grayscale(.55) brightness(.72);
+}
+
+/* 画面中央的连接键 */
+.dd-power {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, .18), 0 12px 30px rgba(0, 0, 0, .35);
+  transition: transform .28s var(--ease-sink);
+}
+
+.dd-screen:active .dd-power {
+  transform: scale(.9);
+}
+
+.dd-power.off {
+  color: var(--off);
+  background: rgba(255, 255, 255, .55);
+}
+
+.dd-actions {
+  display: flex;
+}
+
+.dd-act {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 0 14px;
+  font-size: 14px;
+  color: var(--on-surface);
+  transition: background .15s;
+}
+
+.dd-act + .dd-act::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 1px;
+  background: var(--divider);
+}
+
+.dd-act:active:not(:disabled) {
+  background: var(--surface-pressed);
+}
+
+.dd-act:disabled {
+  color: var(--on-surface-3);
+  cursor: default;
+}
+
+.small-title.dd-sub {
+  padding: 28px 6px 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.dd-quick {
+  width: 100%;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1.5px dashed var(--on-surface-3);
+  border-radius: 22px;
+  font-size: 15px;
+}
+
+.dd-plus {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+}
+
+.dd-notice {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.dd-notice .dd-i {
+  flex: none;
+  margin-top: 1px;
+  color: var(--primary);
+}
+
+.dd-notice b {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dd-notice p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--on-surface-2);
+}
+
+.dd-foot {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 0;
+  font-size: 14px;
+}
+
+.dd-foot:active {
+  background: var(--surface-pressed);
+}
+
+/* 手机上设备详情是二级页，不显示底部导航 */
+.phone .screen.in-detail .navbar {
+  display: none;
+}

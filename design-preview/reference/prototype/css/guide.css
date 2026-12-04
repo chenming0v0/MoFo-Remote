@@ -1,0 +1,154 @@
+/* 首次引导：压暗画面，聚光在一个控件上，旁边的气泡用一句话说明它是干什么的 */
+
+.coach {
+  --coach-scrim: rgba(4, 6, 12, .72);
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  animation: fade .35s var(--ease-out);
+}
+
+[data-theme="light"] .coach {
+  --coach-scrim: rgba(14, 20, 34, .56);
+}
+
+.coach.leaving {
+  animation: leave-fade .24s var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+/* 聚光圈：靠超大的外阴影把圈外压暗；换一步时滑到下一个控件上。点圈里和点「下一步」一样 */
+.coach-spot {
+  --r: 14px;
+  position: absolute;
+  border: 2px solid var(--primary);
+  border-radius: var(--r);
+  box-shadow: 0 0 0 2400px var(--coach-scrim);
+  transition: left .6s var(--ease-spring), top .6s var(--ease-spring), width .6s var(--ease-spring), height .6s var(--ease-spring), border-radius .4s var(--ease-out);
+  animation: spot-in .7s var(--ease-spring) backwards;
+  cursor: pointer;
+}
+
+.coach-spot i {
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--primary);
+  border-radius: var(--r);
+  animation: coach-ring 1.8s var(--ease-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes coach-ring {
+  from { inset: -2px; border-radius: var(--r); opacity: .9; }
+  to { inset: -16px; border-radius: calc(var(--r) + 14px); opacity: 0; }
+}
+
+[data-motion="off"] .coach-spot i {
+  animation: none;
+  opacity: 0;
+}
+
+/* 说明气泡；一句话尽量排成一行，排不下时只在标点后换行 */
+.coach-tip {
+  position: absolute;
+  width: max-content;
+  max-width: 312px;
+  padding: 14px 16px 12px;
+  border-radius: 20px;
+  color: var(--on-surface);
+  background: var(--dialog);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .42), 0 0 0 1px var(--divider);
+}
+
+.coach-tip.in {
+  animation: rise-in .5s .12s var(--ease-spring) backwards;
+}
+
+/* 刚替用户打开了弹窗：等它升起来再出气泡 */
+.coach-tip.in.late {
+  animation-delay: .4s;
+}
+
+.coach-tip::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.coach-tip[data-side="bottom"]::before { top: -5px; left: calc(var(--ax) - 6px); }
+.coach-tip[data-side="top"]::before { bottom: -5px; left: calc(var(--ax) - 6px); }
+.coach-tip[data-side="right"]::before { left: -5px; top: calc(var(--ay) - 6px); }
+.coach-tip[data-side="left"]::before { right: -5px; top: calc(var(--ay) - 6px); }
+.coach-tip[data-side="inside"]::before { display: none; }
+
+.coach-tip b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+.coach-tip p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--on-surface) 72%, transparent);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.coach-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.coach-skip {
+  margin-right: auto;
+  height: 32px;
+  padding: 0 4px;
+  font-size: 13.5px;
+  color: var(--on-surface-2);
+}
+
+.coach-back,
+.coach-next {
+  height: 32px;
+  border-radius: 16px;
+  transition: transform .55s var(--ease-spring);
+}
+
+.coach-back:active,
+.coach-next:active {
+  transform: scale(.93);
+  transition-duration: .12s;
+}
+
+.coach-back {
+  width: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+}
+
+.coach-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--on-primary);
+  background: var(--primary);
+}
+
+.coach-next small {
+  font-size: 11.5px;
+  font-weight: 500;
+  opacity: .75;
+}

@@ -1,0 +1,474 @@
+{
+  "validation": "passed",
+  "run_id": "46719186210",
+  "attempt": 1,
+  "source_sha": "e17a398c04ed538367dda65026a3f7c054254f2a",
+  "artifact_id": 15525227960,
+  "archive_sha256": "017ac5211d93bc2b747340fbccef44abaf6bc085ad16e091040f26c737bc153b",
+  "stages_passed": 19,
+  "source_hashes_verified": 69,
+  "ticket_chain_verified": true,
+  "natural_expiry_verified": true,
+  "production_feature_enabled": false,
+  "evidence": {
+    "schema_version": 1,
+    "scope": "cf_https_to_rust_udp",
+    "status": "passed",
+    "stages": [
+      {
+        "name": "provenance",
+        "status": "passed",
+        "started_at": 1796151183,
+        "details": {
+          "checkout_head": "e17a398c04ed538367dda65026a3f7c054254f2a",
+          "runtime_versions": {
+            "wrangler": "4.169.0",
+            "miniflare": "5.20261127.0-beta",
+            "workerd": "1.20261127.1"
+          }
+        },
+        "finished_at": 1796151183
+      },
+      {
+        "name": "runtime_start",
+        "status": "passed",
+        "started_at": 1796151183,
+        "details": {
+          "issuer": "wrangler_local_workerd",
+          "udp_endpoints": [
+            {
+              "host": "127.0.0.1",
+              "port": 47101,
+              "transport": "udp"
+            },
+            {
+              "host": "127.0.0.1",
+              "port": 50497,
+              "transport": "udp"
+            }
+          ],
+          "d1": "local_migrations",
+          "https_origin": "https://127.0.0.1:48995"
+        },
+        "finished_at": 1796151187
+      },
+      {
+        "name": "capabilities_before",
+        "status": "passed",
+        "started_at": 1796151187,
+        "details": {
+          "implementation": "cf_edge",
+          "punch": false,
+          "relay": false,
+          "stun_endpoints": []
+        },
+        "finished_at": 1796151187
+      },
+      {
+        "name": "register_devices",
+        "status": "passed",
+        "started_at": 1796151187,
+        "details": {
+          "device_sha256": [
+            "55d515ef4d3b62c37583c8eac9db00c4131360178cafcb94f6979ac717a95610",
+            "51921bdf8c410800ed8760417bc20b57e9962444f2d34a4915ffed1a5625ae7c",
+            "cb377ff3141c64fabec792f14a96fef07788df7badf9b490c113bd1aff0bd52b"
+          ]
+        },
+        "finished_at": 1796151188
+      },
+      {
+        "name": "pending_rejected",
+        "status": "passed",
+        "started_at": 1796151188,
+        "details": {
+          "http_status": 409,
+          "error_code": "STATE_CONFLICT"
+        },
+        "finished_at": 1796151188
+      },
+      {
+        "name": "foreign_device_rejected",
+        "status": "passed",
+        "started_at": 1796151188,
+        "details": {
+          "http_status": 404,
+          "error_code": "NOT_FOUND"
+        },
+        "finished_at": 1796151188
+      },
+      {
+        "name": "foreign_session_rejected",
+        "status": "passed",
+        "started_at": 1796151188,
+        "details": {
+          "http_status": 404,
+          "error_code": "NOT_FOUND"
+        },
+        "finished_at": 1796151188
+      },
+      {
+        "name": "accept_session",
+        "status": "passed",
+        "started_at": 1796151188,
+        "details": {
+          "session_sha256": "89e3efbef26a93af0bf38ec496b6ce1f90e5442ddf258c75ec106a0e4f76aacb",
+          "admission_expires_at": 1796151248
+        },
+        "finished_at": 1796151188
+      },
+      {
+        "name": "cf_grant",
+        "status": "passed",
+        "started_at": 1796151188,
+        "details": {
+          "ticket_sha256": "39af5c70f16c4fc037bd1f45ce75cbb5bbf6632d4f8965d02fc38c292d506a5e",
+          "payload_sha256": "62fbf79ef1265f1f14280e2a025594c0179cd636b7c4596e07aa2d1246d5f78c",
+          "session_sha256": "89e3efbef26a93af0bf38ec496b6ce1f90e5442ddf258c75ec106a0e4f76aacb",
+          "device_sha256": "55d515ef4d3b62c37583c8eac9db00c4131360178cafcb94f6979ac717a95610",
+          "expires_at": 1796151210,
+          "udp_endpoints": [
+            {
+              "host": "127.0.0.1",
+              "port": 47101,
+              "transport": "udp"
+            }
+          ],
+          "relay_allowed": false,
+          "http_response_sha256": "e53d8b695e6fee7a0cc6c8930181b23015ec0bfaff6dfac6ff644f4340913863"
+        },
+        "finished_at": 1796151188
+      },
+      {
+        "name": "udp_valid",
+        "status": "passed",
+        "started_at": 1796151188,
+        "details": {
+          "ticket_sha256": "39af5c70f16c4fc037bd1f45ce75cbb5bbf6632d4f8965d02fc38c292d506a5e",
+          "request_sha256": "51b2979e868e7f54390c50092d652181a9ade2ea328d3f728486f978bd3b41f4",
+          "request_bytes": 516,
+          "transaction_id": "e8a072143617186af7a6367a",
+          "destination_endpoint": [
+            "127.0.0.1",
+            47101
+          ],
+          "source_endpoint": [
+            "127.0.0.1",
+            47101
+          ],
+          "mapped_endpoint": [
+            "127.0.0.1",
+            39714
+          ],
+          "response_sha256": "65531fa31458ca2e59728a84b8bdb4c846b572bb0c4018d392654413741762d4",
+          "response_bytes": 32
+        },
+        "finished_at": 1796151188
+      },
+      {
+        "name": "wrong_endpoint_rejected",
+        "status": "passed",
+        "started_at": 1796151188,
+        "details": {
+          "ticket_sha256": "39af5c70f16c4fc037bd1f45ce75cbb5bbf6632d4f8965d02fc38c292d506a5e",
+          "request_sha256": "b58f783ad8ecef18eb008203a1bb49f8c5101eef3578ac9bb9a73471ac81491e",
+          "request_bytes": 516,
+          "transaction_id": "11a93d5041a5f9b7e4ece36e",
+          "destination_endpoint": [
+            "127.0.0.1",
+            50497
+          ],
+          "silent": true,
+          "timeout_seconds": 1.0
+        },
+        "finished_at": 1796151189
+      },
+      {
+        "name": "tampered_mac_rejected",
+        "status": "passed",
+        "started_at": 1796151189,
+        "details": {
+          "ticket_sha256": "6a10282e8a6f28ac77e140238f0018756e13491e368e4be2ab345fcdbc93ac6a",
+          "request_sha256": "9889baccae5ecdb87d8e5d1568568dda08589f343dbbdda353d98721d2d3fc44",
+          "request_bytes": 516,
+          "transaction_id": "a1bafa440870f411460fd8da",
+          "destination_endpoint": [
+            "127.0.0.1",
+            47101
+          ],
+          "silent": true,
+          "timeout_seconds": 1.0,
+          "original_ticket_sha256": "39af5c70f16c4fc037bd1f45ce75cbb5bbf6632d4f8965d02fc38c292d506a5e"
+        },
+        "finished_at": 1796151190
+      },
+      {
+        "name": "tampered_device_rejected",
+        "status": "passed",
+        "started_at": 1796151190,
+        "details": {
+          "ticket_sha256": "e3fa9a7b0fe572ded32c9d1c037cf534b164496ec4e44508c446029217d2f981",
+          "request_sha256": "a76f7b6df749ba66efdb9cc755a081d708d7e5149776caf5463257db6d6c432f",
+          "request_bytes": 516,
+          "transaction_id": "c8be78ba85c4d6de82dad4d3",
+          "destination_endpoint": [
+            "127.0.0.1",
+            47101
+          ],
+          "silent": true,
+          "timeout_seconds": 1.0,
+          "original_ticket_sha256": "39af5c70f16c4fc037bd1f45ce75cbb5bbf6632d4f8965d02fc38c292d506a5e"
+        },
+        "finished_at": 1796151191
+      },
+      {
+        "name": "same_ticket_recovery",
+        "status": "passed",
+        "started_at": 1796151191,
+        "details": {
+          "ticket_sha256": "39af5c70f16c4fc037bd1f45ce75cbb5bbf6632d4f8965d02fc38c292d506a5e",
+          "request_sha256": "358dd649c9b886109b38f4916e14dc928dd1c400b38671e4b2b73800ae44f6bb",
+          "request_bytes": 516,
+          "transaction_id": "b54b673993e8ad156003d33d",
+          "destination_endpoint": [
+            "127.0.0.1",
+            47101
+          ],
+          "source_endpoint": [
+            "127.0.0.1",
+            47101
+          ],
+          "mapped_endpoint": [
+            "127.0.0.1",
+            39714
+          ],
+          "response_sha256": "3a015c48b30b4aae0d3efbb6c785361f55ae558471907735aa070d429bc87f07",
+          "response_bytes": 32
+        },
+        "finished_at": 1796151191
+      },
+      {
+        "name": "expired_rejected",
+        "status": "passed",
+        "started_at": 1796151191,
+        "details": {
+          "ticket_sha256": "39af5c70f16c4fc037bd1f45ce75cbb5bbf6632d4f8965d02fc38c292d506a5e",
+          "request_sha256": "0a8726eb060f568932e350159a91a60fdfde192a081735fddd83db1221f4086e",
+          "request_bytes": 516,
+          "transaction_id": "e8270f57639157a1b3669a77",
+          "destination_endpoint": [
+            "127.0.0.1",
+            47101
+          ],
+          "silent": true,
+          "timeout_seconds": 1.0,
+          "expires_at": 1796151210,
+          "observed_at": 1796151212
+        },
+        "finished_at": 1796151212
+      },
+      {
+        "name": "fresh_grant_recovery",
+        "status": "passed",
+        "started_at": 1796151212,
+        "details": {
+          "grant": {
+            "ticket_sha256": "13b7a983b6cd64c047797d73ecae52c890cb9154ccd13d4a3557e7f2101616f5",
+            "payload_sha256": "02a2e43e8cef6105e76de214832f2b316d0c2d29e4eb2d276e3b3a40c1e8188a",
+            "session_sha256": "89e3efbef26a93af0bf38ec496b6ce1f90e5442ddf258c75ec106a0e4f76aacb",
+            "device_sha256": "55d515ef4d3b62c37583c8eac9db00c4131360178cafcb94f6979ac717a95610",
+            "expires_at": 1796151240,
+            "udp_endpoints": [
+              {
+                "host": "127.0.0.1",
+                "port": 47101,
+                "transport": "udp"
+              }
+            ],
+            "relay_allowed": false,
+            "http_response_sha256": "56d58360bd24f46406bcbf2c8d0499439391fbde02866da3f0b7dd9e3c027fb9"
+          },
+          "udp": {
+            "ticket_sha256": "13b7a983b6cd64c047797d73ecae52c890cb9154ccd13d4a3557e7f2101616f5",
+            "request_sha256": "a75be27010813c176c82cfa2174ec0b84a7f0e2f7aa810b5b562e6a1f392e8f7",
+            "request_bytes": 516,
+            "transaction_id": "77050d2d5cb5225834145081",
+            "destination_endpoint": [
+              "127.0.0.1",
+              47101
+            ],
+            "source_endpoint": [
+              "127.0.0.1",
+              47101
+            ],
+            "mapped_endpoint": [
+              "127.0.0.1",
+              39714
+            ],
+            "response_sha256": "9b961493e50112b27579ae9f96b8d2a40ffdd4f087c3ee437dfd327895240d0b",
+            "response_bytes": 32
+          }
+        },
+        "finished_at": 1796151212
+      },
+      {
+        "name": "other_listener_positive_control",
+        "status": "passed",
+        "started_at": 1796151212,
+        "details": {
+          "grant": {
+            "ticket_sha256": "33d8aeac750c24204ce4ed19e0b59f6d45d40895aa8a7fd7c72f64c37fdfa745",
+            "payload_sha256": "d05d07a31bc322d10ded7575b19014404b9c6ab4017d0bcfadd070d76de2efe2",
+            "session_sha256": "89e3efbef26a93af0bf38ec496b6ce1f90e5442ddf258c75ec106a0e4f76aacb",
+            "device_sha256": "51921bdf8c410800ed8760417bc20b57e9962444f2d34a4915ffed1a5625ae7c",
+            "expires_at": 1796151240,
+            "udp_endpoints": [
+              {
+                "host": "127.0.0.1",
+                "port": 47101,
+                "transport": "udp"
+              }
+            ],
+            "relay_allowed": false,
+            "http_response_sha256": "5ca22f37f60d50b1197034f754defa20a6a32b086a1e047b06c927d0ac7ddb4e"
+          },
+          "udp": {
+            "ticket_sha256": "33d8aeac750c24204ce4ed19e0b59f6d45d40895aa8a7fd7c72f64c37fdfa745",
+            "request_sha256": "896fdb02aeaff16f72bf1ae91f089e4b50d28ea8e265b401f8d71c0b86858bb7",
+            "request_bytes": 516,
+            "transaction_id": "c6a61522163c0511a17dd5bd",
+            "destination_endpoint": [
+              "127.0.0.1",
+              50497
+            ],
+            "source_endpoint": [
+              "127.0.0.1",
+              50497
+            ],
+            "mapped_endpoint": [
+              "127.0.0.1",
+              39714
+            ],
+            "response_sha256": "a7445fb678a53de24a755a5eb33bfca4e544fd90edc807af504f02445856b48a",
+            "response_bytes": 32
+          },
+          "advertised_endpoint": {
+            "host": "127.0.0.1",
+            "port": 47101,
+            "transport": "udp"
+          }
+        },
+        "finished_at": 1796151212
+      },
+      {
+        "name": "capabilities_after",
+        "status": "passed",
+        "started_at": 1796151212,
+        "details": {
+          "implementation": "cf_edge",
+          "punch": false,
+          "relay": false,
+          "stun_endpoints": []
+        },
+        "finished_at": 1796151212
+      },
+      {
+        "name": "cleanup",
+        "status": "passed",
+        "started_at": 1796151212,
+        "details": {
+          "process_groups_closed": 3,
+          "remaining_processes": 0
+        },
+        "finished_at": 1796151212
+      }
+    ],
+    "run_id": "46719186210",
+    "run_attempt": "1",
+    "repository": "chenming0v0/Chenova-Onexus",
+    "runner_environment": "github-hosted",
+    "event_sha": "e17a398c04ed538367dda65026a3f7c054254f2a",
+    "source_sha": "e17a398c04ed538367dda65026a3f7c054254f2a",
+    "checkout_head": "e17a398c04ed538367dda65026a3f7c054254f2a",
+    "source_sha256": {
+      ".github/workflows/cf-punch-udp-control2.yml": "43f1702ab49249968d9b54643e15193d69999210756e7bf3d81bb4f0244efe23",
+      "Cargo.lock": "9fae1db105991eb3797bc5d26f0c8a60ae478f2b5c87d74ce8204b97adacaaa2",
+      "cf-edge/migrations/0001_initial.sql": "bc9ed2dfd9efb51a73b3996b2e33acfb6ebfdb793a12ddb3a294b413aa8284a1",
+      "cf-edge/migrations/0002_transport_identity.sql": "ec9298e53789d4ecfc5e948d846ea4bc792b50e286de577e5cc160b6a7a20d6e",
+      "cf-edge/migrations/0003_session_grant.sql": "1f58c5c7438901000572ddc6c608c96d8ab43550f1591ae772547154151288dc",
+      "cf-edge/migrations/0004_media_lease.sql": "af93d7a11758a6c11a8a1bb451bef651d24e84ec6a66cb923943f088ba3ea6d9",
+      "cf-edge/package-lock.json": "fced9622bb10c78831be4c650dc201102bae2183807cbb0e9eb996d696d4197a",
+      "cf-edge/package.json": "5ebeb206558a2319e91b1c49c7deca11229e134eece4ca6ed5fe976a0720dfa4",
+      "cf-edge/src/auth.ts": "3188d1569c3947c459083ebd2b3f7095194bf87951bad1a2e3ff90744eefdeef",
+      "cf-edge/src/candidates.ts": "7c3819c12767cd8aee41b2804f1a77d379c1800828de44c4c2de22e3b02fd5ba",
+      "cf-edge/src/contract.json": "14a6e8ba98c0290d3b5541f9e5093e8ab70d6f948d96d746ef9e3ebc515248a5",
+      "cf-edge/src/crypto.ts": "db4a06847b72ad122ce9ec7c3ff387c2a08d94e909edce76e97144f25de19dde",
+      "cf-edge/src/cursor.ts": "132cf3b56328f5c39d866793689ec8d1ed30fe18f33f9f4384b12e38ca4ba1fb",
+      "cf-edge/src/db.ts": "dcce87b70a19d83b02f692b3fce22df6b107f4de3f9b360d274f167b629c9a48",
+      "cf-edge/src/devices.ts": "85b5f707bbc542d5780ba0b27d34b02bff6b4fdc2cf43801f49264cedcf860dc",
+      "cf-edge/src/errors.ts": "138dba80be62629091fff57a9cb3377f4f0dc059b948551928eafd3a33e184e0",
+      "cf-edge/src/index.ts": "0eabca3b661b555b94ed7e6611347d78287bb093bd215012254f3df01fff9ee2",
+      "cf-edge/src/mailbox.ts": "0e0e6a774a83bbf9732e46c71e6faffe62f5ba558586abb87737a7f6e1b922a1",
+      "cf-edge/src/maintenance.ts": "18fb4d4deb1e58e518544569ce344c0ddb0ce0a339129391d37ad6fb77beb032",
+      "cf-edge/src/media-lease.ts": "aac1d0852e3f79e3a5492693f540d30dbf02675c44977c4e016bb7ad27b22d2f",
+      "cf-edge/src/meta.ts": "cd7da6c1d930e34500698dce3d87b6c5fb27727fe7e75b9930dd1258cd91460e",
+      "cf-edge/src/openapi.ts": "d47e3ef6c59031700fabe07c46b01371f3a4a081abe573692471c2de31c488ec",
+      "cf-edge/src/punch-ticket.ts": "c3bf6d22c00bf36a62a57a77b8bb8cd6d2a4ae6470432f7165508d511d3e2816",
+      "cf-edge/src/punch.ts": "19d0c3d00dab627b422e01b6ac7ff0dd86fa3eead9e7a0201949909fdb6967f5",
+      "cf-edge/src/rate.ts": "14c87771d6634d08c0ee24017ca5bce68f619fd44ded6738d5e57c44a052ea00",
+      "cf-edge/src/relay.ts": "b49b088bee5dbea576a240b9cc17894c3f5d48485170d22bf795c7059b73e586",
+      "cf-edge/src/router.ts": "34ca030d53ca967e77fd5428942ce3762047d39054d7082a506369629e716a26",
+      "cf-edge/src/session-capacity.ts": "37fef898ffa68b51d50041fc488ac8763bc6529d1fe6c596100bed3a3af07154",
+      "cf-edge/src/session-store.ts": "4fe4e33969602ce866a5a1857846527bba5fee1464ecc1082e076a0f6b11968b",
+      "cf-edge/src/sessions.ts": "73268ac13fd80d714c00a27a431085c94030674ba46a5c0aa3e398d50a14ea9e",
+      "cf-edge/src/types.ts": "b1b84979c5c26958ed00e19d2af2fb84d71d9af56cd44dd4e84f5de80a152e95",
+      "cf-edge/src/validation.ts": "7ea61ff033e842c4fd4759145d101bf686100e35aed10ca69a6b7f0e22f9753f",
+      "cf-edge/wrangler.jsonc": "ec8668175ca28ba3213da0aa28ce2c7412ae5ac99e16ed654546e34dab97085b",
+      "server/src/api/auth.rs": "ae7c8621c987fa9f2810cff66ff219555aae92af48c26710d7565e00b4a104b0",
+      "server/src/api/cursor.rs": "884802dd9d0f9914c3e191bb581a13839ac9ff8f69ca67a609ac19b717ffc0fd",
+      "server/src/api/devices.rs": "bc24fd0d14d82dff9e3061583cdd5d342fce55081098fc9a68f5cc7912938f7b",
+      "server/src/api/input.rs": "7155b7fef42781d0990a34f03291a865d63963d7d2449f6ed62836f70817aa7a",
+      "server/src/api/mailbox.rs": "e09c795253b16287a1af4fd6eaf5e85a22b507b1bcc9f0f21425f2ef5f13ebc9",
+      "server/src/api/media_lease.rs": "8e14001cb769a3bf196073eabe9619795a5ed785eecdd3ae6bdcae868221cacd",
+      "server/src/api/meta.rs": "877d298b4ccb2e94e406ffd5adba067ae98a80d8a1996f19659be32deac708db",
+      "server/src/api/mod.rs": "705928c77d84b7502bca89cd97a42e690b290a311a349625dc8ef3dafac9ad51",
+      "server/src/api/punch.rs": "d821f2d54fc15478adddb971131406163561d412767686da91d26b9ed23bfcad",
+      "server/src/api/relay.rs": "f0ea004a09322e594566c7f846189b94796a72d4371627f435d5d36513ba3a84",
+      "server/src/api/sessions.rs": "b60db61934def791ff9e4b06b3bdb05382eb75a6672fd3324a63ca9ff68daf79",
+      "server/src/api/snapshot.rs": "f9b862fc7d9b707024572b0d2bb7ed313422f1314a586bfdf53792881f74c5aa",
+      "server/src/cli.rs": "b3a9c964ddd20342d718f356f044d37101df8be497f22a268de5045b499250e6",
+      "server/src/config.rs": "aae8fcd4772c83f069bd8416b951503d164c98c55ee10369cd7ae032ebaddaac",
+      "server/src/crypto.rs": "1427040422df61b0bf2ec6511054f3015cb4c1f200ce56da11fa1b13a71dd0d9",
+      "server/src/dataplane.rs": "07b802a66b048c7c44ffae35fd2caf5b133d934f2326f0702897f92eb15f3a74",
+      "server/src/error.rs": "00b56c7486cdd7929336a3ac7d46a000a0319d2017cc8c613b747c613429be92",
+      "server/src/lib.rs": "36724ab17a749adb2e24cd5633a04aa4fee2a780434af84eaaecea190a5eb019",
+      "server/src/main.rs": "5caf8b9461bc13dc048eb455b1001270c04f8c8d49ca28c49b512c9b80c694f0",
+      "server/src/punch/config.rs": "b0b919bfe452e389374c8cee4dfb64392ce87070b7225a4f11d7b0f09828ae24",
+      "server/src/punch/config_tests.rs": "2da5f9c808245536c9e8acd7559918057a231a17d6d0cb8122d857b070cf9542",
+      "server/src/punch/mod.rs": "14716ce16a7cf0dc4096dd03f8eade81da0fa17b4f776e86af33c04df71c9453",
+      "server/src/punch/stun.rs": "8ea7a5e3968ed5b3509eea1f04ee575a1d2af2a41a48b1bde6a87d15fa49c555",
+      "server/src/punch/tests.rs": "ea64584533c4b6738250f8b0cf44f755418542fe3927ec2fe7118aac11cd4b98",
+      "server/src/punch/ticket.rs": "c54cfd8908f729dce4f38e36bf2c9c0a8b608314d629c897b799d500d57b5781",
+      "server/src/relay/config.rs": "5169225ef49c6383b48bb74806e615127c21e03e67d8d0b349817cab3a865a1e",
+      "server/src/relay/mod.rs": "6aa8fb470bf4738f111fede0bb4aa2034c98468b1a84ae4e07d05461ae051865",
+      "server/src/relay/policy.rs": "de3ab71366b0adf30f89ea0d6303f86e0e61221baf27a815bd36d89002357f16",
+      "server/src/relay/socket.rs": "38cc2d219f5395ced1351ee8afbff460c8184911878d8f02374bc2132fbee8bb",
+      "server/src/relay/udp.rs": "d2091c82a263296e3f8ff707ba8405d5c21bcf876f720e9cfb15981a5e5b2d4a",
+      "server/src/store.rs": "6970124455393afaa0f36fcb5abffdd8b0477e222abd095f2f2e41893056dcb5",
+      "server/src/tls.rs": "e73dcd5ee07fc4827164fc3b12e53f6f21b6fb40f7678915d9e89af8e59c79b3",
+      "server/src/web.rs": "11f7cebdd52e041ed779f085a0452609102fc9fe5fe1802cff0d479eaa1e3bdb",
+      "tests/cf_punch_checks.py": "160854d3b6e3eb5bd0596235cd8bc742ae7ffb0820e38b2495247c92db805b1a",
+      "tests/cf_punch_runtime.py": "ee081fa62d21bc5f31bfd6e698a1b03a7e9675f0c581bc50e67b80b0f9a95713",
+      "tests/cf_punch_udp.py": "949fdb927514b06eb8246d1b04c1bbe086a3d44e633a5d7f3f1523dfd307290e"
+    },
+    "runtime_versions": {
+      "wrangler": "4.169.0",
+      "miniflare": "5.20261127.0-beta",
+      "workerd": "1.20261127.1"
+    },
+    "binary_sha256": {
+      "onexus-server": "64539dd918608522b939afa5cd6a4b13500b8a711213a6311446be8c5153e19a",
+      "onexus-setup": "794c10d9ca540469ce7936406b0ba446126f378cd702a8f5c38c76124c7a346e"
+    }
+  }
+}

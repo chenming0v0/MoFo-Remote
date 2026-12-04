@@ -1,0 +1,114 @@
+name: Control2 shared UI prototype
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: prototype-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  branch-policy:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require dev as main source
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+        run: test "$HEAD_BRANCH" = dev && test "$HEAD_REPO" = "$REPO"
+  prototype:
+    needs: branch-policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: design-preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+          cache: npm
+          cache-dependency-path: design-preview/qa/package-lock.json
+      - name: Verify preinstalled Node and npm
+        run: |
+          test "$(node --version)" = 'v22.14.0'
+          node --version
+          npm --version
+      - name: Regress recorded cloud interaction geometry
+        run: node --test qa/geometry.test.mjs
+      - uses: gradle/actions/wrapper-validation@v4
+      - name: Verify pinned shared source and wrapper
+        run: |
+          python3 -B scripts/preflight.py --require-clean-source
+          python3 -B scripts/static_qa.py
+          python3 -B -m unittest discover -s scripts -p 'test_*.py'
+      - name: Prepare verified Chinese font
+        run: python3 -B scripts/prepare.py
+      - name: Install pinned browser for shared tests and visual acceptance
+        working-directory: design-preview/qa
+        run: |
+          npm ci --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium
+          node --input-type=module -e "import { chromium } from '@playwright/test'; console.log('CHROME_BIN=' + chromium.executablePath());" >> "$GITHUB_ENV"
+      - name: Build shared Compose UI and run shared tests in Chromium
+        run: |
+          test -x "$CHROME_BIN"
+          mkdir -p build/diagnostics
+          bash ./gradlew --no-daemon --stacktrace wasmJsBrowserDistribution wasmJsBrowserTest collectPreviewDependencies 2>&1 | tee build/diagnostics/gradle.log
+      - name: Assemble source and license notices
+        run: python3 -B scripts/package_preview.py stage
+      - name: Exercise official roots, four sizes, assets and prototype references
+        working-directory: design-preview/qa
+        run: npm test
+      - name: Package accepted preview and checksums
+        run: python3 -B scripts/package_preview.py finish
+      - name: Upload accepted preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: oreach-prototype-control2-${{ github.sha }}
+          path: design-preview/dist/
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
+      - name: Collect failure diagnostics
+        if: failure()
+        run: |
+          mkdir -p build/diagnostics
+          python3 - <<'PY'
+          import json, os, pathlib
+          pathlib.Path('build/diagnostics/failure.json').write_text(json.dumps({
+              'commit': os.environ.get('GITHUB_SHA'), 'run': os.environ.get('GITHUB_RUN_ID'),
+              'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
+              'status': '构建或验收失败，请查看 Actions 日志与附带报告。'
+          }, ensure_ascii=False, indent=2), encoding='utf-8')
+          PY
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oreach-prototype-failure-${{ github.sha }}
+          path: |
+            design-preview/build/diagnostics/
+            design-preview/build/reports/
+            design-preview/build/test-results/
+            design-preview/build/dist/wasmJs/productionExecutable/BUILD-INFO.json
+            design-preview/qa/test-results/
+            design-preview/qa/playwright-report/
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true

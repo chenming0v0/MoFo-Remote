@@ -1,0 +1,7 @@
+/* 仅移除评审台和物理机壳，应用内容保持原 CSS；逻辑视口与 Compose 一致。 */
+#review, .rv-toggle, .statusbar, .home-indicator { display: none !important; }
+#stage { inset: 0 !important; }
+#fit { inset: 0 !important; transform: none !important; width: 100%; height: 100%; }
+#fit > .phone, #fit > .desktop { width: 100%; height: 100%; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+#fit > .phone .screen, #fit > .desktop .screen { border-radius: 0; }
+#reference-watermark { position: fixed; right: 8px; bottom: 8px; z-index: 2147483647; pointer-events: none; font: 11px sans-serif; color: white; background: #314d9bee; padding: 3px 7px; }

@@ -1,0 +1,3 @@
+# 392：修复中继验收外部加载HTTPS工具的模块路径
+
+主代理执行。f0e76a1 PR Engine run46751462164/linux job143016239881真实在Real HTTPS and UDP relay lifecycle失败，control_plane_e2e.py新import control_plane_e2e_evidence找不到模块。直接脚本入口把ci目录放sys.path，而外部importlib.spec_from_file_location未添加该目录，需检查实际调用者再最小修复。先源码/LF/diff，写临时Python在干净sys.path按原动态加载复现前后，不启动服务或编译。保留新日志check和原HTTPS/relay门槛。修改只engine/ci/control_plane_e2e.py与必要纯Python回归，不改生产或其他代理写集；精确提交推dev。

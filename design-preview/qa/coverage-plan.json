@@ -1,0 +1,59 @@
+{
+  "scope": "正式根的浏览器演示交互与共享业务测试；云端截图需人工逐场景审阅",
+  "C01": {
+    "browser": "preview.spec.mjs",
+    "shared": "PreferencesAndLibraryTest",
+    "external": "Android重建与原生安全存储持久化"
+  },
+  "C02": {
+    "browser": "preview.spec.mjs",
+    "shared": "ControlAccountTest",
+    "external": "真实设备截图与未共享设备长列表"
+  },
+  "C03": {
+    "browser": "accounts.spec.mjs + tailscale.spec.mjs",
+    "shared": "AccountStoreTest",
+    "external": "真实HTTPS与Tailscale浏览器授权"
+  },
+  "C04": {
+    "browser": "passwords.spec.mjs + accounts.spec.mjs",
+    "shared": "AccountPasswordTest + IdentitySelectionTest + MultiAccountTest",
+    "external": "原生安全存储失败恢复"
+  },
+  "C05": {
+    "browser": "control-plane.spec.mjs + tailnet-media.spec.mjs + assistance.spec.mjs",
+    "shared": "RealRoutesTest + RouteSelectionTest + ControlApprovalTest + TailnetApprovalTest",
+    "external": "服务器媒体候选与转交、访问密钥四分支；演示服务器只返回unsupported"
+  },
+  "C06": {
+    "browser": "tailnet-media.spec.mjs",
+    "shared": "UiContractTest + RemoteInputContractTest + KeymapPersistenceTest",
+    "external": "真实首帧、横屏工具栏、远端输入响应及键位拖动；正式会话默认挂载已接，演示fixture仍不制造媒体帧"
+  },
+  "C07": {
+    "browser": "tailnet-media.spec.mjs + window.spec.mjs",
+    "shared": "MediaLifecycleTest + RemoteSessionStateTest",
+    "external": "真实画面/输入/窗口系统行为；Wasm窗口动作显式不可用"
+  },
+  "C08": {
+    "browser": null,
+    "shared": "ScanPayloadTest",
+    "external": "真实相机扫码及平台识别结果；预览不伪造扫码成功"
+  },
+  "C09": {
+    "browser": "guide.spec.mjs",
+    "shared": "UiContractTest",
+    "external": "桌面DesktopGuideSeen仍为进程内状态，跨原生重启已读与完整会话引导待集成验收"
+  },
+  "C10": {
+    "browser": "visual.spec.mjs + assets.spec.mjs",
+    "shared": "PrototypeAssetsTest",
+    "external": "审阅差异图、动效录屏、125%/150%原生DPI；差异诊断没有像素通过阈值"
+  },
+  "C11": {
+    "browser": "preview.spec.mjs + visual.spec.mjs",
+    "shared": "UiContractTest",
+    "external": "主代理集成UI提交并更新gitlink后执行本工作流"
+  },
+  "legacy_assertions": "qa/legacy保留旧测试原文及hash；有效域测试全部纳入commonTest，新UI缺少的诊断和批准入口不计浏览器通过，详见README"
+}

@@ -1,0 +1,1413 @@
+{
+  "task": 436,
+  "owner": "codex-d2feb35b",
+  "recorded_at": "2026-12-02T00:05:33.353813+00:00",
+  "status": "root_patch_committed_input_test_owner_delta_ready_cloud_acceptance_pending",
+  "fixed_candidate": {
+    "root": "dcc2a3901e8f44a65fd2a65dbdfeb6b52f7d3b11",
+    "oreach": "b6646467d70076b002da774a97a99b7ef2e5a03d",
+    "gitlink": "160000 commit b6646467d70076b002da774a97a99b7ef2e5a03d\tChenova-Oreach"
+  },
+  "commit_receipt": {
+    "root_commit": "c70181280dddb332893121cb5cf4482d683c7ef1",
+    "parent": "dcc2a3901e8f44a65fd2a65dbdfeb6b52f7d3b11",
+    "branch": "codex/ui-followup-cloud",
+    "worktree": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/root-436-ui-cloud",
+    "tree": "afb9304205f7601629d1afb8aa4a030080e40b3f",
+    "files": {
+      "design-preview/build.gradle.kts": {
+        "sha256": "d25ea22cf8d3b7c75d06b65de81ecf691fc3fe7d24ded48b7067e66e3a62e515",
+        "lines": 91,
+        "bytes": 3515,
+        "git_blob": "ab8ccbdf8398db742103b7d8273aa4dea0842200"
+      },
+      "design-preview/compose-web-verification.gradle.kts": {
+        "sha256": "33b0fd778c25afebd769116c8ece6c664a985dd1d4eee67a1a3a687746b84569",
+        "lines": 80,
+        "bytes": 4026,
+        "git_blob": "5c8d5fd251b3af4a17d0a10e6ed5239001b90a26"
+      }
+    },
+    "root_status": "clean",
+    "oreach_head": "b6646467d70076b002da774a97a99b7ef2e5a03d",
+    "oreach_new_commits": [],
+    "oreach_status": "clean",
+    "gitlink": "160000 commit b6646467d70076b002da774a97a99b7ef2e5a03d\tChenova-Oreach",
+    "patch": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-root-ui-cloud.patch",
+    "patch_sha256": "96765ef228c67307759ddf7fe05a31cb2cb8bfa1e8d54bb69fb77e1731fd4d73",
+    "patch_size": 7484,
+    "patch_applied_in_temporary_index_tree_matches": true,
+    "pushed": false,
+    "real_cloud_compile": "pending_parent_integration"
+  },
+  "cloud_runs": [
+    {
+      "repository": "chenming0v0/MoFo-Remote",
+      "event": "push",
+      "run_id": 46773847992,
+      "attempt": 1,
+      "head_sha": "dcc2a3901e8f44a65fd2a65dbdfeb6b52f7d3b11",
+      "checkout_sha": "dcc2a3901e8f44a65fd2a65dbdfeb6b52f7d3b11",
+      "tree": "370d736a0c55bd4b10659d9d32c53afbf8df6c00",
+      "tree_matches_fixed": true,
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46773847992/attempts/1",
+      "directory": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-root-push-46773847992-attempt-1",
+      "logs_zip": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-root-push-46773847992-attempt-1/logs.zip",
+      "logs_sha256": "ee9fced7edcb70370e0b6a275cd40a5958db322496d899097dbc7ca312f2c593",
+      "artifacts": [
+        {
+          "id": 15554815600,
+          "name": "oreach-prototype-failure-dcc2a3901e8f44a65fd2a65dbdfeb6b52f7d3b11",
+          "path": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-root-push-46773847992-attempt-1/artifact-15554815600.zip",
+          "size": 11963,
+          "sha256": "26793d23e641d1854c41529d6d98e618e16f40745af0e553d0fb748896907c40",
+          "api_size": 11963,
+          "api_digest": "sha256:26793d23e641d1854c41529d6d98e618e16f40745af0e553d0fb748896907c40",
+          "crc": "passed",
+          "created_at": "2026-12-01T23:57:39Z"
+        }
+      ],
+      "oreach_checkout": "b6646467d70076b002da774a97a99b7ef2e5a03d",
+      "source_files": 178,
+      "source_sha256": "083d050ec54265e4815e9d3b9071ad6b63c6840bcb802319343a93a97834dc96",
+      "failure": "source_verification_compile_task_cycle",
+      "cloud_geometry_fixture_tests": 31,
+      "cloud_python_gate_tests": 65,
+      "xml_files": 0,
+      "png_files": 0,
+      "playwright_results": 0,
+      "build_info_files": 0,
+      "actual_kotlin_cases": 0,
+      "kotlin_failure_count": null,
+      "kotlin_error_count": null,
+      "kotlin_skip_count": null,
+      "xml_status": "not_executed_due_to_build_failure",
+      "visual_review": "not_reached"
+    },
+    {
+      "repository": "chenming0v0/MoFo-Remote",
+      "event": "pull_request",
+      "run_id": 46773857315,
+      "attempt": 1,
+      "head_sha": "dcc2a3901e8f44a65fd2a65dbdfeb6b52f7d3b11",
+      "checkout_sha": "415501915e56e266105faee0743b233ec3443860",
+      "tree": "370d736a0c55bd4b10659d9d32c53afbf8df6c00",
+      "tree_matches_fixed": true,
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/MoFo-Remote/actions/runs/46773857315/attempts/1",
+      "directory": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-root-pr-46773857315-attempt-1",
+      "logs_zip": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-root-pr-46773857315-attempt-1/logs.zip",
+      "logs_sha256": "93c67007566c4fb4f648493d536f909db61ab754dcde2e17f1ee47d151f68189",
+      "artifacts": [
+        {
+          "id": 15554100595,
+          "name": "oreach-prototype-failure-415501915e56e266105faee0743b233ec3443860",
+          "path": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-root-pr-46773857315-attempt-1/artifact-15554100595.zip",
+          "size": 11963,
+          "sha256": "a6ccf5734b4db465b4a028ef2df0d7ca8f6e245fa24e4310018e3a5fac64d2c0",
+          "api_size": 11963,
+          "api_digest": "sha256:a6ccf5734b4db465b4a028ef2df0d7ca8f6e245fa24e4310018e3a5fac64d2c0",
+          "crc": "passed",
+          "created_at": "2026-12-01T23:56:41Z"
+        }
+      ],
+      "oreach_checkout": "b6646467d70076b002da774a97a99b7ef2e5a03d",
+      "source_files": 178,
+      "source_sha256": "083d050ec54265e4815e9d3b9071ad6b63c6840bcb802319343a93a97834dc96",
+      "failure": "source_verification_compile_task_cycle",
+      "cloud_geometry_fixture_tests": 31,
+      "cloud_python_gate_tests": 65,
+      "xml_files": 0,
+      "png_files": 0,
+      "playwright_results": 0,
+      "build_info_files": 0,
+      "actual_kotlin_cases": 0,
+      "kotlin_failure_count": null,
+      "kotlin_error_count": null,
+      "kotlin_skip_count": null,
+      "xml_status": "not_executed_due_to_build_failure",
+      "visual_review": "not_reached"
+    },
+    {
+      "repository": "chenming0v0/Chenova-Oreach",
+      "event": "push",
+      "run_id": 46773842261,
+      "attempt": 1,
+      "head_sha": "b6646467d70076b002da774a97a99b7ef2e5a03d",
+      "checkout_sha": "b6646467d70076b002da774a97a99b7ef2e5a03d",
+      "tree": "9823b8041f5f16217238c6a6a1fdb2b990e56472",
+      "tree_matches_fixed": true,
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46773842261/attempts/1",
+      "directory": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-oreach-push-46773842261-attempt-1",
+      "logs_zip": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-oreach-push-46773842261-attempt-1/logs.zip",
+      "logs_sha256": "5dd31decc07b566573ccdb41592981cdbef97852024689109350d680d2d8d878",
+      "artifacts": [],
+      "failure": "CurrentStreamInputQueueTest_line_57_type_inference",
+      "production_desktop_compilation": "passed",
+      "cloud_asset_tests": 14,
+      "xml_files": 0,
+      "png_files": 0,
+      "playwright_results": 0,
+      "build_info_files": 0,
+      "actual_kotlin_cases": 0,
+      "kotlin_failure_count": null,
+      "kotlin_error_count": null,
+      "kotlin_skip_count": null,
+      "xml_status": "not_executed_due_to_build_failure",
+      "visual_review": "not_reached"
+    },
+    {
+      "repository": "chenming0v0/Chenova-Oreach",
+      "event": "pull_request",
+      "run_id": 46773847486,
+      "attempt": 1,
+      "head_sha": "b6646467d70076b002da774a97a99b7ef2e5a03d",
+      "checkout_sha": "5c6d0537ddc587a8f7f4ce903eacf4c343678e86",
+      "tree": "9823b8041f5f16217238c6a6a1fdb2b990e56472",
+      "tree_matches_fixed": true,
+      "conclusion": "failure",
+      "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46773847486/attempts/1",
+      "directory": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-oreach-pr-46773847486-attempt-1",
+      "logs_zip": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-oreach-pr-46773847486-attempt-1/logs.zip",
+      "logs_sha256": "a2bcf73faca049a86227e01d2a65dcc41627c5548f581f7e77b5d84d8c3d792f",
+      "artifacts": [],
+      "failure": "CurrentStreamInputQueueTest_line_57_type_inference",
+      "production_desktop_compilation": "passed",
+      "cloud_asset_tests": 14,
+      "xml_files": 0,
+      "png_files": 0,
+      "playwright_results": 0,
+      "build_info_files": 0,
+      "actual_kotlin_cases": 0,
+      "kotlin_failure_count": null,
+      "kotlin_error_count": null,
+      "kotlin_skip_count": null,
+      "xml_status": "not_executed_due_to_build_failure",
+      "visual_review": "not_reached"
+    }
+  ],
+  "actual_kotlin_results": {
+    "xml_files": 0,
+    "executed_testcases": 0,
+    "failures": null,
+    "errors": null,
+    "skipped": null,
+    "status": "test_execution_not_reached"
+  },
+  "expected_source_methods": {
+    "classes": 61,
+    "shared": 365,
+    "preview": 27,
+    "total": 392,
+    "is_execution_evidence": false
+  },
+  "test_ledger": [
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.AccountDeviceLibraryTest",
+      "simple_class": "AccountDeviceLibraryTest",
+      "methods": [
+        "registrationUsesLivePolicyAndDoesNotCreateLoginOrStoreSecrets",
+        "deviceRenameUsesTheMatchingProfileTokenAndUpdatesOnlyThatProfile",
+        "libraryRenameAndRecentRemovalKeepProfileAndFavoriteIdentity",
+        "storageReadOrWriteFailureNeverReplacesExistingLibraryData"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/AccountDeviceLibraryTest.kt",
+      "sha256": "38ec0875ccc10cc12e9370b5cddf9ad57c09d4b5d6fafdcbeda26269645a9a3c",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.AccountLogoutTest",
+      "simple_class": "AccountLogoutTest",
+      "methods": [
+        "cancellationBeforeTokenReadStillClearsSelectedProfile",
+        "cancellationDuringLogoutClearsSelectedProfile",
+        "lateRemoteSuccessAfterCancellationStillClearsSelectedProfile",
+        "passwordDeleteFailureContinuesLogoutCleanupAndKeepsBothDiagnostics"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/AccountLogoutTest.kt",
+      "sha256": "86bc4205b04c2235a43146c11ac652acbda255abb380385c52cd895fe5d03026",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.AccountPasswordTest",
+      "simple_class": "AccountPasswordTest",
+      "methods": [
+        "displayReadsOnlyTheCurrentlyPinnedProfilePassword",
+        "tailscaleAndLegacyTokenOnlyProfilesHaveExplicitPasswordStates",
+        "editingAnUnauthenticatedProfileDoesNotAttemptSessionRevocation",
+        "changingTrustClearsOnlyThatProfilePassword",
+        "editingServerAddressClearsItsCredentialsAndPreservesOtherProfiles",
+        "removeSelectedProfileClearsOnlyItsSavedPassword",
+        "cancellingImmediatelyAfterRemoveSelectedStillClearsLocalProfile",
+        "failedRetireStillRemovesOnlyTheSelectedProfileAndKeepsStableNotice",
+        "failedRetireRemovesOnlySelectedProfileFromPopulatedControlAndServerMaps"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/AccountPasswordTest.kt",
+      "sha256": "48eb058a7a5ae0ff40b5a2ee4289afc59112f57121bf58962be5a194f70b0d5d",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.AccountRemovalNoticeTest",
+      "simple_class": "AccountRemovalNoticeTest",
+      "methods": [
+        "remoteTimeoutAndPasswordDeleteFailureKeepBothStableCodes",
+        "localPasswordDeleteFailureUsesItsCodeWithoutRemoteFailure",
+        "pendingRemoteRevocationAndPasswordDeleteFailureRemainVisibleTogether"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/AccountRemovalNoticeTest.kt",
+      "sha256": "ee649fa04ce59217644b01f942d3263e4940969fe88395e329fab5a1fe207ea5",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.AccountStoreTest",
+      "simple_class": "AccountStoreTest",
+      "methods": [
+        "originsRejectPlaintextCredentialsAndPaths",
+        "loginStoresEncryptedProfileCredentialsAndProfilesRemainIsolated",
+        "profileSwitchIsBlockedDuringSlowLogin",
+        "pinChangeRequiresConfirmationAndClearsExistingToken",
+        "invalidLoginDoesNotSaveOrOverwriteProfilePassword",
+        "unsupportedBackendDoesNotAuthenticateAndFailedLogoutClearsLocalToken"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/AccountStoreTest.kt",
+      "sha256": "6d75cd29c8054080880cf61cdd88640ae64531440e518a3a5b3a7bc290e065ad",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.ConnectionStoreTest",
+      "simple_class": "ConnectionStoreTest",
+      "methods": [
+        "handshakeFailureDoesNotClaimConnected",
+        "disconnectWaitsForLateNativeResultAndNeverRevivesSession",
+        "staleRefreshCannotOverwriteStoppingState",
+        "probeRequiresMatchingEchoAndMeasuredRtt",
+        "incomingSessionAndExpiryComeFromEngineStatus"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/ConnectionStoreTest.kt",
+      "sha256": "708e21848156ab11857c9a1f89b435e3895224d8357fa5863b9eb176a6cda33e",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.ControlAccountTest",
+      "simple_class": "ControlAccountTest",
+      "methods": [
+        "loginRegistersDeviceUsingIsolatedTokenAndReadsControlSnapshots",
+        "pageRestorationUsesExistingCoreRegistrationWithoutRotatingDevice",
+        "logoutCancelsOnlyItsProfileAndReportsPendingRevocation",
+        "cancellationBeforeStorageReadStillLogsOutCoreProfile",
+        "revokingLocalDeviceDoesNotAutoRegisterOnRefreshOrRestore",
+        "missingPlatformOrTrustedOfficialConfigurationCannotInventRegistration"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/ControlAccountTest.kt",
+      "sha256": "6cc3938271a764542334da981f3cc1ed8dec03ae2f21163b0e3bdd9833828f3b",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.ControlApprovalTest",
+      "simple_class": "ControlApprovalTest",
+      "methods": [
+        "confirmationBindsProfileRevisionPeerAndDiagnosticPermission",
+        "acceptedRequestCannotAuthenticateAnotherSessionOrProfile",
+        "changedRevisionOrLoggedOutProfileInvalidatesOpenConfirmation",
+        "foreignProfileMediaGrantAndClosedListeningWindowCannotBeApproved",
+        "rejectAndCloseUseSessionProfileEvenWhenAnotherAccountIsSelected",
+        "rememberedChangedKeyBlocksApprovalBeforeCoreAccept"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/ControlApprovalTest.kt",
+      "sha256": "163d283c08e2fb89b1464c0acc94f531aaf97279715a00b381d858a3db203ad1",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.CurrentStreamConfigurationContractTest",
+      "simple_class": "CurrentStreamConfigurationContractTest",
+      "methods": [
+        "stoppingSnapshotWithoutChangeRetainsCleanupUntilClosed",
+        "completeDesignExamplesKeepPendingAppliedAndBusinessFailuresDistinct",
+        "everyRequiredFieldAndNullableFieldMustBePresentAtEveryObjectDepth",
+        "unknownFieldsAreRejectedAtEveryObjectDepth",
+        "wireTypesCannotCoerceStringsBooleansFractionsOrWrongVersions",
+        "changeAndQuerySerializationMatchTheCompleteDesignAndExplicitNull",
+        "sessionIdentifiersRemainOpaqueWhileRequestIdsAreLowercaseHex",
+        "responseMustMatchFullFrozenSubmissionIdentityAndOptions",
+        "strictAppliedRejectsEveryMissingReceiptAndEveryMissingActualParameter",
+        "acceptedCannotFillAbsentActualAndAndroidCanReportExplicitNulls",
+        "strictAppliedRequiresExactRationalTargetsAndMatchingPresentedFrame",
+        "measuredThroughputIsSeparateAndMustBelongToCurrentRevision",
+        "inconsistentOutcomeRevisionAndStoppingFlagsCannotBecomeSuccess",
+        "idleStoppedAndUnknownBusinessErrorsKeepTheirExplicitOutcome",
+        "unsignedIdentifiersRoundTripBeyondSignedLongWithoutPrecisionLoss",
+        "unsignedPtsAndZeroFrameIndexMatchTheRustAndNativeContract"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamConfigurationContractTest.kt",
+      "sha256": "5f597b0854991abfda4e3998b021de19802da4f26d81be310edb7b04697ea718",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.CurrentStreamConfigurationOwnerTest",
+      "simple_class": "CurrentStreamConfigurationOwnerTest",
+      "methods": [
+        "attachmentRequiresStreamingAndExactAttemptTargetGeneration",
+        "changeRequiresRealBoundOptionsAndRetainsMutedAudioAndPacketSize",
+        "savingNextKeepsInitialFrozenPreferenceAndCurrentSubmission",
+        "repeatedRequestReusesOriginalSubmissionAndRejectsConflictingOrBusyChanges",
+        "invalidSelectionOrUnsupportedInitialCodecCannotCreateATransaction",
+        "pendingDoesNotAdvanceCurrentRevisionOrConfirmInitialAttempt",
+        "oldInitialStreamingCallbacksCannotOverwriteCurrentChangeOrConfirmed",
+        "oldRevisionForeignSessionTargetRequestAttemptAndChangedOptionsAreRejected",
+        "latchedRevisionAndPhaseCannotRegressAndDuplicateStatusIsIdempotent",
+        "twoChangesUseIndependentRevisionsAndOldRepliesCannotTouchNewTransaction",
+        "previousHostSessionOrSinkCannotBeRelabeledAsANewAppliedStream",
+        "allocatedButRejectedRevisionsCannotBeReused",
+        "strictAppliedMissingEvidenceCannotMutateOwner",
+        "retireBeforeAttachmentOrAfterPendingPreventsReattachmentAndLateApplied",
+        "failureAndClosedRetireButAReleasedNewAttemptGetsFreshState",
+        "stoppingFailureLocksOutLateSuccessAndKeepsDiagnostics",
+        "defaultControllerSharesOwnerAndUnsupportedHasZeroTransportOrStateEffects",
+        "requestHistoryHasAnExplicitLimitAndKeepsOldIdsIdempotent"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamConfigurationOwnerTest.kt",
+      "sha256": "35e46a895e027ea58f18492a33b92ba99a2529231ea40d5d550c853f3bd117a6",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.CurrentStreamControllerTest",
+      "simple_class": "CurrentStreamControllerTest",
+      "methods": [
+        "unsupportedPeerOnlyQueriesWithoutPausingOrReleasing",
+        "twoChangesRequireNewReceiptsAndKeepInitialAndNextPreferences",
+        "freezesClickedOptionsBeforeCapabilityAwaitWhileSaveNextStaysIndependent",
+        "changedOwnerDuringCapabilityAwaitCannotPauseOrSubmit",
+        "pendingPollingBindsOriginalRequestAndRejectsDuplicateClicks",
+        "prepareRejectionRestoresNewInputEpochWithoutStopping",
+        "missingActualEvidenceCannotApplyAndRequestsOriginalStop",
+        "timeoutAfterSubmissionStopsInsteadOfRestoringUnknownStream",
+        "cancellationDuringSubmissionStopsAndPropagatesCancellation",
+        "partialInputReleaseStopsBeforeAnyChangeRequest",
+        "staleReplyCannotStopReplacementOwner"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamControllerTest.kt",
+      "sha256": "f05d6531d703ef6b446bae7af94abe0cad16bd50ad0a53418c85dea10e4b30f7",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.CurrentStreamInputBarrierTest",
+      "simple_class": "CurrentStreamInputBarrierTest",
+      "methods": [
+        "legacyPlaybackAndLateStatusKeepSubmittedInputIdentity",
+        "lateStatusCannotReopenPausedInput",
+        "pauseWaitsForInFlightSendThenInvalidatesQueuedTokens",
+        "oldResumeCannotOpenSecondPauseOrRevokedOwner",
+        "closedAndReplacementSessionNeverReuseOldEpoch",
+        "controllerReleaseAndChangeWaitUntilExistingInputReturns",
+        "cancellationWaitingForInputDoesNotReleaseOrStopUnchangedStream"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/CurrentStreamInputBarrierTest.kt",
+      "sha256": "2e5ddc07268e9b3b77b92689de6c76b4f710dd278c1725f3cdf0cc66ac84da0a",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.IdentitySelectionTest",
+      "simple_class": "IdentitySelectionTest",
+      "methods": [
+        "priorityIsOfficialThenSelfHostedThenTailscale",
+        "mostRecentLoginWinsWithinSource",
+        "manualPinExpiresAndDoesNotReturnAfterReauthentication",
+        "signedOutOrUnverifiedIdentityNeverAppearsAsLoggedIn",
+        "accountStateUsesPriorityAndValidManualOverrideForMineDisplay"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/IdentitySelectionTest.kt",
+      "sha256": "2ae80278b7894a76e8fbf56ee4375577f0ca358ef67ad372e0a24c476785b416",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.LatencyTest",
+      "simple_class": "LatencyTest",
+      "methods": [
+        "latencySeparatesServerAndDeviceAndExpires",
+        "changedPeerOrSessionCannotInheritOldRtt",
+        "expiredLeaseDoesNotRemainOnline"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/LatencyTest.kt",
+      "sha256": "7bf7c92c5443c227243b4085c30aa30a95fa87c0ed5cb66ef3e7648bb3929b10",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.MediaAuthorizationTest",
+      "simple_class": "MediaAuthorizationTest",
+      "methods": [
+        "routesAndConnectRequireExplicitMediaConsent",
+        "mediaApprovalBindsActualPeerRevisionAndExpectedGrant",
+        "wrongGrantPeerOrRoleNeverStartsPlatform",
+        "approvalReplyCannotChangeGrantedPurposeOrPeer",
+        "unexpectedAuthorizedStatusWithoutLocalConsentIsRejected",
+        "pendingConnectCancellationInterruptsBeforeJoining",
+        "changedConfirmedRouteDoesNotSendConnect",
+        "tailnetSocketCannotBePromotedToMedia"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/MediaAuthorizationTest.kt",
+      "sha256": "0b26e7d6349fef35ccdfae90d4d63af919fa8783067b5a374dbc426800db9be6",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.MediaLifecycleTest",
+      "simple_class": "MediaLifecycleTest",
+      "methods": [
+        "connectionStartedDecodedStatisticsAndPhaseAreNotFirstFrame",
+        "oldContextOrWrongPeerSessionDoesNotPresent",
+        "stopInterruptsPermissionWaitAndReclaimsLateAcceptedOperation",
+        "stopBusyKeepsTargetAndPlatformUntilSuccessfulRetry",
+        "platformReleaseBusyDoesNotDropOwnershipAfterClosed",
+        "logoutRevokesOnlyTheOwningProfileAndStopsMedia",
+        "uiDetachDelegatesCleanupToApplicationOwner",
+        "unsignedIdsNeverRoundThroughFloatingPoint",
+        "eventPaginationUsesNextCursorAndGapRefreshesSnapshot",
+        "hostActiveIsSharingAndNeverClientStreaming",
+        "retiredSnapshotAndEventRepliesCannotFailOrPresentTheNextAuthorization",
+        "currentPollFailureStillStopsAndCancellationStillPropagates"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/MediaLifecycleTest.kt",
+      "sha256": "42e326739e481b03e7fe63825d5d46513c34baaaf67d675e796ae172f0235c90",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.MultiAccountTest",
+      "simple_class": "MultiAccountTest",
+      "methods": [
+        "switchingProfilesKeepsIdentitiesAndRealDevicesIsolated",
+        "restoredTokensRequireVerificationAndInvalidPinFallsBack",
+        "onlyTrustedInjectedProfileBecomesOfficial",
+        "tokenExpiryClearsPinnedDisplayAndDeviceListWithoutNetwork"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/MultiAccountTest.kt",
+      "sha256": "99aa30da2dec1336a7d4addb6fc421b7609b622ddd67d1e44a418e861c6bfcab",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.PeerTrustFailureTest",
+      "simple_class": "PeerTrustFailureTest",
+      "methods": [
+        "repairNeedsConfirmationAndFreshAuthenticationBeforeExplicitReplacement",
+        "failedOrCancelledRepairKeepsOldTrustAndOrdinaryRetryStillPins",
+        "lateCancelledHandshakeCannotPublishOrPersistTrust",
+        "cancellingQueuedRememberDoesNotWrite",
+        "incompleteOrOldProtocolResponsesAreClosedAndCannotBeRemembered",
+        "pollingNewlyRememberedSessionKeepsPinAndRejectsChangedIdentity",
+        "pageRecreationKeepsApplicationSessionAndOriginalProfileContext",
+        "malformedStoredTrustFailsClosedBeforeDialing",
+        "unverifiedIncomingStatusCannotOfferAnIdentityToRemember",
+        "changingNextTargetDoesNotRebindAuthenticatedSessionOrStoredTrust"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/PeerTrustFailureTest.kt",
+      "sha256": "83ed7df61501f070a5279ab4c1f63114345d9168e2f2e2ac74a338f52fff1d3a",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.PeerTrustTest",
+      "simple_class": "PeerTrustTest",
+      "methods": [
+        "firstAuthenticatedConnectionDoesNotRememberWithoutConsent",
+        "explicitRememberSurvivesStoreRecreationAndPinsActualConnectAndListen",
+        "changedInviteDeviceIdCannotEscapeSelectedRecordPin",
+        "profilesAndManualNamespaceNeverReuseEachOthersPin",
+        "incomingAuthenticatedIdentityCanBeRememberedAndMismatchesAreRejected",
+        "selectedHistoryPreservesProfileAndDifferentSameIdRecordsRequireSelection",
+        "invitationLimitMatchesTwentyFourKiBWireContract"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/PeerTrustTest.kt",
+      "sha256": "66018089a0b13f341cde0058cda373e002179445f289c9548935341568b5002c",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.PreferencesAndLibraryTest",
+      "simple_class": "PreferencesAndLibraryTest",
+      "methods": [
+        "firstInstallIsDarkAndExplicitPreferenceSurvivesReload",
+        "navigationHasTheRequiredOrder",
+        "favoritesAndRealConnectionHistoryPersistWithoutCredentials"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/PreferencesAndLibraryTest.kt",
+      "sha256": "fd340f6fba062c23ad47b5f72593379afc27dc78d214eb01ad8732f4e4feb05d",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.RealRoutesTest",
+      "simple_class": "RealRoutesTest",
+      "methods": [
+        "discoveryKeepsOpaqueIdAndServerLatencyAndConnectUsesOnlySelectedRoute",
+        "expiredExplicitSelectionNeverFallsBackAfterRefresh",
+        "sourceTargetAndUnexpectedGrantAreRejected",
+        "changedTargetOrLogoutDiscardsLateRoutes",
+        "mismatchedConnectSourceClosesNativeConnection",
+        "rememberedPinIsLoadedFromRouteProfileRatherThanAnotherSelectedRecord"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/RealRoutesTest.kt",
+      "sha256": "94c781f3c91fb55e68ec4f9cc99eb55b3023a2620ac4f46c95a07834c5d6ef33",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.RouteSelectionTest",
+      "simple_class": "RouteSelectionTest",
+      "methods": [
+        "configuredOrEvenLoggedInServerDoesNotFabricateADialableRoute",
+        "explicitPathDoesNotSilentlyFallBackWhenUnavailable",
+        "deviceBoundRouteCannotBeUsedForADifferentTarget",
+        "selectedDirectRouteCallsRealEngineContractAndOnlyChangesNextConnection",
+        "mismatchedDeviceIdDisconnectsBeforeReportingSuccess",
+        "negotiatedTransportComesFromEngineInfo",
+        "changingTargetWhileProbeIsRunningDiscardsLateMeasurement"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/RouteSelectionTest.kt",
+      "sha256": "e2f5c9e23595be4ff024a48cea533e267a8ad1d870bddcd2aec2fb843346a595",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.StreamConfigurationTest",
+      "simple_class": "StreamConfigurationTest",
+      "methods": [
+        "defaultOptionsKeepExistingV1PayloadAndAudioPolicy",
+        "qualityAndBitrateHaveOneConversionWithoutSilentClamping",
+        "allCandidateRatesRequireBothExactRoleTuples",
+        "differentResolutionAndRateClaimsCannotBeCombined",
+        "platformBudgetCanNarrowProductPolicyWithoutFakingSupport",
+        "savingDuringStartOnlyChangesNextConnection",
+        "stalePreferenceCannotOverwriteNewerUserSelection",
+        "acceptedOperationAndFirstFrameDoNotConfirmEncoderParameters",
+        "oldAttemptWrongGenerationAndWrongTargetCannotReanimateStream",
+        "failedAttemptRequiresActualReleaseBeforeNextStart",
+        "unsupportedCurrentChangeKeepsMediaAuthorizationAndDoesNotStop",
+        "absentPlatformAndSaveFailureStayOutsideMediaFailurePath"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/StreamConfigurationTest.kt",
+      "sha256": "09780a7c8f2fa67ee459d756943f7243eaec082a87cdb407bf53b605d16134e4",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.TailnetApprovalTest",
+      "simple_class": "TailnetApprovalTest",
+      "methods": [
+        "loginAndInboxQueryNeverListenOrApproveAutomatically",
+        "explicitListenAndHostConsentBindPeerRevisionAndLocalRoute",
+        "changedRevisionAndTerminalRefreshCloseOldConfirmation",
+        "expiredConfirmationCannotSubmitAccept",
+        "rejectUsesRealTailnetFieldsAndRemainsTerminal",
+        "oldInboxReadAfterLogoutCannotRestoreListenerOrConfirmation",
+        "stopBusyKeepsListenerOwnerStateUntilRetry",
+        "missingHostPlatformCannotOpenListenerOrApprove"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/TailnetApprovalTest.kt",
+      "sha256": "daa778ac31605ce51c9ec3c8e8107f162611737921bee216d65c779da398932b",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.TailnetMediaConnectionTest",
+      "simple_class": "TailnetMediaConnectionTest",
+      "methods": [
+        "tailnetWithoutDirectUdpStillRequiresConsentAndStartsOnlyAfterApproval",
+        "transportReadinessKeepsTheOriginalIdleBusyAndDeviceChoiceGates",
+        "realRoutesRequireExplicitConsentAndNeverSendQuicIdentity",
+        "getRatherThanLegacyIdleStatusAdvancesPendingAndStartsOnceAcrossRenewal",
+        "thirtySecondRouteExpiryAndReplacedConfirmationPreventConnect",
+        "consumedRouteRequiresFreshDiscoveryAndNewConfirmation",
+        "pendingCancelUsesExactSessionAndCannotStartMedia",
+        "unknownSessionConnectIsInterruptedBeforeWaitingForReply",
+        "lateAuthorizedGetCannotReviveCancelledAttempt",
+        "oldSessionReplyDoesNotBindToNewRoute",
+        "everyTerminalStateIsVisibleAndStopsApprovedOwner",
+        "unrelatedAccountLogoutDoesNotStopTailnetButTsLogoutDoes",
+        "cancelBusyRetainsOwnerForCleanupRetry",
+        "wrongInitialPeerAndRoleNeverReachPlatform",
+        "failedPendingCancellationRevokesLocalConsentBeforeLateApproval",
+        "failedGetRevokesSessionAndReleasesExistingMediaOwner"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/TailnetMediaConnectionTest.kt",
+      "sha256": "d793aa8045269e9c57f0891f5a4cbea85fc3a1592a7e6ab18965f18605bcb742",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.TailnetMediaDtoTest",
+      "simple_class": "TailnetMediaDtoTest",
+      "methods": [
+        "initialConnectingAndEarlyFailureUseRealSparseDto",
+        "fullAuthorizationUsesStableIdentityAndEmptyLegacyFields",
+        "forgedFieldsOrWrongProtocolAndGrantCannotAuthorize",
+        "approvalBindsExactUlongRevisionAndRequiresHostPending",
+        "activeWithoutInstalledLeaseStaysPendingAndTerminalCannotRevive",
+        "changedSessionRouteRoleAndLoginGenerationAreRejected",
+        "tailnetApprovalCannotDeclareFirstFrame"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/TailnetMediaDtoTest.kt",
+      "sha256": "afe83cb1e14b6a1c963cd1fe203feb7db7538e693b5ae5e6153c95e6d4a2ea37",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.domain.TailscaleControlTest",
+      "simple_class": "TailscaleControlTest",
+      "methods": [
+        "initializeUsesTrustedConfigurationAndLoginUrlDoesNotCountAsLogin",
+        "missingPlatformConfigurationShowsSpecificFailureWithoutInventedIdentity",
+        "authKeyPingAndLogoutFollowNativeFieldContract",
+        "tailscaleTransportReadyNeverBecomesAuthenticatedDiagnosticOrStreaming",
+        "failedPeerPingKeepsVerifiedIdentityAndMarksOnlyPeerUnreachable",
+        "restoredPinnedIdentityWaitsForRealTailscaleSnapshot",
+        "nativeMeasurementStaleStateIsPreservedAndLogoutFallsBackFromPinnedTsIdentity"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/domain/TailscaleControlTest.kt",
+      "sha256": "e31d5e75ae75eb266431e707a71be261ef06adcc026cfc76f216ac47587b5340",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.assets.PrototypeAssetsTest",
+      "simple_class": "PrototypeAssetsTest",
+      "methods": [
+        "emptyGlassSaturationPreservesAlphaAndNeutralColors",
+        "everyOriginalIconBuildsAtThreeStrokeWidths",
+        "mixedFillAndStrokeArePerElement",
+        "serverPreservesHolesAndTransformOrder",
+        "miuixThemeUsesPrototypeTokensInBothModes",
+        "routeFilterPreservesAlphaAndNeutralGray",
+        "springReturnsToRestAfterOvershoot"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/assets/PrototypeAssetsTest.kt",
+      "sha256": "11676772ed177322f77c4e7bef98be88815509fc8f0da4a3280315fe6e73bb77",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.desktop.DesktopSystemSettingsTest",
+      "simple_class": "DesktopSystemSettingsTest",
+      "methods": [
+        "defaultPortAndPreviewStayUnavailable",
+        "initialReadShowsBusyUntilActualPlatformValueArrives",
+        "writesKeepOldValueRejectDuplicateAndRecoverFromActualFailure",
+        "returnedStateOverridesRequestedIntentAndRefreshDetectsExternalChange",
+        "exceptionAndCancellationAllowRefreshWithoutInventingAnActualState",
+        "cancelledScopeDoesNotLeaveAnUndispatchedRequestBusy",
+        "platformSettingWaitDoesNotBlockBusinessActionsOrOtherSetting"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/desktop/DesktopSystemSettingsTest.kt",
+      "sha256": "47f14911bfb98f8a56cb1ca76e6c08f19a7417e7ff0a37e29451430f97576a68",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.desktopbusiness.DesktopBusinessTest",
+      "simple_class": "DesktopBusinessTest",
+      "methods": [
+        "buttonSemanticsMergeTextAndBlockDisabledAccessibilityActivation",
+        "formChangesAreObservableAndFailureKeepsInput",
+        "registrationPasswordsAndInvitesClearWhenDialogCloses",
+        "lateLoginCompletionDoesNotDismissANewDialog",
+        "realRouteAndProfileAreForwardedOnceWithViewMode",
+        "sameDeviceInAnotherProfileAndExpiredRouteCannotConnect",
+        "mediaMountsAtAuthorizationAndProgressWaitsForMatchingFirstFrame",
+        "cancellingRouteDiscoverySendsStopAndKeepsExitUntilHidden",
+        "reconnectRequiresFreshChoiceWithoutAutomaticConnect",
+        "selectedRouteIsNotReplacedWhenItExpires",
+        "outgoingSessionIsNotAnIncomingController",
+        "clipboardUsesSharedCredentialParserAndDoesNotTrustPlainHttp",
+        "menuTracksButtonAndStaysInsideViewport"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/desktopbusiness/DesktopBusinessTest.kt",
+      "sha256": "28813ae94ab6abf52191a3ede6739643e7a42906d4ebca4c1102f829ef40e742",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.guide.GuideLifecycleTest",
+      "simple_class": "GuideLifecycleTest",
+      "methods": [
+        "desktopRecreationKeepsSeenPagesAndReplayClearsPersistedState",
+        "guideRouteDoesNotStartDiscoveryOrStopTheSession",
+        "userDialogSurvivesGuideCleanup",
+        "aNewPopoverWithTheSameValueBelongsToTheUser",
+        "phoneUserDialogSurvivesGuideCleanup"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/guide/GuideLifecycleTest.kt",
+      "sha256": "670925ce272ecf0c169d6606b493c09da5dba9caab1bcbf8c993102617fe214f",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.inputbinding.UiInputSenderTest",
+      "simple_class": "UiInputSenderTest",
+      "methods": [
+        "sendsChordWithCurrentTargetAndModifierBits",
+        "refusesWatchAndStaleGenerationWithoutSending",
+        "releasesHeldKeysAfterInputIsDisabled",
+        "partialAcceptanceReleasesThenStops",
+        "unicodeTextUsesCompleteCodePointsAndBoundedBatches",
+        "standardAndNumpadEnterRemainDistinct"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/inputbinding/UiInputSenderTest.kt",
+      "sha256": "ae6c127a661e15068a6b61c902770301b25d3425ab347e7ad249f445f9d7568c",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.integration.CurrentStreamInputQueueTest",
+      "simple_class": "CurrentStreamInputQueueTest",
+      "methods": [
+        "eventQueuedBeforePauseKeepsOldTokenAndCannotReachNewStream",
+        "pausedInputNeverEntersQueueAndStopStillDispatches",
+        "freshEpochClearsOldModifiersAndStaleInputsDoNotStopMedia",
+        "pendingAndMissingEvidenceNeverProduceAppliedUiMessage"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/integration/CurrentStreamInputQueueTest.kt",
+      "sha256": "bb559face09d588dd931df42794f15febea4248d6e73ad644ffbfcfccf2da120",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.integration.RegistrationDraftTest",
+      "simple_class": "RegistrationDraftTest",
+      "methods": [
+        "submittingRegistrationClearsSecretsAndKeepsUsernameForLogin",
+        "retryAfterFailureKeepsNormalizedUsernameAndClearsNewSecrets"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/integration/RegistrationDraftTest.kt",
+      "sha256": "cdb5c871772f9a54b1d2412528e9f7f504d7e78269a554fa7c1c545f3680b882",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.integration.UiContractTest",
+      "simple_class": "UiContractTest",
+      "methods": [
+        "displayOrderIsStableAcrossSourcesWithoutChangingDeviceIdentity",
+        "freshModelsContainNoInventedAccountDeviceOrRoute",
+        "sameDeviceIdInTwoProfilesRetainsDistinctIdentityAndRouteIds",
+        "serverLatencyIsLabeledAndExpiredOrOtherDeviceSamplesAreNotReused",
+        "viewModeKeepsRealFirstFrameButBlocksNativeInputAndPhoneRetainsMode",
+        "desktopFormEditsParticipateInComposeSnapshots",
+        "ticksCannotCreateAConnectedSessionAndSwitchingDoesNotRewriteActiveRoute",
+        "loginUsesExistingStoreAndPasswordRemainsInProfileSecretStorage"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/integration/UiContractTest.kt",
+      "sha256": "c3c46d21d69b64df60838f2e1fcd0ae9c4d04025d452913cf2f95d6eaf34fd05",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.PasswordVisibilityStateTest",
+      "simple_class": "PasswordVisibilityStateTest",
+      "methods": [
+        "passwordIsHiddenUntilRequestedAndHideDropsTheRevealedValue",
+        "identityChangeResetsVisibilityAndRejectsLateResult"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/PasswordVisibilityStateTest.kt",
+      "sha256": "21b92b1825adeaca261bc4ef14cd2ba3609f2c57f474825a7109e0b0f6370220",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.phonebusiness.PhoneBusinessContractTest",
+      "simple_class": "PhoneBusinessContractTest",
+      "methods": [
+        "phonePageKeepsNormalInsetsAndCentersWideContent",
+        "buttonSemanticsMergeTextAndBlockDisabledAccessibilityActivation",
+        "acceptedLoginAndFailedLoginKeepFormAndNeverAnnounceSuccess",
+        "lateCompletionCannotDismissANewModalAndExitClearsPassword",
+        "sourceAndTargetIsolationBusyAndExpiryAllGateConnecting",
+        "bothRootsAcceptTailnetWithoutDirectUdpAndRejectInvalidOrCrossSourceCandidates",
+        "selectedExpiredRouteIsNotSilentlyReplacedOnSnapshotUpdate",
+        "viewConnectPassesTheOpaqueRouteAndSavedDeviceWithoutRewriting",
+        "assistDiscoversExplicitSourceAndNeverSendsTheUiKeyAsDeviceId",
+        "explicitReconnectWaitsForPreparationThenRequiresNewConfirmation",
+        "firstFrameClosesThePickerStackWithoutStoppingTheSession",
+        "cancelWaitsForResourceReleaseAndStopFailureRemainsVisible",
+        "clipboardImportOnlyPrefillsAndHostCopyUsesActualRegistration",
+        "registrationPasswordsAndInvitesClearOnSubmitAndLeave",
+        "identityActionsAndNavigationInvalidatePagePasswordReads"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/phonebusiness/PhoneBusinessContractTest.kt",
+      "sha256": "7a7b5db998638c7c8c0c328314fbd859557532311c4b3ddbf918dcc0d19b6c39",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.remotemount.RemoteKeymapStorageTest",
+      "simple_class": "RemoteKeymapStorageTest",
+      "methods": [
+        "persistsWholeProfileAndLoadsBeforeStateConstruction",
+        "readFailureRetriesWithoutOverwritingStoredProfile",
+        "failedWriteKeepsEditingAndCancelRestoresLoadedRecord",
+        "guideWriteMergesExistingPagesAndUsesRemoteKey"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/remotemount/RemoteKeymapStorageTest.kt",
+      "sha256": "6efae13c269619a3a8f61578c6a4ca8d35da5a1a5b87fd0769c7b87e78127980",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.remotemount.RemoteMountInputTest",
+      "simple_class": "RemoteMountInputTest",
+      "methods": [
+        "mapsAllPhysicalKeysAndOnlyMeasuredRelativeDimensions",
+        "stableSinkSendsInOrderAndReleasesBeforeDisabling",
+        "queuedOldTargetAndOldReleaseNeverReachReplacementSession",
+        "pendingTargetCallbackCannotStopNewAuthorizationGeneration",
+        "viewAuthorizationBlocksUiEventsAtActualSender",
+        "replacementDuringReleaseCannotReceiveQueuedStop",
+        "lateFailureCannotStopNewTarget"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/remotemount/RemoteMountInputTest.kt",
+      "sha256": "ad13a1e0201dcf310608880736ed308bd1d4a4a90c594d4871a652eaa73d64b5",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.remotemount.RemoteMountProjectionTest",
+      "simple_class": "RemoteMountProjectionTest",
+      "methods": [
+        "currentRouteDoesNotFollowNextConnectionSelection",
+        "watchAndStoppingCannotReopenControlOrLoseOwner",
+        "missingSamplingAndDimensionsStayUnavailable",
+        "independentSurfaceUsesOwnFocusButRespectsPanelAndWatchGate",
+        "latencyKeepsMeasurementTargetAndExpiration"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/remotemount/RemoteMountProjectionTest.kt",
+      "sha256": "b186922ab820067531b87fdd873e09f2c17be6e77cf35f0d8f60159761832c40",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.remotemount.RemotePipPresentationTest",
+      "simple_class": "RemotePipPresentationTest",
+      "methods": [
+        "pipAndEntrySuspendAllInputWithoutChangingWatchOrFullscreenPreference",
+        "activePipRemainsNonInteractiveEvenWithoutFocusSuspensionProjection"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/remotemount/RemotePipPresentationTest.kt",
+      "sha256": "9b2d626e510e71efcab2950abf8e047f33292bbbbeb7a8daabff76b8b67175b4",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.remotemount.RemotePresentedFrameRateTest",
+      "simple_class": "RemotePresentedFrameRateTest",
+      "methods": [
+        "actualPresentedSamplesReachUiAt30And120And144Fps",
+        "pollingIntervalsAndWallClockDoNotSupplyTheRate",
+        "duplicateSnapshotsExpireWithoutExtendingTheLastProgress",
+        "rolledBackOrNonIncreasingPairsClearThePreviousRate",
+        "missingOrNonNumericPresentationTimeRequiresANewBaseline",
+        "decodedCountsAndFirstFrameEventsCannotInventAFpsSample",
+        "snapshotsFromAnotherContextAreRejectedBeforeSampling",
+        "changedSessionTargetGenerationOrWireCannotReuseOldSamples",
+        "stoppingErrorsAndNonStreamingSnapshotsHideAndClearTheRate",
+        "viewingKeepsRealStatisticsAndHostSharingDoesNotReportClientFps",
+        "storeRefreshStopAndReconnectReachTheFormalProjection"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/remotemount/RemotePresentedFrameRateTest.kt",
+      "sha256": "c050781d93ee4edb05cbd2ea9c32ca0bfa607bb7fd168ed72fe12efa7f3cc3c1",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.revocation.DeviceRevocationModelsTest",
+      "simple_class": "DeviceRevocationModelsTest",
+      "methods": [
+        "phoneCancelDoesNotDispatchAndFailureCanRetryWithoutHidingDevices",
+        "desktopCancelDoesNotDispatchAndFailureCanRetryWithoutHidingDevices",
+        "phoneLateResponseCannotDismissANewConfirmation",
+        "desktopLateResponseCannotDismissANewConfirmation",
+        "sourceChangeBeforeConfirmationAndTailnetCannotDispatch",
+        "acceptedRequestDoesNotCloseEitherConfirmation"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/revocation/DeviceRevocationModelsTest.kt",
+      "sha256": "7259a0fec3b3e9dd4e651a9ff350e211abb5346ff34176b5fde82820b3d83fbc",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.revocation.DeviceRevocationTest",
+      "simple_class": "DeviceRevocationTest",
+      "methods": [
+        "onlyMatchingBackendRegistrationGrantsRevocation",
+        "completionRequiresTheRealUpdatedListOrPausedLocalRegistration",
+        "runtimeUsesTheChosenProfileAndKeepsFailureRetryAndPendingLocalResult"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/revocation/DeviceRevocationTest.kt",
+      "sha256": "30eaa13c690124d03c4c75de73ac624c432ab5bb70e5182540bfa1aebba0cc84",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.scan.ScanPayloadTest",
+      "simple_class": "ScanPayloadTest",
+      "methods": [
+        "readsActualOnexusCredentialsOutput",
+        "publicJsonKeepsNameAndNormalizesCertificateFingerprint",
+        "rejectsUnknownOrIncompleteCodesWithoutAuthorization",
+        "rejectsHttpPathAndCredentialsInUrl"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/scan/ScanPayloadTest.kt",
+      "sha256": "1f5222dccae93462d050a635c45600f10bf897b44ef7c917a5cf9be3cb1375bf",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.session.KeymapPersistenceTest",
+      "simple_class": "KeymapPersistenceTest",
+      "methods": [
+        "cancelRestoresKeysAndEverySettingWithoutWriting",
+        "saveAwaitsPersistenceAndCanBeLoadedByNextSession",
+        "failureKeepsDraftAndCancelStillRestoresOriginal",
+        "missingStorageCannotReportSaved"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/session/KeymapPersistenceTest.kt",
+      "sha256": "16f108319d86642ad77bd6766b67ca1e53f17de47de116301e4bc104d1cc6050",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.session.PreconnectStreamCapabilityTest",
+      "simple_class": "PreconnectStreamCapabilityTest",
+      "methods": [
+        "onlyCurrentAttemptRestrictsExactTuplesAndBudgetOnBothPlatforms",
+        "changingDeviceOrProfileNeverReusesPreviousHostEvidence",
+        "staleSessionGenerationRoleAndClosedAttemptCannotSupplyCapability",
+        "differentRoleTuplesAndExplicitRejectionCannotEnableHighRate",
+        "tailnetCapabilityUsesTailnetIdentityAndEmptyOfferRemainsPreference"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/session/PreconnectStreamCapabilityTest.kt",
+      "sha256": "dbb2c43b54bfc8f5efba98b72cbfc05b83c9326510c8f9afde5df1e7ccd5b3b5",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.session.PreconnectStreamConfigurationTest",
+      "simple_class": "PreconnectStreamConfigurationTest",
+      "methods": [
+        "bothPlatformsSaveBeforeFirstFrameWithSameActionAndBudgetConversion",
+        "rejectionRecoveryOnlySavesDefaultsAndNextExplicitStartFreezesThem",
+        "pendingSaveDoesNotInventSelectionAndRepeatedClickDoesNotSubmitTwice",
+        "revisionConflictShowsRealErrorAndRequiresAnotherExplicitChoice",
+        "failureAndAcceptedResponseDoNotCreateSavedValues",
+        "originalQualityAndInvalidBudgetCannotDispatchOrSilentlyClamp",
+        "savingDuringAnActiveAttemptKeepsSubmittedParametersAndConfirmation"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/session/PreconnectStreamConfigurationTest.kt",
+      "sha256": "f0364d968ee6cc3fd6afe4846cde504906189d6f035ef42b7eb1869671ec8c89",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.session.PreconnectStreamRuntimeTest",
+      "simple_class": "PreconnectStreamRuntimeTest",
+      "methods": [
+        "realRuntimeSavesThroughS0BeforeAuthorizationWithoutConnectingOrStopping",
+        "realRevisionConflictAndAbsentPlatformReturnUnavailableWithoutMediaFailure",
+        "bothModelsRequireSecondApprovalAfterCapabilityRejectionAndDefaultRestore",
+        "secondAttemptStartFailureAndOrdinaryConnectionFailureRemainVisible",
+        "invalidExplicitConnectAndBusyReleaseKeepPreviousFailureAndFrozenAttempt",
+        "diagnosticAndDirectRoutesCannotClearReleasedMediaFailure",
+        "cancellingSecondPendingRequestCannotBeginOrAcceptLateApproval"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/session/PreconnectStreamRuntimeTest.kt",
+      "sha256": "52db26ad78188fdba4e28ed8c3cd0e01a6a055191356b313602f89da34fdbf07",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.session.RemoteInputContractTest",
+      "simple_class": "RemoteInputContractTest",
+      "methods": [
+        "watchOnlyBlocksEveryInputKindButStillReleasesHeldKeys",
+        "sharedModifierStaysDownUntilLastTouchReleases",
+        "cancelledChordAndMouseReleaseInReverseOrder",
+        "joystickChangesDirectionWithoutRepeatingHeldKey",
+        "editingMovesDraftWithoutSendingControl",
+        "committedTextAndWheelHaveUnambiguousUnits"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteInputContractTest.kt",
+      "sha256": "30ef3e6dd181538b01f59c6f0fe12c2db9673adb19b292261c83a07fe8bc8abd",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.session.RemoteMediaSlotTest",
+      "simple_class": "RemoteMediaSlotTest",
+      "methods": [
+        "slotPassesOptionsAndKeepsOwnerWhenInputIsDisabled"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteMediaSlotTest.kt",
+      "sha256": "7747d7ef45e5b2ee57244468507533f33d19d6fb9fcfba69d0296bfcf5a1d259",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.session.RemoteSessionStateTest",
+      "simple_class": "RemoteSessionStateTest",
+      "methods": [
+        "statisticsNeverInventMeasurementsFromConfiguration",
+        "settingsRequestDoesNotOptimisticallyRewriteConfirmedState",
+        "nextRouteSelectionKeepsCurrentRouteAndRejectsOffline",
+        "stopRequestsOwnerCleanupAndRetainsSessionUntilConfirmation",
+        "surfaceGateHandlesWatchEditFocusMinimizeWithoutChangingContentIdentity",
+        "watchRequestClosesGateBeforeHostAcknowledges",
+        "logarithmicBitrateKeepsPrototypeEndpointsAndUsefulMiddleRange"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteSessionStateTest.kt",
+      "sha256": "2d88e8a51712db3b0d8743bbeec483b20808b76df4fd6924aef5848990f36936",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "shared",
+      "class": "io.github.chenming0v0.oreach.ui.session.RemoteStreamConfigurationTest",
+      "simple_class": "RemoteStreamConfigurationTest",
+      "methods": [
+        "phoneAndDesktopUseSameFiveCandidatesWithExactEligibility",
+        "originalQualityIsUnavailableInsteadOfClampedTo20Mbps",
+        "selectionsSaveNextPreferenceWithoutChangingCurrentOrInventingConfirmation",
+        "unavailableModesAndOutOfRangeBudgetDoNotStopOrSubmit",
+        "missingPlatformCannotReportSavedSettings",
+        "nextPreferenceLabelsNeverBecomeMeasuredStatistics",
+        "confirmedStoreProjectionIsRequiredBeforeCheckmarkChanges"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-436-ui-cloud/app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/session/RemoteStreamConfigurationTest.kt",
+      "sha256": "40ec44cab5ea0eba2d315c4d06ee092aa83f971b696de5b51bbdf76c968b1fb4",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "preview",
+      "class": "io.github.chenming0v0.oreach.preview.accessibility.ComposeWebDisabledRegressionTest",
+      "simple_class": "ComposeWebDisabledRegressionTest",
+      "methods": [
+        "disabledEnabledDisabledUpdatesTheSameDomNode",
+        "currentActionReplacesCachedActionAndCanBeRemoved",
+        "textLabelRoleGeometryAndDisposalRemainFunctional"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/root-436-ui-cloud/design-preview/src/wasmJsTest/kotlin/io/github/chenming0v0/oreach/preview/accessibility/ComposeWebDisabledRegressionTest.kt",
+      "sha256": "a7fef35135e457114421bd6428972c85f1c6aea39b91a0abdb430bdf475bfe99",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "preview",
+      "class": "io.github.chenming0v0.oreach.preview.accessibility.ComposeWebInputRegressionTest",
+      "simple_class": "ComposeWebInputRegressionTest",
+      "methods": [
+        "canvasPointerRespectsDisabledAndCurrentAction",
+        "canvasKeyboardAndFocusFollowEnabledState",
+        "sliderKeyboardTabStopAndDomFocusSurviveUpdates"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/root-436-ui-cloud/design-preview/src/wasmJsTest/kotlin/io/github/chenming0v0/oreach/preview/accessibility/ComposeWebInputRegressionTest.kt",
+      "sha256": "071950fc5225d395063fb2fb8b04a410656eb3e99bbe3a16ddbce8e8fa0a0e51",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "preview",
+      "class": "io.github.chenming0v0.oreach.preview.ComposeRootStateRegressionTest",
+      "simple_class": "ComposeRootStateRegressionTest",
+      "methods": [
+        "phoneRootPropagatesTwoAsyncUpdatesAfterFirstComposition",
+        "desktopRootPropagatesTwoAsyncUpdatesAfterFirstComposition"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/root-436-ui-cloud/design-preview/src/wasmJsTest/kotlin/io/github/chenming0v0/oreach/preview/ComposeRootStateRegressionTest.kt",
+      "sha256": "8e625e8187a4ef3b540e511af09765670e19226c65f5d1f2adb8d648ded8896f",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "preview",
+      "class": "io.github.chenming0v0.oreach.preview.DemoPreconnectApprovalTest",
+      "simple_class": "DemoPreconnectApprovalTest",
+      "methods": [
+        "androidExplicitApprovalRejects120AndRequiresSecondApprovalAfterRestore",
+        "windowsExplicitApprovalRejects120AndRequiresSecondApprovalAfterRestore",
+        "staleDuplicateUnknownAndUnapprovedSessionsCannotStartOrReviveMedia"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/root-436-ui-cloud/design-preview/src/wasmJsTest/kotlin/io/github/chenming0v0/oreach/preview/DemoPreconnectApprovalTest.kt",
+      "sha256": "ae00aa84d497f9dd8eacab195f9bde3353198ca75ae6b42cf98ba177417204d4",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "preview",
+      "class": "io.github.chenming0v0.oreach.preview.DemoPreconnectConfigurationTest",
+      "simple_class": "DemoPreconnectConfigurationTest",
+      "methods": [
+        "actualOwnerSavesBudgetEndpointsAndRejectsOutOfRangeAndOriginalQuality",
+        "competingWriterProducesRealRevisionConflictAndOnlyExplicitResaveWins",
+        "delayedPortKeepsOldSnapshotUntilActualOwnerCompletes",
+        "rejected120RestoreKeepsFrozenAttemptUntilCloseAndExplicitNewBegin",
+        "nextPreferenceDoesNotRewriteSubmittedOrCreateConfirmed",
+        "failedCapabilityIsIgnoredForOtherDeviceSourceAndFreshConfirmation",
+        "actualDemoPlatformRejectsUnapprovedRequestAndReleasesRejectedStart"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/root-436-ui-cloud/design-preview/src/wasmJsTest/kotlin/io/github/chenming0v0/oreach/preview/DemoPreconnectConfigurationTest.kt",
+      "sha256": "9e7afdd3a73a67882144bcf24c7601490c841f585d522f54a78043359e6b7632",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "preview",
+      "class": "io.github.chenming0v0.oreach.preview.DemoPreconnectRuntimeTest",
+      "simple_class": "DemoPreconnectRuntimeTest",
+      "methods": [
+        "bothModelsDispatchThroughRuntimeAndRealConflictRequiresExplicitResave",
+        "bothModelsStayBusyWithoutOptimisticUpdateOrDuplicateDispatch"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/root-436-ui-cloud/design-preview/src/wasmJsTest/kotlin/io/github/chenming0v0/oreach/preview/DemoPreconnectRuntimeTest.kt",
+      "sha256": "51a1f9274bffacdfe2b6dd39179949673a52952b905b3bb11c54f7d28039f4d5",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "preview",
+      "class": "io.github.chenming0v0.oreach.preview.PreviewFinalStateTest",
+      "simple_class": "PreviewFinalStateTest",
+      "methods": [
+        "successfulAdapterRefreshReachesBothModels",
+        "unsignedAdapterCannotAdvertiseManualOrDialableRoutes",
+        "emptyDevicesKeepRegisteredIdentities",
+        "invalidOfficialIdentityFallsBackToHome",
+        "sameDeviceInDifferentProfilesRemainsDistinct"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/root-436-ui-cloud/design-preview/src/wasmJsTest/kotlin/io/github/chenming0v0/oreach/preview/PreviewFinalStateTest.kt",
+      "sha256": "8a84f6a35b00c96f79db7f60a6ac73c06d4fde8110e353701afd2a24b817b071",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    },
+    {
+      "group": "preview",
+      "class": "io.github.chenming0v0.oreach.preview.PreviewObservationTest",
+      "simple_class": "PreviewObservationTest",
+      "methods": [
+        "recordsCollectedAndAppliedSnapshotsWithoutHidingLag",
+        "whiteListOmitsAccountTextTokensAndMessages"
+      ],
+      "source": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/root-436-ui-cloud/design-preview/src/wasmJsTest/kotlin/io/github/chenming0v0/oreach/preview/PreviewObservationTest.kt",
+      "sha256": "c2c60e5e3cb61a6cc6f57bc97e6f0f36c4884c9b7d143e2a82a3f3690de8f04e",
+      "actual_xml_methods": [],
+      "actual_cases": 0,
+      "status": "not_executed"
+    }
+  ],
+  "local_verification": {
+    "gradle_source_graph_checks": 29,
+    "cloud_evidence_checks": 66,
+    "preflight": "passed",
+    "static_qa": "passed",
+    "checks": [
+      {
+        "name": "preflight.py",
+        "returncode": 0,
+        "stdout": "Gradle 9.7.0 Wrapper 和分发校验值一致。\r\n原型快照依赖/hash通过：36份原始文件\r\n新根/资源/域合同静态通过：178份共享文件，083d050ec54265e4815e9d3b9071ad6b63c6840bcb802319343a93a97834dc96\r\n静态检查通过；共享 Kotlin 文件 174 个，内容摘要 587184c0007a4b854ff783a88e6630af69eeae9b01e77923b0a659b6902f5fb2\r\n",
+        "stderr": ""
+      },
+      {
+        "name": "static_qa.py",
+        "returncode": 0,
+        "stdout": "原型快照依赖/hash通过：36份原始文件\r\n新根/资源/域合同静态通过：178份共享文件，083d050ec54265e4815e9d3b9071ad6b63c6840bcb802319343a93a97834dc96\r\n静态可达/资源/合同通过：14处源码，61个共享测试类，168项云端计划\r\n",
+        "stderr": ""
+      }
+    ],
+    "new_patch_real_compilation": false
+  },
+  "remaining_owner_delta": {
+    "status": "proposed_delta_only_not_applied",
+    "path": "app/src/commonTest/kotlin/io/github/chenming0v0/oreach/ui/integration/CurrentStreamInputQueueTest.kt",
+    "line": 57,
+    "source_sha256": "bb559face09d588dd931df42794f15febea4248d6e73ad644ffbfcfccf2da120",
+    "before": "assertEquals(listOf(UiAction.Stop), f.actions)",
+    "after": "assertEquals(listOf<UiAction>(UiAction.Stop), f.actions)",
+    "cloud_runs": [
+      46773842261,
+      46773847486
+    ],
+    "attempt": 1,
+    "static_assertion_model": "passed including empty/duplicate/queued-input rejection",
+    "methods_retained": 4,
+    "patch": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-owner-input-test-minimal.patch",
+    "patch_sha256": "ceb2203ef21103cd1f5cd373457f485cedad40baac3cd94b02261c6a17ea3ac0",
+    "git_apply_check": "passed",
+    "formal_file_unchanged": true,
+    "real_kotlin_compile_of_delta": "pending",
+    "scope_reason": "公共输入队列测试位于ui/integration，未列入436的ui/phone、ui/desktop、ui/theme、ui/session及对应组件测试写集。"
+  },
+  "required_test_classes_delta": [],
+  "images": {
+    "current_candidate_png_count": 0,
+    "business_screenshots_executed": 0,
+    "comparison_triplets_executed": 0,
+    "review": "not_reached_due_to_build_failures",
+    "pixel_pass": false,
+    "targets": {
+      "interactions": 168,
+      "business_pngs": 157,
+      "comparison_triplets": 64
+    },
+    "prototype_reference_files_hash_verified": 36,
+    "layout_source_changes_this_task": []
+  },
+  "pending": [
+    "父拣选根c70181280dddb332893121cb5cf4482d683c7ef1，并在公共输入测试写集应用436-owner-input-test-minimal.patch。",
+    "父推送新Oreach候选并更新根gitlink，再统一推送新根SHA；按新固定SHA核自动运行、checkout、PR tree和attempt。",
+    "真实Gradle验证main校验→主编译→test校验→测试编译，主测试两份KLIB和listener摘要完整通过；Oreach desktopTest全部执行。",
+    "读取实际全部XML，与61类392方法源清单逐方法对照，含420/433两项首流barrier/428合同、D019、D025和423六项无障碍，零失败/错误/额外跳过。",
+    "原168交互、157业务PNG、64组三联完整执行及逐张审图；按425要求检查phone/landscape深浅竖图玻璃、离线底色、desktop/compact列表与真实滚动可达性。"
+  ],
+  "evidence_index": "C:/Users/HEI/.fastctx/world/conversations/codex-d2feb35b/scratch/436-evidence-index.json",
+  "parent_outputs": [
+    "control2/reports/436-ui-followup-cloud.md",
+    "control2/reports/436-ui-followup-cloud.json"
+  ],
+  "constraints": {
+    "pushed": false,
+    "dispatched": false,
+    "rerun": false,
+    "cancelled_runs": false,
+    "merged_or_published": false,
+    "agents_derived_or_contacted": false,
+    "local_compile_browser_application_media_ocr": false,
+    "root_worktree_clean": true,
+    "oreach_worktree_clean": true,
+    "parent_reports_committed": false
+  }
+}

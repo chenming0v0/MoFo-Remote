@@ -1,0 +1,53 @@
+{
+  "task": 450,
+  "ancestor_mapping": {
+    "old": "8bb3d5555ecb9aa19a33ea6516b8ca90ef2977a2",
+    "integrated": "41b9ceee53c260c91729977fc1768ec90ad8fa28",
+    "stable_patch_id": "1baabf06273b2527fe71eb5d370e1e32eb33781b",
+    "two_files_byte_identical": true,
+    "actual_candidate_ancestor": true
+  },
+  "old_jobs_preserved": 13,
+  "added_jobs": [
+    "windows-s1-runtime",
+    "windows-s1"
+  ],
+  "current_marker": 3,
+  "python_tests": {
+    "packaging": 14,
+    "ack": 27,
+    "hosted_pair": 21,
+    "combined_files": 6
+  },
+  "files": {
+    "scripts/media/windows_s1_bundle.py": "683b24ac88f7583f138ab2c34788ff417272ff16039fb5051bce35ff9055932a",
+    "scripts/release_media/windows.py": "9232f12410c7a2944895e0a293cc42e334c1b9ecfff99f331659101e8933108a",
+    "tests/release_media/test_packaging.py": "1738c6da07d39fd4f3b0bab5994df1eee1414d672e364c0a195700fccf7a217d"
+  },
+  "compiled_locally": false,
+  "media_executed": false,
+  "commits": {
+    "443": "ae8ab18915554b6ca56b37b0343b3e56be75e622",
+    "448": "e8070ce8349e9d2404e9162da21fc6de70cce076",
+    "450": "6568d4576dcd0588eb5ab0c1f0552f7ea13c6ec3"
+  },
+  "status": "integrated-pushed-cloud-pending",
+  "evidence": [
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\verify_450.py",
+      "sha256": "c7828ce5816c8d92166be7866b0503829eded46b1b272e22181d61cd8a667af9"
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\450-source-review.json",
+      "sha256": "c81aa52c40bb60334764d512f6fe3079c96e3f2da895b8b6adaa4699d330cd92"
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\verify_447_cloud.py",
+      "sha256": "0e1d426e9e7d9ab5b4fd178cb39a987df74155072e3f5f4f7c86acecfc1a26dd"
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\447-current-cloud\\parent-verified.json",
+      "sha256": "2c9f0a8e2e2d087fd4059cd92e11d358ea2c7cf529d9adfcb9f7df5f6d4904b6"
+    }
+  ]
+}

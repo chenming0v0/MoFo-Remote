@@ -1,0 +1,97 @@
+{
+  "task": 447,
+  "status": "implemented-local-allowed-checks-passed-cloud-pending",
+  "commits": {
+    "444": "e74912ddff4f5bd5c60b26621cbbb7cef9fa2613",
+    "447": "bd3da55571225cd58878e6f344732326d6974278",
+    "446": "91f382479f1686ee037034e2a64adbc6d8a19af3"
+  },
+  "source_verification": {
+    "raw_sources": 46,
+    "production_files": 22,
+    "change": "producer integration marker 2 -> 3 only",
+    "modified_source_sha256": {
+      "tests/media/manager/stream_ack_writer.rs": "6d119a3e4d01a69bab056d5d481e9c9362855cccb240feb0bc1c5a164ed2e6c9",
+      "tests/media/windows-client/mode_probe/test_delivery.py": "eebe3763faa3562210aab3f97eea0ed828b56bac194bfb21af7af530ddf98722",
+      "tests/media/protocol/mtu/upstream-evidence.json": "49d1abba5a1b71bad6b341fdabc5f7a8e9df418e4dd5cbace07c555661854e6f"
+    }
+  },
+  "python_tests": {
+    "delivery": 7,
+    "mode_probe": 17,
+    "restart": 11,
+    "mtu": 7,
+    "cloud": 12
+  },
+  "compiled_locally": false,
+  "full_media_passed": false,
+  "parent_kotlin_verification": {
+    "task": 446,
+    "original_source_sha": "8c2ddd7581918c5674095db1611ed67b4e7c3e12",
+    "parent_sha": "91f382479f1686ee037034e2a64adbc6d8a19af3",
+    "verified_source_files": 59,
+    "api_size_sha256_crc": true,
+    "junit_passed": 10,
+    "skipped": 0,
+    "runtime_media_test": false
+  },
+  "evidence": [
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\447-native-08fc.log",
+      "sha256": "420abaa91cab4b4dd74be7917df042345682149561aee58f5701d8d1764bcb69",
+      "bytes": 95763
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\447-mtu-08fc.log",
+      "sha256": "9ac602ae0df9243381f938a3c8a5a476327bbe1b87dcb72410f75bf950fbeb12",
+      "bytes": 32511
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\447-engine-c2.log",
+      "sha256": "12f5a9936c44c7140c1725bb697e46dd696a253f04f41430a160bb55e2871fa1",
+      "bytes": 142803
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\verify_447.py",
+      "sha256": "674629a4e1fb27994beb57be5db93c9bf1bb071fd67e33772527fc05d099a75b",
+      "bytes": 2854
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\447-source-review.json",
+      "sha256": "9225d620d51b1056f7d9e57b6e07642b32d18327e7b8c26322a0c74cb96cb173",
+      "bytes": 51019
+    },
+    {
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\446-parent-verified.json",
+      "sha256": "69d50aeaa9a0677f1cd0e3563a8f75b9beebf35a709ea5d6d218fc7224f1ef47",
+      "bytes": 288
+    }
+  ],
+  "current_candidate_cloud": {
+    "manager": {
+      "run_id": 46782029794,
+      "source_sha": "91f382479f1686ee037034e2a64adbc6d8a19af3",
+      "verified_sources": 97,
+      "executed": {
+        "contract": 8,
+        "manager": 18,
+        "legacy_manager": 4,
+        "ack_reader": 4,
+        "ack_writer": 2
+      },
+      "rust_passed": 36,
+      "python_passed": 27,
+      "actual_auth_captures": 2,
+      "media_executed": false
+    },
+    "input_kotlin": {
+      "run_id": 46782029993,
+      "source_sha": "91f382479f1686ee037034e2a64adbc6d8a19af3",
+      "verified_sources": 59,
+      "passed": 10,
+      "failures": 0,
+      "skipped": 0,
+      "media_executed": false
+    }
+  }
+}

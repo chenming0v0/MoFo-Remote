@@ -1,0 +1,7 @@
+# 346：同步Android双端独立后端锁并前移检查
+
+主代理执行。实际run46725919702/source4e87e8d/host-pair job142955133214在verify-source失败，尚未启动模拟器或媒体。当前workflow固定Onexus012538b，但tests/media/app/android/onexus-pin-lock.json与test_onexus_ephemeral.py仍固定7620932；现有verify_checkout精确比较HEAD因此正确拒绝。
+
+已确认当前源码/两处残留与日志。计划仅同步上述json与测试固定SHA到已通过CF85项和CF→UDP19阶段的012538b12decc6b16ce09b2f1e9fbf7b61c7edfe；在media-control2.yml的moonlight-source-check加入现有test_onexus_ephemeral.py，使workflow/pin不一致提前失败。不减来源检查，不改服务/票据/媒体断言。修改前确认LF/diff；既有标准库回归与真实Git只读verify_checkout（只查源码/manifest/lock）通过后精确提交推dev。
+
+旧4e候选native仍为已知B夹具失败，Kotlin为依赖获取失败；独立Android client成功。此处不把未运行的双端算作平台回归失败或成功。新媒体候选完整运行仍云端，本机禁止ADB/编译/媒体。

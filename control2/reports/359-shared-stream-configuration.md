@@ -1,0 +1,11 @@
+# 359：共享启动配置合同
+
+已确认344真实写集仅phone/desktop/theme和preview，公共domain/ui/session/ui/integration由主代理实施；357扫码和356协议范围均不重叠。按任务359先写方案，从71a4df2在独立temp工作树codex/shared-stream-configuration实施，八个源码/测试文件均LF，无原始WIP覆盖。
+
+第一提交 `14ef45d243fbdf4d917b4fb3f9054be7ebc6e9f4` 已快进Oreach本地dev。新增应用内部类型、30/60/90/120/144有限tuple目录、2–20Mbps预算策略、原v1序列化、原子偏好与启动代次owner、可选平台port、独立配置操作store及MediaStore观察。默认720p30/8000与codec/audio/packet_size保留；next与submitted隔离，首帧只为StreamingUnconfirmed，缺远端实际回执时confirmed为空，配置Unsupported不会停止正在播放的流。
+
+新增12项commonTest，覆盖实际默认JSON、单位/范围/精确双角色能力、保存与启动隔离、旧revision/target/attempt、失败后释放、配置错误不进入媒体stop路径。静态验证脚本scratch/validate_359_contract.py与结果359-static-contract.json通过8文件Kotlin语法解析、精确v1字段/单位/无副作用合同及LF/diff；Kotlin编译与用例运行只在云端。
+
+351/352已写入共同S0_SHA和具体owner接口；两平台可并行消费。主代理继续正式下次连接控件接线、共用UI回归与必需类合同。此次尚未完成平台消费、动态重启、Windows精确高帧率probe或120FPS硬件验收。
+
+第二提交971aefa已整合并推dev为7ac9b57：12文件接通手机/桌面明确下次连接设置，支持逐帧率禁用，保留手机多显示屏与真实FPS投影；配置操作不经过输入队列，7项公共UI回归待新候选云端。仍需在344交还phone/desktop后补连接前编辑入口，使切换到能力较低的新主机时能显式改回偏好；当前不会静默降档。S0所在95cdbe2的实际Shared UI已通过44类273项，含12项新合同回归，见362。

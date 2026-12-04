@@ -1,0 +1,5 @@
+# 300 共享UI云端编译和Android引导修复
+
+Oreach提交438770e只修改DesktopAssistPage.kt与GuideOverlay.kt两条路径。Shared UI run46710904311/source382b433的错误明确为DTxt命名参数value不存在；源码定义是text:String，修正调用即可。Android正式PhoneApp的run46690853822截图/XML显示跳过及祖先均clickable=false；SinkText原本仅pointerInput，已改用Compose clickable/Role.Button调用同onClick。GuideOverlay引用的SinkBox已含标准clickable，无需改动。
+
+两目标原本LF、工作区干净，git diff --check通过；没有添加反映实现自身的镜像测试。新SHA共享编译和原有正式PhoneApp路径用于实际验收。本机没有编译或运行应用。293诊断提交已整合为8858a0f，继续保留注册时间/场景数量/真实点击门槛。常规7轮的滚动查找尚由301处理，当前不能宣称双端测试通过。

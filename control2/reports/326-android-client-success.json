@@ -1,0 +1,3784 @@
+{
+  "schema_version": 1,
+  "task": 326,
+  "verified_at_utc": "2026-12-01T19:31:10.731175+00:00",
+  "source": {
+    "sha": "16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e",
+    "repository": "chenming0v0/Chenova-Oreach",
+    "run_id": "46718540953",
+    "attempt": 1,
+    "job_id": "142915521512",
+    "job_id_evidence": "任务326指定；日志及BUILD-INFO未携带job_id字段",
+    "artifact_id": "15529097228",
+    "job_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46718540953/job/142915521512",
+    "artifact_url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46718540953/artifacts/15529097228"
+  },
+  "archive": {
+    "path": "C:/Users/HEI/.fastctx/world/conversations/codex-074a2d7f/scratch/326-android-client-164.zip",
+    "size_bytes": 66498667,
+    "sha256": "ad7d3c661995b890fdec9d8ac22ea4262cd03584b91e34d431bea64992caff32",
+    "reused": true,
+    "entries": 172,
+    "crc_verified": true
+  },
+  "job_log": {
+    "path": "C:/Users/HEI/.fastctx/world/conversations/codex-074a2d7f/scratch/326-android-client-164.log",
+    "size_bytes": 364242,
+    "sha256": "2c6a161c2252b04fddeb7012ef8d55006051d610c3103a7280bebffc497c4e8d",
+    "instrumentation_duration_seconds": 42.351
+  },
+  "build_info": {
+    "schema": 1,
+    "stage": "android-client",
+    "source_sha": "16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e",
+    "run_id": "46718540953",
+    "run_attempt": "1",
+    "repository": "chenming0v0/Chenova-Oreach",
+    "lock_sha256": "995beb85718def57e00c4470661a41dce79e596988580513337387caf18e0f09",
+    "python": "3.12.3",
+    "upstream_revisions": {
+      "sunshine": "738edb646494753fed1a4e4155389ae8e6e11fba",
+      "lizardbyte-common-f9d91e1d29": "f9d91e1d29b7473f58e43acde4579da4e56c4abe",
+      "moonlight-common-c": "b618ef257573b49d779ed8bf47ff1f46deca7154",
+      "enet-98dbb897ac": "98dbb897ac4a7208038e0782cddedf89dcf0723a",
+      "nanors-a9b1636f9c": "a9b1636f9c98dbfdd0daeaf6982ccd24d1c30f29",
+      "moonlight-embedded": "33142e58ebd576085a076f4ce24881d20b3c4ef5",
+      "build-deps": "d0ac5ef4b7673a8d8d2b03981ab5226cbf25810c",
+      "amf-57ee0cfb0e": "57ee0cfb0e1a08d9041f77435653794c1b012be0",
+      "ffmpeg-946fcce07b": "946fcce07b6dcd0331c8cc609192aeff5e1924f8",
+      "svt-av1-9292ec8e32": "9292ec8e32bce26f781f277ec8739b53426c4300",
+      "vulkan-headers-c46850864f": "c46850864f4661461b0f6cb9922c058ffea4915e",
+      "vulkan-loader-f866657ff6": "f866657ff687a36d767cd7783bab800e31ebafaa",
+      "x264-b35605ace3": "b35605ace3ddf7c1a5d67a2eb553f034aef41d55",
+      "x265_git-1d117bed47": "1d117bed4747758b51bd2c124d738527e30392cb",
+      "libdisplaydevice": "a2afc0430d44223c25a2ebc598000f78b338aa52",
+      "libvirtualhid": "dd8153df338c6fb399ea4a048fa97b4c536f12a0",
+      "sunshine-common-c": "b4ee1cea3d19e13c0b37c26585e6b1ee174effcb",
+      "simple-web-server": "546895a93a29062bb178367b46c7afb72da9881e",
+      "nvapi": "51e5aae4bc40c3ccd3fb7d4dfd94256e7bfc496e",
+      "vigemclient": "8d71f6740ffff4671cdadbca255ce528e3cd3fef",
+      "nv-codec-11": "625b3199e94db49e3bb0dc797fc4cffbf7115d81",
+      "nv-codec-12": "956b49b0d3a19465e8eb997b7e39c548ad9dd4b2",
+      "nv-codec-13": "88fee5c37318c991a8762d423530f91681e32e3a",
+      "nv-codec-13-1": "0a6fba9a2820628b8103464f4c8753ee05838baa",
+      "sdl2": "5d249570393f7a37e037abf22cd6012a4cc56a71",
+      "openssl": "c1eeb9406b6142148f267594197d853403d10208",
+      "opus": "22244de5a79bd1d6d623c32e72bf1954b56235be",
+      "expat": "4575e52f83e0d6d7bd24939eab8952bbc7bc358f",
+      "curl": "11b991232fbcaa88e2b1faecac224416b0001e35",
+      "dav1d": "54706fc6bc0cdecab7e9593974a4039cc038fca7",
+      "npm-napi-rs": "4fff029f67693d08be0ff16818eb9ead2637a99e",
+      "npm-vue-devtools": "df6ab6bb7791a7a525a97990de73b3ea5e9a1941",
+      "npm-rolldown": "b9c75ddc8bd50f2c1a4c7be0b548bdab5cba85ab",
+      "nlohmann-json": "9cca280a4d0ccf0c08f47a99aa71d1b0e52f8d03",
+      "boost": "afdfa32505af73e3d208144b3f623f0096cb62b6",
+      "jcodec": "05b2e96dc7970fff12b7226ed057d77c39b6b7ae"
+    },
+    "build_script_hashes": {
+      "README.md": "4c8f14b8bb279a0cabe698b3f6c899ab3e0217b09110aaea830ff5e144b5e0b3",
+      "android/CMakeLists.txt": "37ff749a5cb1bd0e90297de4085adf144140946d668f6117b41b549d83f21622",
+      "android_app.sh": "070ca951f1b48a74b426378aaa3f65134bfb4a78b4f765b69abe96a45bea7cd7",
+      "android_dependencies.py": "eb31f5bb4e5239efb461ba54e3f3d7adc60bb17f2717a4d0c06fff706e804ff7",
+      "android_host.py": "32c1a721260ce10bd7426914c902f12380a979b0756b4a489cd1287950078b67",
+      "android_host_dependencies.py": "e3d934c33c1ed465cdac4074f558002d72da2737c8fd99d182b16fc06e82a5f9",
+      "android_runtime.py": "f6eca25936f2e93ab32335e5d45053d51ae4f43bb0a428d2fd4e4d421a8725b6",
+      "android_stage.py": "061ae68dea4f9148c4729f108ec5dd10eb3a13a0a36354e2c7909c84dd4953e9",
+      "archive_io.py": "c5d4034d2fda068db6dc432f54e14d5422f838c7a8507fa9b906cddb6dbb7310",
+      "build.py": "284fb4cc87d261f98ce49548e5795d6efa13f2ec6052f5e56a00f94670724521",
+      "check_android_apks.py": "fd05722cb73ac355e7cd5627ab540ac81609c2e544d9750080128bc3a9a43da3",
+      "check_moonlight_apk.py": "e50ea320df9c334fa0218da6587a230ea6198d27cbbb6dec69d86723243da4c1",
+      "cloud-tools.lock.json": "4b7229cac8b39ada58d536b5898461cf1e7e9b6cb72fc4c7515a24bb0cb16ba7",
+      "cloud_audio.py": "309606a61c44f2859dce07e7bc457d37eaef38af72110bd19436c238f8d6d52f",
+      "cloud_checks.py": "d79e950fc235a9ad43c73d7969e5c8cc7c20797dd9e3c7a98db0a9383414313c",
+      "cloud_interactive.py": "5e8c39084078906a0d68d3e87024b0b2f0dba7a4f4c0f1ad903b3d8d5437e67c",
+      "cloud_tools.py": "77b28b650f00b2b096bec2ae921d03a2f2516614995adad64f8778107a1c5fc7",
+      "cmake_sources.py": "b98f06b846277a42c77317c783abbd32356fe0e17726f7629486e085aab1bfbd",
+      "fetch_sources.py": "029f132c077510695b804441150287fc80974786a76d406e83c2c40b5bf751d7",
+      "hosted_desktop/AudioEndpoints.cs": "746f5802f0d05a34befcb44f04bc460436bb995ccc2e26b1a43623a6153cced7",
+      "hosted_desktop/Cable.ps1": "55672ae4a356298cbdd7e27bfddf7d8ab9efa0608aa5e46d9c75997ff25e980c",
+      "hosted_desktop/Common.ps1": "8c214bff1c0f7de5ac60c0e7cff9e7d032b706d223c7c079ef926a2b458a6e3c",
+      "hosted_desktop/Environment.ps1": "062f82e2a7f922225ca667ad8bc505560f3612cb1eb2fed74dbfbb2aa0afbc7e",
+      "hosted_desktop/InstalledCable.ps1": "b8a02b0815ac8eb52be61f15cecb075e3f677f819e6853cc23932bc874534a96",
+      "hosted_desktop/THIRD-PARTY-NOTICES.md": "aecc64ce95405400239d7c2e6af381408943a34f0b4a493cbbc8ac3719ee3c05",
+      "hosted_desktop/__init__.py": "fe9dbbb6011b2e725132a30c561aaee713ba155352b16391fe6e5d255117eed0",
+      "hosted_desktop/audio-source.json": "e65e1d78f749e225c2b34e230a615ddd977da330223c98d686fda6392ad09b0d",
+      "hosted_desktop/desktop.py": "1d1fe22f18034eda7667ff927eb490a7d75bf697148d0819951ffc5fe09391b1",
+      "hosted_desktop/ocr-sources.json": "e05f03d524277c7b48d224906ba22dfbe55060bbfa1bd6408e707dc9d27fc232",
+      "hosted_desktop/ocr.py": "48bb5a8b64f27a4ff54928f571948a22b1b1bf085ebc17201f4492115bfeeb5d",
+      "hosted_desktop/prepare.py": "1f7865b677b2480c52a725430a5eef4ef9a7f95df81d3acd5013e98164ad69db",
+      "hosted_desktop/prepare_audio.ps1": "5170544da08c57095231baa809d164bf25ae8a33188ac79790515d6c53be0dab",
+      "integrated_sources.py": "00a6107be7925583383a858c30a549e90aae034486f1048fe7ec07515d54f34b",
+      "jcodec_sources.py": "779e248c896294a7d3b6812557b97cf0346612d8327c215210fd2bb9dec120b9",
+      "moonlight-vendor-sources.json": "7a20926cd087f996ffc6c1068874bf6349cf4d7e5a6c3107fd5e7c42459028f6",
+      "msys_tools.py": "b967286adb3ea236fe8b41b6465896408ad20f0b435f8ab1ebe997ce3a880ef0",
+      "native_dependencies.py": "c302b129d71f749e8b9126e9cfc6fc66be247c33b9a717dd09d7bde06ceef5c6",
+      "npm_sources.py": "89f5d9db59250e17db11fb9e2eb0ab7f5832badff043ba61431aa8374aea309e",
+      "package_sources.py": "65b09279d79d94d6dd00b35a65c78cd61bcded844a9bf52117cb45e5e489b820",
+      "patches/libvirtualhid-mit-input.patch": "aab9d299cc4f36b4af6a0d2f2728d1f10f02cd22b7fdf0494894d4eb812eba46",
+      "patches/sunshine-internal-portable.patch": "43c927f19e8eda912af6d15e794f69d0d04f8a3dab3ba5f6ea0204bece73b0d1",
+      "patches.py": "cd91543aa4c7d6725070dab0d2bdfa07dea0d6b017e415cfd63f77926e20eea5",
+      "prepare_interactive.py": "b63f2facda1cd0ebd9a1c00914101b84f82d90eaaf9f6d26e589135eceb5fb90",
+      "protocol_mtu.py": "12fa3fc857ee4dc462fb73deb8dc8881fb90d6bad61be34216638068c6b9fdac",
+      "provenance.py": "2508ea1e56374157d725e4b3643db135e328fbc730e31987b1d109a3591f7f37",
+      "seal_artifact.py": "4c94164065a3728bff6ddd97005ae13cee37dfb09b92aaa529e3541e88263929",
+      "source_lock.py": "3274cf422833cf8d78d6a21498938500c60732b1db4fb0e0a6e5a423cc8abe9e",
+      "vendor_sources.py": "8f1031f3c3847aa256589cc0928e83c225f2744dd6a13496f1a0bff8537174b0",
+      "windows/CMakeLists.txt": "feafc93fa6133611c6dc69ee759e3e32ae2daa284e8d890822a97a87097d5ffc",
+      "windows_clients.py": "a79a064af5317d7d0d60a368a80e7527d96879bd41aa6bf7b2ed765ad3804196",
+      "windows_dependencies.py": "c406d15745bc4dce656068ece5a8dcd87970a2086f27aaef3d422ebfb40b9aff",
+      "windows_licenses.py": "23fefc842f918673105fbfa34d04b3dff9ec7f3e62f69224cbead133229686f6",
+      "windows_session.ps1": "a5223fd0018e11d9c2180c213ebac33b47983bbe4f732f132e9ce29a00f9dcca",
+      "windows_sunshine.py": "93dd8b8a807ea723bd942e01b69a3ee769763e5897868266a535159ca37f3d78"
+    },
+    "created_utc": "2026-12-01T19:23:50Z",
+    "media_e2e": "not-run",
+    "application_integration": "pending",
+    "status": "success",
+    "corresponding_source_artifact": "media-source-license-46718540953-1"
+  },
+  "source_verification": {
+    "lock_path": "third_party/media/upstreams.lock.json",
+    "lock_sha256": "995beb85718def57e00c4470661a41dce79e596988580513337387caf18e0f09",
+    "build_script_count": 54,
+    "upstream_revision_count": 36
+  },
+  "collection": {
+    "status": {
+      "schema_version": 1,
+      "instrumentation": {
+        "started": true,
+        "adb_exit_code": 0,
+        "result": "passed",
+        "output": {
+          "combined": "instrumentation.txt",
+          "stdout": "instrumentation.stdout.txt",
+          "stderr": "instrumentation.stderr.txt"
+        }
+      },
+      "setup": {
+        "install_app_exit_code": 0,
+        "install_test_exit_code": 0,
+        "logcat_clear_exit_code": 0
+      },
+      "collection": {
+        "logcat": {
+          "exit_code": 0,
+          "state": "collected",
+          "stdout": "logcat.txt",
+          "stderr": "logcat.stderr.txt"
+        },
+        "device_media_evidence": {
+          "remote_path": "/sdcard/Android/data/io.github.chenming0v0.oreach.control2.debug/files/media-evidence",
+          "local_path": "device-media-evidence/",
+          "pull_exit_code": 0,
+          "state": "collected",
+          "file_count": 7,
+          "pull_stdout": "media-evidence-pull.stdout.txt",
+          "pull_stderr": "media-evidence-pull.stderr.txt"
+        },
+        "gate_failures": [],
+        "manifest": {
+          "state": "generated",
+          "exit_code": 0,
+          "file": "collection-manifest.json"
+        }
+      },
+      "final_exit_code": 0,
+      "sha256_file": "SHA256SUMS"
+    },
+    "sha256sums_verified_count": 24,
+    "manifest_verified_count": 21,
+    "verified_files": [
+      {
+        "path": "build/media-evidence/android-client/BUILD-INFO.json",
+        "size_bytes": 8148,
+        "sha256": "2ef3c0fc2481617766e94bc2af86cf63569b2ac4eaad0bbafed243272bc135ac"
+      },
+      {
+        "path": "build/media-evidence/android-client/SUMMARY-BUILD-INFO.json",
+        "size_bytes": 8148,
+        "sha256": "2ef3c0fc2481617766e94bc2af86cf63569b2ac4eaad0bbafed243272bc135ac"
+      },
+      {
+        "path": "build/media-evidence/android-client/collection-manifest.json",
+        "size_bytes": 3582,
+        "sha256": "3802476f3467ac40add970827e5e97fae232cb8769ffaa40f91ee44163d9bed5"
+      },
+      {
+        "path": "build/media-evidence/android-client/collection-status.json",
+        "size_bytes": 1130,
+        "sha256": "2a6db823fd4deea18529c1e776814e26d4b953af685a91595f9bfb6e5d4620d8"
+      },
+      {
+        "path": "build/media-evidence/android-client/device-media-evidence/pass-0-after.png",
+        "size_bytes": 164382,
+        "sha256": "5a9bb87c80d57464522e3c70ebffffda214b15e5c7f55573d87321e79ec27186"
+      },
+      {
+        "path": "build/media-evidence/android-client/device-media-evidence/pass-0-before.png",
+        "size_bytes": 65350,
+        "sha256": "a48bb76440eef5727344f466dee7fabe0bffcbc7295572bd9f0a9fa668576d85"
+      },
+      {
+        "path": "build/media-evidence/android-client/device-media-evidence/pass-1-after.png",
+        "size_bytes": 164382,
+        "sha256": "3867c804d0d1046197409aed927d7a1921907d0a25be0d52402312feaf6163a1"
+      },
+      {
+        "path": "build/media-evidence/android-client/device-media-evidence/pass-1-before.png",
+        "size_bytes": 65350,
+        "sha256": "a48bb76440eef5727344f466dee7fabe0bffcbc7295572bd9f0a9fa668576d85"
+      },
+      {
+        "path": "build/media-evidence/android-client/device-media-evidence/session-volume.json",
+        "size_bytes": 860,
+        "sha256": "68c8170d134a5cb4a342d12d780f574980757dfcadd6dad6601d4ea55c2b014c"
+      },
+      {
+        "path": "build/media-evidence/android-client/device-media-evidence/sink-0.json",
+        "size_bytes": 691,
+        "sha256": "195684e2461b0cc03c3b1f4bab6fb0f3c767d095bfa7bea53bb42a8d9607e9b1"
+      },
+      {
+        "path": "build/media-evidence/android-client/device-media-evidence/sink-1.json",
+        "size_bytes": 691,
+        "sha256": "e5e6c1e7c9fecae9791f699d928391b7e6cabeba0b6d2e7bfb439aff0a482896"
+      },
+      {
+        "path": "build/media-evidence/android-client/install-app.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "build/media-evidence/android-client/install-app.stdout.txt",
+        "size_bytes": 36,
+        "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+      },
+      {
+        "path": "build/media-evidence/android-client/install-test.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "build/media-evidence/android-client/install-test.stdout.txt",
+        "size_bytes": 36,
+        "sha256": "781a31c82430c97897af612ece5e0ca2205e301cb5ff121ce2660541ea5182c7"
+      },
+      {
+        "path": "build/media-evidence/android-client/instrumentation.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "build/media-evidence/android-client/instrumentation.stdout.txt",
+        "size_bytes": 23638,
+        "sha256": "6362bb435c8ae79969f088f028d9fe7b40b0e69dfae753943feb48348996d8f0"
+      },
+      {
+        "path": "build/media-evidence/android-client/instrumentation.txt",
+        "size_bytes": 23700,
+        "sha256": "065db780531d1d0847ca8e3c40b39dd44ede843442cc58e4e01f9a4f9e0a21b8"
+      },
+      {
+        "path": "build/media-evidence/android-client/logcat-clear.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "build/media-evidence/android-client/logcat-clear.stdout.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "build/media-evidence/android-client/logcat.stderr.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "build/media-evidence/android-client/logcat.txt",
+        "size_bytes": 3627198,
+        "sha256": "4b885a75e2f240cf57cca304bed6d32563b35f6706939a266ea0db40f9362a61"
+      },
+      {
+        "path": "build/media-evidence/android-client/media-evidence-pull.stderr.txt",
+        "size_bytes": 149,
+        "sha256": "7c02ebe89ed5b728fc7cb18c102d12bb311a7c26f6b61fc2e54682937150e62e"
+      },
+      {
+        "path": "build/media-evidence/android-client/media-evidence-pull.stdout.txt",
+        "size_bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "device_files": [
+      "build/media-evidence/android-client/device-media-evidence/pass-0-after.png",
+      "build/media-evidence/android-client/device-media-evidence/pass-0-before.png",
+      "build/media-evidence/android-client/device-media-evidence/pass-1-after.png",
+      "build/media-evidence/android-client/device-media-evidence/pass-1-before.png",
+      "build/media-evidence/android-client/device-media-evidence/session-volume.json",
+      "build/media-evidence/android-client/device-media-evidence/sink-0.json",
+      "build/media-evidence/android-client/device-media-evidence/sink-1.json"
+    ],
+    "tunnel_sha256sums_verified_count": 97,
+    "tunnel_verified_files": [
+      {
+        "path": "build/media-app-tunnel/NOTICE.md",
+        "size_bytes": 1327,
+        "sha256": "23632c7d7953e9eb22d3a994e9eb4e17e448489f97c3fdf77ef299ab19f09c46"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/AGPL-3.0.txt",
+        "size_bytes": 34020,
+        "sha256": "d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/GO-BSD-3-Clause.txt",
+        "size_bytes": 1453,
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/TAILSCALE-BSD-3-Clause.txt",
+        "size_bytes": 1515,
+        "sha256": "a7ca6186a7963a0a60740f6047760eecd7a0234e8c38bd7e1e0bbcb324bda45b"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/filippo.io_edwards25519@v1.2.0/LICENSE",
+        "size_bytes": 1479,
+        "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_anmitsu_go-shlex@v0.0.0-20200514113438-38f4b401e2be/LICENSE",
+        "size_bytes": 1068,
+        "sha256": "8ff2b7cdb75693173319e65a691da7b9a065cf3fd643264fe8b6ec9e362627f4"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2@v1.46.0/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2@v1.46.0/NOTICE.txt",
+        "size_bytes": 120,
+        "sha256": "a6e830174d62dafad3a718384772ea1f4c0e27989f050932dc442a5e3ddad080"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_config@v1.33.3/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_credentials@v1.20.3/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_feature_ec2_imds@v1.19.2/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_internal_configsources@v1.5.2/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_internal_endpoints_v2@v2.8.2/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_internal_v4a@v1.5.2/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_internal_accept-encoding@v1.13.19/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_internal_presigned-url@v1.14.2/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_signin@v1.9.0/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_ssm@v1.77.0/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_sso@v1.37.0/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_ssooidc@v1.42.0/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_sts@v1.49.0/LICENSE.txt",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_smithy-go@v1.28.1/LICENSE",
+        "size_bytes": 10142,
+        "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_aws_smithy-go@v1.28.1/NOTICE",
+        "size_bytes": 67,
+        "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_axiomhq_hyperloglog@v0.2.6/LICENSE",
+        "size_bytes": 1055,
+        "sha256": "23c37f1226d190d522b7e802ca94e8fbf1e00a331abee11c636815ac6191d025"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_coder_websocket@v1.8.15/LICENSE.txt",
+        "size_bytes": 720,
+        "sha256": "cc0975a5f6305145bdd7b41ce9479632fdac3870e6ac4281f28017f18c767c4e"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_coreos_go-iptables@v0.8.0/LICENSE",
+        "size_bytes": 10273,
+        "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_coreos_go-iptables@v0.8.0/NOTICE",
+        "size_bytes": 126,
+        "sha256": "572b159624f1898b40e9f09c9e4cfb65a595044960982aa95126bc28f7d1e6c0"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_creack_pty@v1.1.24/LICENSE",
+        "size_bytes": 1056,
+        "sha256": "a2a1cea59d9c2d71908082f516f86bb560abf857646ecf69d70c121ead14aef4"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_dgryski_go-metro@v0.0.0-20250106013310-edb8663e5e33/LICENSE",
+        "size_bytes": 1220,
+        "sha256": "4c9aa4187a0088cc5fd5914f89276463d0e1dc1c01d49bdac6fd5bd3d38db476"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_digitalocean_go-smbios@v0.0.0-20180907143718-390a4f403a8e/LICENSE.md",
+        "size_bytes": 10481,
+        "sha256": "0a82c12c703435c0b93b4393bc44d3bbcbad190bc0fde0d0e66ed787aa764764"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_djherbis_times@v1.6.0/LICENSE",
+        "size_bytes": 1076,
+        "sha256": "079087ce194827595700a925b01d911f465565d96c5ed2716bcc50ce76855fd5"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_fxamacker_cbor_v2@v2.9.3/LICENSE",
+        "size_bytes": 1076,
+        "sha256": "78cad457d5ea7318230f3d969d4cdf29cef45524a1fc8ca3a97646da1ad7a841"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_gaissmai_bart@v0.29.0/LICENSE",
+        "size_bytes": 1072,
+        "sha256": "8fc2dc86e3a004c34bf613d4f72365ca4c16a35d26fbc4ce1d8deac83c6eae15"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_go-json-experiment_json@v0.0.0-20260820222146-c27c302e5fc3/LICENSE",
+        "size_bytes": 1479,
+        "sha256": "14a34c4db2d21bf9cf80d028b802cd22fed9bf597a6c2db7ce30ee6ffd04967a"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_go4org_hashtriemap@v0.0.0-20260925222741-44e5305f85d9/LICENSE",
+        "size_bytes": 1453,
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_godbus_dbus_v5@v5.2.2/LICENSE",
+        "size_bytes": 1328,
+        "sha256": "e4646a82a976369d7ae8f6ed5c11d35dc0af18433a8ccc24c85b459ad8b95128"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_golang_groupcache@v0.0.0-20241129210726-2c02b8208cf8/LICENSE",
+        "size_bytes": 10273,
+        "sha256": "73ba74dfaa520b49a401b5d21459a8523a146f3b7518a833eea5efa85130bf68"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_google_btree@v1.1.3/LICENSE",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_google_go-tpm@v0.9.8/LICENSE",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_google_nftables@v0.3.0/LICENSE",
+        "size_bytes": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_hdevalence_ed25519consensus@v0.2.0/LICENSE",
+        "size_bytes": 1537,
+        "sha256": "789be8b214a1871d8d1a5ab157f8f4ad74cd889087762bd5cced07ed589b6bc7"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_huin_goupnp@v1.3.0/LICENSE",
+        "size_bytes": 1321,
+        "sha256": "440688406aeb546bad566031c8a01531a01a683166f7010380fcc0f68d830311"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_illarion_gonotify_v3@v3.0.2/LICENSE",
+        "size_bytes": 1079,
+        "sha256": "4e5b500f52790381049563156b855daf36ca73a0169475211a6c4f9d38831cbb"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_insomniacslk_dhcp@v0.0.0-20260901064844-234b97448fae/LICENSE",
+        "size_bytes": 1515,
+        "sha256": "d034f64d0e3a12eec92e6d98ee6a0b1ee36f2a751aa96e9485fdd3a1280a6af1"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_jellydator_ttlcache_v3@v3.4.1/LICENSE",
+        "size_bytes": 1067,
+        "sha256": "dfc038ce593ab8f6e92ebcabd5c2dab9ce935d72797d86c73c51a3a6a91bd012"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_jsimonetti_rtnetlink@v1.4.2/LICENSE.md",
+        "size_bytes": 1085,
+        "sha256": "1f61baf667aacf74c2d17abcfc0ba6e9267265460a508629307c08020dcae39c"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_kamstrup_intmap@v0.5.2/LICENSE",
+        "size_bytes": 1314,
+        "sha256": "656136c00f9d31aa4f9f9876e7180d3f090b93733cfabc3c78b46fce4f6ebfa9"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_klauspost_compress@v1.20.0/LICENSE",
+        "size_bytes": 16733,
+        "sha256": "0d9e582ee4bff57bf1189c9e514e6da7ce277f9cd3bc2d488b22fbb39a6d87cf"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_kortschak_wol@v0.0.0-20200729010619-da482cc4850a/LICENSE",
+        "size_bytes": 1464,
+        "sha256": "b8a8ea5545450fdd015bd67035d9bbae2e9e2c31b0e0c14dc4ec4a8f205c59aa"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_kr_fs@v0.1.0/LICENSE",
+        "size_bytes": 1479,
+        "sha256": "dd26a7abddd02e2d0aba97805b31f248ef7835d9e10da289b22e3b8ab78b324d"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_mdlayher_genetlink@v1.4.0/LICENSE.md",
+        "size_bytes": 1075,
+        "sha256": "fc7c6fc520ba7d8bded1f601c13ed3918709b13e8b45c37820fdeddaecc9992a"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_mdlayher_netlink@v1.11.2/LICENSE.md",
+        "size_bytes": 1075,
+        "sha256": "756eb71e459f59a9d187b8f6d09181157f8a5fb2b1d30ca359e1d7f35f91cb9d"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_mdlayher_sdnotify@v1.0.0/LICENSE.md",
+        "size_bytes": 1075,
+        "sha256": "caf08ffb984066dd089e070479d09e91706faff07ef5c7e5c32edf632c58680e"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_mdlayher_socket@v0.7.0/LICENSE.md",
+        "size_bytes": 1070,
+        "sha256": "7ac20f598f63dfd35c7c6c3844073af0bebfa436cfe58b91af9ac17cd727ea42"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_mitchellh_go-ps@v1.0.0/LICENSE.md",
+        "size_bytes": 1085,
+        "sha256": "3c377fad2e5ae1d7081c7c2f16da867a87cca1d1f5f1aa7ed0b8a16bb553142a"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_pierrec_lz4_v4@v4.1.26/LICENSE",
+        "size_bytes": 1477,
+        "sha256": "6a358d2540ca14048f02d366f23787c0a480157e58f058113f0e27168dd4e447"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_pires_go-proxyproto@v0.15.0/LICENSE",
+        "size_bytes": 11341,
+        "sha256": "666f1951be1d543e744818d232bb311a4a310fd1d344288642c796fca39af3c7"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_pkg_sftp@v1.13.11/LICENSE",
+        "size_bytes": 1289,
+        "sha256": "f5b5087b8e596d015cfea7db26527fe67a196c18ca37415c288dd2534ff74c37"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_safchain_ethtool@v0.7.0/LICENSE",
+        "size_bytes": 11354,
+        "sha256": "9b630bec609d7f1fa60387ecf3ccc3e1c86e8e18503ae07d050c26b174bbc8d9"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_tailscale_gliderssh@v0.3.4-0.20260716005906-1a0f895faf28/LICENSE",
+        "size_bytes": 1476,
+        "sha256": "ac32cbd9c0f04259c839d9ae01f039c1ee777a8add1a89fdafc6006237f66650"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_tailscale_hujson@v0.0.0-20260727124030-b80ff77dac4f/LICENSE",
+        "size_bytes": 1478,
+        "sha256": "a125b6c2721809b6c2a8761771932611833008ed8697d752b3e35d36e4bbd83e"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_tailscale_netlink@v1.1.1-0.20240822203006-4d49adab4de7/LICENSE",
+        "size_bytes": 10796,
+        "sha256": "04cf148229e562c643203d1ee8c43aae2022e5130e95ceb8ba8357a27c1a9abe"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_tailscale_peercred@v0.0.0-20250107143737-35a0c7bd7edc/LICENSE",
+        "size_bytes": 1522,
+        "sha256": "8e0db394107481655ef6a46baace86aaead5fc9b4c5ce83b9fa16037e891d03c"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_tailscale_web-client-prebuilt@v0.0.0-20260917222731-e0ed2d0d0fea/LICENSE",
+        "size_bytes": 1510,
+        "sha256": "d1ee1c7947d4b2c1963ea214d5324f1d4c89f2f1d0f0224889b4dfb868dad725"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_tailscale_wireguard-go@v0.0.0-20260928213032-417aef361226/LICENSE",
+        "size_bytes": 1023,
+        "sha256": "91276db973f25602d1aa43491f59cbc84cb88e6f151e1d0cc82a755563ce0195"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_tailscale_xnet@v0.0.0-20240729143630-8497ac4dab2e/LICENSE",
+        "size_bytes": 1479,
+        "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_tailscale_xnet@v0.0.0-20240729143630-8497ac4dab2e/PATENTS",
+        "size_bytes": 1303,
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_u-root_u-root@v0.16.0/LICENSE",
+        "size_bytes": 1519,
+        "sha256": "b956d4ee998b0cff851677ad476bb50aa22810d43b0d7a882f08cd5c68b00500"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_u-root_uio@v0.0.0-20240224005618-d2acac8f3701/LICENSE",
+        "size_bytes": 1519,
+        "sha256": "babfb29ac285c50579ef027c197805f288be53a2fdea58adbf8f69a5e296d3ef"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_vishvananda_netns@v0.0.5/LICENSE",
+        "size_bytes": 10796,
+        "sha256": "04cf148229e562c643203d1ee8c43aae2022e5130e95ceb8ba8357a27c1a9abe"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/github.com_x448_float16@v0.8.4/LICENSE",
+        "size_bytes": 1102,
+        "sha256": "a555f1194fdac34da70fb416968f7e2217b02352c26c1eac2fa45fcb4290ae8d"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/go4.org_mem@v0.0.0-20240501181205-ae6ca9944745/LICENSE",
+        "size_bytes": 11358,
+        "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/go4.org_netipx@v0.0.0-20260823151212-3075585bcbeb/LICENSE",
+        "size_bytes": 1487,
+        "sha256": "1bfc4f32f4ec8ca8fce54bd2d97784f003786753a69a78ca74ffae1574037fb9"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_crypto@v0.57.0/LICENSE",
+        "size_bytes": 1453,
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_crypto@v0.57.0/PATENTS",
+        "size_bytes": 1303,
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_exp@v0.0.0-20260908205506-85c1c2202aba/LICENSE",
+        "size_bytes": 1453,
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_exp@v0.0.0-20260908205506-85c1c2202aba/PATENTS",
+        "size_bytes": 1303,
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_net@v0.59.0/LICENSE",
+        "size_bytes": 1453,
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_net@v0.59.0/PATENTS",
+        "size_bytes": 1303,
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_oauth2@v0.37.0/LICENSE",
+        "size_bytes": 1453,
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_sync@v0.23.0/LICENSE",
+        "size_bytes": 1453,
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_sync@v0.23.0/PATENTS",
+        "size_bytes": 1303,
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_sys@v0.48.0/LICENSE",
+        "size_bytes": 1453,
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_sys@v0.48.0/PATENTS",
+        "size_bytes": 1303,
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_term@v0.46.0/LICENSE",
+        "size_bytes": 1453,
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_term@v0.46.0/PATENTS",
+        "size_bytes": 1303,
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_text@v0.42.0/LICENSE",
+        "size_bytes": 1453,
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_text@v0.42.0/PATENTS",
+        "size_bytes": 1303,
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_time@v0.16.0/LICENSE",
+        "size_bytes": 1453,
+        "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/golang.org_x_time@v0.16.0/PATENTS",
+        "size_bytes": 1303,
+        "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/gvisor.dev_gvisor@v0.0.0-20260915211658-a6f909f08a72/LICENSE",
+        "size_bytes": 14110,
+        "sha256": "0fbab5c58efbdf6d31e8085214f2dd821659c03d73cff3ed2b08e98826ea1cd9"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/tailscale.com@v1.104.1/LICENSE",
+        "size_bytes": 1515,
+        "sha256": "a7ca6186a7963a0a60740f6047760eecd7a0234e8c38bd7e1e0bbcb324bda45b"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/tailscale.com@v1.104.1/PATENTS",
+        "size_bytes": 1377,
+        "sha256": "debc5ca73d082a6c7de743fecdba6f75deafdf9200acfbddeb8ca32d66e6e128"
+      },
+      {
+        "path": "build/media-app-tunnel/licenses/tailscale.com@v1.104.1/license_test.go",
+        "size_bytes": 3429,
+        "sha256": "6c10979d9859262305f3a9971502aca4a20d9531f71ad2fc5cf66c258d21fd1e"
+      },
+      {
+        "path": "build/media-app-tunnel/modules.json",
+        "size_bytes": 176433,
+        "sha256": "2bef551f829eb0e41ef388a837962851e294debd6239f5b7f75bd6a37d854e29"
+      },
+      {
+        "path": "build/media-app-tunnel/oreach_tsnet.h",
+        "size_bytes": 1183,
+        "sha256": "93e67158fa9c5e8907b357e02169f8a1ab70a1d1a7f4b41363b6a36af36ae838"
+      },
+      {
+        "path": "build/media-app-tunnel/tunnel-source.tar.gz",
+        "size_bytes": 122814,
+        "sha256": "985bffa0d9197fa57fa36bf9e7917cdf4f3817101b43bca7db09f69ca2c284e0"
+      }
+    ]
+  },
+  "instrumentation": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "errors": 0,
+    "ignored": 0,
+    "assumption_failed": 0,
+    "status_code_counts": {
+      "1": 32,
+      "0": 32
+    },
+    "runner_result_code": -1,
+    "stdout_sha256": "6362bb435c8ae79969f088f028d9fe7b40b0e69dfae753943feb48348996d8f0",
+    "classes": [
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+        "count": 2,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaSinkTest.kt",
+        "sha256": "7721a5633d02893997e8a66dfca8e110ae61ea8532ba0014f6a00fa9a9a97a22",
+        "methods": [
+          "unavailableCodecDoesNotHoldSurfaceOrBlockNextConnection",
+          "realSurfaceOpusRecoveryAndSecondConnection"
+        ],
+        "coverage": "真实Surface、H.264解码/呈现、Opus播放、无效codec后重新打开、IDR恢复、Surface销毁和第二次连接",
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaSinkTest.kt"
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+        "count": 3,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt",
+        "sha256": "90fc309d1bcfceb8af0cf7c1bd76bb12ef0e3c385ab33ab0b7790d9b9b208c21",
+        "methods": [
+          "capturedMouseUsesRelativeAxesAndCaptureLossReleasesHeldKeys",
+          "capturedTouchpadUsesRelativeAxesAndPreservesBatchedMotion",
+          "letterboxMouseFallbackFocusAndIme"
+        ],
+        "coverage": "捕获鼠标SOURCE_MOUSE_RELATIVE的X/Y、触摸板RELATIVE轴和history、失焦释放、letterbox与IME",
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt"
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+        "count": 4,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt",
+        "sha256": "79eb7cbdbcf43a2f093d24c97d14ac521306ae69f358c74b692c4eb231df536c",
+        "methods": [
+          "captureCallbackFocusLossAndSystemCancelReleasePressedInput",
+          "deniedAndThrowingCaptureRequestsStayClosedAndReleaseInput",
+          "pinchPansAndMapsNextClickWithoutReplacingTheMediaSurface",
+          "capturedPointerCancelExitsCaptureAndReleasesAll"
+        ],
+        "coverage": "真实View/Surface上的捕获回调、拒绝/异常、系统取消、按键释放、捏合平移；CaptureDriver为测试替身",
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt"
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.app.CloudRegistrationDiagnosticsTest",
+        "count": 1,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/app/CloudRegistrationDiagnosticsTest.kt",
+        "sha256": "097cd8fd7828a36c525fa738dc0e6b92eae5f302b5cfda474da57536d7abf6d0",
+        "methods": [
+          "beginReturnsThePersistedAttemptForEachRound"
+        ],
+        "coverage": "两轮begin编号与registration.json持久化编号一致",
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/app/CloudRegistrationDiagnosticsTest.kt"
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "count": 12,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "sha256": "94430b1839e06788be9b29a9c9e52a76a33b8db860067d613a3fb2acb9cb036a",
+        "methods": [
+          "invalidOrIncompleteContainerCannotProduceGestures",
+          "aLateProbeIsRejectedAndNeverStartsAnotherCall",
+          "disabledTargetCannotPass",
+          "smallRemainingBudgetDoesNotStartAGesture",
+          "keepsSearchingForwardPastHalfTheBudgetWhileContentChanges",
+          "zeroBudgetAndDialogSearchNeverScroll",
+          "idleConfigurationIsRestoredOnSuccessAndFailure",
+          "findsATargetAboveTheStartingViewportAfterConfirmingTheEnd",
+          "stationaryPageTriesBothLanesThenBothDirectionsAndStops",
+          "reacquiresAStaleContainerBeforeContinuing",
+          "waitsForEnabledTargetWithoutScrollingItAway",
+          "consumesAnInitialHitIncludingTheExactDeadline"
+        ],
+        "coverage": "假时钟/布局驱动实际查找循环12项，含单预算、停滞反向、迟到结果拒绝和idle配置恢复",
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt"
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+        "count": 4,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt",
+        "sha256": "e28a1851476da7bed901c11d5b50c727c0d94ba9be3e8a5bb72b685618202f21",
+        "methods": [
+          "invalidPercentPreservesSuccessfulVolumeAndDoesNotNotify",
+          "boundariesApplyToSameTrackAndLeaveSystemVolumeUnchanged",
+          "frameworkErrorDoesNotCommitRequestedVolume",
+          "cleanupClearsClaimEvenWithoutAudioSetup"
+        ],
+        "coverage": "真实AudioTrack边界、同一track/系统音量不变、非法值和平台错误、cleanup断开引用",
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt"
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "count": 5,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "sha256": "58a63bb18bc1a85d791d21afe19cdc2c791929d46219eeb0ea16c42e6452b199",
+        "methods": [
+          "targetAuthorizationAndRevocationRejectWithoutChangingTrack",
+          "stopReconnectAndLateOldCallbacksCannotChangeNewOwner",
+          "controlAndWatchBothApplyAndReadBackLocalVolume",
+          "stopBeforeNativeCreationDoesNotClaimNextSession",
+          "setupAndStreamingAreBothRequiredAndHostNeverPublishes"
+        ],
+        "coverage": "生产Kotlin owner与真实AudioTrack：启用门槛、观看/控制、授权目标、停止重连和迟到owner；授权判定为夹具",
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt"
+      },
+      {
+        "class": "io.github.chenming0v0.oreach.android.media.client.SessionVolumeNativeSinkTest",
+        "count": 1,
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/SessionVolumeNativeSinkTest.kt",
+        "sha256": "b5fa12a978f8bd8e25a7b300bd04712b1150e4a8e605b6ae71990afca2018130",
+        "methods": [
+          "nativeOwnerVolumeKeepsOpusPlaybackAndResetsAfterReconnect"
+        ],
+        "coverage": "生产JNI与AudioTrack，2轮0/37/100播放头增长、默认100、旧owner失效、关闭和错误计数断言",
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/SessionVolumeNativeSinkTest.kt"
+      }
+    ],
+    "cases": [
+      {
+        "number": 1,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+        "method": "unavailableCodecDoesNotHoldSurfaceOrBlockNextConnection",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          1,
+          15
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "unavailableCodecDoesNotHoldSurfaceOrBlockNextConnection",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+          "line": 3424,
+          "device_timestamp": "12-01 19:23:05.322"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "unavailableCodecDoesNotHoldSurfaceOrBlockNextConnection",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+          "line": 7344,
+          "device_timestamp": "12-01 19:23:12.345"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaSinkTest.kt",
+        "source_line": 161,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaSinkTest.kt#L161"
+      },
+      {
+        "number": 2,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+        "method": "realSurfaceOpusRecoveryAndSecondConnection",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          16,
+          29
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "realSurfaceOpusRecoveryAndSecondConnection",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+          "line": 7345,
+          "device_timestamp": "12-01 19:23:12.352"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "realSurfaceOpusRecoveryAndSecondConnection",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+          "line": 18744,
+          "device_timestamp": "12-01 19:23:38.008"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaSinkTest.kt",
+        "source_line": 172,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaSinkTest.kt#L172"
+      },
+      {
+        "number": 3,
+        "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+        "method": "capturedMouseUsesRelativeAxesAndCaptureLossReleasesHeldKeys",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          30,
+          44
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "capturedMouseUsesRelativeAxesAndCaptureLossReleasesHeldKeys",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 18745,
+          "device_timestamp": "12-01 19:23:38.021"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "capturedMouseUsesRelativeAxesAndCaptureLossReleasesHeldKeys",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 18747,
+          "device_timestamp": "12-01 19:23:38.037"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt",
+        "source_line": 18,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt#L18"
+      },
+      {
+        "number": 4,
+        "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+        "method": "capturedTouchpadUsesRelativeAxesAndPreservesBatchedMotion",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          45,
+          58
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "capturedTouchpadUsesRelativeAxesAndPreservesBatchedMotion",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 18754,
+          "device_timestamp": "12-01 19:23:38.059"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "capturedTouchpadUsesRelativeAxesAndPreservesBatchedMotion",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 18756,
+          "device_timestamp": "12-01 19:23:38.068"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt",
+        "source_line": 47,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt#L47"
+      },
+      {
+        "number": 5,
+        "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+        "method": "letterboxMouseFallbackFocusAndIme",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          59,
+          72
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "letterboxMouseFallbackFocusAndIme",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 18769,
+          "device_timestamp": "12-01 19:23:38.156"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "letterboxMouseFallbackFocusAndIme",
+          "class": "io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+          "line": 18779,
+          "device_timestamp": "12-01 19:23:38.188"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt",
+        "source_line": 75,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt#L75"
+      },
+      {
+        "number": 6,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+        "method": "captureCallbackFocusLossAndSystemCancelReleasePressedInput",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          73,
+          87
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "captureCallbackFocusLossAndSystemCancelReleasePressedInput",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 18799,
+          "device_timestamp": "12-01 19:23:38.273"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "captureCallbackFocusLossAndSystemCancelReleasePressedInput",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 19683,
+          "device_timestamp": "12-01 19:23:39.676"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt",
+        "source_line": 200,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt#L200"
+      },
+      {
+        "number": 7,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+        "method": "deniedAndThrowingCaptureRequestsStayClosedAndReleaseInput",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          88,
+          101
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "deniedAndThrowingCaptureRequestsStayClosedAndReleaseInput",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 19684,
+          "device_timestamp": "12-01 19:23:39.679"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "deniedAndThrowingCaptureRequestsStayClosedAndReleaseInput",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 20991,
+          "device_timestamp": "12-01 19:23:41.240"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt",
+        "source_line": 224,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt#L224"
+      },
+      {
+        "number": 8,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+        "method": "pinchPansAndMapsNextClickWithoutReplacingTheMediaSurface",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          102,
+          115
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "pinchPansAndMapsNextClickWithoutReplacingTheMediaSurface",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 20993,
+          "device_timestamp": "12-01 19:23:41.241"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "pinchPansAndMapsNextClickWithoutReplacingTheMediaSurface",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 21555,
+          "device_timestamp": "12-01 19:23:42.288"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt",
+        "source_line": 145,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt#L145"
+      },
+      {
+        "number": 9,
+        "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+        "method": "capturedPointerCancelExitsCaptureAndReleasesAll",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          116,
+          129
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "capturedPointerCancelExitsCaptureAndReleasesAll",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 21563,
+          "device_timestamp": "12-01 19:23:42.293"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "capturedPointerCancelExitsCaptureAndReleasesAll",
+          "class": "io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+          "line": 22238,
+          "device_timestamp": "12-01 19:23:43.420"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt",
+        "source_line": 241,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt#L241"
+      },
+      {
+        "number": 10,
+        "class": "io.github.chenming0v0.oreach.android.media.app.CloudRegistrationDiagnosticsTest",
+        "method": "beginReturnsThePersistedAttemptForEachRound",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          130,
+          144
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "beginReturnsThePersistedAttemptForEachRound",
+          "class": "io.github.chenming0v0.oreach.android.media.app.CloudRegistrationDiagnosticsTest",
+          "line": 22239,
+          "device_timestamp": "12-01 19:23:43.421"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "beginReturnsThePersistedAttemptForEachRound",
+          "class": "io.github.chenming0v0.oreach.android.media.app.CloudRegistrationDiagnosticsTest",
+          "line": 22241,
+          "device_timestamp": "12-01 19:23:43.429"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/app/CloudRegistrationDiagnosticsTest.kt",
+        "source_line": 12,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/app/CloudRegistrationDiagnosticsTest.kt#L12"
+      },
+      {
+        "number": 11,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "invalidOrIncompleteContainerCannotProduceGestures",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          145,
+          159
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "invalidOrIncompleteContainerCannotProduceGestures",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22242,
+          "device_timestamp": "12-01 19:23:43.433"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "invalidOrIncompleteContainerCannotProduceGestures",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22243,
+          "device_timestamp": "12-01 19:23:43.435"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 88,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L88"
+      },
+      {
+        "number": 12,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "aLateProbeIsRejectedAndNeverStartsAnotherCall",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          160,
+          173
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "aLateProbeIsRejectedAndNeverStartsAnotherCall",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22244,
+          "device_timestamp": "12-01 19:23:43.435"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "aLateProbeIsRejectedAndNeverStartsAnotherCall",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22245,
+          "device_timestamp": "12-01 19:23:43.437"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 111,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L111"
+      },
+      {
+        "number": 13,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "disabledTargetCannotPass",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          174,
+          187
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "disabledTargetCannotPass",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22246,
+          "device_timestamp": "12-01 19:23:43.437"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "disabledTargetCannotPass",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22247,
+          "device_timestamp": "12-01 19:23:43.439"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 73,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L73"
+      },
+      {
+        "number": 14,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "smallRemainingBudgetDoesNotStartAGesture",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          188,
+          201
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "smallRemainingBudgetDoesNotStartAGesture",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22248,
+          "device_timestamp": "12-01 19:23:43.439"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "smallRemainingBudgetDoesNotStartAGesture",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22249,
+          "device_timestamp": "12-01 19:23:43.442"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 104,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L104"
+      },
+      {
+        "number": 15,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "keepsSearchingForwardPastHalfTheBudgetWhileContentChanges",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          202,
+          215
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "keepsSearchingForwardPastHalfTheBudgetWhileContentChanges",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22250,
+          "device_timestamp": "12-01 19:23:43.442"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "keepsSearchingForwardPastHalfTheBudgetWhileContentChanges",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22251,
+          "device_timestamp": "12-01 19:23:43.444"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 51,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L51"
+      },
+      {
+        "number": 16,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "zeroBudgetAndDialogSearchNeverScroll",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          216,
+          229
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "zeroBudgetAndDialogSearchNeverScroll",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22252,
+          "device_timestamp": "12-01 19:23:43.445"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "zeroBudgetAndDialogSearchNeverScroll",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22253,
+          "device_timestamp": "12-01 19:23:43.452"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 129,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L129"
+      },
+      {
+        "number": 17,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "idleConfigurationIsRestoredOnSuccessAndFailure",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          230,
+          243
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "idleConfigurationIsRestoredOnSuccessAndFailure",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22254,
+          "device_timestamp": "12-01 19:23:43.453"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "idleConfigurationIsRestoredOnSuccessAndFailure",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22255,
+          "device_timestamp": "12-01 19:23:43.456"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 119,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L119"
+      },
+      {
+        "number": 18,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "findsATargetAboveTheStartingViewportAfterConfirmingTheEnd",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          244,
+          257
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "findsATargetAboveTheStartingViewportAfterConfirmingTheEnd",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22256,
+          "device_timestamp": "12-01 19:23:43.457"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "findsATargetAboveTheStartingViewportAfterConfirmingTheEnd",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22257,
+          "device_timestamp": "12-01 19:23:43.458"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 58,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L58"
+      },
+      {
+        "number": 19,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "stationaryPageTriesBothLanesThenBothDirectionsAndStops",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          258,
+          271
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "stationaryPageTriesBothLanesThenBothDirectionsAndStops",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22258,
+          "device_timestamp": "12-01 19:23:43.459"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "stationaryPageTriesBothLanesThenBothDirectionsAndStops",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22259,
+          "device_timestamp": "12-01 19:23:43.460"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 80,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L80"
+      },
+      {
+        "number": 20,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "reacquiresAStaleContainerBeforeContinuing",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          272,
+          285
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "reacquiresAStaleContainerBeforeContinuing",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22260,
+          "device_timestamp": "12-01 19:23:43.461"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "reacquiresAStaleContainerBeforeContinuing",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22261,
+          "device_timestamp": "12-01 19:23:43.462"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 97,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L97"
+      },
+      {
+        "number": 21,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "waitsForEnabledTargetWithoutScrollingItAway",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          286,
+          299
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "waitsForEnabledTargetWithoutScrollingItAway",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22262,
+          "device_timestamp": "12-01 19:23:43.469"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "waitsForEnabledTargetWithoutScrollingItAway",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22263,
+          "device_timestamp": "12-01 19:23:43.470"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 66,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L66"
+      },
+      {
+        "number": 22,
+        "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+        "method": "consumesAnInitialHitIncludingTheExactDeadline",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          300,
+          313
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "consumesAnInitialHitIncludingTheExactDeadline",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22264,
+          "device_timestamp": "12-01 19:23:43.470"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "consumesAnInitialHitIncludingTheExactDeadline",
+          "class": "io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+          "line": 22265,
+          "device_timestamp": "12-01 19:23:43.472"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt",
+        "source_line": 44,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt#L44"
+      },
+      {
+        "number": 23,
+        "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+        "method": "invalidPercentPreservesSuccessfulVolumeAndDoesNotNotify",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          314,
+          328
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "invalidPercentPreservesSuccessfulVolumeAndDoesNotNotify",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 22266,
+          "device_timestamp": "12-01 19:23:43.473"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "invalidPercentPreservesSuccessfulVolumeAndDoesNotNotify",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 22282,
+          "device_timestamp": "12-01 19:23:43.492"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt",
+        "source_line": 70,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt#L70"
+      },
+      {
+        "number": 24,
+        "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+        "method": "boundariesApplyToSameTrackAndLeaveSystemVolumeUnchanged",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          329,
+          342
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "boundariesApplyToSameTrackAndLeaveSystemVolumeUnchanged",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 22283,
+          "device_timestamp": "12-01 19:23:43.493"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "boundariesApplyToSameTrackAndLeaveSystemVolumeUnchanged",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 22293,
+          "device_timestamp": "12-01 19:23:43.506"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt",
+        "source_line": 46,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt#L46"
+      },
+      {
+        "number": 25,
+        "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+        "method": "frameworkErrorDoesNotCommitRequestedVolume",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          343,
+          356
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "frameworkErrorDoesNotCommitRequestedVolume",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 22294,
+          "device_timestamp": "12-01 19:23:43.507"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "frameworkErrorDoesNotCommitRequestedVolume",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 22301,
+          "device_timestamp": "12-01 19:23:43.514"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt",
+        "source_line": 89,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt#L89"
+      },
+      {
+        "number": 26,
+        "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+        "method": "cleanupClearsClaimEvenWithoutAudioSetup",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          357,
+          370
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "cleanupClearsClaimEvenWithoutAudioSetup",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 22302,
+          "device_timestamp": "12-01 19:23:43.515"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "cleanupClearsClaimEvenWithoutAudioSetup",
+          "class": "io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+          "line": 22308,
+          "device_timestamp": "12-01 19:23:43.521"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt",
+        "source_line": 109,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt#L109"
+      },
+      {
+        "number": 27,
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "method": "targetAuthorizationAndRevocationRejectWithoutChangingTrack",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          371,
+          385
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "targetAuthorizationAndRevocationRejectWithoutChangingTrack",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 22309,
+          "device_timestamp": "12-01 19:23:43.523"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "targetAuthorizationAndRevocationRejectWithoutChangingTrack",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 22317,
+          "device_timestamp": "12-01 19:23:43.540"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "source_line": 94,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt#L94"
+      },
+      {
+        "number": 28,
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "method": "stopReconnectAndLateOldCallbacksCannotChangeNewOwner",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          386,
+          399
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "stopReconnectAndLateOldCallbacksCannotChangeNewOwner",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 22318,
+          "device_timestamp": "12-01 19:23:43.541"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "stopReconnectAndLateOldCallbacksCannotChangeNewOwner",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 22330,
+          "device_timestamp": "12-01 19:23:43.567"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "source_line": 112,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt#L112"
+      },
+      {
+        "number": 29,
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "method": "controlAndWatchBothApplyAndReadBackLocalVolume",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          400,
+          413
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "controlAndWatchBothApplyAndReadBackLocalVolume",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 22331,
+          "device_timestamp": "12-01 19:23:43.569"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "controlAndWatchBothApplyAndReadBackLocalVolume",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 22375,
+          "device_timestamp": "12-01 19:23:43.620"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "source_line": 79,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt#L79"
+      },
+      {
+        "number": 30,
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "method": "stopBeforeNativeCreationDoesNotClaimNextSession",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          414,
+          427
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "stopBeforeNativeCreationDoesNotClaimNextSession",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 22384,
+          "device_timestamp": "12-01 19:23:43.630"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "stopBeforeNativeCreationDoesNotClaimNextSession",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 22528,
+          "device_timestamp": "12-01 19:23:43.774"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "source_line": 135,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt#L135"
+      },
+      {
+        "number": 31,
+        "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+        "method": "setupAndStreamingAreBothRequiredAndHostNeverPublishes",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          428,
+          441
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "setupAndStreamingAreBothRequiredAndHostNeverPublishes",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 22534,
+          "device_timestamp": "12-01 19:23:43.790"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "setupAndStreamingAreBothRequiredAndHostNeverPublishes",
+          "class": "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+          "line": 22571,
+          "device_timestamp": "12-01 19:23:43.897"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "source_line": 57,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt#L57"
+      },
+      {
+        "number": 32,
+        "class": "io.github.chenming0v0.oreach.android.media.client.SessionVolumeNativeSinkTest",
+        "method": "nativeOwnerVolumeKeepsOpusPlaybackAndResetsAfterReconnect",
+        "start_code": 1,
+        "end_code": 0,
+        "status": "passed",
+        "instrumentation_lines": [
+          442,
+          456
+        ],
+        "logcat_start": {
+          "state": "started",
+          "method": "nativeOwnerVolumeKeepsOpusPlaybackAndResetsAfterReconnect",
+          "class": "io.github.chenming0v0.oreach.android.media.client.SessionVolumeNativeSinkTest",
+          "line": 22574,
+          "device_timestamp": "12-01 19:23:43.901"
+        },
+        "logcat_end": {
+          "state": "finished",
+          "method": "nativeOwnerVolumeKeepsOpusPlaybackAndResetsAfterReconnect",
+          "class": "io.github.chenming0v0.oreach.android.media.client.SessionVolumeNativeSinkTest",
+          "line": 26067,
+          "device_timestamp": "12-01 19:23:47.668"
+        },
+        "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/SessionVolumeNativeSinkTest.kt",
+        "source_line": 57,
+        "source_url": "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/SessionVolumeNativeSinkTest.kt#L57"
+      }
+    ],
+    "logcat_terminal": "32 tests, 0 failed, 0 ignored",
+    "job_output_identical": true,
+    "junit_xml_present": false
+  },
+  "device": {
+    "runtime_api": 34,
+    "abi": "x86_64",
+    "decoder": "c2.android.avc.decoder",
+    "video_codec": "H264",
+    "configured_video_width": 1280,
+    "configured_video_height": 720,
+    "configured_video_fps": 30,
+    "audio_codec": "Opus",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "audio_samples_per_packet": 960
+  },
+  "sinks": [
+    {
+      "pass": 0,
+      "decoded": 146,
+      "presented": 146,
+      "audio_played_frames": 191040,
+      "idr_requests": 1,
+      "last_pts_us": 10866658,
+      "sdk": 34,
+      "abi": "x86_64",
+      "statistics": {
+        "frames_received": 138,
+        "frames_decoded": 133,
+        "frames_presented": 133,
+        "last_presented_pts_us": 10433329,
+        "last_presented_monotonic_us": 68193687,
+        "audio_packets_received": 199,
+        "audio_frames_decoded": 191040,
+        "audio_frames_played": 191040,
+        "audio_frames_captured": 0,
+        "video_packets_dropped": 1,
+        "oversize_datagrams": 0,
+        "video_queue_age_us": 0,
+        "decoder_name": "c2.android.avc.decoder",
+        "encoder_name": null,
+        "audio_source": "remote_opus"
+      }
+    },
+    {
+      "pass": 1,
+      "decoded": 146,
+      "presented": 146,
+      "audio_played_frames": 191040,
+      "idr_requests": 1,
+      "last_pts_us": 10866658,
+      "sdk": 34,
+      "abi": "x86_64",
+      "statistics": {
+        "frames_received": 151,
+        "frames_decoded": 145,
+        "frames_presented": 145,
+        "last_presented_pts_us": 10833325,
+        "last_presented_monotonic_us": 79689555,
+        "audio_packets_received": 199,
+        "audio_frames_decoded": 191040,
+        "audio_frames_played": 191040,
+        "audio_frames_captured": 0,
+        "video_packets_dropped": 1,
+        "oversize_datagrams": 0,
+        "video_queue_age_us": 0,
+        "decoder_name": "c2.android.avc.decoder",
+        "encoder_name": null,
+        "audio_source": "remote_opus"
+      }
+    }
+  ],
+  "session_volume": {
+    "source": "production_jni_audio_track",
+    "sdk": 34,
+    "samples": [
+      {
+        "pass": 0,
+        "percent": 0,
+        "confirmed": 0,
+        "played_before": 0,
+        "played_after": 15232,
+        "played_delta": 15232
+      },
+      {
+        "pass": 0,
+        "percent": 37,
+        "confirmed": 37,
+        "played_before": 15232,
+        "played_after": 34816,
+        "played_delta": 19584
+      },
+      {
+        "pass": 0,
+        "percent": 100,
+        "confirmed": 100,
+        "played_before": 34816,
+        "played_after": 54400,
+        "played_delta": 19584
+      },
+      {
+        "pass": 1,
+        "percent": 0,
+        "confirmed": 0,
+        "played_before": 0,
+        "played_after": 15232,
+        "played_delta": 15232
+      },
+      {
+        "pass": 1,
+        "percent": 37,
+        "confirmed": 37,
+        "played_before": 15232,
+        "played_after": 34816,
+        "played_delta": 19584
+      },
+      {
+        "pass": 1,
+        "percent": 100,
+        "confirmed": 100,
+        "played_before": 34816,
+        "played_after": 54400,
+        "played_delta": 19584
+      }
+    ],
+    "default_and_terminal_evidence": {
+      "json_contains_default_or_terminal_fields": false,
+      "basis": "同SHA SessionVolumeNativeSinkTest方法实际成功，所有循环断言运行，JSON在两轮关闭断言后写入",
+      "before_open_percent": -1,
+      "after_open_percent_each_pass": 100,
+      "last_active_percent_each_pass": 100,
+      "after_close_percent_each_pass": -1,
+      "close_return_each_pass": 0,
+      "sink_errors_after_each_step": 0,
+      "previous_owner_rejected_on_pass_1": true,
+      "source_path": "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/SessionVolumeNativeSinkTest.kt",
+      "source_lines": [
+        64,
+        68,
+        71,
+        72,
+        89,
+        94,
+        97,
+        103
+      ]
+    }
+  },
+  "android_manifest": {
+    "path": "build/media-app-logs/AndroidManifest.xml",
+    "sha256": "0961ebd618f5633060f6e6b442423bf752e4459ad437562ab4553bfa8b901589",
+    "package": "io.github.chenming0v0.oreach.control2.debug",
+    "min_sdk": 24,
+    "target_sdk": 37,
+    "compile_sdk": 37,
+    "decoder_initialization_provider": {
+      "{http://schemas.android.com/apk/res/android}name": "io.github.chenming0v0.oreach.media.client.DecoderInitializationProvider",
+      "{http://schemas.android.com/apk/res/android}exported": "false",
+      "{http://schemas.android.com/apk/res/android}authorities": "io.github.chenming0v0.oreach.control2.debug.moonlight-decoder-init",
+      "{http://schemas.android.com/apk/res/android}initOrder": "100"
+    }
+  },
+  "apk_verification": {
+    "producer_apk_or_native_sha256_manifest_present": false,
+    "hash_basis": "对已与上传ZIP摘要一致的归档实体自行计算；10个APK内原生库与归档apk-audit副本逐字节摘要相同",
+    "apks": [
+      {
+        "kind": "app",
+        "path": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "size_bytes": 73062705,
+        "sha256": "949b77572281b9d38ea30bcad4ae4d5d635b3cb87f3e7faa5c264d05d94cd3b1",
+        "crc_verified": true,
+        "native_library_count": 9,
+        "required_entries": [
+          "lib/x86_64/libc++_shared.so",
+          "lib/x86_64/liboreach_android_host.so",
+          "lib/x86_64/liboreach_android_media.so",
+          "lib/x86_64/liboreach_app_registry.so",
+          "lib/x86_64/liboreach_engine.so",
+          "lib/x86_64/liboreach_media_client.so",
+          "lib/x86_64/liboreach_tsnet.so"
+        ]
+      },
+      {
+        "kind": "tests",
+        "path": "androidApp/build/outputs/apk/androidTest/debug/androidApp-debug-androidTest.apk",
+        "size_bytes": 5539670,
+        "sha256": "468de423287db61663fe7fd638c413fdc21bf1819a0f360b8ab9423e3c0c6257",
+        "crc_verified": true,
+        "native_library_count": 1,
+        "required_entries": [
+          "assets/android-media/audio.opus",
+          "assets/android-media/video.au",
+          "lib/x86_64/liboreach_android_media_test.so"
+        ]
+      }
+    ],
+    "libraries": [
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/libandroidx.graphics.path.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/libandroidx.graphics.path.so",
+        "size_bytes": 10760,
+        "sha256": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/libc++_shared.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/libc++_shared.so",
+        "size_bytes": 1229808,
+        "sha256": "2e855857f80819737d25a663109fedf816a5e996a85423166806014a06593256",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/libjnidispatch.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/libjnidispatch.so",
+        "size_bytes": 116904,
+        "sha256": "288eafff19a70e833498201071c3d724f03f32ee8ff64a14fca50b57d975db70",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_android_host.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_android_host.so",
+        "size_bytes": 8502056,
+        "sha256": "9117181bb3b410d0487d00d48dbf3e0cc4540525a8cb68f5cabb5ceda9a765fa",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_android_media.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_android_media.so",
+        "size_bytes": 290408,
+        "sha256": "e798432bc48fd1353b657ac4da28de120f0892cc1706344662fdfa63a37b5bcc",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_app_registry.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_app_registry.so",
+        "size_bytes": 255272,
+        "sha256": "7d430374be958309769cd605fea06217427a3917542ed19f53b9fbdd25f8c849",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_engine.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_engine.so",
+        "size_bytes": 9053224,
+        "sha256": "2763f3fb3af584f9118be8e6317778f544f0ff9b99cfb8565ddd042b4fd10d17",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_media_client.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_media_client.so",
+        "size_bytes": 7328192,
+        "sha256": "a8a824db39c6f0fdac67e4ffcc85830d45f0b8913a977baba65d3480ea2a798e",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "app",
+        "apk": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "entry": "lib/x86_64/liboreach_tsnet.so",
+        "audit_copy": "build/media-app-logs/apk-audit/app/liboreach_tsnet.so",
+        "size_bytes": 22884360,
+        "sha256": "7d86a44e5edd2522f5062d1685f1385e666212ec65809d3fc20428cdbf021243",
+        "audit_copy_hash_matches": true
+      },
+      {
+        "kind": "tests",
+        "apk": "androidApp/build/outputs/apk/androidTest/debug/androidApp-debug-androidTest.apk",
+        "entry": "lib/x86_64/liboreach_android_media_test.so",
+        "audit_copy": "build/media-app-logs/apk-audit/tests/liboreach_android_media_test.so",
+        "size_bytes": 41168,
+        "sha256": "1d9c58833c4f31fbb778f4a7ec4074ec50277a628246011dbd13b60e672b1eef",
+        "audit_copy_hash_matches": true
+      }
+    ],
+    "archive_checksum_manifest_paths": [
+      "build/media-evidence/android-client/SHA256SUMS",
+      "build/media-app-tunnel/SHA256SUMS"
+    ]
+  },
+  "source_files_sha256": {
+    ".github/workflows/media-control2.yml": "39f0a091387d395f736fcb44dbc70c6d58331e606400e11d26ed0bba91d95bea",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt": "58a63bb18bc1a85d791d21afe19cdc2c791929d46219eeb0ea16c42e6452b199",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/app/CloudRegistrationDiagnosticsTest.kt": "097cd8fd7828a36c525fa738dc0e6b92eae5f302b5cfda474da57536d7abf6d0",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaSinkTest.kt": "7721a5633d02893997e8a66dfca8e110ae61ea8532ba0014f6a00fa9a9a97a22",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/AndroidMediaViewPointerCaptureTest.kt": "79eb7cbdbcf43a2f093d24c97d14ac521306ae69f358c74b692c4eb231df536c",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/ClientInputMapperTest.kt": "90fc309d1bcfceb8af0cf7c1bd76bb12ef0e3c385ab33ab0b7790d9b9b208c21",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/client/SessionVolumeNativeSinkTest.kt": "b5fa12a978f8bd8e25a7b300bd04712b1150e4a8e605b6ae71990afca2018130",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/host/CloudUiSearchTest.kt": "94430b1839e06788be9b29a9c9e52a76a33b8db860067d613a3fb2acb9cb036a",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/media/client/AudioOutputVolumeTest.kt": "e28a1851476da7bed901c11d5b50c727c0d94ba9be3e8a5bb72b685618202f21",
+    "scripts/media/README.md": "4c8f14b8bb279a0cabe698b3f6c899ab3e0217b09110aaea830ff5e144b5e0b3",
+    "scripts/media/android/CMakeLists.txt": "37ff749a5cb1bd0e90297de4085adf144140946d668f6117b41b549d83f21622",
+    "scripts/media/android_app.sh": "070ca951f1b48a74b426378aaa3f65134bfb4a78b4f765b69abe96a45bea7cd7",
+    "scripts/media/android_dependencies.py": "eb31f5bb4e5239efb461ba54e3f3d7adc60bb17f2717a4d0c06fff706e804ff7",
+    "scripts/media/android_host.py": "32c1a721260ce10bd7426914c902f12380a979b0756b4a489cd1287950078b67",
+    "scripts/media/android_host_dependencies.py": "e3d934c33c1ed465cdac4074f558002d72da2737c8fd99d182b16fc06e82a5f9",
+    "scripts/media/android_runtime.py": "f6eca25936f2e93ab32335e5d45053d51ae4f43bb0a428d2fd4e4d421a8725b6",
+    "scripts/media/android_stage.py": "061ae68dea4f9148c4729f108ec5dd10eb3a13a0a36354e2c7909c84dd4953e9",
+    "scripts/media/archive_io.py": "c5d4034d2fda068db6dc432f54e14d5422f838c7a8507fa9b906cddb6dbb7310",
+    "scripts/media/build.py": "284fb4cc87d261f98ce49548e5795d6efa13f2ec6052f5e56a00f94670724521",
+    "scripts/media/check_android_apks.py": "fd05722cb73ac355e7cd5627ab540ac81609c2e544d9750080128bc3a9a43da3",
+    "scripts/media/check_moonlight_apk.py": "e50ea320df9c334fa0218da6587a230ea6198d27cbbb6dec69d86723243da4c1",
+    "scripts/media/cloud-tools.lock.json": "4b7229cac8b39ada58d536b5898461cf1e7e9b6cb72fc4c7515a24bb0cb16ba7",
+    "scripts/media/cloud_audio.py": "309606a61c44f2859dce07e7bc457d37eaef38af72110bd19436c238f8d6d52f",
+    "scripts/media/cloud_checks.py": "d79e950fc235a9ad43c73d7969e5c8cc7c20797dd9e3c7a98db0a9383414313c",
+    "scripts/media/cloud_interactive.py": "5e8c39084078906a0d68d3e87024b0b2f0dba7a4f4c0f1ad903b3d8d5437e67c",
+    "scripts/media/cloud_tools.py": "77b28b650f00b2b096bec2ae921d03a2f2516614995adad64f8778107a1c5fc7",
+    "scripts/media/cmake_sources.py": "b98f06b846277a42c77317c783abbd32356fe0e17726f7629486e085aab1bfbd",
+    "scripts/media/fetch_sources.py": "029f132c077510695b804441150287fc80974786a76d406e83c2c40b5bf751d7",
+    "scripts/media/hosted_desktop/AudioEndpoints.cs": "746f5802f0d05a34befcb44f04bc460436bb995ccc2e26b1a43623a6153cced7",
+    "scripts/media/hosted_desktop/Cable.ps1": "55672ae4a356298cbdd7e27bfddf7d8ab9efa0608aa5e46d9c75997ff25e980c",
+    "scripts/media/hosted_desktop/Common.ps1": "8c214bff1c0f7de5ac60c0e7cff9e7d032b706d223c7c079ef926a2b458a6e3c",
+    "scripts/media/hosted_desktop/Environment.ps1": "062f82e2a7f922225ca667ad8bc505560f3612cb1eb2fed74dbfbb2aa0afbc7e",
+    "scripts/media/hosted_desktop/InstalledCable.ps1": "b8a02b0815ac8eb52be61f15cecb075e3f677f819e6853cc23932bc874534a96",
+    "scripts/media/hosted_desktop/THIRD-PARTY-NOTICES.md": "aecc64ce95405400239d7c2e6af381408943a34f0b4a493cbbc8ac3719ee3c05",
+    "scripts/media/hosted_desktop/__init__.py": "fe9dbbb6011b2e725132a30c561aaee713ba155352b16391fe6e5d255117eed0",
+    "scripts/media/hosted_desktop/audio-source.json": "e65e1d78f749e225c2b34e230a615ddd977da330223c98d686fda6392ad09b0d",
+    "scripts/media/hosted_desktop/desktop.py": "1d1fe22f18034eda7667ff927eb490a7d75bf697148d0819951ffc5fe09391b1",
+    "scripts/media/hosted_desktop/ocr-sources.json": "e05f03d524277c7b48d224906ba22dfbe55060bbfa1bd6408e707dc9d27fc232",
+    "scripts/media/hosted_desktop/ocr.py": "48bb5a8b64f27a4ff54928f571948a22b1b1bf085ebc17201f4492115bfeeb5d",
+    "scripts/media/hosted_desktop/prepare.py": "1f7865b677b2480c52a725430a5eef4ef9a7f95df81d3acd5013e98164ad69db",
+    "scripts/media/hosted_desktop/prepare_audio.ps1": "5170544da08c57095231baa809d164bf25ae8a33188ac79790515d6c53be0dab",
+    "scripts/media/integrated_sources.py": "00a6107be7925583383a858c30a549e90aae034486f1048fe7ec07515d54f34b",
+    "scripts/media/jcodec_sources.py": "779e248c896294a7d3b6812557b97cf0346612d8327c215210fd2bb9dec120b9",
+    "scripts/media/moonlight-vendor-sources.json": "7a20926cd087f996ffc6c1068874bf6349cf4d7e5a6c3107fd5e7c42459028f6",
+    "scripts/media/msys_tools.py": "b967286adb3ea236fe8b41b6465896408ad20f0b435f8ab1ebe997ce3a880ef0",
+    "scripts/media/native_dependencies.py": "c302b129d71f749e8b9126e9cfc6fc66be247c33b9a717dd09d7bde06ceef5c6",
+    "scripts/media/npm_sources.py": "89f5d9db59250e17db11fb9e2eb0ab7f5832badff043ba61431aa8374aea309e",
+    "scripts/media/package_sources.py": "65b09279d79d94d6dd00b35a65c78cd61bcded844a9bf52117cb45e5e489b820",
+    "scripts/media/patches.py": "cd91543aa4c7d6725070dab0d2bdfa07dea0d6b017e415cfd63f77926e20eea5",
+    "scripts/media/patches/libvirtualhid-mit-input.patch": "aab9d299cc4f36b4af6a0d2f2728d1f10f02cd22b7fdf0494894d4eb812eba46",
+    "scripts/media/patches/sunshine-internal-portable.patch": "43c927f19e8eda912af6d15e794f69d0d04f8a3dab3ba5f6ea0204bece73b0d1",
+    "scripts/media/prepare_interactive.py": "b63f2facda1cd0ebd9a1c00914101b84f82d90eaaf9f6d26e589135eceb5fb90",
+    "scripts/media/protocol_mtu.py": "12fa3fc857ee4dc462fb73deb8dc8881fb90d6bad61be34216638068c6b9fdac",
+    "scripts/media/provenance.py": "2508ea1e56374157d725e4b3643db135e328fbc730e31987b1d109a3591f7f37",
+    "scripts/media/seal_artifact.py": "4c94164065a3728bff6ddd97005ae13cee37dfb09b92aaa529e3541e88263929",
+    "scripts/media/source_lock.py": "3274cf422833cf8d78d6a21498938500c60732b1db4fb0e0a6e5a423cc8abe9e",
+    "scripts/media/vendor_sources.py": "8f1031f3c3847aa256589cc0928e83c225f2744dd6a13496f1a0bff8537174b0",
+    "scripts/media/windows/CMakeLists.txt": "feafc93fa6133611c6dc69ee759e3e32ae2daa284e8d890822a97a87097d5ffc",
+    "scripts/media/windows_clients.py": "a79a064af5317d7d0d60a368a80e7527d96879bd41aa6bf7b2ed765ad3804196",
+    "scripts/media/windows_dependencies.py": "c406d15745bc4dce656068ece5a8dcd87970a2086f27aaef3d422ebfb40b9aff",
+    "scripts/media/windows_licenses.py": "23fefc842f918673105fbfa34d04b3dff9ec7f3e62f69224cbead133229686f6",
+    "scripts/media/windows_session.ps1": "a5223fd0018e11d9c2180c213ebac33b47983bbe4f732f132e9ce29a00f9dcca",
+    "scripts/media/windows_sunshine.py": "93dd8b8a807ea723bd942e01b69a3ee769763e5897868266a535159ca37f3d78",
+    "tests/media/android-client/cloud_instrumentation.sh": "5631294652e4c2b2d043471c5a71942f3e073291b08f4f8cea1031078dbde08f",
+    "tests/media/android-client/fixture_jni.cpp": "5682b400125080a7b20a19ddb9f501300a29d063de5bca145ec345ef6d80a7d6",
+    "third_party/media/upstreams.lock.json": "995beb85718def57e00c4470661a41dce79e596988580513337387caf18e0f09"
+  },
+  "checks": [
+    {
+      "check": "zip_size",
+      "passed": true
+    },
+    {
+      "check": "zip_sha256",
+      "passed": true
+    },
+    {
+      "check": "job_checkout_sha",
+      "passed": true
+    },
+    {
+      "check": "job_upload_identity",
+      "passed": true
+    },
+    {
+      "check": "job_upload_digest",
+      "passed": true
+    },
+    {
+      "check": "zip_unique_entries",
+      "passed": true
+    },
+    {
+      "check": "zip_crc_all_entries",
+      "passed": true
+    },
+    {
+      "check": "build_info_duplicate",
+      "passed": true
+    },
+    {
+      "check": "build_info_identity",
+      "passed": true
+    },
+    {
+      "check": "build_info_scope",
+      "passed": true
+    },
+    {
+      "check": "source_lock_hash",
+      "passed": true
+    },
+    {
+      "check": "upstream_revisions",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:README.md",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:android/CMakeLists.txt",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:android_app.sh",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:android_dependencies.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:android_host.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:android_host_dependencies.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:android_runtime.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:android_stage.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:archive_io.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:build.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:check_android_apks.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:check_moonlight_apk.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:cloud-tools.lock.json",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:cloud_audio.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:cloud_checks.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:cloud_interactive.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:cloud_tools.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:cmake_sources.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:fetch_sources.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/AudioEndpoints.cs",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/Cable.ps1",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/Common.ps1",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/Environment.ps1",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/InstalledCable.ps1",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/THIRD-PARTY-NOTICES.md",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/__init__.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/audio-source.json",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/desktop.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/ocr-sources.json",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/ocr.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/prepare.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:hosted_desktop/prepare_audio.ps1",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:integrated_sources.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:jcodec_sources.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:moonlight-vendor-sources.json",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:msys_tools.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:native_dependencies.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:npm_sources.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:package_sources.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:patches/libvirtualhid-mit-input.patch",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:patches/sunshine-internal-portable.patch",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:patches.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:prepare_interactive.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:protocol_mtu.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:provenance.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:seal_artifact.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:source_lock.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:vendor_sources.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:windows/CMakeLists.txt",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:windows_clients.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:windows_dependencies.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:windows_licenses.py",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:windows_session.ps1",
+      "passed": true
+    },
+    {
+      "check": "source_build_script:windows_sunshine.py",
+      "passed": true
+    },
+    {
+      "check": "build_script_hash_coverage",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/BUILD-INFO.json",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/SUMMARY-BUILD-INFO.json",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/collection-manifest.json",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/collection-status.json",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/device-media-evidence/pass-0-after.png",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/device-media-evidence/pass-0-before.png",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/device-media-evidence/pass-1-after.png",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/device-media-evidence/pass-1-before.png",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/device-media-evidence/session-volume.json",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/device-media-evidence/sink-0.json",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/device-media-evidence/sink-1.json",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/install-app.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/install-app.stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/install-test.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/install-test.stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/instrumentation.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/instrumentation.stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/instrumentation.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/logcat-clear.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/logcat-clear.stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/logcat.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/logcat.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/media-evidence-pull.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-evidence/android-client/media-evidence-pull.stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum_unique:build/media-evidence/android-client/SHA256SUMS",
+      "passed": true
+    },
+    {
+      "check": "sha256sums_coverage",
+      "passed": true
+    },
+    {
+      "check": "manifest_algorithm",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:collection-status.json",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:device-media-evidence/pass-0-after.png",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:device-media-evidence/pass-0-before.png",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:device-media-evidence/pass-1-after.png",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:device-media-evidence/pass-1-before.png",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:device-media-evidence/session-volume.json",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:device-media-evidence/sink-0.json",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:device-media-evidence/sink-1.json",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:install-app.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:install-app.stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:install-test.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:install-test.stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:instrumentation.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:instrumentation.stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:instrumentation.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:logcat-clear.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:logcat-clear.stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:logcat.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:logcat.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:media-evidence-pull.stderr.txt",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest:media-evidence-pull.stdout.txt",
+      "passed": true
+    },
+    {
+      "check": "manifest_coverage",
+      "passed": true
+    },
+    {
+      "check": "collection_status",
+      "passed": true
+    },
+    {
+      "check": "collection_setup",
+      "passed": true
+    },
+    {
+      "check": "collection_logcat",
+      "passed": true
+    },
+    {
+      "check": "collection_device",
+      "passed": true
+    },
+    {
+      "check": "collection_manifest_state",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/NOTICE.md",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/AGPL-3.0.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/GO-BSD-3-Clause.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/TAILSCALE-BSD-3-Clause.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/filippo.io_edwards25519@v1.2.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_anmitsu_go-shlex@v0.0.0-20200514113438-38f4b401e2be/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2@v1.46.0/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2@v1.46.0/NOTICE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_config@v1.33.3/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_credentials@v1.20.3/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_feature_ec2_imds@v1.19.2/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_internal_configsources@v1.5.2/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_internal_endpoints_v2@v2.8.2/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_internal_v4a@v1.5.2/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_internal_accept-encoding@v1.13.19/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_internal_presigned-url@v1.14.2/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_signin@v1.9.0/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_ssm@v1.77.0/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_sso@v1.37.0/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_ssooidc@v1.42.0/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_aws-sdk-go-v2_service_sts@v1.49.0/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_smithy-go@v1.28.1/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_aws_smithy-go@v1.28.1/NOTICE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_axiomhq_hyperloglog@v0.2.6/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_coder_websocket@v1.8.15/LICENSE.txt",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_coreos_go-iptables@v0.8.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_coreos_go-iptables@v0.8.0/NOTICE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_creack_pty@v1.1.24/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_dgryski_go-metro@v0.0.0-20250106013310-edb8663e5e33/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_digitalocean_go-smbios@v0.0.0-20180907143718-390a4f403a8e/LICENSE.md",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_djherbis_times@v1.6.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_fxamacker_cbor_v2@v2.9.3/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_gaissmai_bart@v0.29.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_go-json-experiment_json@v0.0.0-20260820222146-c27c302e5fc3/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_go4org_hashtriemap@v0.0.0-20260925222741-44e5305f85d9/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_godbus_dbus_v5@v5.2.2/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_golang_groupcache@v0.0.0-20241129210726-2c02b8208cf8/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_google_btree@v1.1.3/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_google_go-tpm@v0.9.8/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_google_nftables@v0.3.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_hdevalence_ed25519consensus@v0.2.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_huin_goupnp@v1.3.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_illarion_gonotify_v3@v3.0.2/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_insomniacslk_dhcp@v0.0.0-20260901064844-234b97448fae/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_jellydator_ttlcache_v3@v3.4.1/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_jsimonetti_rtnetlink@v1.4.2/LICENSE.md",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_kamstrup_intmap@v0.5.2/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_klauspost_compress@v1.20.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_kortschak_wol@v0.0.0-20200729010619-da482cc4850a/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_kr_fs@v0.1.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_mdlayher_genetlink@v1.4.0/LICENSE.md",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_mdlayher_netlink@v1.11.2/LICENSE.md",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_mdlayher_sdnotify@v1.0.0/LICENSE.md",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_mdlayher_socket@v0.7.0/LICENSE.md",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_mitchellh_go-ps@v1.0.0/LICENSE.md",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_pierrec_lz4_v4@v4.1.26/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_pires_go-proxyproto@v0.15.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_pkg_sftp@v1.13.11/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_safchain_ethtool@v0.7.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_tailscale_gliderssh@v0.3.4-0.20260716005906-1a0f895faf28/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_tailscale_hujson@v0.0.0-20260727124030-b80ff77dac4f/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_tailscale_netlink@v1.1.1-0.20240822203006-4d49adab4de7/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_tailscale_peercred@v0.0.0-20250107143737-35a0c7bd7edc/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_tailscale_web-client-prebuilt@v0.0.0-20260917222731-e0ed2d0d0fea/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_tailscale_wireguard-go@v0.0.0-20260928213032-417aef361226/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_tailscale_xnet@v0.0.0-20240729143630-8497ac4dab2e/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_tailscale_xnet@v0.0.0-20240729143630-8497ac4dab2e/PATENTS",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_u-root_u-root@v0.16.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_u-root_uio@v0.0.0-20240224005618-d2acac8f3701/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_vishvananda_netns@v0.0.5/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/github.com_x448_float16@v0.8.4/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/go4.org_mem@v0.0.0-20240501181205-ae6ca9944745/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/go4.org_netipx@v0.0.0-20260823151212-3075585bcbeb/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_crypto@v0.57.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_crypto@v0.57.0/PATENTS",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_exp@v0.0.0-20260908205506-85c1c2202aba/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_exp@v0.0.0-20260908205506-85c1c2202aba/PATENTS",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_net@v0.59.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_net@v0.59.0/PATENTS",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_oauth2@v0.37.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_sync@v0.23.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_sync@v0.23.0/PATENTS",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_sys@v0.48.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_sys@v0.48.0/PATENTS",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_term@v0.46.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_term@v0.46.0/PATENTS",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_text@v0.42.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_text@v0.42.0/PATENTS",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_time@v0.16.0/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/golang.org_x_time@v0.16.0/PATENTS",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/gvisor.dev_gvisor@v0.0.0-20260915211658-a6f909f08a72/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/tailscale.com@v1.104.1/LICENSE",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/tailscale.com@v1.104.1/PATENTS",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/licenses/tailscale.com@v1.104.1/license_test.go",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/modules.json",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/oreach_tsnet.h",
+      "passed": true
+    },
+    {
+      "check": "checksum:build/media-app-tunnel/tunnel-source.tar.gz",
+      "passed": true
+    },
+    {
+      "check": "checksum_unique:build/media-app-tunnel/SHA256SUMS",
+      "passed": true
+    },
+    {
+      "check": "instrumentation_stderr_empty",
+      "passed": true
+    },
+    {
+      "check": "instrumentation_combined",
+      "passed": true
+    },
+    {
+      "check": "instrumentation_job_exact_output",
+      "passed": true
+    },
+    {
+      "check": "instrumentation_status_counts",
+      "passed": true
+    },
+    {
+      "check": "instrumentation_terminal",
+      "passed": true
+    },
+    {
+      "check": "instrumentation_declared_total",
+      "passed": true
+    },
+    {
+      "check": "instrumentation_no_failure_tokens",
+      "passed": true
+    },
+    {
+      "check": "logcat_case_count",
+      "passed": true
+    },
+    {
+      "check": "logcat_terminal",
+      "passed": true
+    },
+    {
+      "check": "logcat_no_failed_or_ignored",
+      "passed": true
+    },
+    {
+      "check": "case_pair:1",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:1",
+      "passed": true
+    },
+    {
+      "check": "case_pair:2",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:2",
+      "passed": true
+    },
+    {
+      "check": "case_pair:3",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:3",
+      "passed": true
+    },
+    {
+      "check": "case_pair:4",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:4",
+      "passed": true
+    },
+    {
+      "check": "case_pair:5",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:5",
+      "passed": true
+    },
+    {
+      "check": "case_pair:6",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:6",
+      "passed": true
+    },
+    {
+      "check": "case_pair:7",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:7",
+      "passed": true
+    },
+    {
+      "check": "case_pair:8",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:8",
+      "passed": true
+    },
+    {
+      "check": "case_pair:9",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:9",
+      "passed": true
+    },
+    {
+      "check": "case_pair:10",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:10",
+      "passed": true
+    },
+    {
+      "check": "case_pair:11",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:11",
+      "passed": true
+    },
+    {
+      "check": "case_pair:12",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:12",
+      "passed": true
+    },
+    {
+      "check": "case_pair:13",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:13",
+      "passed": true
+    },
+    {
+      "check": "case_pair:14",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:14",
+      "passed": true
+    },
+    {
+      "check": "case_pair:15",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:15",
+      "passed": true
+    },
+    {
+      "check": "case_pair:16",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:16",
+      "passed": true
+    },
+    {
+      "check": "case_pair:17",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:17",
+      "passed": true
+    },
+    {
+      "check": "case_pair:18",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:18",
+      "passed": true
+    },
+    {
+      "check": "case_pair:19",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:19",
+      "passed": true
+    },
+    {
+      "check": "case_pair:20",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:20",
+      "passed": true
+    },
+    {
+      "check": "case_pair:21",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:21",
+      "passed": true
+    },
+    {
+      "check": "case_pair:22",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:22",
+      "passed": true
+    },
+    {
+      "check": "case_pair:23",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:23",
+      "passed": true
+    },
+    {
+      "check": "case_pair:24",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:24",
+      "passed": true
+    },
+    {
+      "check": "case_pair:25",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:25",
+      "passed": true
+    },
+    {
+      "check": "case_pair:26",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:26",
+      "passed": true
+    },
+    {
+      "check": "case_pair:27",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:27",
+      "passed": true
+    },
+    {
+      "check": "case_pair:28",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:28",
+      "passed": true
+    },
+    {
+      "check": "case_pair:29",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:29",
+      "passed": true
+    },
+    {
+      "check": "case_pair:30",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:30",
+      "passed": true
+    },
+    {
+      "check": "case_pair:31",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:31",
+      "passed": true
+    },
+    {
+      "check": "case_pair:32",
+      "passed": true
+    },
+    {
+      "check": "case_logcat:32",
+      "passed": true
+    },
+    {
+      "check": "cases_unique",
+      "passed": true
+    },
+    {
+      "check": "selected_classes",
+      "passed": true
+    },
+    {
+      "check": "source_test_methods:io.github.chenming0v0.oreach.android.media.client.AndroidMediaSinkTest",
+      "passed": true
+    },
+    {
+      "check": "source_test_methods:io.github.chenming0v0.oreach.android.media.client.ClientInputMapperTest",
+      "passed": true
+    },
+    {
+      "check": "source_test_methods:io.github.chenming0v0.oreach.android.media.client.AndroidMediaViewPointerCaptureTest",
+      "passed": true
+    },
+    {
+      "check": "source_test_methods:io.github.chenming0v0.oreach.android.media.app.CloudRegistrationDiagnosticsTest",
+      "passed": true
+    },
+    {
+      "check": "source_test_methods:io.github.chenming0v0.oreach.android.media.host.CloudUiSearchTest",
+      "passed": true
+    },
+    {
+      "check": "source_test_methods:io.github.chenming0v0.oreach.media.client.AudioOutputVolumeTest",
+      "passed": true
+    },
+    {
+      "check": "source_test_methods:io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest",
+      "passed": true
+    },
+    {
+      "check": "source_test_methods:io.github.chenming0v0.oreach.android.media.client.SessionVolumeNativeSinkTest",
+      "passed": true
+    },
+    {
+      "check": "test_class_counts",
+      "passed": true
+    },
+    {
+      "check": "sink_values:0",
+      "passed": true
+    },
+    {
+      "check": "sink_stats:0",
+      "passed": true
+    },
+    {
+      "check": "sink_values:1",
+      "passed": true
+    },
+    {
+      "check": "sink_stats:1",
+      "passed": true
+    },
+    {
+      "check": "volume_identity",
+      "passed": true
+    },
+    {
+      "check": "volume_sample_count",
+      "passed": true
+    },
+    {
+      "check": "volume_sample:0",
+      "passed": true
+    },
+    {
+      "check": "volume_initial_head:0",
+      "passed": true
+    },
+    {
+      "check": "volume_sample:1",
+      "passed": true
+    },
+    {
+      "check": "volume_continuity:1",
+      "passed": true
+    },
+    {
+      "check": "volume_sample:2",
+      "passed": true
+    },
+    {
+      "check": "volume_continuity:2",
+      "passed": true
+    },
+    {
+      "check": "volume_sample:3",
+      "passed": true
+    },
+    {
+      "check": "volume_initial_head:3",
+      "passed": true
+    },
+    {
+      "check": "volume_sample:4",
+      "passed": true
+    },
+    {
+      "check": "volume_continuity:4",
+      "passed": true
+    },
+    {
+      "check": "volume_sample:5",
+      "passed": true
+    },
+    {
+      "check": "volume_continuity:5",
+      "passed": true
+    },
+    {
+      "check": "xml_manifest_identity",
+      "passed": true
+    },
+    {
+      "check": "xml_manifest_sdk",
+      "passed": true
+    },
+    {
+      "check": "xml_decoder_provider",
+      "passed": true
+    },
+    {
+      "check": "apk_crc:app",
+      "passed": true
+    },
+    {
+      "check": "apk_required_entries:app",
+      "passed": true
+    },
+    {
+      "check": "apk_abi:app",
+      "passed": true
+    },
+    {
+      "check": "native_audit_copy:lib/x86_64/libandroidx.graphics.path.so",
+      "passed": true
+    },
+    {
+      "check": "native_elf_header:lib/x86_64/libandroidx.graphics.path.so",
+      "passed": true
+    },
+    {
+      "check": "native_audit_copy:lib/x86_64/libc++_shared.so",
+      "passed": true
+    },
+    {
+      "check": "native_elf_header:lib/x86_64/libc++_shared.so",
+      "passed": true
+    },
+    {
+      "check": "native_audit_copy:lib/x86_64/libjnidispatch.so",
+      "passed": true
+    },
+    {
+      "check": "native_elf_header:lib/x86_64/libjnidispatch.so",
+      "passed": true
+    },
+    {
+      "check": "native_audit_copy:lib/x86_64/liboreach_android_host.so",
+      "passed": true
+    },
+    {
+      "check": "native_elf_header:lib/x86_64/liboreach_android_host.so",
+      "passed": true
+    },
+    {
+      "check": "native_audit_copy:lib/x86_64/liboreach_android_media.so",
+      "passed": true
+    },
+    {
+      "check": "native_elf_header:lib/x86_64/liboreach_android_media.so",
+      "passed": true
+    },
+    {
+      "check": "native_audit_copy:lib/x86_64/liboreach_app_registry.so",
+      "passed": true
+    },
+    {
+      "check": "native_elf_header:lib/x86_64/liboreach_app_registry.so",
+      "passed": true
+    },
+    {
+      "check": "native_audit_copy:lib/x86_64/liboreach_engine.so",
+      "passed": true
+    },
+    {
+      "check": "native_elf_header:lib/x86_64/liboreach_engine.so",
+      "passed": true
+    },
+    {
+      "check": "native_audit_copy:lib/x86_64/liboreach_media_client.so",
+      "passed": true
+    },
+    {
+      "check": "native_elf_header:lib/x86_64/liboreach_media_client.so",
+      "passed": true
+    },
+    {
+      "check": "native_audit_copy:lib/x86_64/liboreach_tsnet.so",
+      "passed": true
+    },
+    {
+      "check": "native_elf_header:lib/x86_64/liboreach_tsnet.so",
+      "passed": true
+    },
+    {
+      "check": "apk_crc:tests",
+      "passed": true
+    },
+    {
+      "check": "apk_required_entries:tests",
+      "passed": true
+    },
+    {
+      "check": "apk_abi:tests",
+      "passed": true
+    },
+    {
+      "check": "native_audit_copy:lib/x86_64/liboreach_android_media_test.so",
+      "passed": true
+    },
+    {
+      "check": "native_elf_header:lib/x86_64/liboreach_android_media_test.so",
+      "passed": true
+    },
+    {
+      "check": "native_library_count",
+      "passed": true
+    }
+  ],
+  "verification_status": "passed",
+  "check_count": 352,
+  "scope": {
+    "conclusion": "固定16424e0来源的android-client独立instrumentation、设备sink与会话音量证据核验通过",
+    "runtime_api_coverage": [
+      34
+    ],
+    "runtime_abi_coverage": [
+      "x86_64"
+    ],
+    "configured_video_fps": 30,
+    "measured_120fps": false,
+    "host_pair_verified": false,
+    "session_volume_user_path_test_executed": false,
+    "registration_network_pairing_verified": false,
+    "real_host_listen_button_search_verified": false,
+    "media_e2e": "not-run",
+    "application_integration": "pending"
+  },
+  "evidence_notes": [
+    {
+      "kind": "sampling",
+      "files": [
+        "build/media-evidence/android-client/device-media-evidence/sink-0.json",
+        "build/media-evidence/android-client/device-media-evidence/sink-1.json"
+      ],
+      "detail": "顶层146/146来自FRAME_DECODED/FRAME_PRESENTED事件原子计数；statistics保留最近一次STATISTICS事件JSON，分别为133/133与145/145。两类采样不具有同一时刻合同，不改写或合并原值。",
+      "source_references": [
+        "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/tests/media/android-client/fixture_jni.cpp#L22",
+        "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/tests/media/android-client/fixture_jni.cpp#L31",
+        "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/tests/media/android-client/fixture_jni.cpp#L101",
+        "https://github.com/chenming0v0/Chenova-Oreach/blob/16424e0d7d73e66cf15f9ba39ad5a0b6fe53f54e/tests/media/android-client/fixture_jni.cpp#L115"
+      ]
+    },
+    {
+      "kind": "assertion_evidence",
+      "files": [
+        "build/media-evidence/android-client/device-media-evidence/session-volume.json",
+        "build/media-evidence/android-client/instrumentation.stdout.txt"
+      ],
+      "detail": "session-volume.json只序列化6条调音量采样；默认100、打开前/关闭后-1、关闭返回0和错误计数0由同SHA成功用例的实际断言确认。JSON在两轮关闭断言之后写入。"
+    },
+    {
+      "kind": "absent_format",
+      "files": [
+        "androidApp/build/reports/androidTests/"
+      ],
+      "detail": "ZIP没有JUnit测试XML；32项结论来自原始instrumentation状态包，并与完整job日志和设备TestRunner记录逐项一致。归档AndroidManifest.xml已作XML静态解析。"
+    },
+    {
+      "kind": "hash_coverage",
+      "files": [
+        "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+        "androidApp/build/outputs/apk/androidTest/debug/androidApp-debug-androidTest.apk"
+      ],
+      "detail": "producer的SHA256SUMS覆盖android-client证据与tunnel文件，没有独立APK/原生库摘要清单。本次对归档中的2份APK与10个原生库自行计算SHA256，10个APK内库和apk-audit副本全部匹配；外层ZIP摘要与上传日志一致。"
+    },
+    {
+      "kind": "identity_field",
+      "files": [
+        "control2/tasks/326-android-client-success-evidence.md",
+        "C:/Users/HEI/.fastctx/world/conversations/codex-074a2d7f/scratch/326-android-client-164.log"
+      ],
+      "detail": "job142915521512来自任务指定身份；本地日志和BUILD-INFO无job_id字段。source/run/attempt/artifact_id/ZIP大小摘要则由日志及归档交叉核验。"
+    },
+    {
+      "kind": "runtime_scope",
+      "files": [
+        "build/media-evidence/android-client/device-media-evidence/sink-0.json",
+        "build/media-app-logs/AndroidManifest.xml"
+      ],
+      "detail": "本轮实际API34/x86_64；Manifest minSdk24、target/compileSdk37属于构建声明，不构成API24/37运行证据。"
+    },
+    {
+      "kind": "integration_scope",
+      "files": [
+        "build/media-evidence/android-client/BUILD-INFO.json",
+        "tests/media/android-client/cloud_instrumentation.sh"
+      ],
+      "detail": "302音量前三类10项已运行；SessionVolumeUserPathTest、312双端场景不在该job名单。注册诊断与CloudUiSearch策略用例均已运行，其结果不覆盖真实双端注册和host监听按钮定位。BUILD-INFO保留media_e2e=not-run/application_integration=pending。"
+    }
+  ],
+  "plan": {
+    "path": "C:/Users/HEI/.fastctx/world/conversations/codex-f7fd528e/scratch/326-plan.md",
+    "steps": [
+      "完整读取任务、CLOUD-ONLY、302/301/296报告及原始制品；固定来源并保存方案",
+      "复用ZIP，以Python核验文件/清单/来源hash和全部CRC",
+      "对照同SHA源码、instrumentation、完整job日志和logcat核对32项case及播放/音量状态",
+      "解析XML、APK ZIP和原生库副本，只写指定md/json报告并核对换行和index"
+    ],
+    "prior_reports": [
+      "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/302-android-session-volume.md",
+      "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/301-android-assist-button-search.md",
+      "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/296-android-real-pointer-source.md"
+    ]
+  },
+  "temporary_scripts": [
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-f7fd528e/scratch/verify_326_evidence.py",
+      "sha256": "429227ac8b82a9e4d7d0b89ec68bfbffe21ecfa639c61adcd05cbcb5b9d31ca1"
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-f7fd528e/scratch/write_326_reports.py",
+      "sha256": "d0c9aa827e75caefef99ecc0e910974ada01fb2510d81d0d4f1f0f393c17a23d"
+    }
+  ],
+  "raw_verification": {
+    "path": "C:/Users/HEI/.fastctx/world/conversations/codex-f7fd528e/scratch/326-verification.json",
+    "sha256": "84a4feeaa8c0e3ce83ea847f3d7eb8ae541344bb753787112cad2c1e444c122d"
+  },
+  "execution": {
+    "local_activity": [
+      "Python文件/ZIP/hash/JSON/XML解析",
+      "固定提交git show/ls-tree与只读Git状态"
+    ],
+    "local_build_or_media_run": false,
+    "apk_exe_java_executed": false,
+    "agents_spawned_or_contacted": false,
+    "downloaded_archive_again": false,
+    "windows_b_frame_investigation": false,
+    "committed_pushed_or_dispatched": false,
+    "repository_write_paths": [
+      "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/326-android-client-success.md",
+      "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/326-android-client-success.json"
+    ],
+    "report_line_endings": "LF"
+  },
+  "repository_observations": {
+    "parent": {
+      "head_at_baseline": "1fab2736da01c60233f3444ddd56957c9e5a4499",
+      "head_at_report": "1fab2736da01c60233f3444ddd56957c9e5a4499",
+      "index_sha256_before": "c7e7ff6bfca7ec702482b64abc70d863d86d4088c4482c6734567c394ae7dbf0",
+      "index_sha256_after": "c7e7ff6bfca7ec702482b64abc70d863d86d4088c4482c6734567c394ae7dbf0",
+      "index_unchanged": true
+    },
+    "oreach": {
+      "head_at_baseline": "4e87e8d8d58503378e53e4d22c9e65d9f629e328",
+      "head_at_report": "4e87e8d8d58503378e53e4d22c9e65d9f629e328",
+      "index_sha256_before": "4c282163a73ce373fa9a26dbc48fd366471550efabbc8538c5987521093c45e3",
+      "index_sha256_after": "4c282163a73ce373fa9a26dbc48fd366471550efabbc8538c5987521093c45e3",
+      "index_unchanged": true
+    }
+  }
+}

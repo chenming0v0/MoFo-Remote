@@ -1,0 +1,369 @@
+{
+  "owner": "codex-192e135d",
+  "workspace": "C:\\Users\\HEI\\Desktop\\MoFo-Remote(2)\\.temp\\agent-worktrees\\oreach-439-android-input",
+  "branch": "codex/android-production-input",
+  "baseline": "e0249d01ae385c98b49b0beb163680b61648a7dd",
+  "head": "73575b043fd81cf171cec913be16781f685393c7",
+  "commits": [
+    {
+      "sha": "784b1b9c201ddc2dc618be603ceed3823ab85331",
+      "parent": "e0249d01ae385c98b49b0beb163680b61648a7dd",
+      "subject": "fix: 串行Android生产输入并收紧退休与重绑",
+      "paths": [
+        "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidProductionInputTest.kt",
+        "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+        "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidMediaPort.kt",
+        "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidProductionInput.kt",
+        "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolume.kt",
+        "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/MediaCoordinator.kt",
+        "tests/media/android-client/instrumentation_contract.py",
+        "tests/media/android-host/test_stream_change.py",
+        "tests/media/android-host/test_stream_integration.py"
+      ]
+    },
+    {
+      "sha": "55e6dd085dabe1b6e8cdea1fd2ca10613c07d8e4",
+      "parent": "784b1b9c201ddc2dc618be603ceed3823ab85331",
+      "subject": "test: 迁移Android不支持配置保流场景",
+      "paths": [
+        "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidStreamConfigurationTest.kt",
+        "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/CurrentStreamConfigurationTest.kt",
+        "tests/media/app/android/stream_evidence.py",
+        "tests/media/app/android/test_stream_configuration.py"
+      ]
+    },
+    {
+      "sha": "73575b043fd81cf171cec913be16781f685393c7",
+      "parent": "55e6dd085dabe1b6e8cdea1fd2ca10613c07d8e4",
+      "subject": "feat: 显式启用Android生产当前流控制器",
+      "paths": [
+        "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/CurrentStreamConfigurationTest.kt",
+        "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidCurrentStreamConfiguration.kt",
+        "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/MediaCoordinator.kt"
+      ]
+    }
+  ],
+  "final_enable_commit": "73575b043fd81cf171cec913be16781f685393c7",
+  "clean": true,
+  "paths": [
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidProductionInputTest.kt",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidStreamConfigurationTest.kt",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/CurrentStreamConfigurationTest.kt",
+    "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidCurrentStreamConfiguration.kt",
+    "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidMediaPort.kt",
+    "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidProductionInput.kt",
+    "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolume.kt",
+    "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/MediaCoordinator.kt",
+    "tests/media/android-client/instrumentation_contract.py",
+    "tests/media/android-host/test_stream_change.py",
+    "tests/media/android-host/test_stream_integration.py",
+    "tests/media/app/android/stream_evidence.py",
+    "tests/media/app/android/test_stream_configuration.py"
+  ],
+  "sha256": {
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidProductionInputTest.kt": "cffffe560e641a962fc810febebd4ada52a02033fd070d78191be9d7c0bc5d18",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/AndroidStreamConfigurationTest.kt": "2e52a643e2e7535cc224efa6d443cd0145eaf990088bca723ecff30022c43172",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolumeTest.kt": "76e9026e34481658b86a3cfd4bd51bb5936771770230b3ddc3cf905cc89ee8d9",
+    "androidApp/src/androidTest/kotlin/io/github/chenming0v0/oreach/android/media/CurrentStreamConfigurationTest.kt": "4c2c22255e2dc66a0a189ecf5d2007e2728241b57066ddf47292c3f6754f7022",
+    "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidCurrentStreamConfiguration.kt": "1db185418a7e53256dbc9de1a3444a5ed70cf88386b59ba93b4550e892a649ff",
+    "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidMediaPort.kt": "3f156e44d3d9f7f9156f835c10cf6c54c1c4e8d540445bb0bd7b6bec291b434e",
+    "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/AndroidProductionInput.kt": "c3f7b4a79a666c7fd5ddac3427e5c267115e47d71e99444ed62d3b75952a8af6",
+    "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/ClientPlaybackVolume.kt": "021c02bca3b4b4c0a8b54ab1a4fcd5f5b5b04dafd4d56ce083f2b30003ce37b1",
+    "androidApp/src/main/kotlin/io/github/chenming0v0/oreach/android/media/MediaCoordinator.kt": "86a7f90b77e7021f6fcae37da2e85c74974e798383d2b7d08af6791f551161db",
+    "tests/media/android-client/instrumentation_contract.py": "50510334a6a9a1d061dc80237b18d73b0481cd88b078d2c0072d3d4216887b9f",
+    "tests/media/android-host/test_stream_change.py": "62c62d1dfe91c0605fab844653b2df695c77f68393623cdb63ea1c668f0fcbce",
+    "tests/media/android-host/test_stream_integration.py": "065e6a968c8ecdbc3fde511b966ed1583b442c34be91493630bf94a75c5c6194",
+    "tests/media/app/android/stream_evidence.py": "e952987a89f9da5a2946492f8dd027fb4c9e36fa6846e33bb53e9de836abbb9d",
+    "tests/media/app/android/test_stream_configuration.py": "31b56698d180d7d81ee4f72d3adeee1700bd6db7a9a0fbaa8fb7c52f176bc189"
+  },
+  "verification": {
+    "kind": "static-file-memory-only",
+    "syntax": {
+      "kotlin": 9,
+      "python": 5
+    },
+    "tests": [
+      {
+        "module": "test_stream_configuration",
+        "tests": 19,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "module": "test_stream_change_evidence",
+        "tests": 24,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "module": "test_stream_change_pair",
+        "tests": 13,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "module": "test_stream_change_collection",
+        "tests": 3,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "module": "test_pip_evidence",
+        "tests": 6,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "module": "test_pip_pair",
+        "tests": 4,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "module": "test_pip_network",
+        "tests": 3,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "module": "test_volume_evidence",
+        "tests": 8,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "module": "test_volume_pair",
+        "tests": 6,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "module": "test_stream_change",
+        "tests": 20,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      {
+        "module": "test_stream_integration",
+        "tests": 4,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      }
+    ],
+    "unique_repository_tests": 110,
+    "registered_classes": 18,
+    "registered_methods": 84,
+    "compiled": false,
+    "device_run": false
+  },
+  "temporary_source_memory_tests": 8,
+  "baseline_reproductions": 3,
+  "original_registered_methods": 73,
+  "unchanged_original_method_bodies": 69,
+  "enabled_adapter_method_bodies": [
+    "io.github.chenming0v0.oreach.android.media.CurrentStreamConfigurationTest#absentV2StatusKeepsInitialPlayback",
+    "io.github.chenming0v0.oreach.android.media.CurrentStreamConfigurationTest#foreignStatusCannotAttachCurrentStream",
+    "io.github.chenming0v0.oreach.android.media.CurrentStreamConfigurationTest#realInitialOptionsBindToTheSameOwner",
+    "io.github.chenming0v0.oreach.android.media.CurrentStreamConfigurationTest#stopWinsAgainstLateInitialStatus"
+  ],
+  "added_methods": {
+    "io.github.chenming0v0.oreach.android.media.AndroidProductionInputTest": [
+      "controllerReleasePipReleaseAndStopShareSerialization",
+      "lateV2AttachKeepsSubmittedInputToken",
+      "oldQueuedInputIsDroppedAfterPauseAndResume",
+      "oldTargetReleaseCannotReachReplacementSession",
+      "pauseWaitsForInFlightNativeSend",
+      "pipDisableDropsQueuedInputEvenAfterReenable",
+      "pipReleaseWaitsForOrdinaryInFlightInput",
+      "releaseAcknowledgementCannotCrossChangesOrSurviveFailure",
+      "retirementAllowsOnlyInternalReleaseAndNeverRevivesOldInput"
+    ],
+    "io.github.chenming0v0.oreach.android.media.ClientPlaybackVolumeTest": [
+      "clearedOwnerCannotBeRecreatedByLateReattach",
+      "sameSurfaceReattachPreservesVolumeAndIgnoresOldCleanup"
+    ]
+  },
+  "original_outer_scenarios": [
+    {
+      "case": "realThirtySecondCaptureAndInputThenRestart",
+      "audio": false,
+      "options": "--enable-host-accessibility"
+    },
+    {
+      "case": "realThirtySecondCaptureAndInputThenRestart",
+      "audio": true,
+      "options": ""
+    },
+    {
+      "case": "consentStopAndRotation",
+      "audio": false,
+      "options": ""
+    },
+    {
+      "case": "frameworkProjectionStopRevokesAndReleasesOwner",
+      "audio": false,
+      "options": ""
+    },
+    {
+      "case": "deniedConsentNeverBecomesReady",
+      "audio": false,
+      "options": ""
+    },
+    {
+      "case": "cancelPermissionWaitRejectsOldSession",
+      "audio": false,
+      "options": ""
+    },
+    {
+      "case": "consumedApi34ConsentCannotCreateAnotherDisplay",
+      "audio": false,
+      "options": ""
+    },
+    {
+      "case": "formalPhoneAppCaptureInputAndRestart",
+      "audio": false,
+      "options": "--enable-host-accessibility"
+    },
+    {
+      "case": "realSessionVolumeControl",
+      "audio": true,
+      "options": "--enable-host-accessibility"
+    },
+    {
+      "case": "realSessionVolumeViewOnly",
+      "audio": true,
+      "options": "--view-only"
+    },
+    {
+      "case": "realSessionVolumeNoAudio",
+      "audio": false,
+      "options": "--enable-host-accessibility"
+    },
+    {
+      "case": "realSystemPipControl",
+      "audio": true,
+      "options": "--enable-host-accessibility"
+    },
+    {
+      "case": "realSystemPipWatch",
+      "audio": true,
+      "options": "--view-only --enable-host-accessibility"
+    }
+  ],
+  "stream_scenarios": [
+    {
+      "case": "realFormalStreamConfiguration",
+      "audio": false,
+      "options": {
+        "stop_phase": "awaiting_receipts",
+        "revoke_stage": "input_paused",
+        "stream_fps": 30
+      }
+    },
+    {
+      "case": "realFormalStreamConfiguration",
+      "audio": true,
+      "options": {
+        "stop_phase": "awaiting_receipts",
+        "revoke_stage": "input_paused",
+        "stream_fps": 30
+      }
+    },
+    {
+      "case": "realStreamConfigurationStop",
+      "audio": false,
+      "options": {
+        "stop_phase": "awaiting_receipts",
+        "revoke_stage": "input_paused",
+        "stream_fps": 30
+      }
+    },
+    {
+      "case": "sameApprovalStreamChanges",
+      "audio": false,
+      "options": {
+        "stop_phase": "awaiting_receipts",
+        "revoke_stage": "input_paused",
+        "stream_fps": 30
+      }
+    },
+    {
+      "case": "sameApprovalStreamChanges",
+      "audio": true,
+      "options": {
+        "stop_phase": "awaiting_receipts",
+        "revoke_stage": "input_paused",
+        "stream_fps": 30
+      }
+    },
+    {
+      "case": "streamChangeProjectionStop",
+      "audio": false,
+      "options": {
+        "stop_phase": "awaiting_receipts",
+        "revoke_stage": "input_paused",
+        "stream_fps": 30
+      }
+    },
+    {
+      "case": "streamChangePhaseStop",
+      "audio": false,
+      "options": {
+        "stop_phase": "awaiting_receipts",
+        "revoke_stage": "input_paused",
+        "stream_fps": 30
+      }
+    }
+  ],
+  "protected_trees_unchanged": [
+    "app",
+    "engine",
+    ".github",
+    "third_party",
+    "licenses",
+    "Cargo.lock"
+  ],
+  "compiled": false,
+  "device_run": false,
+  "cloud_dispatched": false,
+  "pushed": false,
+  "legacy_pending": [
+    "tests/media/manager/stream_wire.rs#legacy_change_sends_zero_bytes_and_missing_adapters_keep_stream",
+    "tests/media/transport/stream_epoch.rs#quic_legacy_default_keeps_wire_v1_and_rejects_stream_control",
+    "tests/media/transport/stream_epoch_codec.rs#strict_stream_header_preserves_fragment_tail_and_legacy_rejection"
+  ],
+  "scratch_artifacts": {
+    "baseline-439.json": "302f6bbb2605b105ee9fde222cfdfbf9f04a65c66db9b06ec2ea626983493b94",
+    "reproduce-before-439.json": "ce0f34d18575b5c73bca5ce19509f8c5ccf4053e7029fa4bda328de448e676f0",
+    "reproduce-before-439.py": "6c757adea4774df501eb2e9cf34a9251192103d39d9157184677178fd75cbba5",
+    "review-439.log": "2a74ecec4e2f3654af66f7db1a0760b0038713f7e1fc121ad84a652b46799830",
+    "review-439.py": "1a0f179421d0dd44c82e561b8b664b7eac0091a09e8026dae195497db26c4186",
+    "run-verification-439.py": "ad1eb1404741e31b93408851dacfbab5a53d622f815f7d85a880e661f3d7b606",
+    "seal-439.py": "ced6feb7eb862faca9899debafe67749ee113a4f65fa17bebcbd13e9cecb7d5d",
+    "test_pip_evidence.log": "dcb3876798b2b32ca373ed01c172b027ce1f018d4c013f6ed69be4245ecbc29d",
+    "test_pip_network.log": "2b59779a16d5668cfa280c8dfd591ae6294226e1d956719b450eeaba108f069d",
+    "test_pip_pair.log": "7b8b0d32e5aa498caaffcd99f93506beab39ae7317e8a5f03f2dd9d519be33be",
+    "test_stream_change.log": "2d442379369f7e984f1a2cacb424d4fc23d7e948cc7e24a1945c4d225219a9cf",
+    "test_stream_change_collection.log": "cdefe1f1006bac52e888a16ee6bcf3936edf460a7ca2ddeedc855f05fd096839",
+    "test_stream_change_evidence.log": "4a54b6dac161f6bbdec9ba54c279f12d8cf15f4867b8eb3d0f1809e93ef13b68",
+    "test_stream_change_pair.log": "8de02ebca1fb5cd21c45186a6177f960bbb27f25171df6b49655af9ea280dd8e",
+    "test_stream_configuration.log": "5d2a231513cbe0a8f0f807c9a833665c759c50ac9c40e7a1ce52b4609e42d2b1",
+    "test_stream_integration.log": "8cf6ee6d37b352ffa33e03315fae874360b13df50c77133b68eaedde386a3d0a",
+    "test_volume_evidence.log": "25aa8510a028f888c978d4a04f030e9886e478847328db99c19ebdabff65da0e",
+    "test_volume_pair.log": "47d72cd0fd076704def9536c184f0d2841fdd5b4532c3b8abb05f1ab0d1e6324",
+    "verification-439.json": "e3d110289d2b5eb8031b2e341b7fe68ebdfd2edd87174288bfd3874ca33c8e79"
+  },
+  "delivery_report_sha256": "c9673d83cd3a68cb71b3bb9bd905c0150975478223614531ef8f11636793244f"
+}

@@ -1,0 +1,2782 @@
+{
+  "schema": 1,
+  "task": 431,
+  "status": "source_proof_complete",
+  "kind": "source_bound_python_memory_model_only",
+  "candidate_guard": {
+    "ref": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+    "packet_sources_checked": [
+      "engine/media-client/native/portability.c",
+      "engine/media-client/native/callbacks.c",
+      "engine/host/android/native/audio_android.cpp",
+      "engine/host/android/native/platform_android.cpp",
+      "engine/host/android/native/apps_android.cpp",
+      "engine/host/android/native/source-manifest.cmake",
+      "third_party/media/patches/moonlight/0002-common-c-lifetime-route.patch",
+      "third_party/media/patches/sunshine-android/0001-android-platform-lifecycle.patch",
+      "third_party/media/patches/sunshine-android/0002-stream-rtsp-dependency.patch",
+      "engine/host/windows/upstream/0001-oreach-controlled-host.patch"
+    ],
+    "result": "unchanged_source_scope_only",
+    "does_not_verify_candidate_ffi_or_native_execution": true
+  },
+  "media_presented": false,
+  "executed_native_tests": 0,
+  "commits": {
+    "oreach": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+    "ornova": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd"
+  },
+  "bounds": {
+    "video_host_to_client": 1040,
+    "video_client_to_host": 20,
+    "audio_host_to_client_data": 1308,
+    "audio_host_to_client_fec": 1320,
+    "audio_client_to_host": 20,
+    "control_both_directions": 900
+  },
+  "recommended_requirements": {
+    "video_overhead": 64,
+    "max_audio_payload": 1320,
+    "max_control_payload": 900,
+    "requested_video_packet_size": 1024
+  },
+  "models": [
+    {
+      "name": "audio_cbr_cbc_fec_all_nine_modes",
+      "result": "passed",
+      "details": [
+        {
+          "channels": 2,
+          "streams": 1,
+          "coupled": 1,
+          "rate_bps": 96000,
+          "duration_ms": 5,
+          "opus_bound": 60,
+          "plain_data": 72,
+          "plain_fec": 84,
+          "cbc_bytes": 64,
+          "encrypted_data": 76,
+          "encrypted_fec": 88
+        },
+        {
+          "channels": 2,
+          "streams": 1,
+          "coupled": 1,
+          "rate_bps": 96000,
+          "duration_ms": 10,
+          "opus_bound": 120,
+          "plain_data": 132,
+          "plain_fec": 144,
+          "cbc_bytes": 128,
+          "encrypted_data": 140,
+          "encrypted_fec": 152
+        },
+        {
+          "channels": 2,
+          "streams": 1,
+          "coupled": 1,
+          "rate_bps": 512000,
+          "duration_ms": 5,
+          "opus_bound": 320,
+          "plain_data": 332,
+          "plain_fec": 344,
+          "cbc_bytes": 336,
+          "encrypted_data": 348,
+          "encrypted_fec": 360
+        },
+        {
+          "channels": 6,
+          "streams": 4,
+          "coupled": 2,
+          "rate_bps": 256000,
+          "duration_ms": 5,
+          "opus_bound": 160,
+          "plain_data": 172,
+          "plain_fec": 184,
+          "cbc_bytes": 176,
+          "encrypted_data": 188,
+          "encrypted_fec": 200
+        },
+        {
+          "channels": 6,
+          "streams": 4,
+          "coupled": 2,
+          "rate_bps": 256000,
+          "duration_ms": 10,
+          "opus_bound": 320,
+          "plain_data": 332,
+          "plain_fec": 344,
+          "cbc_bytes": 336,
+          "encrypted_data": 348,
+          "encrypted_fec": 360
+        },
+        {
+          "channels": 6,
+          "streams": 6,
+          "coupled": 0,
+          "rate_bps": 1536000,
+          "duration_ms": 5,
+          "opus_bound": 960,
+          "plain_data": 972,
+          "plain_fec": 984,
+          "cbc_bytes": 976,
+          "encrypted_data": 988,
+          "encrypted_fec": 1000
+        },
+        {
+          "channels": 8,
+          "streams": 5,
+          "coupled": 3,
+          "rate_bps": 450000,
+          "duration_ms": 5,
+          "opus_bound": 281,
+          "plain_data": 293,
+          "plain_fec": 305,
+          "cbc_bytes": 288,
+          "encrypted_data": 300,
+          "encrypted_fec": 312
+        },
+        {
+          "channels": 8,
+          "streams": 5,
+          "coupled": 3,
+          "rate_bps": 450000,
+          "duration_ms": 10,
+          "opus_bound": 563,
+          "plain_data": 575,
+          "plain_fec": 587,
+          "cbc_bytes": 576,
+          "encrypted_data": 588,
+          "encrypted_fec": 600
+        },
+        {
+          "channels": 8,
+          "streams": 8,
+          "coupled": 0,
+          "rate_bps": 2048000,
+          "duration_ms": 5,
+          "opus_bound": 1280,
+          "plain_data": 1292,
+          "plain_fec": 1304,
+          "cbc_bytes": 1296,
+          "encrypted_data": 1308,
+          "encrypted_fec": 1320
+        }
+      ]
+    },
+    {
+      "name": "video_data_and_fec_size_all_allowed_packets",
+      "result": "passed",
+      "details": {
+        "max_host_to_client_udp": 1040,
+        "max_client_to_host_ping": 20,
+        "formula": "(P - 32*encrypted) + 16 + 32*encrypted = P+16",
+        "codec_scope": [
+          "h264",
+          "hevc",
+          "av1"
+        ],
+        "packet_values_checked": 49
+      }
+    },
+    {
+      "name": "enet_bidirectional_fragment_and_aggregate_cap",
+      "result": "passed",
+      "details": {
+        "client_mtu": 900,
+        "host_mtu": 900,
+        "negotiated_mtu": 900,
+        "fragment_lengths": [
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          372
+        ],
+        "ack_command_bytes": 8,
+        "max_ack_only": 900,
+        "encryption_before_fragmentation": true
+      }
+    },
+    {
+      "name": "baseline_common_1500_regression",
+      "result": "passed",
+      "details": [
+        {
+          "path": "direct_ipv4_1500",
+          "application_capacity": 1414,
+          "old_v1": {
+            "max_udp_payload": 1404,
+            "video_packet_size": 1024
+          },
+          "old_v2": "MtuUnsupported",
+          "proposed_v1": {
+            "max_udp_payload": 1404,
+            "video_packet_size": 1024
+          },
+          "proposed_v2": {
+            "max_udp_payload": 1396,
+            "video_packet_size": 1024
+          }
+        },
+        {
+          "path": "direct_ipv6_1500",
+          "application_capacity": 1414,
+          "old_v1": {
+            "max_udp_payload": 1404,
+            "video_packet_size": 1024
+          },
+          "old_v2": "MtuUnsupported",
+          "proposed_v1": {
+            "max_udp_payload": 1404,
+            "video_packet_size": 1024
+          },
+          "proposed_v2": {
+            "max_udp_payload": 1396,
+            "video_packet_size": 1024
+          }
+        },
+        {
+          "path": "turn_ipv4_channeldata_1500",
+          "application_capacity": 1414,
+          "old_v1": {
+            "max_udp_payload": 1404,
+            "video_packet_size": 1024
+          },
+          "old_v2": "MtuUnsupported",
+          "proposed_v1": {
+            "max_udp_payload": 1404,
+            "video_packet_size": 1024
+          },
+          "proposed_v2": {
+            "max_udp_payload": 1396,
+            "video_packet_size": 1024
+          }
+        },
+        {
+          "path": "quic_udp_1400",
+          "application_capacity": 1362,
+          "old_v1": "MtuUnsupported",
+          "old_v2": "MtuUnsupported",
+          "proposed_v1": {
+            "max_udp_payload": 1352,
+            "video_packet_size": 1024
+          },
+          "proposed_v2": {
+            "max_udp_payload": 1344,
+            "video_packet_size": 1024
+          }
+        },
+        {
+          "path": "quic_udp_1376",
+          "application_capacity": 1338,
+          "old_v1": "MtuUnsupported",
+          "old_v2": "MtuUnsupported",
+          "proposed_v1": {
+            "max_udp_payload": 1328,
+            "video_packet_size": 1024
+          },
+          "proposed_v2": {
+            "max_udp_payload": 1320,
+            "video_packet_size": 1024
+          }
+        },
+        {
+          "path": "quic_udp_1375",
+          "application_capacity": 1337,
+          "old_v1": "MtuUnsupported",
+          "old_v2": "MtuUnsupported",
+          "proposed_v1": {
+            "max_udp_payload": 1327,
+            "video_packet_size": 1024
+          },
+          "proposed_v2": "MtuUnsupported"
+        },
+        {
+          "path": "quic_udp_1200",
+          "application_capacity": 1162,
+          "old_v1": "MtuUnsupported",
+          "old_v2": "MtuUnsupported",
+          "proposed_v1": "MtuUnsupported",
+          "proposed_v2": "MtuUnsupported"
+        },
+        {
+          "path": "tailnet_api_contract",
+          "application_capacity": 65507,
+          "old_v1": {
+            "max_udp_payload": 65497,
+            "video_packet_size": 1024
+          },
+          "old_v2": {
+            "max_udp_payload": 65489,
+            "video_packet_size": 1024
+          },
+          "proposed_v1": {
+            "max_udp_payload": 65497,
+            "video_packet_size": 1024
+          },
+          "proposed_v2": {
+            "max_udp_payload": 65489,
+            "video_packet_size": 1024
+          }
+        }
+      ]
+    },
+    {
+      "name": "tightened_v2_exact_boundary",
+      "result": "passed",
+      "details": {
+        "required_v1": 1330,
+        "required_v2": 1338,
+        "current_1414_headroom_v2": 76,
+        "video_overhead_retained": 64
+      }
+    },
+    {
+      "name": "runtime_limit_is_path_not_requirement",
+      "result": "passed",
+      "details": {
+        "at_1414_max_udp": 1396,
+        "at_1338_max_udp": 1320,
+        "request_bound_is_not_channel_runtime_filter": true
+      }
+    },
+    {
+      "name": "legacy_v2_header_matrix",
+      "result": "passed",
+      "details": {
+        "selected_profiles": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "single_side_fallback_envelopes": [
+          10,
+          18
+        ]
+      }
+    },
+    {
+      "name": "android_actual_encoder_and_native_duration_superset",
+      "result": "passed",
+      "details": {
+        "current_client_max_fec": 360,
+        "native_superset": [
+          {
+            "rate_bps": 96000,
+            "duration_ms": 5,
+            "opus_bound": 60,
+            "encrypted_fec": 88,
+            "reachable_from_current_client": true
+          },
+          {
+            "rate_bps": 96000,
+            "duration_ms": 10,
+            "opus_bound": 120,
+            "encrypted_fec": 152,
+            "reachable_from_current_client": true
+          },
+          {
+            "rate_bps": 96000,
+            "duration_ms": 20,
+            "opus_bound": 240,
+            "encrypted_fec": 280,
+            "reachable_from_current_client": false
+          },
+          {
+            "rate_bps": 512000,
+            "duration_ms": 5,
+            "opus_bound": 320,
+            "encrypted_fec": 360,
+            "reachable_from_current_client": true
+          },
+          {
+            "rate_bps": 512000,
+            "duration_ms": 10,
+            "opus_bound": 640,
+            "encrypted_fec": 680,
+            "reachable_from_current_client": false
+          },
+          {
+            "rate_bps": 512000,
+            "duration_ms": 20,
+            "opus_bound": 1280,
+            "encrypted_fec": 1320,
+            "reachable_from_current_client": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "critical_source_drift_rejected",
+      "result": "passed",
+      "details": [
+        "sunshine/src/audio.cpp",
+        "enet-98dbb897ac/include/enet/enet.h",
+        "moonlight-common-c/src/SdpGenerator.c"
+      ]
+    }
+  ],
+  "passed_models": 9,
+  "archives": [
+    {
+      "package": "sunshine",
+      "revision": "738edb646494753fed1a4e4155389ae8e6e11fba",
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-a37d1fa3\\scratch\\archives\\sunshine.tar.gz",
+      "sha256": "c87d9ef6bf52c0948b510beed3db379d2dad7f3fcea1a4218b4b40079dfd66bb"
+    },
+    {
+      "package": "sunshine-common-c",
+      "revision": "b4ee1cea3d19e13c0b37c26585e6b1ee174effcb",
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-a37d1fa3\\scratch\\archives\\sunshine-common-c.tar.gz",
+      "sha256": "93103b6a7453b0e1ee1af1baf09ff59d34859b62f96469bdebf12e6d3c84b285"
+    },
+    {
+      "package": "moonlight-common-c",
+      "revision": "b618ef257573b49d779ed8bf47ff1f46deca7154",
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-a37d1fa3\\scratch\\archives\\moonlight-common-c.tar.gz",
+      "sha256": "fc32098cbffec8a5c8b01c13a434692ef563d177c647e8ca2dd02de39b833ca4"
+    },
+    {
+      "package": "enet-98dbb897ac",
+      "revision": "98dbb897ac4a7208038e0782cddedf89dcf0723a",
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-a37d1fa3\\scratch\\archives\\enet-98dbb897ac.tar.gz",
+      "sha256": "3ae998c53eeaf5a4ff50076174764afa493f3517eb6aab7b1f2f0e29d8c58477"
+    },
+    {
+      "package": "opus",
+      "revision": "22244de5a79bd1d6d623c32e72bf1954b56235be",
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-a37d1fa3\\scratch\\archives\\opus.tar.gz",
+      "sha256": "3267aa969b2b26542417f57819a5bc25d5079355300307dd2dddc7c704aed418"
+    },
+    {
+      "package": "build-deps",
+      "revision": "d0ac5ef4b7673a8d8d2b03981ab5226cbf25810c",
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-a37d1fa3\\scratch\\archives\\build-deps.tar.gz",
+      "sha256": "54f1a3e1103f7da364d1ded146b402748de70c30187ba653b2e7f7c7540cb304"
+    },
+    {
+      "package": "quinn",
+      "revision": "0.11.12",
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-a37d1fa3\\scratch\\archives\\quinn-0.11.12.crate",
+      "sha256": "4051e23e9185c255a7e33ef59cdbca87a22d359052eecd22fc6b901fb37d9d11"
+    },
+    {
+      "package": "quinn-proto",
+      "revision": "0.11.19",
+      "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-a37d1fa3\\scratch\\archives\\quinn-proto-0.11.19.crate",
+      "sha256": "0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe"
+    }
+  ],
+  "patched": [
+    {
+      "platform": "windows",
+      "files": [
+        {
+          "path": "cmake/compile_definitions/windows.cmake",
+          "before": "901d0279b8665a5fbe1db7181147cb1b4b41071cf539755363a58ba894b81237",
+          "after": "5df303cb184d48df6a638e60088b01f0e8084c647cea08cad2d5fc82a819dd9d"
+        },
+        {
+          "path": "src/display_device.cpp",
+          "before": "de05966aee30ce06ce578d05d2d1d1768230e90f2fae4ce8745c3a2c7ab97d4d",
+          "after": "e3e515bfac72d438b7159a3dc628cca4ff60b1b540a4842876e1b265e8c43879"
+        },
+        {
+          "path": "src/httpcommon.cpp",
+          "before": "3248c7633bcff8c5982b77dfb802bafec7d116dac912dd96a2c889f5cb655bd9",
+          "after": "4eb3a647956b0a636d23443e6eba30f316d9c6bf46fd3bb194e441c19115bf7d"
+        },
+        {
+          "path": "src/main.cpp",
+          "before": "ea9293a16864571b6535bb04383790ccf15ba07edd93366ae57683d177c1fbcb",
+          "after": "f39ca97da39365e381e7367046d6b769c886017d9f25d51c773680e4c3ea5e6e"
+        },
+        {
+          "path": "src/nvenc/nvenc_base.cpp",
+          "before": "03e2d36d12ad2946517408511aba12114382b6672f078165dfb89bf873f07534",
+          "after": "3a29d81c91e5b2b3e460c1d27f9a959de95b7b71c9252ec30efc5eb443cfbb3d"
+        },
+        {
+          "path": "src/nvenc/nvenc_encoder.h",
+          "before": "77c1e92ac4f60772e074b3f80fabd65cabf6dc4b04e3b49ef2413b472ce2b2a3",
+          "after": "f5da025d2cbd37e33b54d56a66254c9f83aeb00f3ca608f56d854950acc373d7"
+        },
+        {
+          "path": "src/nvhttp.cpp",
+          "before": "2314a216e7a16fa4cb9a0bc319aa2cffad72ebca349b38fb1022d86fd1898321",
+          "after": "b5873d871d7ef40cad6ece51b64226d1cf7260dcb794ef8a87e0596a1bf8ce5b"
+        },
+        {
+          "path": "src/oreach_encode_observation.h",
+          "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "after": "f1c0c3b4def7a58d850c891e54552a8152e8fb816fb128cbb9bd67f06f97ab6b"
+        },
+        {
+          "path": "src/oreach_stream_modes.h",
+          "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "after": "72f3edbf66b20cf410d6df629e8c7798e7df468d8f9c68f353971eb341959e5e"
+        },
+        {
+          "path": "src/platform/common.h",
+          "before": "41c316a197fe32c28f63a34bbc8f8ddb14b6e39f81eef961bd3d252130d10192",
+          "after": "d0563f0b4df2fee4b00aa4d72f0ed8409cc66b8cf94136e9be8e041ff0f340b1"
+        },
+        {
+          "path": "src/platform/windows/display_base.cpp",
+          "before": "1f47e5d33959030d260b1e58120278869b9749a14138e8fd82ff906ddeaf3a99",
+          "after": "d0f5a7643a133bd729814e38ceeb23021f23abec584eab2de31944f8b0c0263c"
+        },
+        {
+          "path": "src/platform/windows/misc.cpp",
+          "before": "8266cb823fb2683ff8e99432541a882b66f1cc5c2bdd918c0f71f0b5cc2adbe7",
+          "after": "472ee06f9362bebb141f4c9a2c9e10fe1a2aaae5e36ec7eead73b2686aaa211c"
+        },
+        {
+          "path": "src/platform/windows/oreach.manifest",
+          "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "after": "ffe1aab4057f65f9fc31cd8b45d25aa49f4e1ca7ccc329e5441279811f706f48"
+        },
+        {
+          "path": "src/platform/windows/windows.rc",
+          "before": "27afaa6de4f9a57649f9a55854ea5631821ebbe12c3cf4c082149398c4808e3c",
+          "after": "646294379cf7ef7dde244535d1bb50c41783abb935255cfba056dabc80e09a78"
+        },
+        {
+          "path": "src/rtsp.cpp",
+          "before": "1c1096a9d10c45a95aeed21b7f0c4f9c5db747a2d8b148f0a02a5c9eaa1d32b7",
+          "after": "518abf9234d8ebfafd8cc0ff0790802af62d56fc061fa7c78996faee93eb2771"
+        },
+        {
+          "path": "src/video.cpp",
+          "before": "a96e7192c670d938bccd01b66d540774cf9002eab08c7b4d9d436f607776db3c",
+          "after": "b13326823013b20a50c377d434add2b40f3df0c9e4bb02d238956dc4f8598a55"
+        },
+        {
+          "path": "src/video.h",
+          "before": "ff845b9a6116946cab7bf93b47f8a7e3bd7d2476ef71aabc1c51d2cabc07954d",
+          "after": "73697d2d6c59ce711949012567c954a5c5de304204099bcef727a69592025303"
+        }
+      ],
+      "packet_sources_unchanged": true
+    },
+    {
+      "platform": "android",
+      "files": [
+        {
+          "path": "src/nvhttp.cpp",
+          "before": "2314a216e7a16fa4cb9a0bc319aa2cffad72ebca349b38fb1022d86fd1898321",
+          "after": "006a9a2769b6f443b600fcfcaaca576663f4c2ba6090be37c32c62e7e5ff5a3c"
+        },
+        {
+          "path": "src/stream.cpp",
+          "before": "271d98e8c0492b17c91b6a0ae5a854d115cd0073bb7146e33657e88ab0e2d7ee",
+          "after": "746e70f2d443c2f82eaa6f0e663bd41d500e286173e823010b5bdbb149321630"
+        },
+        {
+          "path": "src/httpcommon.cpp",
+          "before": "3248c7633bcff8c5982b77dfb802bafec7d116dac912dd96a2c889f5cb655bd9",
+          "after": "b4105007eecb406bee7b6960f6a7c7e6386334c822b9ae75454f9696f5974c8a"
+        },
+        {
+          "path": "src/input.cpp",
+          "before": "9ff11ec612ca5c6b0db8651f4ae70bed0f6d6dc4f0ad22a2e88a2af8a85f665c",
+          "after": "f07b609efb3bc9536e28ffaf5eb7ebc5a9695f55a52ebc33a57e6090cdf5c7f0"
+        },
+        {
+          "path": "src/rtsp.cpp",
+          "before": "1c1096a9d10c45a95aeed21b7f0c4f9c5db747a2d8b148f0a02a5c9eaa1d32b7",
+          "after": "864a8ff380127ce33a39c6f85437fdc0c57b52ac98ea3a25ba7eeb94352ab4fc"
+        },
+        {
+          "path": "src/thread_pool.h",
+          "before": "39187d349ab2be30d530040f2de4d74e9658ba665291b0166322c98bad39e33b",
+          "after": "5976a08e54fa39975233f571a9adf88be3a68d2573752742a8c7cf649d3df434"
+        },
+        {
+          "path": "src/logging.cpp",
+          "before": "c3f43246b366bfadc01d4f855f4ca1ae19fb5a0de6d7134251b384f973a742ca",
+          "after": "25ecbe007aded7cbe395b12fbee164bca44238503e1c49e68282335691e71828"
+        },
+        {
+          "path": "src/stream.cpp",
+          "before": "746e70f2d443c2f82eaa6f0e663bd41d500e286173e823010b5bdbb149321630",
+          "after": "5c976ae414edc10c633a441bc57d6ecefdaa650d01f15e08b8361b835661d965"
+        }
+      ],
+      "packet_functions_unchanged": true
+    },
+    {
+      "platform": "shared_client",
+      "files": [
+        {
+          "path": "moonlight-common-c/src/Connection.c",
+          "before": "30c6ce4665331947923d2c28c692f8605532952a239987df1f961d632cebfb47",
+          "after": "3449c02cb61068d992c7f0e7578d2cf3b9c2777870dfd3cc906a55add68ee3a2"
+        },
+        {
+          "path": "moonlight-common-c/src/PlatformSockets.c",
+          "before": "0e45019c01b546ed133559755aa8b79afb1692ca7846536d22dde346e9f8129c",
+          "after": "28b6149de29ded292668281976e10b7f741f7501a697c6cc192660786c139110"
+        },
+        {
+          "path": "moonlight-common-c/src/PlatformSockets.h",
+          "before": "cd94c9d8faaf66334a3655fc4db362bd2e4705a05cd037cb5db90f95dc1a36b3",
+          "after": "60260d984881f78d3afe76fd736af84eaee0ea11c024bf91d6cb5c36964a583d"
+        },
+        {
+          "path": "moonlight-common-c/src/VideoStream.c",
+          "before": "3540b905e2fd1e1b6726aeccb85292859c92586d0fe8f2cb2c779f810116f20a",
+          "after": "bf273acfbe1278b236631dcce26da7fd5237c1d1ad2772d37c9bd8ea5b517a2f"
+        },
+        {
+          "path": "moonlight-common-c/src/AudioStream.c",
+          "before": "c93358fa7ac38b41e64bb883606501f7f6a4d46eae0295d88825cc9e0855a23c",
+          "after": "eb5f1e4a4fbabfc12b12a8de3c6bfc9bd06586c81a93c4d9a4e010fc88663fe9"
+        },
+        {
+          "path": "moonlight-common-c/src/ControlStream.c",
+          "before": "c06a924eb914e2e7b69cd016be3cb261efa6f48d6b51c1046fe85e339a1e503a",
+          "after": "08dda6488d733408bce7a7337cf4338fc5bb0833399ffe61ada52cb72560cf9e"
+        },
+        {
+          "path": "moonlight-common-c/src/RtspConnection.c",
+          "before": "40f32865759baf7092aab901b5e01f4f6f94e5fb320bee04e0b7798d01cab4e9",
+          "after": "ce6c759370b5805f1d615ca5be1b3fc064e333cc067d61d9e569edee4dc93a45"
+        }
+      ],
+      "packet_changes": "port mapping only"
+    }
+  ],
+  "sources": {
+    "Chenova-Oreach/engine/Cargo.lock": {
+      "sha256": "0efafe5216f066e6112df1e67e1c3db254bf408967a374611141ec7b435a18fa",
+      "bytes": 80238,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/Cargo.lock",
+        "git_blob_sha1": "e67d9af21811c99828d6755de361c03cfed7490c"
+      }
+    },
+    "Chenova-Oreach/engine/core/src/control_plane/transport.rs": {
+      "sha256": "9381728c74f4c081ea411c744804967d4f005b5105c02fe1d27813465cb9a568",
+      "bytes": 19351,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/core/src/control_plane/transport.rs",
+        "git_blob_sha1": "ad62e16ab72eb119bfcd1dd8a7e8a81b50d69690"
+      }
+    },
+    "Chenova-Oreach/engine/core/src/media_manager/authorization.rs": {
+      "sha256": "f6469072165faa781476565c01f89981a4061c237f36c6b5b751cc2fb732b458",
+      "bytes": 12084,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/core/src/media_manager/authorization.rs",
+        "git_blob_sha1": "45cc282a4825e4f76ee338824b8283135c9e233f"
+      }
+    },
+    "Chenova-Oreach/engine/core/src/media_manager/stream_change.rs": {
+      "sha256": "8390dd90093312f9159c7f34581595775b4a331a6a85e2830b904c637083bfd7",
+      "bytes": 10689,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/core/src/media_manager/stream_change.rs",
+        "git_blob_sha1": "adb1e070179c273635b0eaa42ab93bfa71fdfa3a"
+      }
+    },
+    "Chenova-Oreach/engine/core/src/media_manager/stream_features.rs": {
+      "sha256": "3ce09d95d2a3d06f83a0d65af7589b9e8ad65892d89db878203ea59c847d779d",
+      "bytes": 3877,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/core/src/media_manager/stream_features.rs",
+        "git_blob_sha1": "c6d70f39d690a301e07f218dd5c46062ffd963d6"
+      }
+    },
+    "Chenova-Oreach/engine/core/src/tailnet_media/handshake.rs": {
+      "sha256": "e3fed2ed979ce947b4bd28e23827361c59ae3bbfb7b90de5f23e4555b66ad6b0",
+      "bytes": 10749,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/core/src/tailnet_media/handshake.rs",
+        "git_blob_sha1": "e7b4e2a2cc6e7e2df53e65a3ccee9bc36268860e"
+      }
+    },
+    "Chenova-Oreach/engine/core/src/tailnet_media/mod.rs": {
+      "sha256": "82e53ffca1b6830e548a2f17fababe4cdcc2cc6863e7ddbe20a50aef9cc98cdc",
+      "bytes": 5169,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/core/src/tailnet_media/mod.rs",
+        "git_blob_sha1": "9f26f062692f506b490a1e8eb894d99349f327f3"
+      }
+    },
+    "Chenova-Oreach/engine/core/src/tailnet_media/protocol.rs": {
+      "sha256": "a38463e5411500e1a5ee20f01904d16ef0e65fd1a5e620dc3080c0f6596278ba",
+      "bytes": 1887,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/core/src/tailnet_media/protocol.rs",
+        "git_blob_sha1": "4e954febe1d2e80a256fc275260015e5cf9a6d8f"
+      }
+    },
+    "Chenova-Oreach/engine/ffi/src/android_assembly/route.rs": {
+      "sha256": "cd7ab1eb1fae609a550bd391f3d72a813d6998447c9421d3fb5011cc77a88705",
+      "bytes": 4640,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/ffi/src/android_assembly/route.rs",
+        "git_blob_sha1": "d0a43a084619149846da6a6dd17de3db5928e270"
+      }
+    },
+    "Chenova-Oreach/engine/ffi/src/assembly/windows.rs": {
+      "sha256": "b6a3a8c5dafd295c7f0dafef1654070e3c0667b84ba8e86297bda86af0e35500",
+      "bytes": 17697,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/ffi/src/assembly/windows.rs",
+        "git_blob_sha1": "56a7d1cc7773183c67dc582d9f245690d05c3239"
+      }
+    },
+    "Chenova-Oreach/engine/host/android/native/apps_android.cpp": {
+      "sha256": "cc50546de5111d7d5fca8106f29407116c2d5ecf32ec7f68eb57190a8fd7ac07",
+      "bytes": 5632,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/host/android/native/apps_android.cpp",
+        "git_blob_sha1": "c60f72f4187a47449509ac525d7b5eb4648e4936"
+      }
+    },
+    "Chenova-Oreach/engine/host/android/native/audio_android.cpp": {
+      "sha256": "368bcc4179f60b4ab876dbb44a6e85a316e0bd4a49d10b5107bf335fbd0a7b69",
+      "bytes": 3365,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/host/android/native/audio_android.cpp",
+        "git_blob_sha1": "afffa92e2eca944eb0132d5dd6d767a1ffc50613"
+      }
+    },
+    "Chenova-Oreach/engine/host/android/native/platform_android.cpp": {
+      "sha256": "f387204243af2e8dec2e31036be61570719e708c40e3b4ea948f4e90e6c17031",
+      "bytes": 4742,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/host/android/native/platform_android.cpp",
+        "git_blob_sha1": "cf2a2484e84a80ed33ada405d5cddca6cda233b2"
+      }
+    },
+    "Chenova-Oreach/engine/host/android/native/source-manifest.cmake": {
+      "sha256": "ca894311281bbd6f6535c630a06544ff98504bdb165400155909002d23a875ed",
+      "bytes": 1156,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/host/android/native/source-manifest.cmake",
+        "git_blob_sha1": "85927d1276fb333878e7d848e7c826a29ec43d38"
+      }
+    },
+    "Chenova-Oreach/engine/host/android/native/sunshine_core_adapter.cpp": {
+      "sha256": "e91c73c61fef11b9cb824cce53838fc2d2f169326e181d87ff9d9acc9c078c27",
+      "bytes": 12526,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/host/android/native/sunshine_core_adapter.cpp",
+        "git_blob_sha1": "bb0563ae6db8d26779ecb249c8e8479a0294faa3"
+      }
+    },
+    "Chenova-Oreach/engine/host/android/upstream-hashes.json": {
+      "sha256": "50fd2678d102f967a9721dd51081c0620201a2c5c1fde84b8ad38673295e3bd5",
+      "bytes": 1816,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/host/android/upstream-hashes.json",
+        "git_blob_sha1": "210098b9fdc7498b079ef3581692cb178aac8010"
+      }
+    },
+    "Chenova-Oreach/engine/host/windows/src/config.rs": {
+      "sha256": "bef3b828491ab573c1270225389d64709f78f4850387ca7d497556fad8486832",
+      "bytes": 7994,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/host/windows/src/config.rs",
+        "git_blob_sha1": "3318d4714d097b2f53a351e2879d9b4b44b30ab1"
+      }
+    },
+    "Chenova-Oreach/engine/host/windows/upstream/0001-oreach-controlled-host.patch": {
+      "sha256": "e18dac03616342a55b98ee6ba817469ce625b0649fa065d8698f2044dc50c518",
+      "bytes": 18303,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/host/windows/upstream/0001-oreach-controlled-host.patch",
+        "git_blob_sha1": "64823d21df89967bdd9c410749a4aa936963106e"
+      }
+    },
+    "Chenova-Oreach/engine/host/windows/upstream/patch-hashes.json": {
+      "sha256": "0d2c039897bdf10d8bad001176787c143e090d34a22a604f6508d27e7d6e8688",
+      "bytes": 3378,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/host/windows/upstream/patch-hashes.json",
+        "git_blob_sha1": "7980990bf9c0906d7b52ebefa21c23ff3df29bdf"
+      }
+    },
+    "Chenova-Oreach/engine/media-api/src/stream_primitives.rs": {
+      "sha256": "8e9c4e98e04323c6d77fff56ccb88584c32b5ccb86704945aa30f64cae642983",
+      "bytes": 2935,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/media-api/src/stream_primitives.rs",
+        "git_blob_sha1": "2125ef6262bb0f7a8a4a1f3eda35f4a5f3d47891"
+      }
+    },
+    "Chenova-Oreach/engine/media-api/src/stream_validation.rs": {
+      "sha256": "523c1794dcf5e390eed3d15ffa9275e5636129b77789b213df4a0d8604f830f0",
+      "bytes": 7883,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/media-api/src/stream_validation.rs",
+        "git_blob_sha1": "5cb9c6f1bbb0bb152419a06f3090928597bb83de"
+      }
+    },
+    "Chenova-Oreach/engine/media-client/CMakeLists.txt": {
+      "sha256": "5037a738ac16ad07ce5cb74833f88ab32f14f28a2b3188bdc710c6de56cd5ba6",
+      "bytes": 3220,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/media-client/CMakeLists.txt",
+        "git_blob_sha1": "4a0e6286c640f38e8c273fffd667ba21d92eab95"
+      }
+    },
+    "Chenova-Oreach/engine/media-client/native/callbacks.c": {
+      "sha256": "9d097ff5678102898aa4824ec8cef28f0732dbb925587c3bf768ddf7bbaadd44",
+      "bytes": 8532,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/media-client/native/callbacks.c",
+        "git_blob_sha1": "d69229f3fb45326b7adf790795402b3404e696f8"
+      }
+    },
+    "Chenova-Oreach/engine/media-client/native/portability.c": {
+      "sha256": "d667edc5e8b0b2d8f7fbc47a3c230f4c51b7f89e0aed1ee24ad5584fc32bcc8c",
+      "bytes": 11276,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/media-client/native/portability.c",
+        "git_blob_sha1": "fd80f006b11d1ef879de50b0b0e565994edb6630"
+      }
+    },
+    "Chenova-Oreach/engine/media-transport/src/limits.rs": {
+      "sha256": "00cd36264579ad2d4272693ccd687d04f6c69498a0427489c36d41466c135fb9",
+      "bytes": 8237,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/media-transport/src/limits.rs",
+        "git_blob_sha1": "cbcdbf477ee42f5eb5abb9806752c9e1093cdbef"
+      }
+    },
+    "Chenova-Oreach/engine/media-transport/src/route.rs": {
+      "sha256": "fdc241ff8014b7b3491246324dbceb0b9d2918b0c37f8d88635f1bc9d8bc56ee",
+      "bytes": 18211,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/media-transport/src/route.rs",
+        "git_blob_sha1": "70226c26800693c923f170c88a8e0356e7dbdfaa"
+      }
+    },
+    "Chenova-Oreach/engine/media-transport/src/udp_proxy.rs": {
+      "sha256": "ef74cc772bec0b031ac3ff6a4882ad7f7ace97de81c00c9dab8208aba6163088",
+      "bytes": 9419,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/media-transport/src/udp_proxy.rs",
+        "git_blob_sha1": "469ecd8b57efd27d8e6740054a1a2eca3295ca25"
+      }
+    },
+    "Chenova-Oreach/engine/native/tsnet/internal/bridge/io.go": {
+      "sha256": "321fa48d5ad340513ec5cc13116c9c9de2994917d3ca504f57ba9f24d7add2ec",
+      "bytes": 9227,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/native/tsnet/internal/bridge/io.go",
+        "git_blob_sha1": "2a7d9fdd36306311c47d18751a9fb58817a833de"
+      }
+    },
+    "Chenova-Oreach/engine/native/tsnet/internal/bridge/types.go": {
+      "sha256": "2f3908f3f496a71e6072314497be82f3a2a2bd1fcc1c7a5dea19d1c8c27ced5d",
+      "bytes": 4514,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "engine/native/tsnet/internal/bridge/types.go",
+        "git_blob_sha1": "00bfa951b29845a99174d3e9cde2ca5d17af89ed"
+      }
+    },
+    "Chenova-Oreach/scripts/media/android_host.py": {
+      "sha256": "32c1a721260ce10bd7426914c902f12380a979b0756b4a489cd1287950078b67",
+      "bytes": 2793,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "scripts/media/android_host.py",
+        "git_blob_sha1": "ecad2836f5c6f83520770dbaad5e7636bb5eff84"
+      }
+    },
+    "Chenova-Oreach/scripts/media/android_host_dependencies.py": {
+      "sha256": "e3d934c33c1ed465cdac4074f558002d72da2737c8fd99d182b16fc06e82a5f9",
+      "bytes": 3860,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "scripts/media/android_host_dependencies.py",
+        "git_blob_sha1": "08e1c85cecbaeb909edd92a7b3815228d7693549"
+      }
+    },
+    "Chenova-Oreach/scripts/media/native_dependencies.py": {
+      "sha256": "c302b129d71f749e8b9126e9cfc6fc66be247c33b9a717dd09d7bde06ceef5c6",
+      "bytes": 10571,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "scripts/media/native_dependencies.py",
+        "git_blob_sha1": "87de3af8214d280e6dee42c5c3ea8efaee62704a"
+      }
+    },
+    "Chenova-Oreach/scripts/media/windows_sunshine.py": {
+      "sha256": "e394402d55d53dc3eb7b4567ba12563200e380ff4db845a01ace51e0be885913",
+      "bytes": 12134,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "scripts/media/windows_sunshine.py",
+        "git_blob_sha1": "2d4a1a15f13525d16a73d405db5f66522dd6dde8"
+      }
+    },
+    "Chenova-Oreach/tests/media/protocol/mtu/audio.c": {
+      "sha256": "7fdcb8b9e0694f73e6569d57fcdff3b01367a404622a26e22a015a652eb3b396",
+      "bytes": 3442,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "tests/media/protocol/mtu/audio.c",
+        "git_blob_sha1": "eb159fd971129fbb034f6ee040ac2ebf6ed01b0c"
+      }
+    },
+    "Chenova-Oreach/tests/media/protocol/mtu/check_capture.py": {
+      "sha256": "8c141fb25ee819a6737fd4ac5d044ddd8779675ba6863d92305324d5a350e57d",
+      "bytes": 4090,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "tests/media/protocol/mtu/check_capture.py",
+        "git_blob_sha1": "0e65f0b9df2c500aa76156162134fa021127eb2f"
+      }
+    },
+    "Chenova-Oreach/tests/media/protocol/mtu/enet.c": {
+      "sha256": "38cd63a4ab1c3d00c7c3c2758790881e1e54eaee86ea41b91bcc549893c2059d",
+      "bytes": 3795,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "tests/media/protocol/mtu/enet.c",
+        "git_blob_sha1": "b81ca84e024834dbcaefb9b68c94628fd3e0021b"
+      }
+    },
+    "Chenova-Oreach/tests/media/protocol/mtu/run_cloud.py": {
+      "sha256": "fc725b8a8d3334e15921c37465a11fcdf8a5ca43a77d710f77d363391f357271",
+      "bytes": 2535,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "tests/media/protocol/mtu/run_cloud.py",
+        "git_blob_sha1": "031744ce7293e329ab8566f49eb10eaaa2b0eaa4"
+      }
+    },
+    "Chenova-Oreach/tests/media/protocol/mtu/upstream-evidence.json": {
+      "sha256": "94ac4f4bf00d9af49290804c88da99475732fdb0f97a0c92cd03937ed9ba586f",
+      "bytes": 2832,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "tests/media/protocol/mtu/upstream-evidence.json",
+        "git_blob_sha1": "24f8421c42deed2fc7102daa42158338df53bea8"
+      }
+    },
+    "Chenova-Oreach/tests/media/transport/mtu.rs": {
+      "sha256": "f697794f29bcda5ecdcb1cbc63d40d3e1a1c3204976f570d64d9370a9998c5ea",
+      "bytes": 4251,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "tests/media/transport/mtu.rs",
+        "git_blob_sha1": "190becaba6b83f3b3a7ef8b2524ea293ad22ac71"
+      }
+    },
+    "Chenova-Oreach/tests/media/transport/stream_epoch.rs": {
+      "sha256": "34a322d16122f238a9cae42f3d1614e83a76da6f4706604297b114c4c19aa563",
+      "bytes": 16780,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "tests/media/transport/stream_epoch.rs",
+        "git_blob_sha1": "f136fed9785efb1ff6e6b9ef5b9070e9431adbb4"
+      }
+    },
+    "Chenova-Oreach/third_party/media/patches/moonlight/0002-common-c-lifetime-route.patch": {
+      "sha256": "6b666e10e7bca04220608cd4417ed7a25d7546f19b1ff04829ce9482cb08a1a1",
+      "bytes": 5730,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "third_party/media/patches/moonlight/0002-common-c-lifetime-route.patch",
+        "git_blob_sha1": "7ae544325ce6d2b95d057ff0212b7b4f90851828"
+      }
+    },
+    "Chenova-Oreach/third_party/media/patches/sunshine-android/0001-android-platform-lifecycle.patch": {
+      "sha256": "4ee6b29fe4c7df6b9cd7d976ba04398aff0aad918e08344af865ee2e6f5cbc1c",
+      "bytes": 18320,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "third_party/media/patches/sunshine-android/0001-android-platform-lifecycle.patch",
+        "git_blob_sha1": "65a58c237636523831ba8682c33a5a77ea6efcc1"
+      }
+    },
+    "Chenova-Oreach/third_party/media/patches/sunshine-android/0002-stream-rtsp-dependency.patch": {
+      "sha256": "70c0f7e990962192d1d370a697c4e967d0067cae8e9a2b83fcd54050292281cf",
+      "bytes": 309,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "third_party/media/patches/sunshine-android/0002-stream-rtsp-dependency.patch",
+        "git_blob_sha1": "67211a0d0f84600a1484112615f0635481e611a4"
+      }
+    },
+    "Chenova-Oreach/third_party/media/patches/sunshine-android/series": {
+      "sha256": "8861f30b7dc4de73df0dcdaefe3151731841d96c6d5b541d9254092eb7fe4e5a",
+      "bytes": 72,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "third_party/media/patches/sunshine-android/series",
+        "git_blob_sha1": "64fc2ebbd338db1a3afc65162e7b36c9dcf524f3"
+      }
+    },
+    "Chenova-Oreach/third_party/media/upstreams.lock.json": {
+      "sha256": "87fbcce5be5b4ee82c711db07af328b9610f64d1e89ea610ba129b53a81e19c6",
+      "bytes": 109573,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+        "path": "third_party/media/upstreams.lock.json",
+        "git_blob_sha1": "86e1290fb6bb0080a49358b49465529c7c0ccf32"
+      }
+    },
+    "Chenova-Ornova/Cargo.lock": {
+      "sha256": "2707bd6e8bb539acdf5b83cb2ccca866e6a8ce332ed00777904750d5a02082cc",
+      "bytes": 31649,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "Cargo.lock",
+        "git_blob_sha1": "e4e4f143ba1a255d6013b4d173c1fafc59a0e873"
+      }
+    },
+    "Chenova-Ornova/impl/src/lib.rs": {
+      "sha256": "af71410ea0958ab0f48e43f360806770479fe3d2b9fa13eb282bd16b82ab701f",
+      "bytes": 669,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "impl/src/lib.rs",
+        "git_blob_sha1": "3ec012957c7d99dcb828ba52f24340fd3a5d10cd"
+      }
+    },
+    "Chenova-Ornova/impl/src/transport/media.rs": {
+      "sha256": "c790dcc5550dacefab695578cc6dc4adf67230fcf89069a52637a91af64170a0",
+      "bytes": 5750,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "impl/src/transport/media.rs",
+        "git_blob_sha1": "776090e4830ad4a225a2c88d585eccec0a680d5b"
+      }
+    },
+    "Chenova-Ornova/impl/src/transport/media_driver.rs": {
+      "sha256": "322a03d185c7a275cb31e10cb6e0b046ddf43e1d276c7e443d15198660d0904b",
+      "bytes": 5827,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "impl/src/transport/media_driver.rs",
+        "git_blob_sha1": "f1ddffd7f72d69fe5b0268b0315e1ef812565c87"
+      }
+    },
+    "Chenova-Ornova/impl/src/transport/media_profile.rs": {
+      "sha256": "bd96d2db5bfbb8cc721e64d95e4988f811d9ffbd18a7c1c28bf93a48ec035010",
+      "bytes": 1099,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "impl/src/transport/media_profile.rs",
+        "git_blob_sha1": "049414920ac6d34b36ea8aa0db938740a9a9b354"
+      }
+    },
+    "Chenova-Ornova/impl/src/transport/relay/allocation.rs": {
+      "sha256": "9312fb85860e0ca0ce5a0171b84a97bcd7b12b480b355ded6bf7c148058adfb7",
+      "bytes": 9955,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "impl/src/transport/relay/allocation.rs",
+        "git_blob_sha1": "2d5b0fc125e56435c539cf963712dd913a8448a1"
+      }
+    },
+    "Chenova-Ornova/impl/src/transport/relay/mod.rs": {
+      "sha256": "55c05b4896591901858b6b833a540be1f49d6cb378c21f560346cfa30abef3ef",
+      "bytes": 1648,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "impl/src/transport/relay/mod.rs",
+        "git_blob_sha1": "0c5f031952cd20a83a4cfc68615e6bfb513ebbc4"
+      }
+    },
+    "Chenova-Ornova/impl/src/transport/relay/queue.rs": {
+      "sha256": "904b73600f497b1b4e1e197a1c5e624c863dd0e7cdb196dc19d7085e3c238e5c",
+      "bytes": 15249,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "impl/src/transport/relay/queue.rs",
+        "git_blob_sha1": "effdc7519aee9dd31a6df9be31f625539577d50f"
+      }
+    },
+    "Chenova-Ornova/impl/src/transport/runtime.rs": {
+      "sha256": "c75267db06d5e9147fff7fc5321bb4fd1f5492d96610b6514cdc47e0f32c2984",
+      "bytes": 16062,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "impl/src/transport/runtime.rs",
+        "git_blob_sha1": "99ffe56f25f59268fd53e4b34ef5a5e21b626076"
+      }
+    },
+    "Chenova-Ornova/impl/src/transport/tls.rs": {
+      "sha256": "bd2dceb76e9fb9de47bf787c33569997140346ce130859ebdf9068aaeeb2542c",
+      "bytes": 9857,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "impl/src/transport/tls.rs",
+        "git_blob_sha1": "cdb1008fedc2f4648e4bbf3e461d423c48de31e7"
+      }
+    },
+    "Chenova-Ornova/impl/tests/media_mtu.rs": {
+      "sha256": "415bb6967f7cb284a67448cff598acd4869325e9de4685a1dc80dccda3cb8525",
+      "bytes": 7909,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "impl/tests/media_mtu.rs",
+        "git_blob_sha1": "82d3e1cca8d8b186caeeb30079a365ee8eadb507"
+      }
+    },
+    "Chenova-Ornova/impl/tests/relay/turn.rs": {
+      "sha256": "ce150f5d3d0731f14d1d9b1c426151de1657c867c4e0e31e168fc4822925fd2d",
+      "bytes": 14228,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+        "path": "impl/tests/relay/turn.rs",
+        "git_blob_sha1": "785c8f6f7e90913d368906857b47ec76d84c93c5"
+      }
+    },
+    "build-deps/cmake/ffmpeg/opus.cmake": {
+      "sha256": "e91c84890006406c889e98a5d13641adf96983987d51fe627f817e7deb454918",
+      "bytes": 2257,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "build-deps",
+        "path": "cmake/ffmpeg/opus.cmake"
+      }
+    },
+    "build-deps/package-lock.cmake": {
+      "sha256": "e321dacca53ac08c1c9c3fa54e135c2306a6becc729046dd8e8661e7b29482c3",
+      "bytes": 4692,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "build-deps",
+        "path": "package-lock.cmake"
+      }
+    },
+    "client-patched/moonlight-common-c/src/ControlStream.c": {
+      "sha256": "08dda6488d733408bce7a7337cf4338fc5bb0833399ffe61ada52cb72560cf9e",
+      "bytes": 89310,
+      "origin": {
+        "kind": "memory_patch_result",
+        "source_commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5"
+      }
+    },
+    "enet-98dbb897ac/host.c": {
+      "sha256": "23eba7152caebba1e7ab1fd6197792c7f6e40810ef02d61c8fbe736bd3f8b62c",
+      "bytes": 17941,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "enet-98dbb897ac",
+        "path": "host.c"
+      }
+    },
+    "enet-98dbb897ac/include/enet/enet.h": {
+      "sha256": "eea62219d5abb6d6b6ef996fe1f413a0bc86ad7bb0125e4f83d3615fdc46e6cd",
+      "bytes": 25021,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "enet-98dbb897ac",
+        "path": "include/enet/enet.h"
+      }
+    },
+    "enet-98dbb897ac/include/enet/protocol.h": {
+      "sha256": "e135dfbd0fd2cf60d9b5f92cc3ed7ce4f6fa2e46e5281915380437dc3c255159",
+      "bytes": 5851,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "enet-98dbb897ac",
+        "path": "include/enet/protocol.h"
+      }
+    },
+    "enet-98dbb897ac/peer.c": {
+      "sha256": "a967be4d6b03e8059838587f6f0e13fe092109121f51bec4ed039721ddc1a157",
+      "bytes": 38985,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "enet-98dbb897ac",
+        "path": "peer.c"
+      }
+    },
+    "enet-98dbb897ac/protocol.c": {
+      "sha256": "08072968184824810e0aebf3120b8811bc3fc6334f49dfa18967ac473e14b82f",
+      "bytes": 73888,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "enet-98dbb897ac",
+        "path": "protocol.c"
+      }
+    },
+    "moonlight-common-c/src/AudioStream.c": {
+      "sha256": "c93358fa7ac38b41e64bb883606501f7f6a4d46eae0295d88825cc9e0855a23c",
+      "bytes": 16722,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "moonlight-common-c",
+        "path": "src/AudioStream.c"
+      }
+    },
+    "moonlight-common-c/src/Connection.c": {
+      "sha256": "30c6ce4665331947923d2c28c692f8605532952a239987df1f961d632cebfb47",
+      "bytes": 20198,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "moonlight-common-c",
+        "path": "src/Connection.c"
+      }
+    },
+    "moonlight-common-c/src/ControlStream.c": {
+      "sha256": "c06a924eb914e2e7b69cd016be3cb261efa6f48d6b51c1046fe85e339a1e503a",
+      "bytes": 89280,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "moonlight-common-c",
+        "path": "src/ControlStream.c"
+      }
+    },
+    "moonlight-common-c/src/Limelight-internal.h": {
+      "sha256": "d11067927f72d6b6bbdd30e4a87b08f2bbfc7e8909f9a34d28582b6dab02b167",
+      "bytes": 5874,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "moonlight-common-c",
+        "path": "src/Limelight-internal.h"
+      }
+    },
+    "moonlight-common-c/src/RtspConnection.c": {
+      "sha256": "40f32865759baf7092aab901b5e01f4f6f94e5fb320bee04e0b7798d01cab4e9",
+      "bytes": 46950,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "moonlight-common-c",
+        "path": "src/RtspConnection.c"
+      }
+    },
+    "moonlight-common-c/src/SdpGenerator.c": {
+      "sha256": "ab5d5e218cfe38bee2d988bfb59444a549c38dd30cdb0eef9283254dad333f60",
+      "bytes": 27099,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "moonlight-common-c",
+        "path": "src/SdpGenerator.c"
+      }
+    },
+    "moonlight-common-c/src/Video.h": {
+      "sha256": "3a71fa2dc671bb41caa96a25c12f7201fd5224727b173ee77de69592a39521db",
+      "bytes": 2253,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "moonlight-common-c",
+        "path": "src/Video.h"
+      }
+    },
+    "moonlight-common-c/src/VideoStream.c": {
+      "sha256": "3540b905e2fd1e1b6726aeccb85292859c92586d0fe8f2cb2c779f810116f20a",
+      "bytes": 15371,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "moonlight-common-c",
+        "path": "src/VideoStream.c"
+      }
+    },
+    "opus/celt/celt.h": {
+      "sha256": "1c2b136abe5af480d3a579742ebf099ea345622645c1852c151ca2817c92eb53",
+      "bytes": 8878,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "opus",
+        "path": "celt/celt.h"
+      }
+    },
+    "opus/src/opus_multistream_encoder.c": {
+      "sha256": "77349f4db763eb733e3e96328de1120023f7b1bc0bcb2e8b041b90213dd5e2da",
+      "bytes": 39935,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "opus",
+        "path": "src/opus_multistream_encoder.c"
+      }
+    },
+    "quinn-proto/src/cid_generator.rs": {
+      "sha256": "070202c342e60be574ce3256b56d92f63ae7d10e9f553e1945b22ef33a9a4bd0",
+      "bytes": 5555,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "quinn-proto",
+        "path": "src/cid_generator.rs"
+      }
+    },
+    "quinn-proto/src/config/mod.rs": {
+      "sha256": "9d2de1a6a4f8957fac9cd565874385e2f86db285c6a51af85b7d9de6777dd294",
+      "bytes": 27739,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "quinn-proto",
+        "path": "src/config/mod.rs"
+      }
+    },
+    "quinn-proto/src/connection/datagrams.rs": {
+      "sha256": "8d17cb428f872f3cc9c0d33f56a140f08714e19ddc67d84841d0ce499cf1a8da",
+      "bytes": 12124,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "quinn-proto",
+        "path": "src/connection/datagrams.rs"
+      }
+    },
+    "quinn-proto/src/connection/mod.rs": {
+      "sha256": "dc94645f5ada5beca1ebab0f435eb8ea682fc5f60797db3c75fe43e9a2b451ab",
+      "bytes": 167770,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "quinn-proto",
+        "path": "src/connection/mod.rs"
+      }
+    },
+    "quinn-proto/src/frame.rs": {
+      "sha256": "ff9bc94eed5eaa96400c41f40dc0d73c68b71a60b98acbaf045885d0522341e3",
+      "bytes": 30329,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "quinn-proto",
+        "path": "src/frame.rs"
+      }
+    },
+    "sunshine-android/src/platform/windows/misc.cpp": {
+      "sha256": "8266cb823fb2683ff8e99432541a882b66f1cc5c2bdd918c0f71f0b5cc2adbe7",
+      "bytes": 74719,
+      "origin": {
+        "kind": "memory_patch_result",
+        "source_commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5"
+      }
+    },
+    "sunshine-android/src/rtsp.cpp": {
+      "sha256": "864a8ff380127ce33a39c6f85437fdc0c57b52ac98ea3a25ba7eeb94352ab4fc",
+      "bytes": 55268,
+      "origin": {
+        "kind": "memory_patch_result",
+        "source_commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5"
+      }
+    },
+    "sunshine-android/src/stream.cpp": {
+      "sha256": "5c976ae414edc10c633a441bc57d6ecefdaa650d01f15e08b8361b835661d965",
+      "bytes": 101802,
+      "origin": {
+        "kind": "memory_patch_result",
+        "source_commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5"
+      }
+    },
+    "sunshine-common-c/src/RtpAudioQueue.h": {
+      "sha256": "6a911f0f8123ecbd490789e42711eff4997fc06ccc2762fd32625d9b0ee56287",
+      "bytes": 2700,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "sunshine-common-c",
+        "path": "src/RtpAudioQueue.h"
+      }
+    },
+    "sunshine-common-c/src/Video.h": {
+      "sha256": "3a71fa2dc671bb41caa96a25c12f7201fd5224727b173ee77de69592a39521db",
+      "bytes": 2253,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "sunshine-common-c",
+        "path": "src/Video.h"
+      }
+    },
+    "sunshine-windows/src/platform/windows/misc.cpp": {
+      "sha256": "472ee06f9362bebb141f4c9a2c9e10fe1a2aaae5e36ec7eead73b2686aaa211c",
+      "bytes": 75213,
+      "origin": {
+        "kind": "memory_patch_result",
+        "source_commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5"
+      }
+    },
+    "sunshine-windows/src/rtsp.cpp": {
+      "sha256": "518abf9234d8ebfafd8cc0ff0790802af62d56fc061fa7c78996faee93eb2771",
+      "bytes": 54790,
+      "origin": {
+        "kind": "memory_patch_result",
+        "source_commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5"
+      }
+    },
+    "sunshine-windows/src/stream.cpp": {
+      "sha256": "271d98e8c0492b17c91b6a0ae5a854d115cd0073bb7146e33657e88ab0e2d7ee",
+      "bytes": 100729,
+      "origin": {
+        "kind": "memory_patch_result",
+        "source_commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5"
+      }
+    },
+    "sunshine/cmake/dependencies/common.cmake": {
+      "sha256": "4d03f918716e0b65cacf38d0f5e76f8e7d5056d207e0b2b8bb07799eb66a9630",
+      "bytes": 6295,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "sunshine",
+        "path": "cmake/dependencies/common.cmake"
+      }
+    },
+    "sunshine/cmake/dependencies/ffmpeg.cmake": {
+      "sha256": "c2b36c067e0fd2099175b0f7651227e93d20b45c067a56ee742f0f45c6ada917",
+      "bytes": 13315,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "sunshine",
+        "path": "cmake/dependencies/ffmpeg.cmake"
+      }
+    },
+    "sunshine/src/audio.cpp": {
+      "sha256": "703edfbca8755d904cefe12d10b95cead3936653a5728b439120c275e4bb4f96",
+      "bytes": 10456,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "sunshine",
+        "path": "src/audio.cpp"
+      }
+    },
+    "sunshine/src/crypto.cpp": {
+      "sha256": "d3d24693f9603320550398f89c5a2cc9cfee4ed408f1c55edd5802cdc57880ed",
+      "bytes": 18657,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "sunshine",
+        "path": "src/crypto.cpp"
+      }
+    },
+    "sunshine/src/network.cpp": {
+      "sha256": "0e74fb97e52386db1d3f32b1cb0b9986053a773e87d8247cd7a2e64441794145",
+      "bytes": 8611,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "sunshine",
+        "path": "src/network.cpp"
+      }
+    },
+    "sunshine/src/platform/windows/misc.cpp": {
+      "sha256": "8266cb823fb2683ff8e99432541a882b66f1cc5c2bdd918c0f71f0b5cc2adbe7",
+      "bytes": 74719,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "sunshine",
+        "path": "src/platform/windows/misc.cpp"
+      }
+    },
+    "sunshine/src/rtsp.cpp": {
+      "sha256": "1c1096a9d10c45a95aeed21b7f0c4f9c5db747a2d8b148f0a02a5c9eaa1d32b7",
+      "bytes": 54385,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "sunshine",
+        "path": "src/rtsp.cpp"
+      }
+    },
+    "sunshine/src/stream.cpp": {
+      "sha256": "271d98e8c0492b17c91b6a0ae5a854d115cd0073bb7146e33657e88ab0e2d7ee",
+      "bytes": 100729,
+      "origin": {
+        "kind": "verified_archive_member",
+        "package": "sunshine",
+        "path": "src/stream.cpp"
+      }
+    }
+  },
+  "anchors": [
+    {
+      "source": "Chenova-Oreach/engine/media-client/native/portability.c",
+      "first_line": 134,
+      "last_line": 134,
+      "literal": "number(options,\"packet_size\",256,1024)"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-client/native/portability.c",
+      "first_line": 138,
+      "last_line": 138,
+      "literal": "codec==\"h264\""
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-client/native/portability.c",
+      "first_line": 139,
+      "last_line": 139,
+      "literal": "codec==\"hevc\""
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-client/native/portability.c",
+      "first_line": 140,
+      "last_line": 140,
+      "literal": "codec==\"av1\""
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-client/native/portability.c",
+      "first_line": 149,
+      "last_line": 149,
+      "literal": "audio==\"muted\"||audio==\"stereo\"||audio==\"surround51\"||audio==\"surround71\""
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-client/native/portability.c",
+      "first_line": 152,
+      "last_line": 152,
+      "literal": "c.stream.streamingRemotely=STREAM_CFG_REMOTE; c.stream.encryptionFlags=ENCFLG_ALL;"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-client/native/callbacks.c",
+      "first_line": 80,
+      "last_line": 80,
+      "literal": "if(c->config[\"options\"][\"audio\"]==\"muted\") return;"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-client/native/callbacks.c",
+      "first_line": 110,
+      "last_line": 110,
+      "literal": "CAPABILITY_SUPPORTS_ARBITRARY_AUDIO_DURATION:0;"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-client/CMakeLists.txt",
+      "first_line": 26,
+      "last_line": 26,
+      "literal": "add_subdirectory(\"${OREACH_MEDIA_SOURCES}/moonlight-common-c\""
+    },
+    {
+      "source": "Chenova-Oreach/scripts/media/android_host_dependencies.py",
+      "first_line": 17,
+      "last_line": 17,
+      "literal": "deps.sources / 'enet-98dbb897ac'"
+    },
+    {
+      "source": "Chenova-Oreach/scripts/media/native_dependencies.py",
+      "first_line": 116,
+      "last_line": 116,
+      "literal": "shutil.copytree(self.sources / 'opus', opus)"
+    },
+    {
+      "source": "Chenova-Oreach/scripts/media/android_host.py",
+      "first_line": 17,
+      "last_line": 17,
+      "literal": "source / 'sunshine-common-c'"
+    },
+    {
+      "source": "Chenova-Oreach/scripts/media/android_host.py",
+      "first_line": 23,
+      "last_line": 23,
+      "literal": "prefix / 'lib/libopus.a'"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/source-manifest.cmake",
+      "first_line": 21,
+      "last_line": 21,
+      "literal": "native/audio_android.cpp"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/audio_android.cpp",
+      "first_line": 19,
+      "last_line": 19,
+      "literal": "config.channels==2"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/audio_android.cpp",
+      "first_line": 23,
+      "last_line": 23,
+      "literal": "OPUS_SET_BITRATE(layout.bitrate)"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/audio_android.cpp",
+      "first_line": 23,
+      "last_line": 23,
+      "literal": "OPUS_SET_VBR(0)"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/audio_android.cpp",
+      "first_line": 24,
+      "last_line": 24,
+      "literal": "frames==240||frames==480||frames==960"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/audio_android.cpp",
+      "first_line": 41,
+      "last_line": 41,
+      "literal": "opus_multistream_encode(encoder.get()"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/audio_android.cpp",
+      "first_line": 42,
+      "last_line": 42,
+      "literal": "packet.fake_resize(count)"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/audio_android.cpp",
+      "first_line": 20,
+      "last_line": 20,
+      "literal": "HIGH_STEREO:STEREO"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/apps_android.cpp",
+      "first_line": 51,
+      "last_line": 51,
+      "literal": "a.channels!=2"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/apps_android.cpp",
+      "first_line": 51,
+      "last_line": 51,
+      "literal": "(a.packetDuration!=5&&a.packetDuration!=10&&a.packetDuration!=20)"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/sunshine_core_adapter.cpp",
+      "first_line": 82,
+      "last_line": 82,
+      "literal": "o.at(\"audio\")==\"muted\" || o.at(\"audio\")==\"stereo\""
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/windows/src/config.rs",
+      "first_line": 137,
+      "last_line": 137,
+      "literal": "if audio == AudioMode::Muted { \"disabled\" } else { \"enabled\" }"
+    },
+    {
+      "source": "Chenova-Oreach/scripts/media/windows_sunshine.py",
+      "first_line": 115,
+      "last_line": 115,
+      "literal": "ff = lock['windows']['ffmpeg']"
+    },
+    {
+      "source": "Chenova-Oreach/scripts/media/windows_sunshine.py",
+      "first_line": 117,
+      "last_line": 117,
+      "literal": "download(ff['url'], archive, ff['sha256'])"
+    },
+    {
+      "source": "sunshine/cmake/dependencies/common.cmake",
+      "first_line": 122,
+      "last_line": 122,
+      "literal": "set(Opus_LIBRARY PkgConfig::SUNSHINE_BUNDLED_OPUS)"
+    },
+    {
+      "source": "sunshine/cmake/dependencies/common.cmake",
+      "first_line": 15,
+      "last_line": 15,
+      "literal": "add_subdirectory(\"${moonlight-common-c_SOURCE_DIR}/enet\""
+    },
+    {
+      "source": "sunshine/cmake/dependencies/ffmpeg.cmake",
+      "first_line": 185,
+      "last_line": 185,
+      "literal": "if(EXISTS \"${FFMPEG_PREPARED_BINARIES}/lib/libopus.a\")"
+    },
+    {
+      "source": "build-deps/package-lock.cmake",
+      "first_line": 105,
+      "last_line": 105,
+      "literal": "set(OPUS_VERSION 1.6.1)"
+    },
+    {
+      "source": "build-deps/package-lock.cmake",
+      "first_line": 110,
+      "last_line": 110,
+      "literal": "GIT_TAG v${OPUS_VERSION}"
+    },
+    {
+      "source": "build-deps/cmake/ffmpeg/opus.cmake",
+      "first_line": 1,
+      "last_line": 1,
+      "literal": "CPMGetPackage(opus)"
+    },
+    {
+      "source": "build-deps/cmake/ffmpeg/opus.cmake",
+      "first_line": 45,
+      "last_line": 45,
+      "literal": "codec-deps/lib/libopus.a"
+    },
+    {
+      "source": "sunshine/src/audio.cpp",
+      "first_line": 131,
+      "last_line": 131,
+      "literal": "OPUS_SET_BITRATE(stream.bitrate)"
+    },
+    {
+      "source": "sunshine/src/audio.cpp",
+      "first_line": 132,
+      "last_line": 132,
+      "literal": "OPUS_SET_VBR(0)"
+    },
+    {
+      "source": "sunshine/src/audio.cpp",
+      "first_line": 140,
+      "last_line": 140,
+      "literal": "buffer_t packet {1400};"
+    },
+    {
+      "source": "sunshine/src/audio.cpp",
+      "first_line": 150,
+      "last_line": 150,
+      "literal": "packet.fake_resize(bytes);"
+    },
+    {
+      "source": "sunshine/src/audio.cpp",
+      "first_line": 138,
+      "last_line": 138,
+      "literal": "config.packetDuration * stream.sampleRate / 1000"
+    },
+    {
+      "source": "moonlight-common-c/src/SdpGenerator.c",
+      "first_line": 507,
+      "last_line": 507,
+      "literal": "StreamConfig.bitrate >= HIGH_AUDIO_BITRATE_THRESHOLD"
+    },
+    {
+      "source": "moonlight-common-c/src/SdpGenerator.c",
+      "first_line": 514,
+      "last_line": 514,
+      "literal": "HighQualitySurroundEnabled = true;"
+    },
+    {
+      "source": "moonlight-common-c/src/SdpGenerator.c",
+      "first_line": 517,
+      "last_line": 517,
+      "literal": "AudioPacketDuration = 5;"
+    },
+    {
+      "source": "moonlight-common-c/src/SdpGenerator.c",
+      "first_line": 527,
+      "last_line": 527,
+      "literal": "AudioPacketDuration = 10;"
+    },
+    {
+      "source": "moonlight-common-c/src/SdpGenerator.c",
+      "first_line": 334,
+      "last_line": 334,
+      "literal": "StreamConfig.packetSize -= sizeof(ENC_VIDEO_HEADER);"
+    },
+    {
+      "source": "moonlight-common-c/src/SdpGenerator.c",
+      "first_line": 338,
+      "last_line": 338,
+      "literal": "\"x-nv-video[0].packetSize\", payloadStr"
+    },
+    {
+      "source": "moonlight-common-c/src/Connection.c",
+      "first_line": 405,
+      "last_line": 405,
+      "literal": "if (StreamConfig.streamingRemotely == STREAM_CFG_AUTO) {"
+    },
+    {
+      "source": "moonlight-common-c/src/RtspConnection.c",
+      "first_line": 971,
+      "last_line": 971,
+      "literal": "StreamConfig.bitrate >= HIGH_AUDIO_BITRATE_THRESHOLD"
+    },
+    {
+      "source": "moonlight-common-c/src/RtspConnection.c",
+      "first_line": 973,
+      "last_line": 973,
+      "literal": "CHANNEL_COUNT_FROM_AUDIO_CONFIGURATION(StreamConfig.audioConfiguration) <= 2"
+    },
+    {
+      "source": "moonlight-common-c/src/RtspConnection.c",
+      "first_line": 988,
+      "last_line": 988,
+      "literal": "\"0.0.0.0\""
+    },
+    {
+      "source": "moonlight-common-c/src/Limelight-internal.h",
+      "first_line": 95,
+      "last_line": 95,
+      "literal": "#define HIGH_AUDIO_BITRATE_THRESHOLD 15000"
+    },
+    {
+      "source": "moonlight-common-c/src/Limelight-internal.h",
+      "first_line": 99,
+      "last_line": 99,
+      "literal": "#define LOW_AUDIO_BITRATE_TRESHOLD 5000"
+    },
+    {
+      "source": "sunshine/src/rtsp.cpp",
+      "first_line": 1112,
+      "last_line": 1112,
+      "literal": "config.audio.packetDuration ="
+    },
+    {
+      "source": "sunshine/src/rtsp.cpp",
+      "first_line": 1114,
+      "last_line": 1114,
+      "literal": "config.audio.flags[audio::config_t::HIGH_QUALITY] ="
+    },
+    {
+      "source": "sunshine/src/rtsp.cpp",
+      "first_line": 1118,
+      "last_line": 1118,
+      "literal": "config.packetsize ="
+    },
+    {
+      "source": "sunshine/src/rtsp.cpp",
+      "first_line": 1188,
+      "last_line": 1188,
+      "literal": "!content.contains(\"0.0.0.0\"sv)"
+    },
+    {
+      "source": "opus/celt/celt.h",
+      "first_line": 152,
+      "last_line": 152,
+      "literal": "return bitrate*6/(6*Fs/frame_size);"
+    },
+    {
+      "source": "opus/src/opus_multistream_encoder.c",
+      "first_line": 918,
+      "last_line": 918,
+      "literal": "if (!vbr)"
+    },
+    {
+      "source": "opus/src/opus_multistream_encoder.c",
+      "first_line": 926,
+      "last_line": 926,
+      "literal": "(bitrate_to_bits(st->bitrate_bps, Fs, frame_size)+4)/8"
+    },
+    {
+      "source": "opus/src/opus_multistream_encoder.c",
+      "first_line": 1016,
+      "last_line": 1016,
+      "literal": "curr_max = max_data_bytes - tot_size;"
+    },
+    {
+      "source": "opus/src/opus_multistream_encoder.c",
+      "first_line": 1046,
+      "last_line": 1046,
+      "literal": "data, max_data_bytes-tot_size,"
+    },
+    {
+      "source": "opus/src/opus_multistream_encoder.c",
+      "first_line": 1052,
+      "last_line": 1052,
+      "literal": "return tot_size;"
+    },
+    {
+      "source": "opus/src/opus_multistream_encoder.c",
+      "first_line": 1170,
+      "last_line": 1170,
+      "literal": "st->bitrate_bps = value;"
+    },
+    {
+      "source": "opus/src/opus_multistream_encoder.c",
+      "first_line": 1247,
+      "last_line": 1247,
+      "literal": "case OPUS_SET_VBR_REQUEST:"
+    },
+    {
+      "source": "sunshine/src/crypto.cpp",
+      "first_line": 301,
+      "last_line": 301,
+      "literal": "EVP_EncryptFinal_ex(encrypt_ctx.get(), cipher + update_outlen, &final_outlen)"
+    },
+    {
+      "source": "sunshine/src/crypto.cpp",
+      "first_line": 212,
+      "last_line": 212,
+      "literal": "return update_outlen + final_outlen;"
+    },
+    {
+      "source": "sunshine/src/stream.cpp",
+      "first_line": 2447,
+      "last_line": 2448,
+      "literal": "launch_session.gcm_key,\n        true"
+    },
+    {
+      "source": "sunshine/src/stream.cpp",
+      "first_line": 2006,
+      "last_line": 2006,
+      "literal": "reed_solomon_encode(rs.get(), shards_p.begin(), RTPA_TOTAL_SHARDS, bytes);"
+    },
+    {
+      "source": "sunshine/src/stream.cpp",
+      "first_line": 1969,
+      "last_line": 1969,
+      "literal": "auto bytes = encode_audio("
+    },
+    {
+      "source": "sunshine/src/stream.cpp",
+      "first_line": 2014,
+      "last_line": 2014,
+      "literal": "sizeof(fec_packet),"
+    },
+    {
+      "source": "sunshine/src/stream.cpp",
+      "first_line": 1989,
+      "last_line": 1989,
+      "literal": "(size_t) bytes,"
+    },
+    {
+      "source": "sunshine/src/stream.cpp",
+      "first_line": 1688,
+      "last_line": 1688,
+      "literal": "auto blocksize = session->config.packetsize + MAX_RTP_HEADER_SIZE;"
+    },
+    {
+      "source": "sunshine/src/stream.cpp",
+      "first_line": 325,
+      "last_line": 325,
+      "literal": "sizeof(video_packet_enc_prefix_t) == 32"
+    },
+    {
+      "source": "sunshine/src/stream.cpp",
+      "first_line": 1791,
+      "last_line": 1791,
+      "literal": "shards.blocksize,"
+    },
+    {
+      "source": "sunshine/src/stream.cpp",
+      "first_line": 1789,
+      "last_line": 1789,
+      "literal": "shards.prefixsize,"
+    },
+    {
+      "source": "sunshine/src/stream.cpp",
+      "first_line": 449,
+      "last_line": 449,
+      "literal": "enet_packet_create(payload.data(), payload.size(), ENET_PACKET_FLAG_RELIABLE)"
+    },
+    {
+      "source": "sunshine/src/stream.cpp",
+      "first_line": 615,
+      "last_line": 615,
+      "literal": "session->control.cipher.encrypt(plaintext, packet->payload(), &iv)"
+    },
+    {
+      "source": "sunshine-common-c/src/Video.h",
+      "first_line": 40,
+      "last_line": 40,
+      "literal": "#define MAX_RTP_HEADER_SIZE 16"
+    },
+    {
+      "source": "sunshine-common-c/src/Video.h",
+      "first_line": 39,
+      "last_line": 39,
+      "literal": "#define FIXED_RTP_HEADER_SIZE 12"
+    },
+    {
+      "source": "sunshine-common-c/src/RtpAudioQueue.h",
+      "first_line": 13,
+      "last_line": 13,
+      "literal": "#define RTPA_DATA_SHARDS 4"
+    },
+    {
+      "source": "sunshine-common-c/src/RtpAudioQueue.h",
+      "first_line": 14,
+      "last_line": 14,
+      "literal": "#define RTPA_FEC_SHARDS 2"
+    },
+    {
+      "source": "sunshine-common-c/src/RtpAudioQueue.h",
+      "first_line": 23,
+      "last_line": 23,
+      "literal": "uint16_t baseSequenceNumber;"
+    },
+    {
+      "source": "sunshine-common-c/src/RtpAudioQueue.h",
+      "first_line": 24,
+      "last_line": 24,
+      "literal": "uint32_t baseTimestamp;"
+    },
+    {
+      "source": "moonlight-common-c/src/Video.h",
+      "first_line": 52,
+      "last_line": 52,
+      "literal": "char payload[16];"
+    },
+    {
+      "source": "moonlight-common-c/src/Video.h",
+      "first_line": 53,
+      "last_line": 53,
+      "literal": "uint32_t sequenceNumber;"
+    },
+    {
+      "source": "moonlight-common-c/src/Video.h",
+      "first_line": 16,
+      "last_line": 16,
+      "literal": "uint8_t iv[12];"
+    },
+    {
+      "source": "moonlight-common-c/src/Video.h",
+      "first_line": 18,
+      "last_line": 18,
+      "literal": "uint8_t tag[16];"
+    },
+    {
+      "source": "moonlight-common-c/src/AudioStream.c",
+      "first_line": 57,
+      "last_line": 57,
+      "literal": "sizeof(AudioPingPayload)"
+    },
+    {
+      "source": "moonlight-common-c/src/AudioStream.c",
+      "first_line": 60,
+      "last_line": 60,
+      "literal": "sizeof(legacyPingData)"
+    },
+    {
+      "source": "moonlight-common-c/src/VideoStream.c",
+      "first_line": 74,
+      "last_line": 74,
+      "literal": "sizeof(VideoPingPayload)"
+    },
+    {
+      "source": "moonlight-common-c/src/VideoStream.c",
+      "first_line": 77,
+      "last_line": 77,
+      "literal": "sizeof(legacyPingData)"
+    },
+    {
+      "source": "sunshine/src/platform/windows/misc.cpp",
+      "first_line": 1588,
+      "last_line": 1588,
+      "literal": "*((DWORD *) WSA_CMSG_DATA(cm)) = send_info.header_size + send_info.payload_size;"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/platform_android.cpp",
+      "first_line": 49,
+      "last_line": 49,
+      "literal": "s.header_size+s.payload_size"
+    },
+    {
+      "source": "Chenova-Oreach/engine/host/android/native/platform_android.cpp",
+      "first_line": 53,
+      "last_line": 53,
+      "literal": "i<b.block_offset+b.block_count"
+    },
+    {
+      "source": "opus/src/opus_multistream_encoder.c",
+      "first_line": 1119,
+      "last_line": 1119,
+      "literal": "opus_multistream_encode_native(st, opus_copy_channel_in_short,"
+    },
+    {
+      "source": "opus/src/opus_multistream_encoder.c",
+      "first_line": 1144,
+      "last_line": 1144,
+      "literal": "opus_multistream_encode_native(st, opus_copy_channel_in_float,"
+    },
+    {
+      "source": "enet-98dbb897ac/include/enet/enet.h",
+      "first_line": 215,
+      "last_line": 215,
+      "literal": "ENET_HOST_DEFAULT_MTU                  = 900,"
+    },
+    {
+      "source": "enet-98dbb897ac/host.c",
+      "first_line": 87,
+      "last_line": 87,
+      "literal": "host -> mtu = ENET_HOST_DEFAULT_MTU;"
+    },
+    {
+      "source": "enet-98dbb897ac/host.c",
+      "first_line": 91,
+      "last_line": 91,
+      "literal": "host -> checksum = NULL;"
+    },
+    {
+      "source": "enet-98dbb897ac/host.c",
+      "first_line": 252,
+      "last_line": 252,
+      "literal": "command.connect.mtu = ENET_HOST_TO_NET_32 (currentPeer -> mtu);"
+    },
+    {
+      "source": "enet-98dbb897ac/peer.c",
+      "first_line": 119,
+      "last_line": 119,
+      "literal": "fragmentLength = peer -> mtu - sizeof (ENetProtocolHeader) - sizeof (ENetProtocolSendFragment);"
+    },
+    {
+      "source": "enet-98dbb897ac/protocol.c",
+      "first_line": 389,
+      "last_line": 389,
+      "literal": "peer -> mtu = mtu;"
+    },
+    {
+      "source": "enet-98dbb897ac/protocol.c",
+      "first_line": 1629,
+      "last_line": 1629,
+      "literal": "host -> packetSize = sizeof (ENetProtocolHeader);"
+    },
+    {
+      "source": "enet-98dbb897ac/protocol.c",
+      "first_line": 1309,
+      "last_line": 1309,
+      "literal": "peer -> mtu - host -> packetSize < sizeof (ENetProtocolAcknowledge)"
+    },
+    {
+      "source": "enet-98dbb897ac/protocol.c",
+      "first_line": 1490,
+      "last_line": 1490,
+      "literal": "(commandSize + outgoingCommand -> fragmentLength)"
+    },
+    {
+      "source": "enet-98dbb897ac/protocol.c",
+      "first_line": 1734,
+      "last_line": 1734,
+      "literal": "sentLength = enet_socket_send (host -> socket, & currentPeer -> address,"
+    },
+    {
+      "source": "enet-98dbb897ac/include/enet/protocol.h",
+      "first_line": 69,
+      "last_line": 69,
+      "literal": "typedef struct _ENetProtocolHeader"
+    },
+    {
+      "source": "enet-98dbb897ac/include/enet/protocol.h",
+      "first_line": 170,
+      "last_line": 170,
+      "literal": "typedef struct _ENetProtocolSendFragment"
+    },
+    {
+      "source": "sunshine/src/network.cpp",
+      "first_line": 236,
+      "last_line": 236,
+      "literal": "enet_host_create(af == IPV4 ? AF_INET : AF_INET6, &addr, 128, 0, 0, 0)"
+    },
+    {
+      "source": "moonlight-common-c/src/ControlStream.c",
+      "first_line": 1998,
+      "last_line": 1998,
+      "literal": "client = enet_host_create(RemoteAddr.ss_family,"
+    },
+    {
+      "source": "moonlight-common-c/src/ControlStream.c",
+      "first_line": 829,
+      "last_line": 829,
+      "literal": "enet_packet_create(NULL,"
+    },
+    {
+      "source": "moonlight-common-c/src/ControlStream.c",
+      "first_line": 852,
+      "last_line": 852,
+      "literal": "encryptControlMessage(encPacket, packet)"
+    },
+    {
+      "source": "moonlight-common-c/src/ControlStream.c",
+      "first_line": 928,
+      "last_line": 928,
+      "literal": "err = enet_peer_send(peer, channelId, enetPacket);"
+    },
+    {
+      "source": "quinn-proto/src/config/mod.rs",
+      "first_line": 57,
+      "last_line": 57,
+      "literal": "Box::<HashedConnectionIdGenerator>::default()"
+    },
+    {
+      "source": "quinn-proto/src/cid_generator.rs",
+      "first_line": 168,
+      "last_line": 168,
+      "literal": "const SIGNATURE_LEN: usize = 8 - NONCE_LEN;"
+    },
+    {
+      "source": "quinn-proto/src/connection/datagrams.rs",
+      "first_line": 87,
+      "last_line": 87,
+      "literal": "self.conn.predict_1rtt_overhead(None)"
+    },
+    {
+      "source": "quinn-proto/src/connection/datagrams.rs",
+      "first_line": 88,
+      "last_line": 88,
+      "literal": "Datagram::SIZE_BOUND"
+    },
+    {
+      "source": "quinn-proto/src/connection/datagrams.rs",
+      "first_line": 95,
+      "last_line": 95,
+      "literal": "Some(limit.min(max_size as u64) as usize)"
+    },
+    {
+      "source": "quinn-proto/src/connection/mod.rs",
+      "first_line": 3771,
+      "last_line": 3771,
+      "literal": "None => 4,"
+    },
+    {
+      "source": "quinn-proto/src/connection/mod.rs",
+      "first_line": 3775,
+      "last_line": 3775,
+      "literal": "1 + self.rem_cids.active().len() + pn_len + self.tag_len_1rtt()"
+    },
+    {
+      "source": "quinn-proto/src/connection/mod.rs",
+      "first_line": 3786,
+      "last_line": 3786,
+      "literal": "key.map_or(16, |x| x.tag_len())"
+    },
+    {
+      "source": "quinn-proto/src/frame.rs",
+      "first_line": 901,
+      "last_line": 902,
+      "literal": "impl FrameStruct for Datagram {\n    const SIZE_BOUND: usize = 1 + 8;"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/tls.rs",
+      "first_line": 107,
+      "last_line": 107,
+      "literal": "config.initial_mtu(1200);"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/tls.rs",
+      "first_line": 111,
+      "last_line": 111,
+      "literal": "discovery.upper_bound(super::media::MEDIA_DATAGRAM_CAP as u16);"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/tls.rs",
+      "first_line": 113,
+      "last_line": 113,
+      "literal": "discovery.minimum_change(1);"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/media.rs",
+      "first_line": 19,
+      "last_line": 19,
+      "literal": "pub const MEDIA_DATAGRAM_CAP: usize = 1452;"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/media_driver.rs",
+      "first_line": 81,
+      "last_line": 81,
+      "literal": "if bytes.len() > max { return Err(Error::DatagramTooLarge); }"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/media_driver.rs",
+      "first_line": 124,
+      "last_line": 124,
+      "literal": ".map(|n| n.min(MEDIA_DATAGRAM_CAP))"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/runtime.rs",
+      "first_line": 77,
+      "last_line": 77,
+      "literal": "let mut endpoint_config = quinn::EndpointConfig::default();"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/relay/mod.rs",
+      "first_line": 15,
+      "last_line": 15,
+      "literal": "pub const MAX_QUIC_UDP: usize = 1452;"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/relay/mod.rs",
+      "first_line": 16,
+      "last_line": 16,
+      "literal": "pub const CHANNEL_HEADER: usize = 4;"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/relay/mod.rs",
+      "first_line": 33,
+      "last_line": 33,
+      "literal": "!self.server.is_ipv4()"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/relay/mod.rs",
+      "first_line": 34,
+      "last_line": 34,
+      "literal": "!self.bind.is_ipv4()"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/relay/allocation.rs",
+      "first_line": 209,
+      "last_line": 210,
+      "literal": "relay\n                    .send_to(&[], request.peer)"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/relay/allocation.rs",
+      "first_line": 213,
+      "last_line": 213,
+      "literal": "if wire.channels.load(std::sync::atomic::Ordering::Acquire) > before {"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/relay/queue.rs",
+      "first_line": 130,
+      "last_line": 130,
+      "literal": "transmit.contents.len() > MAX_QUIC_UDP"
+    },
+    {
+      "source": "Chenova-Oreach/engine/core/src/tailnet_media/protocol.rs",
+      "first_line": 12,
+      "last_line": 12,
+      "literal": "const DATAGRAM_CAP: usize = 65507;"
+    },
+    {
+      "source": "Chenova-Oreach/engine/native/tsnet/internal/bridge/types.go",
+      "first_line": 14,
+      "last_line": 14,
+      "literal": "MaxDatagram = 65507"
+    },
+    {
+      "source": "Chenova-Oreach/engine/native/tsnet/internal/bridge/io.go",
+      "first_line": 341,
+      "last_line": 341,
+      "literal": "if s.udp && len(data) > MaxDatagram {"
+    },
+    {
+      "source": "Chenova-Oreach/engine/core/src/tailnet_media/handshake.rs",
+      "first_line": 214,
+      "last_line": 214,
+      "literal": "context.max_datagram_size != DATAGRAM_CAP"
+    },
+    {
+      "source": "Chenova-Oreach/engine/core/src/tailnet_media/mod.rs",
+      "first_line": 50,
+      "last_line": 50,
+      "literal": "max_datagram_size: self.session.context.max_datagram_size"
+    },
+    {
+      "source": "Chenova-Oreach/engine/ffi/src/assembly/windows.rs",
+      "first_line": 369,
+      "last_line": 369,
+      "literal": "max_audio_payload: 1400,"
+    },
+    {
+      "source": "Chenova-Oreach/engine/ffi/src/assembly/windows.rs",
+      "first_line": 370,
+      "last_line": 370,
+      "literal": "max_control_payload: 1400,"
+    },
+    {
+      "source": "Chenova-Oreach/engine/ffi/src/assembly/windows.rs",
+      "first_line": 368,
+      "last_line": 368,
+      "literal": "video_overhead: 64,"
+    },
+    {
+      "source": "Chenova-Oreach/engine/ffi/src/assembly/windows.rs",
+      "first_line": 371,
+      "last_line": 371,
+      "literal": "requested_video_packet_size: 1024,"
+    },
+    {
+      "source": "Chenova-Oreach/engine/ffi/src/assembly/windows.rs",
+      "first_line": 380,
+      "last_line": 380,
+      "literal": "requirements.negotiate(size)"
+    },
+    {
+      "source": "Chenova-Oreach/engine/ffi/src/android_assembly/route.rs",
+      "first_line": 41,
+      "last_line": 41,
+      "literal": "max_audio_payload: 1400,"
+    },
+    {
+      "source": "Chenova-Oreach/engine/ffi/src/android_assembly/route.rs",
+      "first_line": 42,
+      "last_line": 42,
+      "literal": "max_control_payload: 1400,"
+    },
+    {
+      "source": "Chenova-Oreach/engine/ffi/src/android_assembly/route.rs",
+      "first_line": 40,
+      "last_line": 40,
+      "literal": "video_overhead: 64,"
+    },
+    {
+      "source": "Chenova-Oreach/engine/ffi/src/android_assembly/route.rs",
+      "first_line": 43,
+      "last_line": 43,
+      "literal": "requested_video_packet_size: 1024,"
+    },
+    {
+      "source": "Chenova-Oreach/engine/ffi/src/android_assembly/route.rs",
+      "first_line": 66,
+      "last_line": 66,
+      "literal": "requirements.negotiate(size)"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-transport/src/limits.rs",
+      "first_line": 104,
+      "last_line": 104,
+      "literal": "StreamControlProfile::Legacy => 10,"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-transport/src/limits.rs",
+      "first_line": 61,
+      "last_line": 61,
+      "literal": "max_datagram_size.saturating_sub(envelope)"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-transport/src/limits.rs",
+      "first_line": 74,
+      "last_line": 74,
+      "literal": "if len > payload {"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-transport/src/limits.rs",
+      "first_line": 83,
+      "last_line": 83,
+      "literal": "profile == StreamControlProfile::StreamV2 && video < self.requested_video_packet_size as usize"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-api/src/stream_primitives.rs",
+      "first_line": 7,
+      "last_line": 7,
+      "literal": "STREAM_DATAGRAM_HEADER_BYTES: usize = 18"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-transport/src/route.rs",
+      "first_line": 57,
+      "last_line": 57,
+      "literal": "RouteStreamConfig::default()"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-transport/src/route.rs",
+      "first_line": 69,
+      "last_line": 69,
+      "literal": "let mtu = requirements.negotiate_quic(&session, &lease, stream.profile)?;"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-transport/src/route.rs",
+      "first_line": 383,
+      "last_line": 383,
+      "literal": "len > max.saturating_sub(envelope)"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-transport/src/route.rs",
+      "first_line": 401,
+      "last_line": 401,
+      "literal": "Transport::Quic(_) => ornova::transport::MEDIA_DATAGRAM_CAP"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-transport/src/udp_proxy.rs",
+      "first_line": 200,
+      "last_line": 200,
+      "literal": "quic.session.max_datagram_size().ok()"
+    },
+    {
+      "source": "Chenova-Oreach/engine/core/src/media_manager/authorization.rs",
+      "first_line": 35,
+      "last_line": 35,
+      "literal": "ornova::MediaControlProfile::StreamV2"
+    },
+    {
+      "source": "Chenova-Oreach/engine/core/src/control_plane/transport.rs",
+      "first_line": 427,
+      "last_line": 427,
+      "literal": "ornova::MediaControlProfile::StreamV2"
+    },
+    {
+      "source": "Chenova-Oreach/engine/core/src/media_manager/stream_features.rs",
+      "first_line": 53,
+      "last_line": 53,
+      "literal": "if version != 2"
+    },
+    {
+      "source": "Chenova-Oreach/engine/core/src/media_manager/stream_features.rs",
+      "first_line": 54,
+      "last_line": 54,
+      "literal": "StreamErrorCodeV2::AdapterUnsupported"
+    },
+    {
+      "source": "Chenova-Oreach/engine/core/src/media_manager/stream_change.rs",
+      "first_line": 134,
+      "last_line": 134,
+      "literal": "StreamOutcomeV2::Unsupported"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-api/src/stream_validation.rs",
+      "first_line": 30,
+      "last_line": 30,
+      "literal": "self.options.audio == current.audio"
+    },
+    {
+      "source": "Chenova-Oreach/engine/media-api/src/stream_validation.rs",
+      "first_line": 31,
+      "last_line": 31,
+      "literal": "self.options.packet_size == current.packet_size"
+    },
+    {
+      "source": "Chenova-Ornova/impl/tests/media_mtu.rs",
+      "first_line": 184,
+      "last_line": 184,
+      "literal": "exercise(false, [1452, 1452]);"
+    },
+    {
+      "source": "Chenova-Ornova/impl/tests/media_mtu.rs",
+      "first_line": 185,
+      "last_line": 185,
+      "literal": "exercise(true, [1452, 1452]);"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/media_profile.rs",
+      "first_line": 5,
+      "last_line": 5,
+      "literal": "b\"oreach-media-control/2\""
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/media_profile.rs",
+      "first_line": 22,
+      "last_line": 22,
+      "literal": "Some(protocol) if protocol == PROTOCOL.as_bytes() => Ok(Self::Legacy)"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/media_profile.rs",
+      "first_line": 23,
+      "last_line": 23,
+      "literal": "Some(STREAM_V2_ALPN) if grant == Grant::MediaSession => Ok(Self::StreamV2)"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/lib.rs",
+      "first_line": 22,
+      "last_line": 22,
+      "literal": "pub const PROTOCOL: &str = \"ornova/0.2\";"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/tls.rs",
+      "first_line": 225,
+      "last_line": 225,
+      "literal": "vec![STREAM_V2_ALPN.to_vec(), PROTOCOL.as_bytes().to_vec()]"
+    },
+    {
+      "source": "Chenova-Ornova/impl/src/transport/tls.rs",
+      "first_line": 227,
+      "last_line": 227,
+      "literal": "vec![PROTOCOL.as_bytes().to_vec()]"
+    }
+  ],
+  "prior_cloud_evidence": {
+    "source_zip": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-074a2d7f\\scratch\\427-15549407558.zip",
+    "archive_sha256": "85da41fd4ac42f66dd99ed4f8678bdd97c18ffe76699fa9f935f292c5f46f209",
+    "run_id": "46763051127",
+    "run_attempt": 1,
+    "source_sha": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+    "results_sha256": "f755bd24736545eb585ed97bef21e39b6c740d6b678d7ed817e3fff72f52e609",
+    "quic_boundary": {
+      "directions": [
+        {
+          "accepted_application_bytes": 1414,
+          "name": "client_to_host",
+          "received_application_bytes": 1414,
+          "receiver_identity": "d9082607460c4a1f",
+          "receiver_relay_address": "127.0.0.1:50029",
+          "rejected_application_bytes": 1415,
+          "rejection": "DatagramTooLarge",
+          "relay_peer_address": "127.0.0.1:50029",
+          "sender_identity": "1cf9429fae279969",
+          "sender_relay_address": "127.0.0.1:50025"
+        },
+        {
+          "accepted_application_bytes": 1414,
+          "name": "host_to_client",
+          "received_application_bytes": 1414,
+          "receiver_identity": "1cf9429fae279969",
+          "receiver_relay_address": "127.0.0.1:50025",
+          "rejected_application_bytes": 1415,
+          "rejection": "DatagramTooLarge",
+          "relay_peer_address": "127.0.0.1:50025",
+          "sender_identity": "d9082607460c4a1f",
+          "sender_relay_address": "127.0.0.1:50029"
+        }
+      ],
+      "max_application_datagram_bytes": 1414,
+      "rejected_application_datagram_bytes": 1415,
+      "result": "passed",
+      "run_sha": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd",
+      "schema": "ornova-relay-quic-session-v1"
+    }
+  },
+  "script": {
+    "path": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-a37d1fa3\\scratch\\431-v2-packet-budget-proof.py",
+    "sha256": "b0b539663f1e8b58892092dcdbe8fc7771988733f5918f1e84ff1b97cd9f867d"
+  },
+  "external_tag": {
+    "url": "https://api.github.com/repos/xiph/opus/git/tags/a5d6c1b6f4e582df97390f9ac5c6e7c51cbffffe",
+    "sha256": "6cc67c00007638251c082252e19d3d466af7e2e2d4727eac274cc454c39f9cde",
+    "commit": "22244de5a79bd1d6d623c32e72bf1954b56235be"
+  },
+  "minimum_delta": {
+    "applied": false,
+    "source_commit": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+    "files": [
+      "engine/ffi/src/assembly/windows.rs",
+      "engine/ffi/src/android_assembly/route.rs"
+    ],
+    "initializers": 3,
+    "scalar_replacements": 6,
+    "patch": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-a37d1fa3\\scratch\\431-requirements-minimal.patch",
+    "patch_sha256": "176fde2e9930ba81b9550e1a990eb69d6cd33402ee739bde0a29d254f89659b1"
+  },
+  "cloud_acceptance": {
+    "status": "pending_final_candidate_execution",
+    "source_and_link_binding": true,
+    "budget_boundaries": [
+      1329,
+      1330,
+      1337,
+      1338,
+      1414,
+      1415,
+      1418
+    ],
+    "runtime_raw_payload_boundaries": {
+      "capacity_1338": [
+        1320,
+        1321
+      ],
+      "capacity_1414": [
+        1396,
+        1397
+      ]
+    },
+    "audio_thresholds_kbps": [
+      4999,
+      5000,
+      14999,
+      15000
+    ],
+    "media_evidence_must_come_from_actual_capture": true
+  },
+  "later_head_guard": {
+    "ref": "b6646467d70076b002da774a97a99b7ef2e5a03d",
+    "packet_sources_checked": [
+      "engine/media-client/native/portability.c",
+      "engine/media-client/native/callbacks.c",
+      "engine/host/android/native/audio_android.cpp",
+      "engine/host/android/native/platform_android.cpp",
+      "engine/host/android/native/apps_android.cpp",
+      "engine/host/android/native/source-manifest.cmake",
+      "third_party/media/patches/moonlight/0002-common-c-lifetime-route.patch",
+      "third_party/media/patches/sunshine-android/0001-android-platform-lifecycle.patch",
+      "third_party/media/patches/sunshine-android/0002-stream-rtsp-dependency.patch",
+      "engine/host/windows/upstream/0001-oreach-controlled-host.patch"
+    ],
+    "result": "unchanged_source_scope_only",
+    "does_not_verify_candidate_ffi_or_native_execution": true
+  },
+  "delivery_verification": {
+    "report_sha256": "5ae73570071de83df3d0b0204852b82836fdd840a10b70f3e5d7f0e8add345c6",
+    "python_ast": "passed",
+    "format": "UTF-8 LF no BOM no trailing whitespace",
+    "suggested_patch_apply_check": "passed_in_scratch_only",
+    "production_worktrees": {
+      "Chenova-Oreach": "",
+      "Chenova-Ornova": ""
+    },
+    "current_heads": {
+      "Chenova-Oreach": "b6646467d70076b002da774a97a99b7ef2e5a03d",
+      "Chenova-Ornova": "73d5bd3d1b03d756addfb58aeb238d81abfdf8dd"
+    },
+    "preserved_input_hashes": {
+      "control2/CLOUD-ONLY.md": true,
+      "control2/design/stream-change-v2.md": true,
+      "control2/reports/411-stream-route-epoch.md": true,
+      "control2/reports/424-stream-adapter-integration.md": true,
+      "control2/reports/427-ornova-profile-evidence.md": true,
+      "control2/reports/261-shared-ui-success.json": true,
+      "control2/reports/265-ornova-success-evidence.json": true
+    },
+    "formal_write_set": [
+      "control2/reports/431-v2-packet-budget-proof.md",
+      "control2/reports/431-v2-packet-budget-proof.json"
+    ],
+    "parent_committed": false,
+    "production_modified_by_this_task": false,
+    "agents_spawned_or_contacted": false,
+    "local_native_network_media_run": false,
+    "push_dispatch_cancel": false
+  }
+}

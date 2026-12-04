@@ -1,0 +1,424 @@
+{
+  "task": 444,
+  "owner": "codex-c50c565d",
+  "status": "implemented-committed-cloud-revalidation-pending",
+  "root": "C:/Users/HEI/Desktop/MoFo-Remote(2)",
+  "worktree": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-444-native-failures",
+  "branch": "codex/windows-native-failures",
+  "baseline": "00498b39754addb1933ace1de36fd514077295e4",
+  "commit": "50fcbfd9ecc2cba3dfaf7a78bda2643e69f6475b",
+  "worktree_clean": true,
+  "parent_reports_committed": false,
+  "write_set": [
+    {
+      "path": "engine/client/windows/native/mode_probe.cpp",
+      "sha256": "9afc13a7d4b90d67da2a8905ba724a228a369fffa490dfd087fd7623d6c2af23",
+      "lines": 172,
+      "syntax": "passed",
+      "absolute_path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-444-native-failures/engine/client/windows/native/mode_probe.cpp",
+      "git_blob": "b2f81c705775a3284932d7d979450b213f64a737"
+    },
+    {
+      "path": "tests/media/protocol/restart_test_log.py",
+      "sha256": "1782315afabc948111a3bd716154699e743fb81c8d087849c084c21765c3b11f",
+      "lines": 58,
+      "syntax": "passed",
+      "absolute_path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-444-native-failures/tests/media/protocol/restart_test_log.py",
+      "git_blob": "0dd49ded862f43d2f0ed92a6f507cd531451cfd2"
+    },
+    {
+      "path": "tests/media/protocol/run_restart_cloud.py",
+      "sha256": "e61b366097e11b4235d9f9acf32b9607d874abcc3241799180c2181622cff3d8",
+      "lines": 99,
+      "syntax": "passed",
+      "absolute_path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-444-native-failures/tests/media/protocol/run_restart_cloud.py",
+      "git_blob": "f51efd7fa87c585fa0e0cc5147454c3b72e1fecb"
+    },
+    {
+      "path": "tests/media/protocol/test_restart_cloud.py",
+      "sha256": "3af1451876a996d665d89e248bbab3400f84643240905e56f63f3ec75a82dc78",
+      "lines": 233,
+      "syntax": "passed",
+      "absolute_path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-444-native-failures/tests/media/protocol/test_restart_cloud.py",
+      "git_blob": "8fd423ab320a7860ced676fa1e97fac1f91c199b"
+    },
+    {
+      "path": "tests/media/windows-client/mode_probe/cloud_main.cpp",
+      "sha256": "c6b029a6ef0eba914d1b3e4b3d91d9d5eb6efa5db773b3b413e4ce3a307a05d3",
+      "lines": 210,
+      "syntax": "passed",
+      "absolute_path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-444-native-failures/tests/media/windows-client/mode_probe/cloud_main.cpp",
+      "git_blob": "9fa2ce72e0bfda87b4a25db7fa45b42c25e62607"
+    },
+    {
+      "path": "tests/media/windows-client/test_mode_probe.py",
+      "sha256": "b1920c5353528d4573f6f825d41a04a4dcabdd6264826a4321a421bd2ae01dca",
+      "lines": 186,
+      "syntax": "passed",
+      "absolute_path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/.temp/agent-worktrees/oreach-444-native-failures/tests/media/windows-client/test_mode_probe.py",
+      "git_blob": "7eea9d5a57a529b0152de31bd3ab3d311abb0267"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact": {
+        "id": 15555316661,
+        "node_id": "MDg6QXJ0aWZhY3QxNTU1NTMxNjY2MQ==",
+        "name": "media-hosted-evidence-46771411940-1",
+        "size_in_bytes": 10529523,
+        "url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15555316661",
+        "archive_download_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15555316661/zip",
+        "expired": false,
+        "digest": "sha256:0ca39da18dd8b4ffe6fa76e8ef1ac139983e41f5a593892ad8489e2a31bd0476",
+        "created_at": "2026-12-02T00:18:06Z",
+        "updated_at": "2026-12-02T00:18:06Z",
+        "expires_at": "2027-03-01T23:36:41Z",
+        "workflow_run": {
+          "id": 46771411940,
+          "repository_id": 1475747495,
+          "head_repository_id": 1475747495,
+          "head_branch": "dev",
+          "head_sha": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5"
+        }
+      },
+      "zip": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c50c565d\\scratch\\hosted-15555316661.zip",
+      "sha256": "0ca39da18dd8b4ffe6fa76e8ef1ac139983e41f5a593892ad8489e2a31bd0476",
+      "size": 10529523,
+      "crc": "passed",
+      "member_count": 579
+    },
+    {
+      "artifact": {
+        "id": 15555845396,
+        "node_id": "MDg6QXJ0aWZhY3QxNTU1NTg0NTM5Ng==",
+        "name": "media-stereo-zero-evidence-46771411940-1",
+        "size_in_bytes": 9979548,
+        "url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15555845396",
+        "archive_download_url": "https://api.github.com/repos/chenming0v0/Chenova-Oreach/actions/artifacts/15555845396/zip",
+        "expired": false,
+        "digest": "sha256:39a500bc124a3dc84c4cba15f94fa78b9c6d1cd59aa7957e6180feb1ea1d410f",
+        "created_at": "2026-12-02T00:18:01Z",
+        "updated_at": "2026-12-02T00:18:01Z",
+        "expires_at": "2027-01-01T00:18:00Z",
+        "workflow_run": {
+          "id": 46771411940,
+          "repository_id": 1475747495,
+          "head_repository_id": 1475747495,
+          "head_branch": "dev",
+          "head_sha": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5"
+        }
+      },
+      "zip": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c50c565d\\scratch\\stereo-15555845396.zip",
+      "sha256": "39a500bc124a3dc84c4cba15f94fa78b9c6d1cd59aa7957e6180feb1ea1d410f",
+      "size": 9979548,
+      "crc": "passed"
+    }
+  ],
+  "original_runtime": {
+    "hosted": {
+      "root": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c50c565d\\scratch\\original-hosted\\media-hosted-evidence",
+      "status": "failed",
+      "checks": {
+        "protocol-c-abi": "passed",
+        "protocol-python-abi": "passed",
+        "windows-c-abi": "passed",
+        "decoder-auto-probe": "passed",
+        "decoder-mode-probe": "failed",
+        "decoder-mode-probe-evidence": "failed"
+      },
+      "runtime_files_verified": 22,
+      "checksums_verified": 35,
+      "binary_sha256": "577c1cf8a3d071d915615a83aa98ba2d108a5afcc370ad143862da78c7fab656",
+      "library_sha256": "473c50a348e3743a516d3cd4c7b781d87d1009d20ac7e5e0f627f7086287213c",
+      "log_sha256": "498545105489284137fe66b5f65b615877132202753fa31620bdebee110e5cb9",
+      "probe_lines": [
+        201,
+        239
+      ],
+      "failure_line": 240,
+      "failure": "Probe leaked SDL subsystems"
+    },
+    "stereo": {
+      "root": "C:\\Users\\HEI\\.fastctx\\world\\conversations\\codex-c50c565d\\scratch\\original-stereo\\renderer",
+      "status": "failed",
+      "checks": {
+        "protocol-c-abi": "passed",
+        "protocol-python-abi": "passed",
+        "windows-c-abi": "passed",
+        "decoder-auto-probe": "passed",
+        "decoder-mode-probe": "failed",
+        "decoder-mode-probe-evidence": "failed"
+      },
+      "runtime_files_verified": 22,
+      "checksums_verified": 31,
+      "binary_sha256": "577c1cf8a3d071d915615a83aa98ba2d108a5afcc370ad143862da78c7fab656",
+      "library_sha256": "473c50a348e3743a516d3cd4c7b781d87d1009d20ac7e5e0f627f7086287213c",
+      "log_sha256": "e8beb8ab690504ba64c5899acf81715f448f7fcc7deefefe86cc7b7b8a5db950",
+      "probe_lines": [
+        201,
+        239
+      ],
+      "failure_line": 240,
+      "failure": "Probe leaked SDL subsystems"
+    }
+  },
+  "original_run": {
+    "id": 46771411940,
+    "attempt": 1,
+    "head_sha": "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+    "job_id": 143089094214,
+    "url": "https://github.com/chenming0v0/Chenova-Oreach/actions/runs/46771411940"
+  },
+  "root_causes": [
+    {
+      "failure": "Probe leaked SDL subsystems",
+      "cause": "固定SDL在VIDEO/AUDIO初始化失败后遗留EVENTS依赖引用；包装仅成功时回收",
+      "fix": "初始化前记录已有EVENTS，失败后只释放本次新增残留引用；保留真实失败/重复失败/恢复验收"
+    },
+    {
+      "failure": "native-windows.log逐项计数拒绝，实际Rust退出0",
+      "cause": "原生日志分开libtest方法前缀和最终ok，旧单行正则漏计",
+      "fix": "专属串行解析，逐方法/目标summary/总集合精确核对，保留退出码与1+1+12真实执行"
+    }
+  ],
+  "tests": {
+    "python_total": 40,
+    "mode_probe": 17,
+    "restart_cloud": 11,
+    "cloud_mock": 12,
+    "original_log_negative_mutations": 13,
+    "cpp_syntax": 2,
+    "python_ast": 4,
+    "windows_static": "passed",
+    "protocol_static_files": 50,
+    "moonlight_archive": "passed"
+  },
+  "source_comparison": {
+    "count": 92,
+    "refs": [
+      "015d5da97f6bdb0c42f24469bb0988bd9ba5e8f5",
+      "b6646467d70076b002da774a97a99b7ef2e5a03d",
+      "c2e50e49cf09d28cd078c5e4fc4f0b1419422a1b",
+      "00498b39754addb1933ace1de36fd514077295e4"
+    ],
+    "all_identical": true
+  },
+  "evidence": [
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/run-46771411940.json",
+      "sha256": "8375aba267ec554f199a9dfcf224c1a08ca9ef82c7381a20ff33b25d8300e6d4",
+      "bytes": 14807
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/jobs-46771411940-1.json",
+      "sha256": "257e77403e10870bf7bd62cefb8bf83dbca31bc7d109dc96ae37da39909b2ef2",
+      "bytes": 52005
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/artifacts-46771411940.json",
+      "sha256": "463895589724fa193c0a0e0a2ae839914e2b833db27323f9bce4db108a8ab33c",
+      "bytes": 11453
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-artifact-verification.json",
+      "sha256": "50e851ae3dad3d248bd24a6aa855e90085ceb7ddf7b0b4dbf37bcc102c03ef66",
+      "bytes": 1132
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/stereo-artifact-verification.json",
+      "sha256": "2e81fa046cc8523c0597c47c0d6b037056d9df33930b3c01fa05ea17dc29d650",
+      "bytes": 1085
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/444-original-runtime-verification.json",
+      "sha256": "09a19658a1cf7a7c7cf432a0b12755a36d4a50fe418466696cc7a688eb18c9d2",
+      "bytes": 1728
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/SDL-5d249570-SDL.c",
+      "sha256": "df35a5a92d7209c98710d6452ff683d405e8608ef06b9549c0fb10358d7cf485",
+      "bytes": 19769
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/replay_444.py",
+      "sha256": "e43005f10dd6b2d3108d7e066d9453ec6c6dfb8e3ae692dc7278f617e1ebcf33",
+      "bytes": 11009
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/replay_444.log",
+      "sha256": "b99aa5e03261aa091615c5bb4bd769a97e16e91114f19c23dcf79750bee84ee7",
+      "bytes": 2919
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/444-replay-results.json",
+      "sha256": "79e701f05e5605f8551f4e80cfad8b33afb0ea325456239d6a48db0d610ce2e0",
+      "bytes": 5106
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/source-comparison.json",
+      "sha256": "fec03756892eb3ac3909a98131a2c4640464bba404bfb435fab9aa9b0834c02d",
+      "bytes": 49467
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/mode-probe-tests.log",
+      "sha256": "5f6646542b8d791a9cbd4023db918013a57dbbed497277f42e50b4b6316a9464",
+      "bytes": 2711
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/restart-cloud-tests.log",
+      "sha256": "2680bbb801e8af8b9d5bbd46e5bca34b070e442190a9f6d3ff97f6f1c7186fa8",
+      "bytes": 1782
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/cloud-mock-tests.log",
+      "sha256": "4fdce6b2dd486a6256e254af5b0418606a2d19d4623db51b2073075dea0b23bb",
+      "bytes": 2046
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/windows-static.log",
+      "sha256": "caeff2db248e2a06b8a2e1805771d7c6e436d74adcce5a1435e660247b0d4c94",
+      "bytes": 650
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/protocol-static.log",
+      "sha256": "d168d227f6daad248a4830ae3da7d2d1cadf563dbe6b02408212256497b0acca",
+      "bytes": 101
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/protocol-static-details.json",
+      "sha256": "605fa216e2223f12c9dacc6c95aace700d9f427ed0a6d3c008485b9fb4f078c0",
+      "bytes": 12452
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/moonlight-archive-check.json",
+      "sha256": "7f1265dca78d5d7972c14c76847ba94df707edc0c5af0f2fbfeeb46d732b1ab6",
+      "bytes": 148
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/444-static-review.json",
+      "sha256": "a5a0d75da280c5e4a4c8157b8a9a6c9484bc526a128f178e549f36c407b0e2db",
+      "bytes": 1494
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/444-committed.diff",
+      "sha256": "5c7cb01c2b2013d3f1b3c7520312031a89741d622bbd3149c40f08441dcf387f",
+      "bytes": 15233
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/run-46773842654-latest.json",
+      "sha256": "52e793224aee3e01da363d3b22d73fcaa6418fce51f448a839e3d21510c52604",
+      "bytes": 14034
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/run-46778309833-latest.json",
+      "sha256": "087c2f8ec606c8e1259771f763164cb5078bcbe901fb69d42e171ba9932d3293",
+      "bytes": 14532
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-hosted/media-hosted-evidence/BUILD-INFO.json",
+      "sha256": "5be2abdc7899982c55b79c321ee04a63b2656b6bd544044ba07899b547bdc3ea",
+      "bytes": 11953
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-hosted/media-hosted-evidence/mode-probe/mode-probe.log",
+      "sha256": "498545105489284137fe66b5f65b615877132202753fa31620bdebee110e5cb9",
+      "bytes": 16595
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-hosted/media-hosted-evidence/mode-probe/mode-probe.json",
+      "sha256": "e3626f241ba698681bb8a38be04a7e5b6d6bd1873277527b08b0f0c1f99ac296",
+      "bytes": 3290
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-hosted/media-hosted-evidence/decoder-mode-probe.log",
+      "sha256": "3db63dd31f40b7310107913fc3c3af8c29c6fb86f5ba39e1b1865a988a88766c",
+      "bytes": 1389
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-hosted/media-hosted-evidence/SHA256SUMS",
+      "sha256": "1cd6892fe60ccd65f6e7a21523ce08ac57e77ac69911766e7d38f37196b52e04",
+      "bytes": 3561
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-stereo/renderer/BUILD-INFO.json",
+      "sha256": "097d578d3b94ebbd0766c30688a23bfa338a6a15ac25f408ed79a6f152eada5c",
+      "bytes": 11958
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-stereo/renderer/mode-probe/mode-probe.log",
+      "sha256": "e8beb8ab690504ba64c5899acf81715f448f7fcc7deefefe86cc7b7b8a5db950",
+      "bytes": 16595
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-stereo/renderer/mode-probe/mode-probe.json",
+      "sha256": "34a8fd268108578569c25412fd0adda761c0bf53c6c6e2ff071847b26d06bdb8",
+      "bytes": 3304
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-stereo/renderer/decoder-mode-probe.log",
+      "sha256": "031b2746a9e6fde225fdc969ce5096583223f21b2505848ca0929da37505169d",
+      "bytes": 1403
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-stereo/renderer/SHA256SUMS",
+      "sha256": "a2282a906c173b073ba018910f54c48affc0bd17e6b563e0262aa7331c112ffe",
+      "bytes": 3199
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-hosted/media-hosted-evidence/restart/native-client.log",
+      "sha256": "8b4a4765f0877c74ced95b039690efa420253a0117bea7acb0a2a3b63149419e",
+      "bytes": 2625
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-hosted/media-hosted-evidence/restart/native-windows.log",
+      "sha256": "26f1ade7f5194d21b838feb0273ba4385e9ae3eb6c955e087130307b154ca76f",
+      "bytes": 13674
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-hosted/media-hosted-evidence/restart/results.json",
+      "sha256": "2de3a683e9511bdbad047e7815beb453ca4df238c2b91b8080e2884823083a6f",
+      "bytes": 6248
+    },
+    {
+      "path": "C:/Users/HEI/.fastctx/world/conversations/codex-c50c565d/scratch/original-hosted/media-hosted-evidence/restart/SHA256SUMS",
+      "sha256": "55c967dd5e89d975dd5d4dc9224820c0a8acb1cdc2c0a4cdb5f08959abfa1689",
+      "bytes": 251
+    }
+  ],
+  "local_native_executed": false,
+  "compiled": false,
+  "cloud_revalidation": {
+    "status": "pending",
+    "commands": [
+      "python -B scripts/media/cloud_checks.py --bundle build/media-release-clients --output build/media-hosted-evidence",
+      "python -B tests/media/protocol/run_restart_cloud.py --bundle build/media-release-clients --fixtures build/media-clients/native-build/bin --output build/media-hosted-evidence/restart",
+      "SDL_AUDIODRIVER=wasapi python -B scripts/media/cloud_checks.py --bundle build/media-release-clients --output build/media-stereo-zero-evidence/renderer --audio"
+    ],
+    "required_rust_counts": [
+      1,
+      1,
+      12
+    ],
+    "required_modes": [
+      30,
+      60,
+      90,
+      120,
+      144
+    ],
+    "deadline_seconds": 180
+  },
+  "moonlight_constraints_preserved": [
+    "AUTO hardware then software",
+    "full tuple continuous prefix",
+    "active playback isolation",
+    "legal bridge idle wait",
+    "real decoder/Pacer join",
+    "throughput_measured=false",
+    "407 observation/JSON/recovery/frame identity unchanged"
+  ],
+  "report": {
+    "path": "C:/Users/HEI/Desktop/MoFo-Remote(2)/control2/reports/444-windows-native-failures.md",
+    "sha256": "8867639c0ddc1d5ebb0cef2b0871977a0c625c36c650eab747553d6dba8f014c"
+  }
+}

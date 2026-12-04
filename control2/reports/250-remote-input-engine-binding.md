@@ -1,0 +1,9 @@
+# 250：共享自定义输入接入冻结引擎合同
+
+UiAction.SendInput补固定MediaTarget，UiInput增加鼠标按钮、滚轮、相对像素事件。UiInputSender序列发送既有media.input协议，保留media_id/generation，逐批验证schema_version=1及accepted_count完整接受；不修改native或ABI。
+
+只在当前首帧、客户端控制授权和inputEnabled时发送普通输入。观看态拒绝；旧generation输入不会落到新会话。按键/鼠标持有集合仅在实际接收成功后更新，关闭输入后仍能释放此前持有键。部分接收失败会尝试release_all并停止会话，避免卡键。Unicode文本按完整code point切成<=512字节，<=32事件一批。98个RemoteKey物理键名均映射，修饰位、扩展键及NumEnter区分保持。
+
+本地250-input-static.py通过5文件Kotlin AST/LF、98键覆盖、冻结schema及代次/观看/释放检查；Kotlin测试六项直接调用实际UiInputSender和记录Engine，覆盖组合键、代次/观看拒绝、禁用后释放、部分接收、Unicode与Enter区分，待云端运行。UiRuntime多catch仅格式合并以消除tree-sitter解析歧义，无控制流改变。
+
+243会话组件仍在并行完成；主代理在其最终报告后将RemoteInputEvent映射到本合同并挂载双端正式入口。当前提交建立真实输入发送能力，完整UI到远端实际响应待该集成及云端验收。

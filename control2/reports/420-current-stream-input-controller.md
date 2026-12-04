@@ -1,0 +1,20 @@
+# 420：公共当前流控制器与输入代次闸门
+
+状态：实施中。父集成独占temp树oreach-420-current-controller，基线3fe448a0ac2fbef4ee32a7c67818c4ab6b8cf0a7。任务与方案见tasks/420-current-stream-input-controller.md。
+已核真实owner、严格v2合同、输入sender/入队bridge、正式remote挂载与设置入口；开始前diff干净，相关源码index/worktree为LF。
+方案：先冻结目标/完整options，真实status确认后暂停输入，等待在途并释放按键，然后唯一change和绑定原key轮询。输入事件在入队时绑定epoch；源兼容默认关闭，所有实际平台发送点与FFI装齐前保持关闭。状态错误不伪造引擎回执；Applied只接受完整v2证明。默认S0保持，新增独立当前流结果与明确应用动作。
+本机只静态/Python模型。Kotlin/Wasm编译、并发协程回归与媒体等待同SHA云端。
+
+## 实际交付
+
+独占提交e368dc6fe085484b5bd67331af2fa0a0d00fce91已整合为f7a2564，当前组合候选b17192d5a0023e53bc3d5f447234e79a99940af0已推dev。24文件：19份生产文件与5份测试/夹具（其中4份新增）；精确清单及SHA256见父scratch/verify_420.json。新增实际Kotlin目标为CurrentStreamControllerTest 11项、CurrentStreamInputBarrierTest 5项、CurrentStreamInputQueueTest 4项。
+
+父本机执行24份Kotlin Tree-sitter语法、UTF-8/LF、5项源码绑定与异步内存模型、全diff空白检查通过，未执行Kotlin编译。三个新类已追加根required清单；保留旧owner默认零副作用测试。控制器默认enabled=false，平台装配前inputBarrier仍null。
+
+公共实现：首次await前冻结target/attempt/options和request；单笔Mutex；真实status支持与代次核验；输入barrier等待原请求返回，推进epoch，内部ReleaseAll；唯一change和原request轮询；严格真实状态才更新owner；prepare拒绝恢复新输入epoch；提交后超时/缺回执/取消仅停止原目标；停止请求未确认保留可见诊断。外部协程取消正常传播。保存next独立。
+
+正式输入桥入队捕获token，send前在同barrier重核；旧队列丢弃不触发通用stop，新epoch清旧修饰键。两端控制面板出现单独应用当前流动作及真实进度，不改实测统计。枚举新增Current包装已同步共享/预览穷举。
+
+## 下一步真实装配与验收
+
+396/397完成后核所有平台直接media.input发送入口及input排队捕获、生命周期最早retire、初次真实options/target/revision绑定和音量恢复；395/424完成后接同Arc的四adapter及FFI独立路由，以上齐备再显式启用controller。需要同SHA真实Kotlin/Wasm、平台测试、完整S1同批准双切和媒体证据；当前不能将本实现或模型计为实际媒体通过。

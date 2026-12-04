@@ -1,0 +1,7 @@
+# 422：媒体真实失败后续
+
+3fe448a/run46764472828的许可角色失败已修复为84608b7并推送。全树30项SPDX正反例通过；精确新增名单为mode_probe/cloud_main.cpp和stream_observation.cpp，原文件许可标记不变。
+
+旧56cbaae/run46753400524整体failure；Windows-native与WASAPI独立job success，Sunshine编译string_view已9af2b0c修复但同SHA重验待完成；Android ProjectionService.kt:130可空File调用待397交付后核对并修复。旧轮没有完整媒体成功证据。
+
+Ornova73d5bd3/run46763051127已API确认completed/success，Linux/Windows/Android/真实TURN与gate全部success；产物详细取证另行完成。
