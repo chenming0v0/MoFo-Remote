@@ -3,6 +3,18 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.2.0-control2.1-beta.3] - 2026-12-05
+
+### Fixed
+- Windows 退出时自动回收远程会话，并在原生清理异常阻塞时结束进程。
+- 修复旧媒体授权重复回收与同一授权重复启动的问题，重连前释放上一轮会话。
+- 修正 Windows 采集进程的工作目录和媒体事件分页上限。媒体线路可以继续处理 RTSP 建流期间的 UDP 丢包。
+- 启动时初始化已配置的 Tailscale，恢复已有登录状态和设备发现。
+- 远程协助由控制端发起，被控端核对请求方后接受一次。界面显示正在等待被控端接受或准备远程画面。
+
+### Changed
+- Android `versionCode` 提升到 4，可覆盖安装 Beta 2。
+
 ## [0.2.0-control2.1-beta.2] - 2026-12-05
 
 ### Changed
