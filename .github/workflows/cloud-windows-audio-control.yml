@@ -1,10 +1,10 @@
-name: Control2 cloud Windows audio
+name: Control cloud Windows audio
 
 on:
   push:
     branches: [dev]
     paths:
-      - '.github/workflows/cloud-windows-audio-control2.yml'
+      - '.github/workflows/cloud-windows-audio-control.yml'
       - 'scripts/cloud_audio/**'
   workflow_dispatch:
 
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: control2-cloud-audio-${{ github.ref }}
+  group: control-cloud-audio-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -43,6 +43,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: cloud-windows-audio-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/control2-audio-evidence/
+          path: ${{ runner.temp }}/control-audio-evidence/
           if-no-files-found: error
           retention-days: 14

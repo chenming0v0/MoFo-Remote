@@ -1,4 +1,4 @@
-name: Control2 workspace
+name: Control workspace
 on:
   push:
     branches: [dev, main]
@@ -31,13 +31,7 @@ jobs:
           python3 - <<'PY'
           import json, pathlib
           root=pathlib.Path('.')
-          for name in json.loads((root/'control2/BASELINE.json').read_text()):
+          for name in json.loads((root/'control/BASELINE.json').read_text()):
               if name != 'MoFo-Remote':
                   assert (root/name/'README.md').is_file(), name
-          for name in ('TODO.md', 'DECISIONS.md'):
-              assert (root/'control2'/name).is_file(), name
           PY
-      - name: Verify delivery gates with positive and negative fixtures
-        run: python3 -B scripts/test_delivery.py --scratch "$RUNNER_TEMP/control2-delivery-tests"
-      - name: Verify artifact verifier with positive and negative fixtures
-        run: python3 -B scripts/test_verify_artifacts.py

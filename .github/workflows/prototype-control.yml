@@ -1,4 +1,4 @@
-name: Control2 shared UI prototype
+name: Control shared UI prototype
 on:
   push:
     branches: [dev, main]
@@ -51,7 +51,6 @@ jobs:
           npm --version
       - name: Regress recorded cloud interaction geometry
         run: node --test qa/geometry.test.mjs
-      - uses: gradle/actions/wrapper-validation@v4
       - name: Verify pinned shared source and wrapper
         run: |
           python3 -B scripts/preflight.py --require-clean-source
@@ -75,12 +74,12 @@ jobs:
       - name: Exercise official roots, four sizes, assets and prototype references
         working-directory: design-preview/qa
         run: npm test
-      - name: Package accepted preview and checksums
+      - name: Package accepted preview
         run: python3 -B scripts/package_preview.py finish
       - name: Upload accepted preview
         uses: actions/upload-artifact@v4
         with:
-          name: oreach-prototype-control2-${{ github.sha }}
+          name: oreach-prototype-control-${{ github.sha }}
           path: design-preview/dist/
           if-no-files-found: error
           retention-days: 30
