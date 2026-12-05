@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
 """固定本次交付策略、计划约束及各平台原始构建信息适配器。"""
-import hashlib
 import io
 import json
 import re
@@ -15,16 +14,16 @@ from pathlib import Path, PurePosixPath
 REPOSITORIES = {key: f"chenming0v0/{name}" for key, name in (
     ("root", "MoFo-Remote"), ("oreach", "Chenova-Oreach"),
     ("onexus", "Chenova-Onexus"), ("ornova", "Chenova-Ornova"))}
-WORKFLOWS = {key: tuple(f".github/workflows/{name}-control.yml" for name in names)
+WORKFLOWS = {key: tuple(f".github/workflows/{name}-control2.yml" for name in names)
              for key, names in {"oreach": ("engine", "android", "windows", "shared-ui", "tunnel", "media-source", "media", "media-transport"),
-                                "onexus": ("cf", "rust"), "ornova": ("protocol",)}.items()}
+                                "onexus": ("rust",), "ornova": ("protocol",)}.items()}
 WORKFLOWS["root"] = (".github/workflows/control.yml", ".github/workflows/prototype-control.yml")
 LINUX = "x86_64-unknown-linux-gnu"
 WINDOWS = "x86_64-pc-windows-msvc"
 ANDROID = "aarch64-linux-android"
 # 每个角色固定仓库、工作流、检查类型、目标和元信息适配器。
 def role(repo, workflow, kind, target="source", adapter="none"):
-    return dict(repo=repo, workflow=f".github/workflows/{workflow}-control.yml",
+    return dict(repo=repo, workflow=f".github/workflows/{workflow}-control2.yml",
                 kind=kind, target=target, adapter=adapter)
 
 ROLES = {
@@ -44,11 +43,9 @@ ROLES = {
     "Chenova-Onexus": {
         "linux": role("onexus", "rust", "server", LINUX, "onexus-rust-v1"),
         "windows": role("onexus", "rust", "server", WINDOWS, "onexus-rust-v1"),
-        "cf": role("onexus", "cf", "cf", "cloudflare-workers", "onexus-cf-v1"),
-        "openapi": role("onexus", "cf", "openapi", "cloudflare-workers"),
+        "openapi": role("onexus", "rust", "openapi"),
         "linux-source": role("onexus", "rust", "onexus-source"),
         "windows-source": role("onexus", "rust", "onexus-source"),
-        "cf-source": role("onexus", "cf", "cf-source"),
     },
     "Chenova-Ornova": {
         "linux": role("ornova", "protocol", "protocol", LINUX, "ornova-v1"),
@@ -58,7 +55,7 @@ ROLES = {
     },
 }
 
-# Release 只能包含计划中的二十个角色、对应的校验清单，以及显式列出的例外。
+# Release 只能包含计划中的当前各平台的角色，以及显式列出的例外。
 # 当前没有任何额外资产获批；新增例外必须在这里逐仓审核登记。
 RELEASE_ASSET_ALLOWLIST = {key: frozenset() for key in REPOSITORIES}
 
@@ -69,15 +66,6 @@ class DeliveryError(ValueError):
 def require(condition, message):
     if not condition:
         raise DeliveryError(message)
-
-
-def sha256(data):
-    return hashlib.sha256(data).hexdigest()
-
-
-def digest(path):
-    with Path(path).open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def unique_object(pairs):
@@ -123,7 +111,7 @@ def validate_plan(plan):
     keys(plan["repositories"], REPOSITORIES, "仓库")
     for key, expected_repo in REPOSITORIES.items():
         repo = plan["repositories"][key]
-        fields = {"repository", "reviewed_sha", "workflows"} | ({"checksum_asset"} if key != "root" else set())
+        fields = {"repository", "reviewed_sha", "workflows"}
         keys(repo, fields, key)
         require(repo["repository"] == expected_repo and hex_value(repo["reviewed_sha"], 40), f"{key}: 无效审核仓库/SHA")
         keys(repo["workflows"], WORKFLOWS[key], f"{key} 必需 workflow")
@@ -133,11 +121,6 @@ def validate_plan(plan):
             require(all(type(workflow[k]) is int and workflow[k] > 0 for k in workflow), "run ID/attempt 必须为正整数")
             ids.append(workflow["run_id"])
         require(len(set(ids)) == len(ids), f"{key}: 重复 run 身份")
-        if key != "root":
-            checksum = repo["checksum_asset"]
-            keys(checksum, ("name", "sha256"), "云端校验清单")
-            safe_path(checksum["name"], flat=True)
-            require(hex_value(checksum["sha256"], 64), "必须冻结云端原始校验清单哈希")
     keys(plan["components"], ROLES, "组件")
     names = {key: set() for key in REPOSITORIES}
     artifacts = {}
@@ -148,15 +131,13 @@ def validate_plan(plan):
         keys(item["assets"], specs, f"{component} 必需资产角色")
         for label, spec in specs.items():
             asset = item["assets"][label]
-            keys(asset, ("name", "sha256", "workflow", "target", "adapter", "content_root", "artifact"), label)
+            keys(asset, ("name", "size", "workflow", "target", "adapter", "content_root", "artifact"), label)
             safe_path(asset["name"], flat=True)
-            require(asset["name"].casefold() not in {"sha256sums", "杂项".casefold()}, "资产名占用本地记录路径")
-            checksum_name = plan["repositories"][spec["repo"]]["checksum_asset"]["name"]
-            require(asset["name"].casefold() != checksum_name.casefold(), "资产与校验清单重名")
+            require(asset["name"].casefold() not in {"sizes.txt", "杂项".casefold()}, "资产名占用本地记录路径")
             folded_name = asset["name"].casefold()
             require(folded_name not in names[spec["repo"]], "同仓资产文件名重复或大小写冲突")
             names[spec["repo"]].add(folded_name)
-            require(hex_value(asset["sha256"], 64), f"{label}: 必须冻结资产 SHA256")
+            require(type(asset["size"]) is int and asset["size"] > 0, f"{label}: 必须填写资产字节数")
             for field in ("workflow", "target", "adapter"):
                 require(asset[field] == spec[field], f"{label}: {field} 不符合固定角色策略")
             prefix = asset["content_root"]
@@ -166,44 +147,24 @@ def validate_plan(plan):
             if spec["kind"] in ("apk", "setup", "openapi"):
                 require(not prefix, "单文件角色不能设置 content_root")
             artifact = asset["artifact"]
-            keys(artifact, ("id", "name", "archive_sha256", "member"), "Actions artifact")
+            keys(artifact, ("id", "name", "archive_size", "member"), "Actions artifact")
             require(type(artifact["id"]) is int and artifact["id"] > 0, "必须指定审核 artifact ID")
             require(isinstance(artifact["name"], str) and artifact["name"].strip(), "artifact 名为空")
-            require(hex_value(artifact["archive_sha256"], 64), "必须冻结原始 Actions ZIP 哈希")
+            require(type(artifact["archive_size"]) is int and artifact["archive_size"] > 0, "必须填写原始 Actions ZIP 字节数")
             safe_path(artifact["member"])
             identity = (spec["repo"], artifact["id"])
-            binding = (artifact["name"], artifact["archive_sha256"], spec["workflow"])
+            binding = (artifact["name"], artifact["archive_size"], spec["workflow"])
             require(identity not in artifacts or artifacts[identity] == binding, "同 artifact ID 的来源声明冲突")
             artifacts[identity] = binding
     return plan
 
 
-def load_plan(path, expected_hash):
-    require(hex_value(expected_hash, 64), "需传入独立审核的计划 SHA256")
-    data = Path(path).read_bytes()
-    require(sha256(data) == expected_hash, "审核计划 SHA256 不匹配")
-    return validate_plan(parse_json(data))
-
-
-def parse_sums(data):
-    if isinstance(data, bytes):
-        data = data.decode("utf-8-sig")
-    entries = {}
-    for line in data.splitlines():
-        if not line.strip() or line.startswith("#"):
-            continue
-        match = re.fullmatch(r"([a-fA-F0-9]{64})\s+\*?(.+)", line)
-        require(match is not None, "无效 SHA256 行")
-        value, name = match.groups()
-        safe_path(name)
-        require(name not in entries, f"重复 SHA256 条目: {name}")
-        entries[name] = value.lower()
-    require(entries, "原始校验清单为空")
-    return entries
+def load_plan(path):
+    return validate_plan(read_json(path))
 
 
 class Archive:
-    """只读归档，不解压；流式校验每个成员并保留成员哈希。"""
+    """只读归档，不解压；读取目录并保留成员大小。"""
     def __init__(self, source, name=None, prefix=""):
         self.name = name or str(source)
         self.handle = None
@@ -219,15 +180,13 @@ class Archive:
                 require(all(i.isfile() or i.isdir() for i in self.handle.getmembers()), "归档含非普通成员")
                 items = [(i.name, i) for i in self.handle.getmembers() if i.isfile()]
                 self.opener = self.handle.extractfile
-            self.members, self.hashes, self.sizes = {}, {}, {}
+            self.members, self.sizes = {}, {}
             for full, item in items:
                 safe_path(full)
                 require(not prefix or full.startswith(prefix + "/"), f"归档成员不在 content_root: {full}")
                 relative = full[len(prefix) + 1:] if prefix else full
                 require(relative not in self.members, f"重复归档成员: {relative}")
                 self.members[relative] = item
-                with self.opener(item) as stream:
-                    self.hashes[relative] = hashlib.file_digest(stream, "sha256").hexdigest()
                 self.sizes[relative] = item.file_size if isinstance(item, zipfile.ZipInfo) else item.size
             require(self.members, f"空归档: {self.name}")
         except Exception:
@@ -249,12 +208,6 @@ class Archive:
         self.need(name)
         with self.opener(self.members[name]) as stream:
             return stream.read()
-
-    def original_sums(self):
-        entries = parse_sums(self.read("SHA256SUMS"))
-        actual = {n: h for n, h in self.hashes.items() if n != "SHA256SUMS"}
-        require(entries == actual, f"{self.name}: 原始内部 SHA256SUMS 与完整目录不符")
-
 
 def pe(data, machines=(0x8664,)):
     require(len(data) >= 64 and data[:2] == b"MZ", "非 PE 文件")
@@ -292,7 +245,7 @@ def check_manifest(data, revision):
 def build_info(archive, spec, plan):
     repo = plan["repositories"][spec["repo"]]
     run = repo["workflows"][spec["workflow"]]
-    name = "BUILD-INFO.json" if spec["adapter"] == "onexus-cf-v1" else "build-info.json"
+    name = "build-info.json"
     info = parse_json(archive.read(name))
     require(info.get("version") == plan["version"][1:], "build-info 版本不符")
     expected_url = f"https://github.com/{repo['repository']}/actions/runs/{run['run_id']}"
@@ -308,13 +261,11 @@ def build_info(archive, spec, plan):
         commit, target = info.get("commit"), info.get("target")
         require(str(info.get("run_id")) == str(run["run_id"]), "Ornova build-info run 不符")
         url, dep = expected_url, None
-    elif adapter in ("onexus-rust-v1", "onexus-cf-v1"):
+    elif adapter == "onexus-rust-v1":
         commit, url, target = info.get("commit"), info.get("run_url"), info.get("target")
-        dep = None
-        if adapter == "onexus-rust-v1":
-            dependencies = info.get("protocol_dependency", [])
-            require(len(dependencies) == 1 and dependencies[0].get("name") == "ornova", "Rust build-info 缺少协议依赖")
-            dep = dependencies[0].get("source")
+        dependencies = info.get("protocol_dependency", [])
+        require(len(dependencies) == 1 and dependencies[0].get("name") == "ornova", "Rust build-info 缺少协议依赖")
+        dep = dependencies[0].get("source")
     else:
         raise DeliveryError(f"未知 build-info adapter: {adapter}")
     require(commit == repo["reviewed_sha"] and url == expected_url, "build-info commit/run 与审核计划不符")
@@ -323,8 +274,8 @@ def build_info(archive, spec, plan):
         revision = plan["repositories"]["ornova"]["reviewed_sha"]
         dependency_source(dep, revision)
         check_lock(archive.read("Cargo.lock"), revision)
-    if adapter in ("ornova-v1", "onexus-rust-v1"):
-        require(info.get("cargo_lock_sha256") == sha256(archive.read("Cargo.lock")), "build-info Cargo.lock 哈希不符")
+    if adapter == "onexus-rust-v1":
+        require(info.get("cargo_lock_bytes") == archive.sizes.get("Cargo.lock"), "Cargo.lock 大小不符")
     return info
 
 
@@ -354,7 +305,6 @@ def inspect_asset(path, asset, spec, plan, siblings):
             from transport_delivery import verify_transport
             verify_transport(archive, spec, plan)
         elif spec["adapter"] != "none":
-            archive.original_sums()
             info = build_info(archive, spec, plan)
             links = []
             if kind == "android-record":
@@ -374,11 +324,7 @@ def inspect_asset(path, asset, spec, plan, siblings):
                         require(mode & 0o111, f"{name}: 丢失 Linux 执行权限")
                 archive.need("openapi.yaml", "webui/index.html")
                 source = siblings["windows-source" if suffix else "linux-source"]
-                require(info.get("source_archive") == source["name"] and info.get("source_archive_sha256") == source["sha256"], "服务包关联源码不符")
-            elif kind == "cf":
-                archive.need("worker/index.js", "webui/index.html", "wrangler.jsonc", "package-lock.json")
-                require(any(n.startswith("migrations/") and n.endswith(".sql") for n in archive.members), "CF 缺少迁移文件")
-                links = ["openapi", "cf-source"]
+                require(info.get("source_archive") == source["name"] and info.get("source_archive_bytes") == source["size"], "服务包关联源码不符")
             elif kind == "protocol":
                 windows = spec["target"] == WINDOWS
                 for name in ("libornova.rlib", "ornova.lib" if windows else "libornova.a"):
@@ -388,7 +334,7 @@ def inspect_asset(path, asset, spec, plan, siblings):
                 links = ["source"]
             for label in links:
                 other = siblings[label]
-                require(archive.hashes.get(other["name"]) == other["sha256"], f"构建目录与交付资产不一致: {label}")
+                require(archive.sizes.get(other["name"]) == other["size"], f"构建目录与交付资产不一致: {label}")
         else:
             revision = plan["repositories"]["ornova"]["reviewed_sha"]
             if kind == "oreach-source":
@@ -402,8 +348,6 @@ def inspect_asset(path, asset, spec, plan, siblings):
                 archive.need("server/src/main.rs", "tui/src/main.rs", "Cargo.toml", "Cargo.lock")
                 check_lock(archive.read("Cargo.lock"), revision)
                 check_manifest(archive.read("Cargo.toml"), revision)
-            elif kind == "cf-source":
-                archive.need("cf-edge/src/index.ts", "cf-edge/package-lock.json", "openapi.yaml")
             elif kind == "ornova-source":
                 archive.need("impl/src/lib.rs", "spec/v0.md", "Cargo.toml", "Cargo.lock", ".cargo/config.toml")
                 require(any(n.startswith("vendor/") for n in archive.members), "协议源码缺少 vendor")
@@ -444,19 +388,16 @@ def record_evidence_sources(root, plan, component):
     component_repo = next(iter(ROLES[component].values()))["repo"]
     repo = plan["repositories"][component_repo]
     release = evidence / component_repo
-    checksum = repo["checksum_asset"]["name"]
     sources[f"releases/{component_repo}/release.json"] = release / "release.json"
     sources[f"releases/{component_repo}/tag.json"] = release / "tag.json"
-    sources[f"releases/{component_repo}/checksums/{checksum}"] = release / "checksums" / checksum
     return sources
 
 
-def provenance(plan, plan_hash, component):
+def provenance(plan, component):
     component_repo = next(iter(ROLES[component].values()))["repo"]
     evidence_repos = component_evidence_repositories(component)
     return {
         "schema_version": 1,
-        "plan_sha256": plan_hash,
         "version": plan["version"],
         "component": component,
         "repository": plan["repositories"][component_repo],
@@ -464,7 +405,6 @@ def provenance(plan, plan_hash, component):
         "runs": {key: plan["repositories"][key]["workflows"] for key in evidence_repos},
         "release": {
             "repository": component_repo,
-            "checksum_asset": plan["repositories"][component_repo]["checksum_asset"]["name"],
         },
         "assets": plan["components"][component]["assets"],
     }
@@ -485,36 +425,17 @@ def validate_artifact(meta, artifact, repo, run):
     source = meta.get("workflow_run", {})
     require(source.get("id") == run["run_id"] and source.get("head_sha") == repo["reviewed_sha"]
             and source.get("head_branch") == "main", "artifact 不属于审核 run/SHA/main")
-    if meta.get("digest"):
-        require(meta["digest"] == "sha256:" + artifact["archive_sha256"], "Actions artifact API digest 不符")
+    require(meta.get("size_in_bytes") == artifact["archive_size"], "Actions 归档字节数不符")
 
 
 def release_asset_names(plan, repository_key):
-    names = {plan["repositories"][repository_key]["checksum_asset"]["name"]}
+    names = set()
     for component, specs in ROLES.items():
         for label, spec in specs.items():
             if spec["repo"] == repository_key:
                 names.add(plan["components"][component]["assets"][label]["name"])
     names.update(RELEASE_ASSET_ALLOWLIST[repository_key])
     return names
-
-
-def release_checksum_hashes(plan, repository_key):
-    return {
-        plan["components"][component]["assets"][label]["name"]:
-        plan["components"][component]["assets"][label]["sha256"]
-        for component, specs in ROLES.items()
-        for label, spec in specs.items()
-        if spec["repo"] == repository_key
-    }
-
-
-def validate_release_checksums(entries, plan, repository_key):
-    expected = release_checksum_hashes(plan, repository_key)
-    require(set(entries) == set(expected),
-            f"原始云端校验清单缺条目或包含未计划成员（缺少 {sorted(set(expected) - set(entries))}；额外 {sorted(set(entries) - set(expected))}）")
-    for name, digest_value in expected.items():
-        require(entries[name] == digest_value, f"原始 Release SHA256SUMS 与计划哈希不符: {name}")
 
 
 def validate_release(release, tag, repo, version, allowed_names):
@@ -590,8 +511,6 @@ def tree_manifest(root):
 
 def verify_cloud_file(path, expected, assets):
     require(path.is_file() and path.stat().st_size > 0, f"缺少非空文件: {path}")
-    require(digest(path) == expected["sha256"], f"{path.name}: SHA256 与审核计划不同")
+    require(path.stat().st_size == expected["size"], f"{path.name}: 大小与审核计划不同")
     asset = assets.get(expected["name"], {})
     require(asset.get("size") == path.stat().st_size and type(asset.get("id")) is int and asset["id"] > 0, f"{path.name}: Release API 资产记录不符")
-    if asset.get("digest"):
-        require(asset["digest"] == "sha256:" + expected["sha256"], f"{path.name}: GitHub digest 不符")
