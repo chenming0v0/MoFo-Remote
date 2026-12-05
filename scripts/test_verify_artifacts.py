@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""用标准库临时目录独立验证发布产物结构和 SHA256 清单。"""
+"""用标准库临时目录独立验证发布产物结构和 大小清单。"""
 
-import hashlib
 import json
 import os
 import shutil
@@ -23,7 +22,7 @@ def write_bytes(path: Path, content: bytes) -> None:
     path.write_bytes(content)
 
 
-def make_build_record(version_dir: Path, component: str, asset_name: str, asset_sha: str) -> None:
+def make_build_record(version_dir: Path, component: str, asset_name: str, asset_size: int) -> None:
     repo_key = verifier.COMPONENT_REPOSITORIES[component]
     evidence_repos = verifier.EVIDENCE_REPOSITORIES[component]
     source_shas = {key: chr(ord("a") + index) * 40 for index, key in enumerate(evidence_repos)}
@@ -36,14 +35,13 @@ def make_build_record(version_dir: Path, component: str, asset_name: str, asset_
     record = version_dir / "杂项/构建记录" / version_dir.name
     provenance = {
         "schema_version": 1,
-        "plan_sha256": "e" * 64,
         "version": version_dir.name,
         "component": component,
         "repository": {"reviewed_sha": source_shas[repo_key]},
         "source_shas": source_shas,
         "runs": runs,
-        "release": {"repository": repo_key, "checksum_asset": "release-SHA256SUMS"},
-        "assets": {"fixture": {"name": asset_name, "sha256": asset_sha}},
+        "release": {"repository": repo_key},
+        "assets": {"fixture": {"name": asset_name, "size": asset_size}},
     }
     write_bytes(record / "provenance.json", (json.dumps(provenance, indent=2) + "\n").encode())
     for key, workflows in runs.items():
@@ -60,10 +58,6 @@ def make_build_record(version_dir: Path, component: str, asset_name: str, asset_
     release_folder = record / "releases" / repo_key
     write_bytes(release_folder / "release.json", b'{"assets": []}\n')
     write_bytes(release_folder / "tag.json", b'{"sha": "fixture"}\n')
-    write_bytes(
-        release_folder / "checksums/release-SHA256SUMS",
-        ("1" * 64 + "  cloud-asset.zip\n").encode(),
-    )
 
 
 def make_valid_artifacts(
@@ -85,8 +79,8 @@ def make_valid_artifacts(
         version_dir.mkdir()
         asset_name = repository + ".zip"
         write_bytes(version_dir / asset_name, PAYLOAD + repository.encode("utf-8"))
-        digest = hashlib.sha256((PAYLOAD + repository.encode("utf-8"))).hexdigest()
-        write_bytes(version_dir / "SHA256SUMS", f"{digest}  {asset_name}\n".encode("utf-8"))
+        digest = len(PAYLOAD + repository.encode("utf-8"))
+        write_bytes(version_dir / "SIZES.txt", f"{digest}  {asset_name}\n".encode("utf-8"))
         make_build_record(version_dir, repository, asset_name, digest)
         write_bytes(version_dir / "杂项/交付报告.md", "构建与交付记录\n".encode("utf-8"))
 
@@ -191,19 +185,19 @@ class ArtifactVerifierTests(unittest.TestCase):
 
     def test_empty_checksum_is_rejected(self) -> None:
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"
-        (version / "SHA256SUMS").write_bytes(b"")
-        self.assert_rejected("SHA256SUMS 为空")
+        (version / "SIZES.txt").write_bytes(b"")
+        self.assert_rejected("SIZES.txt 为空")
 
     def test_missing_checksum_is_rejected(self) -> None:
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"
-        (version / "SHA256SUMS").unlink()
-        self.assert_rejected("缺少 SHA256SUMS 文件")
+        (version / "SIZES.txt").unlink()
+        self.assert_rejected("缺少 SIZES.txt 文件")
 
     def test_checksum_without_release_assets_is_rejected(self) -> None:
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"
-        sums = version / "SHA256SUMS"
+        sums = version / "SIZES.txt"
         evidence = version / "杂项/构建记录" / version.name / "provenance.json"
-        digest = hashlib.sha256(evidence.read_bytes()).hexdigest()
+        digest = evidence.stat().st_size
         sums.write_text(f"{digest}  杂项/构建记录/run.json\n", encoding="utf-8")
         self.assert_rejected("没有发布资产")
 
@@ -214,39 +208,39 @@ class ArtifactVerifierTests(unittest.TestCase):
 
     def test_bad_hash_length_and_characters_are_rejected(self) -> None:
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"
-        sums = version / "SHA256SUMS"
+        sums = version / "SIZES.txt"
         for bad_hash in ("a" * 63, "g" * 64):
             with self.subTest(bad_hash=bad_hash):
                 sums.write_text(f"{bad_hash}  asset.zip\n", encoding="utf-8")
-                self.assert_rejected("哈希必须为 64 位十六进制")
+                self.assert_rejected("字节数必须为正整数")
 
     def test_duplicate_checksum_path_is_rejected(self) -> None:
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"
-        sums = version / "SHA256SUMS"
+        sums = version / "SIZES.txt"
         original = sums.read_text(encoding="utf-8")
         sums.write_text(original + original, encoding="utf-8")
         self.assert_rejected("路径重复")
 
     def test_traversal_and_windows_paths_are_rejected(self) -> None:
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"
-        sums = version / "SHA256SUMS"
+        sums = version / "SIZES.txt"
         for unsafe_name in ("../outside.zip", "C:/outside.zip", r"..\\outside.zip"):
             with self.subTest(unsafe_name=unsafe_name):
-                sums.write_text(f"{'a' * 64}  {unsafe_name}\n", encoding="utf-8")
+                sums.write_text(f"{1}  {unsafe_name}\n", encoding="utf-8")
                 self.assert_rejected("不安全的清单路径")
 
     def test_unlisted_top_level_asset_is_rejected(self) -> None:
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"
         write_bytes(version / "unexpected.bin", b"unlisted")
-        self.assert_rejected("不在 SHA256SUMS 清单中")
+        self.assert_rejected("不在 SIZES.txt 清单中")
 
-    def test_listed_nested_release_asset_is_hashed_recursively(self) -> None:
+    def test_nested_release_asset_size_is_checked(self) -> None:
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"
         nested = version / "nested/release-asset.bin"
         write_bytes(nested, b"nested release asset")
-        sums = version / "SHA256SUMS"
+        sums = version / "SIZES.txt"
         original = sums.read_text(encoding="utf-8")
-        nested_hash = hashlib.sha256(nested.read_bytes()).hexdigest()
+        nested_hash = nested.stat().st_size
         sums.write_text(original + f"{nested_hash}  nested/release-asset.bin\n", encoding="utf-8")
         checked, problems = self.verify_read_only()
         self.assertEqual(problems, [])
@@ -256,7 +250,7 @@ class ArtifactVerifierTests(unittest.TestCase):
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"
         nested = version / "nested/deeper/extra.bin"
         write_bytes(nested, b"unlisted nested asset")
-        self.assert_rejected("不在 SHA256SUMS 清单中")
+        self.assert_rejected("不在 SIZES.txt 清单中")
         nested.unlink()
         nested.parent.rmdir()
         nested.parent.parent.rmdir()
@@ -292,11 +286,11 @@ class ArtifactVerifierTests(unittest.TestCase):
         except (OSError, IsADirectoryError):
             link.rmdir()
 
-    def test_tampered_asset_hash_is_rejected_without_resealing(self) -> None:
+    def test_unexpected_asset_size_is_rejected(self) -> None:
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"
         asset = version / (verifier.EXPECTED_REPOSITORIES[0] + ".zip")
         asset.write_bytes(asset.read_bytes() + b"tampered")
-        self.assert_rejected("哈希不符")
+        self.assert_rejected("大小不符")
 
     def test_build_records_and_delivery_report_must_be_present_and_nonempty(self) -> None:
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"

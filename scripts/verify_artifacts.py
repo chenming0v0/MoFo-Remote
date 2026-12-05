@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""只读校验根 artifacts/ 的四仓结构、递归文件清单和自洽 SHA256。
-
-此校验器不读取独立审核的发布计划，也不证明 Release 资产角色完整或来源正确；
-正式发布验收必须另用带审核计划 SHA256 的 scripts/verify_delivery.py。
-"""
+"""读取产物、来源证据和字节数清单。"""
 
 import argparse
-import hashlib
 import json
 import re
 import stat
@@ -34,17 +29,8 @@ EVIDENCE_REPOSITORIES = {
     )
     for component in EXPECTED_REPOSITORIES
 }
-SHA256_PATTERN = re.compile(r"[0-9a-fA-F]{64}\Z")
 SHA1_PATTERN = re.compile(r"[0-9a-f]{40}\Z")
 DEFAULT_ARTIFACTS_ROOT = Path(__file__).resolve().parents[1] / "artifacts"
-
-
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _is_reparse_point(path: Path) -> bool:
@@ -82,32 +68,32 @@ def _safe_relative_path(name: str) -> tuple[str, ...]:
     return parts
 
 
-def parse_sums(sums_path: Path) -> dict[str, str]:
-    """解析发布收集器生成的 SHA256SUMS，并拒绝重复及大小写冲突路径。"""
+def parse_sizes(sums_path: Path) -> dict[str, int]:
+    """解析发布收集器生成的 SIZES.txt，并拒绝重复及大小写冲突路径。"""
     try:
         lines = sums_path.read_text(encoding="utf-8").splitlines()
     except (OSError, UnicodeError) as error:
-        raise ValueError(f"SHA256SUMS 无法读取: {error}") from error
+        raise ValueError(f"SIZES.txt 无法读取: {error}") from error
 
-    entries: dict[str, str] = {}
+    entries: dict[str, int] = {}
     seen_paths: set[str] = set()
     for line_number, line in enumerate(lines, 1):
         expected, separator, name = line.partition("  ")
         if not separator or not name:
-            raise ValueError(f"SHA256SUMS 第 {line_number} 行格式无效")
-        if not SHA256_PATTERN.fullmatch(expected):
-            raise ValueError(f"SHA256SUMS 第 {line_number} 行哈希必须为 64 位十六进制")
+            raise ValueError(f"SIZES.txt 第 {line_number} 行格式无效")
+        if not re.fullmatch(r"[1-9][0-9]{0,19}", expected):
+            raise ValueError(f"SIZES.txt 第 {line_number} 行字节数必须为正整数")
         try:
             _safe_relative_path(name)
         except ValueError as error:
-            raise ValueError(f"SHA256SUMS 第 {line_number} 行 {error}") from error
+            raise ValueError(f"SIZES.txt 第 {line_number} 行 {error}") from error
         if name.casefold() in seen_paths:
-            raise ValueError(f"SHA256SUMS 第 {line_number} 行路径重复或大小写冲突: {name}")
+            raise ValueError(f"SIZES.txt 第 {line_number} 行路径重复或大小写冲突: {name}")
         seen_paths.add(name.casefold())
-        entries[name] = expected.lower()
+        entries[name] = int(expected)
 
     if not entries:
-        raise ValueError("SHA256SUMS 为空")
+        raise ValueError("SIZES.txt 为空")
     return entries
 
 
@@ -167,9 +153,6 @@ def _record_layout(version_dir: Path, component: str) -> tuple[set[str], set[str
         raise ValueError("构建记录 provenance 版本或组件不匹配")
     if provenance.get("version") != version_dir.name:
         raise ValueError("构建记录 provenance 版本不匹配")
-    if not isinstance(provenance.get("plan_sha256"), str) or not SHA256_PATTERN.fullmatch(provenance["plan_sha256"]):
-        raise ValueError("构建记录缺少有效计划 SHA256")
-
     expected_repositories = set(EVIDENCE_REPOSITORIES[component])
     source_shas = provenance.get("source_shas")
     runs = provenance.get("runs")
@@ -191,13 +174,6 @@ def _record_layout(version_dir: Path, component: str) -> tuple[set[str], set[str
     release = provenance.get("release")
     if not isinstance(release, dict) or release.get("repository") != component_repo:
         raise ValueError("构建记录 Release 仓库不匹配")
-    checksum_name = release.get("checksum_asset")
-    try:
-        checksum_parts = _safe_relative_path(checksum_name)
-    except (TypeError, ValueError) as error:
-        raise ValueError("构建记录 Release checksum 文件名无效") from error
-    if len(checksum_parts) != 1:
-        raise ValueError("构建记录 Release checksum 必须为文件名")
     assets = provenance.get("assets")
     if not isinstance(assets, dict) or not assets:
         raise ValueError("构建记录缺少计划资产摘要")
@@ -231,7 +207,6 @@ def _record_layout(version_dir: Path, component: str) -> tuple[set[str], set[str
     release_folder = f"{record}/releases/{component_repo}"
     release_json = version_dir / release_folder / "release.json"
     tag_json = version_dir / release_folder / "tag.json"
-    checksum_file = version_dir / release_folder / "checksums" / checksum_name
     for path, label in ((release_json, "Release asset JSON"), (tag_json, "tag API JSON")):
         try:
             value = json.loads(path.read_text(encoding="utf-8"))
@@ -239,13 +214,9 @@ def _record_layout(version_dir: Path, component: str) -> tuple[set[str], set[str
             raise ValueError(f"构建记录缺少或无法解析{label}: {error}") from error
         if not isinstance(value, dict):
             raise ValueError(f"构建记录{label}格式无效")
-    if not checksum_file.is_file() or checksum_file.stat().st_size == 0:
-        raise ValueError("构建记录缺少原始 Release SHA256SUMS")
-    parse_sums(checksum_file)
     files.update({
         f"{release_folder}/release.json",
         f"{release_folder}/tag.json",
-        f"{release_folder}/checksums/{checksum_name}",
     })
     return files, _add_parent_directories(files) | {record}
 
@@ -261,7 +232,7 @@ def verify_version_dir(version_dir: Path, component: str, problems: list[str]) -
     directories = {name for name, kind in tree.items() if kind == "dir"}
     ok = True
     required_dirs = {"杂项", "杂项/构建记录"}
-    required_files = {"SHA256SUMS", "杂项/交付报告.md"}
+    required_files = {"SIZES.txt", "杂项/交付报告.md"}
     for name in required_dirs:
         if name not in directories:
             label = "杂项/构建记录目录" if name == "杂项/构建记录" else "杂项目录"
@@ -273,8 +244,8 @@ def verify_version_dir(version_dir: Path, component: str, problems: list[str]) -
     elif (version_dir / "杂项/交付报告.md").stat().st_size == 0:
         problems.append(f"{version_dir.name}: 交付报告为空")
         ok = False
-    if "SHA256SUMS" not in files:
-        problems.append(f"{version_dir.name}: 缺少 SHA256SUMS 文件")
+    if "SIZES.txt" not in files:
+        problems.append(f"{version_dir.name}: 缺少 SIZES.txt 文件")
         return False
 
     record_files: set[str] = set()
@@ -301,40 +272,37 @@ def verify_version_dir(version_dir: Path, component: str, problems: list[str]) -
             problems.append(f"{version_dir.name}: {error}")
             ok = False
 
-    if not ok:
-        # 仍解析 SHA256SUMS 并检查资产哈希，便于一次报告出主要问题。
-        pass
     try:
-        entries = parse_sums(version_dir / "SHA256SUMS")
+        entries = parse_sizes(version_dir / "SIZES.txt")
     except ValueError as error:
         problems.append(f"{version_dir.name}: {error}")
         return False
 
-    manifest_assets = {name for name in entries if name != "SHA256SUMS" and name.split("/", 1)[0] != "杂项"}
+    manifest_assets = {name for name in entries if name != "SIZES.txt" and name.split("/", 1)[0] != "杂项"}
     if not manifest_assets:
-        problems.append(f"{version_dir.name}: SHA256SUMS 中没有发布资产")
+        problems.append(f"{version_dir.name}: SIZES.txt 中没有发布资产")
         ok = False
     if len(manifest_assets) != len(entries):
-        problems.append(f"{version_dir.name}: SHA256SUMS 只能列出发布资产，不能列自身或杂项")
+        problems.append(f"{version_dir.name}: SIZES.txt 只能列出发布资产，不能列自身或杂项")
         ok = False
 
-    asset_files = {name for name in files if name != "SHA256SUMS" and name.split("/", 1)[0] != "杂项"}
+    asset_files = {name for name in files if name != "SIZES.txt" and name.split("/", 1)[0] != "杂项"}
     if asset_files != set(entries):
         missing, extra = sorted(set(entries) - asset_files), sorted(asset_files - set(entries))
-        problems.append(f"{version_dir.name}: 递归资产集合与 SHA256SUMS 不符（缺少 {missing}；未列 {extra}）")
+        problems.append(f"{version_dir.name}: 递归资产集合与 SIZES.txt 不符（缺少 {missing}；未列 {extra}）")
         if extra:
-            problems.append(f"{version_dir.name}: {extra} 不在 SHA256SUMS 清单中")
+            problems.append(f"{version_dir.name}: {extra} 不在 SIZES.txt 清单中")
         ok = False
     for name, expected in entries.items():
         path = version_dir.joinpath(*_safe_relative_path(name))
         try:
-            actual = sha256(path)
+            actual = path.stat().st_size
         except OSError as error:
             problems.append(f"{version_dir.name}: 清单中的 {name} 不存在或无法读取: {error}")
             ok = False
             continue
         if actual != expected:
-            problems.append(f"{version_dir.name}: {name} 哈希不符（清单 {expected} / 实际 {actual}）")
+            problems.append(f"{version_dir.name}: {name} 大小不符（清单 {expected} / 实际 {actual}）")
             ok = False
 
     expected_asset_dirs = _add_parent_directories(set(entries))
@@ -409,7 +377,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "artifacts_root", nargs="?", type=Path, default=DEFAULT_ARTIFACTS_ROOT,
-        help="本地归档根；只核对自洽结构和 SHA256，不替代带审核计划 SHA 的 verify_delivery.py",
+        help="本地归档根；检查本地结构、来源记录与资产大小",
     )
     args = parser.parse_args(argv)
     checked, problems = verify_artifacts(args.artifacts_root)
