@@ -16,10 +16,10 @@ class DemoEnginePort(scenario: String, private val platform: String) : EnginePor
     private val tunnel = DemoTailscale(scenario)
     private val routes = DemoRoutes(control, tunnel)
     private val tailnet = DemoTailnetMedia(tunnel, scenario)
-    internal val mediaPlatform = DemoMediaPlatform(tailnet, DemoPreconnectConfiguration(scenario))
+    private val connection = DemoConnection(scenario, control, routes, tailnet)
+    internal val mediaPlatform = DemoMediaPlatform(tailnet, DemoPreconnectConfiguration(scenario), connection::assistanceAuthorized)
     internal val demoPeerRequest get() = tailnet.pendingPeerRequest
     internal fun decideAsDemoPeer(id: String, accept: Boolean) = tailnet.decideAsDemoPeer(id, accept)
-    private val connection = DemoConnection(scenario, control, routes, tailnet)
 
     override suspend fun request(operation: String, payload: String): String {
         val input = Json.parseToJsonElement(payload) as? JsonObject ?: throw InputFailure("invalid_input")
@@ -28,7 +28,7 @@ class DemoEnginePort(scenario: String, private val platform: String) : EnginePor
             val result = when (operation) {
                 "info" -> { input.fields(emptySet()); info() }
                 "backend" -> backend.request(input)
-                "control_plane" -> control.request(input).also { connection.controlResult(input, it) }
+                "control_plane" -> if (input.text("op") == "assist") connection.assist(input) else control.request(input).also { connection.controlResult(input, it) }
                 "routes" -> routes.discover(input)
                 "tailnet_media" -> tailnet.request(input)
                 "tailscale" -> tunnel.request(input).also {

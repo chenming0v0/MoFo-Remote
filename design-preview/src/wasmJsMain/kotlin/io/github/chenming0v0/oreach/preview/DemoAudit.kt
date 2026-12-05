@@ -19,7 +19,7 @@ internal fun publishCall(operation: String, input: JsonObject, result: JsonObjec
 }
 private fun sanitize(value: JsonElement): JsonElement = when (value) {
     is JsonObject -> JsonObject(value.mapValues { (key, item) ->
-        if (key in setOf("token", "access_token", "device_token", "password", "auth_key", "invite", "message", "admission_secret")) JsonPrimitive("[redacted]") else sanitize(item)
+        if (key in setOf("token", "access_token", "device_token", "password", "auth_key", "invite", "message", "admission_secret", "verification_code", "target_device_code")) JsonPrimitive("[redacted]") else sanitize(item)
     })
     is JsonArray -> JsonArray(value.map(::sanitize))
     else -> value
