@@ -1,0 +1,3 @@
+# ripgrep 搜索忽略（独立于 .gitignore，带 --no-ignore-vcs 的搜索同样生效）
+control/tasks/
+control/reports/
