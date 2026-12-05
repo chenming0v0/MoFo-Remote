@@ -46,7 +46,7 @@ internal class DemoControlPlane(private val backend: DemoBackend, private val pl
         delay(80)
         val op = input.text("op")
         if (op == "register") {
-            input.fields(setOf("op", "source", "token", "display_name", "platform"))
+            input.fields(setOf("op", "source", "token", "display_name", "platform"), setOf("same_account_host"))
             val profile = source(input.obj("source"))
             backend.authorize(profile, input.text("token"))
             val local = LocalDevice(input.text("display_name"), input.text("platform")).checked()

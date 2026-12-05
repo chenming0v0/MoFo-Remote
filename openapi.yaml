@@ -650,7 +650,7 @@ paths:
     get:
       operationId: get_device
       summary: 读取设备身份与在线状态
-      description: 仅本账号可见，公钥材料随身份返回；未知 ID 与他人 ID 都为 404。公钥用于显示/核对，不能静默覆盖客户端既有配对绑定；该接口不返回私网或公网坐标。
+      description: 仅本账号可见，公钥材料随身份返回；未知 ID 与他人 ID 都为 404。客户端验证公钥与设备 ID 的绑定；该接口不返回私网或公网坐标。
       tags:
       - devices
       security:
@@ -856,7 +856,7 @@ paths:
     post:
       operationId: create_session
       summary: 向本账号目标设备申请会话
-      description: 发起端使用设备令牌。target_device_id 与 target_device_code 必须二选一；设备 ID 仅允许同账号查找，短码支持跨账号。目标必须为另一台在线且接受连接的设备。同账号免配对密码，跨账号必须验证 pairing_password，错误凭据返回401。创建时直接 accepted 并返回准入材料、通知双方，无需目标确认。准入60秒，协调120秒；媒体初始双方租约120秒，绝对上限8小时。设备保留会话上限400，发起账号上限2000。权限从创建到终态固定；重试不生成新准入材料。
+      description: 发起端使用设备令牌。target_device_id 与 target_device_code 必须二选一；设备 ID 仅允许同账号查找，协助请求同时填写目标用户名 target_username 与目标设备的十位验证码 target_device_code。目标必须为另一台在线且接受连接的设备。服务器按用户名和当前设备验证码匹配同一台设备，任一项错误均返回 401。创建时直接 accepted 并返回准入材料、通知双方，无需目标确认。准入60秒，协调120秒；媒体初始双方租约120秒，绝对上限8小时。设备保留会话上限400，发起账号上限2000。权限从创建到终态固定；重试不生成新准入材料。
       tags:
       - signaling
       security:
@@ -1956,7 +1956,7 @@ components:
               value:
                 device:
                   device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-                  device_code: 7A31C90F2D
+                  verification_code: 7A31C90F2D
                   display_name: 我的 Windows 电脑
                   platform: windows
                   identity_key:
@@ -1968,7 +1968,6 @@ components:
                   lease_expires_at: 1795910400
                   created_at: 1795910400
                 device_token: d1_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8
-                pairing_password: Link-Pair.7xy
                 expires_at: 1798502400
     DeviceListResponse:
       description: 成功返回 DeviceList。
@@ -1987,7 +1986,7 @@ components:
               value:
                 items:
                 - device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-                  device_code: 7A31C90F2D
+                  verification_code: 7A31C90F2D
                   display_name: 我的 Windows 电脑
                   platform: windows
                   identity_key:
@@ -2014,7 +2013,7 @@ components:
               summary: 格式示例
               value:
                 device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-                device_code: 7A31C90F2D
+                verification_code: 7A31C90F2D
                 display_name: 我的 Windows 电脑
                 platform: windows
                 identity_key:
@@ -2498,19 +2497,10 @@ components:
       - Example-only-password-42
     DeviceCode:
       type: string
-      description: 十位大写字母数字设备码，用于输入和查找；不替代公钥派生 device_id。
+      description: 设备所属账号可读取的十位大写字母数字验证码。协助方同时提交该账号的用户名。
       pattern: '^[A-Z0-9]{10}$'
       minLength: 10
       maxLength: 10
-    PairingPassword:
-      type: string
-      description: 配对密码为 12–128 个 Unicode 字符，至少包含 ASCII 大写、小写字母和特殊字符（如 .、!）；按 UTF-8 原样处理，不 trim；禁止日志记录。
-      format: password
-      minLength: 12
-      maxLength: 128
-      pattern: '^(?=[\s\S]*[A-Z])(?=[\s\S]*[a-z])(?=[\s\S]*[\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E])[\s\S]*$'
-      examples:
-      - Link-Pair.7xy
     DisplayName:
       type: string
       description: 最多 64 个 Unicode 字符，且 UTF-8 编码最多 128 字节；字节限额由运行时校验。
@@ -2853,7 +2843,7 @@ components:
       additionalProperties: false
       required:
       - device_id
-      - device_code
+      - verification_code
       - display_name
       - platform
       - identity_key
@@ -2864,7 +2854,7 @@ components:
       properties:
         device_id:
           $ref: '#/components/schemas/DeviceId'
-        device_code:
+        verification_code:
           $ref: '#/components/schemas/DeviceCode'
         display_name:
           $ref: '#/components/schemas/DisplayName'
@@ -2885,10 +2875,10 @@ components:
           $ref: '#/components/schemas/Timestamp'
         created_at:
           $ref: '#/components/schemas/Timestamp'
-      description: 仅本账号可见；没有 IP、端口或候选地址字段。公钥不可原地更新；换钥创建新 device_id，端点重新确认配对信任。
+      description: 仅本账号可见；没有 IP、端口或候选地址字段。公钥不可原地更新；换钥创建新 device_id，端点按新身份重新验证连接。
       examples:
       - device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-        device_code: 7A31C90F2D
+        verification_code: 7A31C90F2D
         display_name: 我的 Windows 电脑
         platform: windows
         identity_key:
@@ -2905,7 +2895,6 @@ components:
       required:
       - device
       - device_token
-      - pairing_password
       - expires_at
       properties:
         device:
@@ -2914,15 +2903,12 @@ components:
           type: string
           description: d1_ 加 32 字节随机 base64url；新发令牌即时替换本设备旧令牌。
           pattern: ^d1_[A-Za-z0-9_-]{43}$
-        pairing_password:
-          $ref: '#/components/schemas/PairingPassword'
-          description: 仅设备注册或恢复时返回的随机配对密码；服务器只保存强哈希。
         expires_at:
           $ref: '#/components/schemas/Timestamp'
       examples:
       - device:
           device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-          device_code: 7A31C90F2D
+          verification_code: 7A31C90F2D
           display_name: 我的 Windows 电脑
           platform: windows
           identity_key:
@@ -2934,7 +2920,6 @@ components:
           lease_expires_at: 1795910400
           created_at: 1795910400
         device_token: d1_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8
-        pairing_password: Link-Pair.7xy
         expires_at: 1798502400
     UpdateDeviceRequest:
       type: object
@@ -2944,12 +2929,8 @@ components:
       properties:
         display_name:
           $ref: '#/components/schemas/DisplayName'
-        pairing_password:
-          $ref: '#/components/schemas/PairingPassword'
-          description: 设置后立即替换旧配对密码；省略时保留旧配对密码。
       examples:
       - display_name: 家里的电脑
-        pairing_password: Link-Pair.7xy
     DeviceList:
       type: object
       additionalProperties: false
@@ -2966,7 +2947,7 @@ components:
       examples:
       - items:
         - device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-          device_code: 7A31C90F2D
+          verification_code: 7A31C90F2D
           display_name: 我的 Windows 电脑
           platform: windows
           identity_key:
@@ -3023,7 +3004,7 @@ components:
       enum:
       - diagnostic_echo
       - media_session
-      description: 每个会话只绑定一种权限，创建后不可修改。diagnostic_echo 只允许诊断；media_session 需目标明确批准，端侧以同一 grant 执行 ornova/0.2 的业务授权。旧数据库记录迁移为 diagnostic_echo；新建请求必须显式填写。
+      description: 每个会话只绑定一种权限，创建后不可修改。diagnostic_echo 只允许诊断；media_session 在同账号或账号与设备验证码验证成功后授权，端侧以同一 grant 执行 ornova/0.2 的业务授权。旧数据库记录迁移为 diagnostic_echo；新建请求必须显式填写。
       examples:
       - diagnostic_echo
       - media_session
@@ -3039,20 +3020,29 @@ components:
           description: 同账号设备可使用列表中的公钥派生身份 ID。
         target_device_code:
           $ref: '#/components/schemas/DeviceCode'
-          description: 跨账号连接时填写；同账号也可用短码。
-        pairing_password:
-          $ref: '#/components/schemas/PairingPassword'
-          description: 跨账号连接时必填；同账号设备不需要配对密码。
+          description: 协助时填写目标设备当前的验证码。
+        target_username:
+          $ref: '#/components/schemas/Username'
+          description: 验证码所属设备的登录用户名。
         wire_version:
           $ref: '#/components/schemas/WireVersion'
         requested_grant:
           $ref: '#/components/schemas/SessionGrant'
+      oneOf:
+      - required: [target_device_id]
+        not:
+          anyOf:
+          - required: [target_username]
+          - required: [target_device_code]
+      - required: [target_username, target_device_code]
+        not:
+          required: [target_device_id]
       examples:
       - target_device_id: 0082c9b79ef62eda7ad1e1963557216b6047fed20d251bd1e47ec2731ace205b
         wire_version: ornova/0.2
         requested_grant: diagnostic_echo
-      - target_device_code: A20F31B7CC
-        pairing_password: Link-Pair.7xy
+      - target_username: partner_01
+        target_device_code: A20F31B7CC
         wire_version: ornova/0.2
         requested_grant: media_session
     SessionPeer:
@@ -3258,6 +3248,10 @@ components:
           $ref: '#/components/schemas/SessionPeer'
         wire_version:
           $ref: '#/components/schemas/WireVersion'
+        authorization_method:
+          type: string
+          enum: [account_device_code]
+          description: 服务器已核对目标用户名与当前设备验证码时返回。
         requested_grant:
           $ref: '#/components/schemas/SessionGrant'
         state:
@@ -3297,7 +3291,7 @@ components:
           description: accepted快照返回的固定候选交换截止时间，批准时刻+120，续租不修改；旧库已批准记录使用原expires_at。
         media_lease:
           $ref: '#/components/schemas/MediaSessionLease'
-      description: 新会话经同账号身份或跨账号配对凭据验证后立即accepted，无需目标设备点击确认。历史pending会话最长60秒，仍可由目标设备批准或拒绝。诊断accepted固定120秒；新批准媒体初始双方租约120秒，经PUT lease共同续租，绝对上限8小时。admission仅在accepted且原60秒准入仍有效时返回；candidate_sets仅在accepted且coordination_expires_at未过期时返回，滤去过期候选。媒体租约可以长于协调窗口，不能因此重用旧准入建立新连接。终态省略admission/candidate_sets/media_lease/coordination_expires_at，记录保留300秒。accepted仅证明授权批准，不证明媒体连接成功。candidate_sets每个device_id必须属于本会话且不重复。requested_grant从创建到终态固定，快照/分页/邮箱一致；诊断不能升级媒体。客户端收到终态或设备撤销立即取消授权与连接；失联按最后确认expires_at停止。旧数据库记录不被自动延长，无media_lease的旧accepted媒体必须新建并批准才可续租。
+      description: 新会话经同账号身份或目标账号和设备验证码验证后立即accepted，无需目标设备点击确认。历史pending会话最长60秒，仍可由目标设备批准或拒绝。诊断accepted固定120秒；新批准媒体初始双方租约120秒，经PUT lease共同续租，绝对上限8小时。admission仅在accepted且原60秒准入仍有效时返回；candidate_sets仅在accepted且coordination_expires_at未过期时返回，滤去过期候选。媒体租约可以长于协调窗口，不能因此重用旧准入建立新连接。终态省略admission/candidate_sets/media_lease/coordination_expires_at，记录保留300秒。accepted仅证明授权批准，不证明媒体连接成功。candidate_sets每个device_id必须属于本会话且不重复。requested_grant从创建到终态固定，快照/分页/邮箱一致；诊断不能升级媒体。客户端收到终态或设备撤销立即取消授权与连接；失联按最后确认expires_at停止。旧数据库记录不被自动延长，无media_lease的旧accepted媒体必须新建并批准才可续租。
       examples:
       - session_id: 1123456789abcdef0123456789abcdef
         initiator:
