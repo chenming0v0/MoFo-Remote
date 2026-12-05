@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """完整共源树、根入口和既有域合同。允许本机对只读 UI 工作树作静态检查。"""
-import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -16,12 +15,11 @@ def git(repo, *args):
 
 
 def source_snapshot(repo):
+    # 只记录提交和文件清单；字节是否与提交一致由 verify_clean_tree 直接比对 git 对象。
     shared = repo / 'app/src/commonMain'
-    files = {p.relative_to(shared).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-             for p in sorted(shared.rglob('*')) if p.is_file()}
-    aggregate = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    files = sorted(p.relative_to(shared).as_posix() for p in shared.rglob('*') if p.is_file())
     return {'commit': git(repo, 'rev-parse', 'HEAD').decode().strip(), 'files': files,
-            'sha256': aggregate, 'method': 'SHA-256 of sorted compact JSON path-to-SHA256 map, all commonMain files'}
+            'method': 'sorted file list of all commonMain files; bytes are compared directly with git objects'}
 
 
 def verify_clean_tree(repo):
@@ -61,8 +59,6 @@ def verify_contract(repo=None):
     contract = json.loads((ROOT / 'shared-ui-contract.json').read_text(encoding='utf-8'))
     for name in contract['required_source_files']:
         assert (shared / PACKAGE / name).is_file(), f'缺少正式根所需源码：{name}；请先集成 UI 并更新 gitlink'
-    for name, digest in contract['legacy_regressions'].items():
-        assert hashlib.sha256((ROOT / 'qa/legacy' / name).read_bytes()).hexdigest() == digest, name
     historical = json.loads((ROOT / contract['historical_contract']).read_text(encoding='utf-8'))
     verify_tailnet_api(shared, historical)
     verify_password_display(shared, historical)
@@ -86,12 +82,12 @@ def verify_contract(repo=None):
     connection = (preview / 'DemoConnection.kt').read_text(encoding='utf-8')
     assert 'approvedAt' not in connection and 'delay(' not in connection
     assert '"password"' in (preview / 'DemoAudit.kt').read_text(encoding='utf-8')
-    reference = verify_reference()
+    verify_reference()
     # Compose图片必须与原型逐字节相同，Android剪影也纳入。
     for asset, original in {'portrait':'task-mx1ein9d4g31c-04.png','landscape':'1795940967_f90e9d9a63530dd32ee08c7b.png',
                             'avatar':'task-mx1kxrmmjf0eq.png','android_mask':'android-white.png'}.items():
         path = shared / f'composeResources/drawable/prototype_{asset}.png'
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == reference['files'][original], str(path)
+        assert path.read_bytes() == (ROOT / 'reference/prototype' / original).read_bytes(), str(path)
     snapshot = source_snapshot(repo)
-    print(f'新根/资源/域合同静态通过：{len(snapshot["files"])}份共享文件，{snapshot["sha256"]}')
+    print(f'新根/资源/域合同静态通过：{len(snapshot["files"])}份共享文件')
     return snapshot

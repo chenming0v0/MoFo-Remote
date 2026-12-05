@@ -8,7 +8,7 @@ import signal
 import subprocess
 import time
 from pathlib import Path
-from root_state_regression_evidence import TEST_CLASS, TASK, require, save_json, sha256, verify_phase
+from root_state_regression_evidence import TEST_CLASS, TASK, require, save_json, verify_phase
 from root_state_regression_source import load_context, mutate, prepare, restore
 
 # Gradle 9.7 AbstractTestTask 的 --tests 经 KotlinTest.includePatterns 传给 KotlinKarma。
@@ -88,14 +88,6 @@ def contrast(work, evidence, context, runner=run_phase):
             save_json(evidence / 'result.json', result)
 
 
-def seal(evidence):
-    save_json(evidence / 'artifact-hashes.json', {
-        path.relative_to(evidence).as_posix(): sha256(path)
-        for path in sorted(evidence.rglob('*'))
-        if path.is_file() and path.name != 'artifact-hashes.json'
-    })
-
-
 def cloud_only():
     require(os.environ.get('GITHUB_ACTIONS') == 'true' and
             os.environ.get('RUNNER_ENVIRONMENT') == 'github-hosted' and
@@ -117,19 +109,15 @@ def main():
     for signum in (signal.SIGINT, signal.SIGTERM):
         signal.signal(signum, interrupted)
     work, evidence = args.work.resolve(), args.evidence.resolve()
-    try:
-        if args.action == 'prepare':
-            require(args.root is not None, 'prepare 需要 checkout 路径')
-            prepare(args.root.resolve(), work, evidence)
+    if args.action == 'prepare':
+        require(args.root is not None, 'prepare 需要 checkout 路径')
+        prepare(args.root.resolve(), work, evidence)
+    else:
+        context = load_context(work, evidence)
+        if args.action == 'run':
+            contrast(work, evidence, context)
         else:
-            context = load_context(work, evidence)
-            if args.action == 'run':
-                contrast(work, evidence, context)
-            else:
-                restore(work, evidence, context)
-    finally:
-        if evidence.exists():
-            seal(evidence)
+            restore(work, evidence, context)
 
 
 if __name__ == '__main__':

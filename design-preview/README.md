@@ -40,7 +40,7 @@
 
 ## 云端执行与来源绑定
 
-主集成方先提交并合入UI工作树，更新主仓Oreach gitlink，再统一推送/调度 `prototype-control2.yml`。旧gitlink会被preflight拒绝，不能作为新根通过证据。本任务不推送、不调度CI。
+主集成方先提交并合入UI工作树，更新主仓Oreach gitlink，再统一推送/调度 `prototype-control.yml`。旧gitlink会被preflight拒绝，不能作为新根通过证据。本任务不推送、不调度CI。
 
 依赖继续取仓库版本目录，Node22.14.0、JDK21、Gradle9.7.0；无源文件排除。Compose资源包固定为 `io.github.chenming0v0.oreach.resources`，customDirectory指向正式资源。全部业务测试由 `wasmJsBrowserTest` 在云端 Chromium 执行；共享 Compose/Skiko 模块需要浏览器 Wasm 加载环境，Node 仅负责构建和测试工具编排。Karma 与 Playwright 使用同一锁定浏览器路径 `CHROME_BIN`。
 
@@ -84,4 +84,4 @@ preflight核对UI基础提交祖先、clean gitlink、全部commonMain文件逐�
 
 旧OreachApp的QA原文及摘要保留在 `qa/legacy`、`historical-shared-ui-contract.json`。普通场景直接使用正式两端根；显式伙伴面板仅属于 `preconnect-approval` 独立验收场景。既有有效域逻辑仍运行全部commonTest，历史cloud-evidence文件仅为旧运行记录。
 
-成功制品包含站点ZIP、sources.zip、visual-qa.zip、shared-tests.zip、BUILD-INFO和SHA256SUMS；失败上传构建日志、源码快照、测试报告及脱敏ARIA/DTO。没有自动截图或trace泄露密码显示态。所有ZIP保留隐藏文件并含逐文件摘要。
+成功制品包含站点ZIP、sources.zip、visual-qa.zip、shared-tests.zip和BUILD-INFO；失败上传构建日志、源码快照、测试报告及脱敏ARIA/DTO。没有自动截图或trace泄露密码显示态。所有ZIP保留隐藏文件。

@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""仅在云端编译后收集站点、源码、验收证据和包含隐藏文件的校验清单。"""
+"""仅在云端编译后收集站点、源码和验收证据，包含隐藏文件。"""
 import argparse
-import hashlib
 import json
 import os
 import shutil
@@ -23,10 +22,6 @@ DIST = ROOT / 'dist'
 EXCLUDED = {'build', 'dist', '.gradle', '.kotlin', 'node_modules', '__pycache__', 'test-results', 'playwright-report'}
 
 
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
 def git(*args, cwd=WORKSPACE):
     return subprocess.check_output(['git', *args], cwd=cwd, text=True).strip()
 
@@ -36,23 +31,11 @@ def files_under(directory):
     return sorted(p for p in directory.rglob('*') if p.is_file())
 
 
-def hashes(paths, base):
-    return {p.relative_to(base).as_posix(): sha(p) for p in sorted(set(paths)) if p.is_file()}
-
-
-def checksum_text(entries):
-    return ''.join(f'{digest}  {name}\n' for name, digest in sorted(entries.items()))
-
-
 def zip_files(target, paths, base):
     paths = sorted({p for p in paths if p.is_file()})
-    entries = hashes(paths, base)
-    assert 'SHA256SUMS' not in entries, '归档根校验文件由打包脚本生成'
     with ZipFile(target, 'w', ZIP_DEFLATED) as archive:
         for path in paths:
             archive.write(path, path.relative_to(base).as_posix())
-        archive.writestr('SHA256SUMS', checksum_text(entries))
-    return entries
 
 
 def require_ci():
@@ -83,9 +66,9 @@ def stage():
     shared = WORKSPACE / 'Chenova-Oreach/app/src/commonMain'
     paths = files_under(shared) + files_under(WORKSPACE / 'Chenova-Oreach/app/src/commonTest')
     paths += [WORKSPACE / 'Chenova-Oreach/LICENSE', WORKSPACE / 'Chenova-Oreach/gradle/libs.versions.toml',
-              WORKSPACE / '.github/workflows/prototype-control2.yml']
+              WORKSPACE / '.github/workflows/prototype-control.yml']
     paths += [p for p in files_under(ROOT) if not EXCLUDED.intersection(p.relative_to(ROOT).parts)]
-    source_hashes = zip_files(WEB / 'sources.zip', paths, WORKSPACE)
+    zip_files(WEB / 'sources.zip', paths, WORKSPACE)
     run_id = os.environ['GITHUB_RUN_ID']
     attempt = int(os.environ['GITHUB_RUN_ATTEMPT'])
     info = {
@@ -98,8 +81,6 @@ def stage():
         'built_at_utc': datetime.now(timezone.utc).isoformat(),
         'versions': tomllib.loads((WORKSPACE / 'Chenova-Oreach/gradle/libs.versions.toml').read_text())['versions'],
         'gradle': '9.7.0', 'node': '22.14.0', 'package_manager': 'npm (kotlin.js.yarn=false)',
-        'shared_sources_sha256': hashes(files_under(shared), WORKSPACE),
-        'source_files_sha256': source_hashes, 'wasm_sha256': hashes(wasm, WEB),
         'shared_source_snapshot': before,
         'entrypoints': {'android': 'PhoneApp', 'windows': 'DesktopRoot'},
         'reference_manifest': json.loads((ROOT / 'reference/source-manifest.json').read_text(encoding='utf-8')),
@@ -135,9 +116,6 @@ def finish():
                               'prototype_media': '演示申请、取消与过期；画面/音频帧计数为0',
                               'real_media_evidence': False},
                   'viewport': {'windows': [1440, 900], 'android': [390, 844], 'landscape': [844, 390], 'compact': [960, 640]}, 'demo_watermark': True}
-    info['qa_files_sha256'] = hashes(qa_paths, ROOT / 'qa')
-    # BUILD-INFO自身由站点ZIP内SHA256SUMS覆盖，避免自引用摘要。
-    info['web_payload_sha256'] = hashes([p for p in files_under(WEB) if p.name != 'BUILD-INFO.json'], WEB)
     write_info(info)
     DIST.mkdir(exist_ok=True)
     zip_files(DIST / 'oreach-prototype-0.1.0-control2.1.zip', files_under(WEB), WEB)
@@ -146,9 +124,7 @@ def finish():
     zip_files(DIST / 'visual-qa.zip', qa_paths, ROOT / 'qa')
     zip_files(DIST / 'shared-tests.zip', files_under(ROOT / 'build/test-results/wasmJsBrowserTest'), ROOT / 'build/test-results')
     verify_password_redaction(ROOT / 'qa/test-results', [ROOT / 'qa/playwright-report', WEB / 'BUILD-INFO.json', DIST])
-    outputs = [p for p in files_under(DIST) if p != DIST / 'SHA256SUMS']
-    (DIST / 'SHA256SUMS').write_text(checksum_text(hashes(outputs, DIST)), encoding='utf-8')
-    print('通过验收的预览 ZIP、源码、截图及 SHA256SUMS 已生成。')
+    print('通过验收的预览 ZIP、源码和截图已生成。')
 
 
 if __name__ == '__main__':

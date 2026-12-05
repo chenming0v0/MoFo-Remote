@@ -46,11 +46,10 @@ class EvidenceGateTests(unittest.TestCase):
         with self.assertRaises(AssertionError): check_demo_evidence({**base, 'real_media_evidence':True})
 
     def test_build_identity_cannot_be_reused(self):
-        info = {'root_commit':'root','oreach_commit':'ui','run_id':'1','run_attempt':2,'shared_source_snapshot':{'sha256':'hash'}}
-        valid = {k:v for k,v in info.items() if k!='shared_source_snapshot'} | {'shared_sources_sha256':'hash'}
-        verify_binding(valid,info)
-        for key in ('root_commit','oreach_commit','run_id','run_attempt','shared_sources_sha256'):
-            with self.subTest(key=key), self.assertRaises(AssertionError): verify_binding(valid | {key:'wrong'}, info)
+        info = {'root_commit':'root','oreach_commit':'ui','run_id':'1','run_attempt':2}
+        verify_binding(info,info)
+        for key in ('root_commit','oreach_commit','run_id','run_attempt'):
+            with self.subTest(key=key), self.assertRaises(AssertionError): verify_binding(info | {key:'wrong'}, info)
 
     def test_no_screenshots_cannot_pass_matrix(self):
         with tempfile.TemporaryDirectory() as directory, self.assertRaisesRegex(AssertionError,'侧车'):

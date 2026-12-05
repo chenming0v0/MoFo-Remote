@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """纯 Python 临时文件 / mock 回归，不启动 Gradle、Node 或浏览器。"""
 import copy
-import hashlib
 import json
 import shutil
 import subprocess
@@ -12,7 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 import root_state_regression as runner
 import root_state_regression_source as source
-from root_state_regression_evidence import METHODS, TASK, XML_CLASS, save_json, verify_phase
+from root_state_regression_evidence import METHODS, TASK, XML_CLASS, verify_phase
 
 
 RUNTIME = {'slot': 1, 'account_loaded': True, 'account_busy': True, 'engine_ready': True,
@@ -194,19 +193,29 @@ class RestorationTests(unittest.TestCase):
             backup.write_bytes(path.read_bytes())
         (self.work / 'contract.json').write_bytes(b'original\n')
         shutil.copytree(self.work, self.checkout)
-        self.hashes = self.snapshot(self.work)
-        save_json(self.evidence / 'source-hashes.json', self.hashes)
+        self.original = self.snapshot(self.work)
         self.context = {'source_sha': 'a' * 40, 'gitlink': 'b' * 40, 'github_run_id': '123',
                         'github_run_attempt': '2', 'checkout': str(self.checkout)}
-        for name, replacement in [('tracked_hashes', self.snapshot), ('provenance', lambda *_: {}),
-                                  ('git', lambda *_: '')]:
+        def fake_git(repo, *args):
+            # 没有真实仓库：按文件字节回答 Git 会被问到的问题。
+            if args[:1] == ('status',):
+                return ''
+            if args[:2] == ('diff', '--name-only'):
+                changed = [name for name in source.TARGETS
+                           if (self.work / name).read_bytes() != (self.evidence / 'originals' / name).read_bytes()]
+                return '\n'.join(sorted(name.removeprefix(source.SUBMODULE + '/') for name in changed))
+            if args[:1] == ('diff',):
+                root = self.work if Path(repo).is_relative_to(self.work) else self.checkout
+                return '' if self.snapshot(root) == self.original else 'unexpected diff'
+            return ''
+        for name, replacement in [('provenance', lambda *_: {}), ('git', fake_git)]:
             mock = patch.object(source, name, replacement)
             mock.start()
             self.addCleanup(mock.stop)
 
     @staticmethod
     def snapshot(root):
-        return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        return {p.relative_to(root).as_posix(): p.read_bytes()
                 for p in root.rglob('*') if p.is_file()}
 
     def execute(self, work, evidence, phase):
@@ -216,8 +225,8 @@ class RestorationTests(unittest.TestCase):
         return verify_phase(evidence / phase, phase, 1 if phase == 'negative' else 0)
 
     def check_restored(self, accepted):
-        self.assertEqual(self.snapshot(self.work), self.hashes)
-        self.assertEqual(self.snapshot(self.checkout), self.hashes)
+        self.assertEqual(self.snapshot(self.work), self.original)
+        self.assertEqual(self.snapshot(self.checkout), self.original)
         result = json.loads((self.evidence / 'result.json').read_text(encoding='utf-8'))
         self.assertEqual(result['accepted'], accepted)
         self.assertTrue(result['restoration']['restored'])
@@ -227,9 +236,9 @@ class RestorationTests(unittest.TestCase):
         runner.contrast(self.work, self.evidence, self.context, self.execute)
         result = self.check_restored(True)
         self.assertEqual(set(result['phases']), {'positive', 'negative'})
-        self.assertTrue(all(v['original_sha256'] != v['mutated_sha256'] for v in result['mutation'].values()))
+        self.assertTrue(all(v['from'] != v['to'] for v in result['mutation'].values()))
         source.restore(self.work, self.evidence, self.context)
-        self.assertEqual(self.snapshot(self.work), self.hashes)
+        self.assertEqual(self.snapshot(self.work), self.original)
 
     def test_positive_failure_never_mutates(self):
         calls = []
@@ -267,7 +276,7 @@ class RestorationTests(unittest.TestCase):
             if phase == 'negative':
                 (work / 'contract.json').write_bytes(b'changed')
             return result
-        with self.assertRaisesRegex(ValueError, '来源摘要'):
+        with self.assertRaisesRegex(ValueError, 'Git diff'):
             runner.contrast(self.work, self.evidence, self.context, changed)
         result = json.loads((self.evidence / 'result.json').read_text(encoding='utf-8'))
         self.assertFalse(result['accepted'])

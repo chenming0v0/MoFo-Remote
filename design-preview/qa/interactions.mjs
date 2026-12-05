@@ -227,7 +227,7 @@ export async function capture(page, testInfo, name, scene = null) {
     name, kind: 'app', platform: data.previewPlatform, scenario: data.previewScenario,
     theme: data.demoTheme, entry: data.previewEntry, root: data.previewRoot, viewport: size,
     url: page.url(), root_commit: build.root_commit, oreach_commit: build.oreach_commit,
-    shared_sources_sha256: build.shared_source_snapshot.sha256, run_id: build.run_id, run_attempt: build.run_attempt,
+    run_id: build.run_id, run_attempt: build.run_attempt,
     ...stateEvidence,
   }, null, 2));
   return png;

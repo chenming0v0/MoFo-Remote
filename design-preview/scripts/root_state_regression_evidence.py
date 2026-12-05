@@ -1,6 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """只接受正式双端根的两绿灯，以及首轮运行态前进、页面槽停滞的两红灯。"""
-import hashlib
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -18,10 +17,6 @@ METHODS = {
 def require(condition, message):
     if not condition:
         raise ValueError(message)
-
-
-def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def save_json(path, value):
@@ -103,5 +98,4 @@ def verify_phase(directory, phase, returncode):
         if negative:
             record.update(stalled_page(failed[0], METHODS[method]))
         records.append(record)
-    return {'phase': phase, 'returncode': returncode, 'counts': expected_counts, 'cases': records,
-            'log_sha256': sha256(log_path), 'xml_sha256': {p.name: sha256(p) for p in xmls}}
+    return {'phase': phase, 'returncode': returncode, 'counts': expected_counts, 'cases': records}

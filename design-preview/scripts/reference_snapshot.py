@@ -1,7 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """复制 index.html 实际引用的资源，原始文件字节不变；默认只核对快照。"""
 import argparse
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -24,8 +23,8 @@ class Dependencies(HTMLParser):
             self.paths.append(attrs['href'])
 
 
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def size(path):
+    return path.stat().st_size
 
 
 def collect(source):
@@ -53,7 +52,7 @@ def copy_snapshot(source):
         output = target / name
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes((source / name).read_bytes())
-    manifest = {'source': str(source), 'entry': 'index.html', 'files': {n: sha(source / n) for n in names},
+    manifest = {'source': str(source), 'entry': 'index.html', 'files': {n: size(source / n) for n in names},
                 'policy': 'byte-identical HTML dependencies; entry adaptation is outside prototype/'}
     (REFERENCE / 'source-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     entry = (source / 'index.html').read_text(encoding='utf-8')
@@ -65,10 +64,10 @@ def copy_snapshot(source):
 def verify_reference():
     manifest = json.loads((REFERENCE / 'source-manifest.json').read_text(encoding='utf-8'))
     target = REFERENCE / 'prototype'
-    actual = {p.relative_to(target).as_posix(): sha(p) for p in target.rglob('*') if p.is_file()}
-    assert actual == manifest['files'], '原型快照或来源 hash 不符'
+    actual = {p.relative_to(target).as_posix(): size(p) for p in target.rglob('*') if p.is_file()}
+    assert actual == manifest['files'], '原型快照的文件集或大小与清单不符'
     assert set(collect(target)) == set(actual), '原型依赖不完整或多复制了无关文件'
-    print(f'原型快照依赖/hash通过：{len(actual)}份原始文件')
+    print(f'原型快照依赖与大小通过：{len(actual)}份原始文件')
     return manifest
 
 

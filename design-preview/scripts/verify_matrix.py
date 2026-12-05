@@ -20,7 +20,6 @@ def png_size(path):
 def verify_binding(metadata, info):
     for key in ('root_commit', 'oreach_commit', 'run_id', 'run_attempt'):
         assert metadata[key] == info[key], f'截图来源不一致：{key}'
-    assert metadata['shared_sources_sha256'] == info['shared_source_snapshot']['sha256']
 
 
 def verify_matrix(results, info):

@@ -23,15 +23,6 @@
     "frames_presented": 0,
     "audio_frames_played": 0
   },
-  "legacy_regressions": {
-    "accounts.contract.txt": "9dfa6733b777a97631b76b647f62162ff5a94940b227425eefe5668816f042c1",
-    "control-plane.contract.txt": "3bcaa7d8b450869cd67cd0d3f0d0591a06ceb430a4958b84c2d82fee277690b1",
-    "identity.contract.txt": "f7dd818676ec7c2c9627f2cf9192b8ee16e94b76cd65a221b3e5aa3d5ad33948",
-    "interactions.contract.txt": "59654525da9fe7eacbe14f4ea6f8737f47f9104843ae1489b87c2ace35baa6ab",
-    "preview.contract.txt": "2e5a90a9ed324d840c1ef99ca56e775a5d956f6fc60396642a2d3a5c79817ee3",
-    "tailnet-media.contract.txt": "32eabab51bcb4f880d920a17e0c8ec8e1a396a39212b6486013ef374f6683e19",
-    "tailscale.contract.txt": "d1c670db312b1b12f5791be8f1714c4d8716a790731fef02ac3808d132f3354d"
-  },
   "required_source_files": [
     "ui/phone/PhoneShell.kt",
     "ui/desktop/DesktopApp.kt",

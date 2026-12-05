@@ -65,7 +65,7 @@ def verify_static(repo):
     assert 'ok: false' in adapter and 'server,' in adapter
     core = (ROOT / 'reference/prototype/js/core.js').read_text(encoding='utf-8')
     assert 'MF.lines().filter((l) => l.ok' in core, '演示参考页不能提供可拨号候选'
-    workflow = (ROOT.parent / '.github/workflows/prototype-control2.yml').read_text(encoding='utf-8')
+    workflow = (ROOT.parent / '.github/workflows/prototype-control.yml').read_text(encoding='utf-8')
     for marker in ['--require-clean-source', 'wasmJsBrowserTest', 'qa/geometry.test.mjs', 'if: failure()', 'design-preview/build/test-results/']:
         assert marker in workflow, marker
     build = (ROOT / 'build.gradle.kts').read_text(encoding='utf-8')

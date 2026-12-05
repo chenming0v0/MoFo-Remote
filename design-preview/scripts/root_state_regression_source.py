@@ -4,7 +4,7 @@ import json
 import os
 import subprocess
 from pathlib import Path
-from root_state_regression_evidence import require, save_json, sha256
+from root_state_regression_evidence import require, save_json
 
 SUBMODULE = 'Chenova-Oreach'
 TARGETS = tuple(f'{SUBMODULE}/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/{name}'
@@ -15,18 +15,6 @@ OLD = b'val snapshot by runtime.state.collectAsState()'
 
 def git(root, *args):
     return subprocess.check_output(['git', '-C', str(root), *args], text=True, encoding='utf-8').strip()
-
-
-def tracked_hashes(root):
-    result = {}
-    for prefix in ('', SUBMODULE + '/'):
-        repo = root / prefix
-        rows = git(repo, 'ls-files', '--stage', '-z').split('\0')
-        for row in filter(None, rows):
-            meta, name = row.split('\t', 1)
-            if not meta.startswith('160000 '):
-                result[prefix + name] = sha256(repo / name)
-    return result
 
 
 def provenance(root, expected):
@@ -55,9 +43,6 @@ def prepare(root, work, evidence):
                     str(root / SUBMODULE), str(work / SUBMODULE)], check=True)
     git(work / SUBMODULE, 'checkout', '--detach', source['gitlink'])
     provenance(work, expected)
-    before = tracked_hashes(root)
-    require(tracked_hashes(work) == before, '隔离副本内容与 checkout 不一致')
-    save_json(evidence / 'source-hashes.json', before)
     for name in TARGETS:
         raw = (work / name).read_bytes()
         require(raw.count(CURRENT) == 1 and OLD not in raw, f'快照声明不符合修复基线：{name}')
@@ -78,36 +63,33 @@ def load_context(work, evidence):
 
 
 def mutate(work, evidence):
-    before = json.loads((evidence / 'source-hashes.json').read_text(encoding='utf-8'))
-    require(tracked_hashes(work) == before, '变异前源码已偏离正向来源')
     records = {}
     for name in TARGETS:
         original = evidence / 'originals' / name
-        require(sha256(original) == before[name], f'原字节备份摘要不匹配：{name}')
         raw = original.read_bytes()
+        require((work / name).read_bytes() == raw, f'变异前源码已偏离正向来源：{name}')
         require(raw.count(CURRENT) == 1 and OLD not in raw, f'变异匹配不唯一：{name}')
         (work / name).write_bytes(raw.replace(CURRENT, OLD, 1))
-        records[name] = {'original_sha256': before[name], 'mutated_sha256': sha256(work / name)}
-    after = tracked_hashes(work)
-    require({name for name in before if before[name] != after[name]} == set(TARGETS), '变异超出两处声明')
+        records[name] = {'from': CURRENT.decode(), 'to': OLD.decode()}
+    # 改动范围以 Git 视角核对：根仓保持干净，共享子模块只许变两处声明。
+    require(not git(work, 'status', '--porcelain', '--untracked-files=no', '--ignore-submodules=all'), '变异触及根仓')
+    changed = set(git(work / SUBMODULE, 'diff', '--name-only').splitlines())
+    require(changed == {name.removeprefix(SUBMODULE + '/') for name in TARGETS}, '变异超出两处声明')
     save_json(evidence / 'mutation.json', records)
     (evidence / 'mutation.diff').write_text(git(work / SUBMODULE, 'diff', '--no-ext-diff') + '\n', encoding='utf-8')
     return records
 
 
 def restore(work, evidence, context):
-    before = json.loads((evidence / 'source-hashes.json').read_text(encoding='utf-8'))
     restored = {}
     for name in TARGETS:
         original = evidence / 'originals' / name
-        require(sha256(original) == before[name], f'拒绝使用损坏的原字节备份：{name}')
         (work / name).write_bytes(original.read_bytes())
-        restored[name] = sha256(work / name)
-    # hash 同时核对整个根仓和共享子模块；Git diff 覆盖内容、模式及 gitlink。
+        restored[name] = (work / name).read_bytes() == original.read_bytes()
+    # Git diff 同时核对整个根仓和共享子模块，覆盖内容、模式及 gitlink。
     errors = []
     for label, root in (('isolated', work), ('checkout', Path(context['checkout']))):
         try:
-            require(tracked_hashes(root) == before, f'{label} 来源摘要发生变化')
             provenance(root, context['source_sha'])
             for name, repo in (('root', root), ('shared', root / SUBMODULE)):
                 diff = git(repo, 'diff', 'HEAD', '--no-ext-diff', '--binary')
@@ -115,7 +97,7 @@ def restore(work, evidence, context):
                 require(not diff, f'{label}/{name} Git diff 非空')
         except (ValueError, OSError, subprocess.CalledProcessError) as error:
             errors.append(str(error))
-    record = {'restored': not errors, 'files': restored, 'source_hashes_sha256': sha256(evidence / 'source-hashes.json'),
+    record = {'restored': not errors, 'files': restored,
               'source_sha': context['source_sha'], 'gitlink': context['gitlink'], 'errors': errors}
     save_json(evidence / 'restoration.json', record)
     require(not errors, '; '.join(errors))

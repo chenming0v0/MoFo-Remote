@@ -2,7 +2,6 @@
 """静态验证所属文件、共源路径和子模块提交，不执行 Gradle。"""
 import argparse
 import ast
-import hashlib
 import json
 import subprocess
 import tomllib
@@ -69,11 +68,7 @@ def main():
         target = ROOT / 'build/diagnostics/shared-source-before.json'
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    digest = hashlib.sha256()
-    for path in sorted(shared.rglob('*.kt'), key=lambda item: item.relative_to(shared).as_posix()):
-        digest.update(path.relative_to(shared).as_posix().encode())
-        digest.update(path.read_bytes())
-    print(f'静态检查通过；共享 Kotlin 文件 {len(list(shared.rglob("*.kt")))} 个，内容摘要 {digest.hexdigest()}')
+    print(f'静态检查通过；共享 Kotlin 文件 {len(list(shared.rglob("*.kt")))} 个')
 
 
 if __name__ == '__main__':
