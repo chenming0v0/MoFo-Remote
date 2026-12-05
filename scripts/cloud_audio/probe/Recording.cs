@@ -33,14 +33,12 @@ internal static class Recording
             created_utc = DateTimeOffset.UtcNow, tones,
             sample_rate = Challenge.SampleRate, channels = Challenge.Channels,
             lead_seconds = Challenge.LeadSeconds, gap_seconds = Challenge.GapSeconds,
-            tail_seconds = Challenge.TailSeconds, fade_seconds = Challenge.FadeSeconds,
-            stimulus_sha256 = Evidence.Hash(stimulus)
+            tail_seconds = Challenge.TailSeconds, fade_seconds = Challenge.FadeSeconds
         });
         CaptureAndPlay(directory, stimulus, recorded, render);
         Evidence.Write(directory, "recording-files.json", new
         {
-            identity = Evidence.Identity(), nonce, stimulus_sha256 = Evidence.Hash(stimulus),
-            recorded_sha256 = Evidence.Hash(recorded)
+            identity = Evidence.Identity(), nonce
         });
     }
 

@@ -15,16 +15,16 @@ from pathlib import Path, PurePosixPath
 REPOSITORIES = {key: f"chenming0v0/{name}" for key, name in (
     ("root", "MoFo-Remote"), ("oreach", "Chenova-Oreach"),
     ("onexus", "Chenova-Onexus"), ("ornova", "Chenova-Ornova"))}
-WORKFLOWS = {key: tuple(f".github/workflows/{name}-control2.yml" for name in names)
+WORKFLOWS = {key: tuple(f".github/workflows/{name}-control.yml" for name in names)
              for key, names in {"oreach": ("engine", "android", "windows", "shared-ui", "tunnel", "media-source", "media", "media-transport"),
                                 "onexus": ("cf", "rust"), "ornova": ("protocol",)}.items()}
-WORKFLOWS["root"] = (".github/workflows/control2.yml", ".github/workflows/prototype-control2.yml")
+WORKFLOWS["root"] = (".github/workflows/control.yml", ".github/workflows/prototype-control.yml")
 LINUX = "x86_64-unknown-linux-gnu"
 WINDOWS = "x86_64-pc-windows-msvc"
 ANDROID = "aarch64-linux-android"
 # 每个角色固定仓库、工作流、检查类型、目标和元信息适配器。
 def role(repo, workflow, kind, target="source", adapter="none"):
-    return dict(repo=repo, workflow=f".github/workflows/{workflow}-control2.yml",
+    return dict(repo=repo, workflow=f".github/workflows/{workflow}-control.yml",
                 kind=kind, target=target, adapter=adapter)
 
 ROLES = {
@@ -344,10 +344,10 @@ def inspect_asset(path, asset, spec, plan, siblings):
             elf(archive.read("lib/arm64-v8a/liboreach_engine.so"), 183)
         elif kind == "portable":
             require(path.name.endswith("-portable.zip"), "portable 角色后缀不符")
-            archive.need("ChenovaOreachControl2.exe", "runtime/bin/server/jvm.dll", "app/ChenovaOreachControl2.cfg")
+            archive.need("ChenovaOreachControl.exe", "runtime/bin/server/jvm.dll", "app/ChenovaOreachControl.cfg")
             engines = [n for n in archive.members if PurePosixPath(n).name == "oreach_engine.dll"]
             require(len(engines) == 1, "portable 缺少唯一引擎 DLL")
-            for name in ("ChenovaOreachControl2.exe", "runtime/bin/server/jvm.dll", engines[0]):
+            for name in ("ChenovaOreachControl.exe", "runtime/bin/server/jvm.dll", engines[0]):
                 pe(archive.read(name))
             require(any(n.startswith("app/") and n.endswith(".jar") for n in archive.members), "portable 缺少应用 JAR")
         elif kind == "transport-record":
@@ -414,7 +414,7 @@ def inspect_asset(path, asset, spec, plan, siblings):
 def evidence_root(root, version):
     """把原始 API/日志/Actions ZIP 保存在发布归档根之外的私人目录。"""
     output_root = Path(root).resolve()
-    return output_root.parent / ".local" / "control2-delivery" / version
+    return output_root.parent / ".local" / "control-delivery" / version
 
 
 def component_evidence_repositories(component):

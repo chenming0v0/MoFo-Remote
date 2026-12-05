@@ -174,4 +174,4 @@ def verify_transport(archive, spec, plan):
             and all(item.get('exit_code') == 0 and not item.get('timeout') for item in checks),
             '传输构建或验证步骤缺失、重复或失败')
     archive.need('Cargo.lock', 'Cargo.seed.lock', 'sources.tar.gz', 'sources-sha256.json',
-                 'compile.log', 'unit.log', 'media-transport-control2.yml')
+                 'compile.log', 'unit.log', 'media-transport-control.yml')

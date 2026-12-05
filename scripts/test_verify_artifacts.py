@@ -29,7 +29,7 @@ def make_build_record(version_dir: Path, component: str, asset_name: str, asset_
     source_shas = {key: chr(ord("a") + index) * 40 for index, key in enumerate(evidence_repos)}
     runs = {}
     for repo_index, key in enumerate(evidence_repos, 1):
-        workflow = f".github/workflows/{key}-control2.yml"
+        workflow = f".github/workflows/{key}-control.yml"
         run_id = 1000 + repo_index
         runs[key] = {workflow: {"run_id": run_id, "run_attempt": 1}}
 
@@ -266,7 +266,7 @@ class ArtifactVerifierTests(unittest.TestCase):
     def test_unlisted_nested_build_record_is_rejected(self) -> None:
         version = self.root / verifier.EXPECTED_REPOSITORIES[0] / "v0.1.0-control2.1"
         record = version / "杂项/构建记录" / version.name
-        write_bytes(record / "runs/root/control2/1001/extra.json", b"unlisted")
+        write_bytes(record / "runs/root/control/1001/extra.json", b"unlisted")
         self.assert_rejected("递归文件集合不符")
 
     def test_symlink_or_junction_escape_is_rejected(self) -> None:

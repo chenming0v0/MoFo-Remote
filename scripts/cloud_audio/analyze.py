@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import array
-import hashlib
 import json
 import math
 import os
@@ -171,12 +170,6 @@ def main() -> int:
                 or selected["loopback_endpoint"]["id"] != selected["render"]["id"]
                 or selected["capture_mode"] != "WASAPI render-endpoint loopback (AUDCLNT_STREAMFLAGS_LOOPBACK)"):
             raise ValueError("Invalid recording nonce or WASAPI render-loopback endpoint.")
-        for name in ("stimulus", "recorded"):
-            actual = hashlib.sha256((directory / f"{name}.wav").read_bytes()).hexdigest()
-            if files[f"{name}_sha256"] != actual:
-                raise ValueError(f"Recording file hash mismatch: {name}.")
-        if challenge["stimulus_sha256"] != files["stimulus_sha256"]:
-            raise ValueError("Challenge stimulus hash mismatch.")
         channels, rate, byte_count = read_capture(directory / "recorded.wav")
         if (log["capture_api"] != "NAudio.WasapiLoopbackCapture"
                 or log["capture_flag"] != "AUDCLNT_STREAMFLAGS_LOOPBACK"

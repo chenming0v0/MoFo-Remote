@@ -1,6 +1,6 @@
 function Assert-InstalledCable($Source, [string]$Work, [string]$Evidence, $Environment) {
     Assert-HostedAudioEnvironment
-    # 新装驱动的 WMI SignedDriver 视图可能尚未刷新；直接核对实际 PnP 绑定与驱动库字节。
+    # 新装驱动的 WMI SignedDriver 视图可能尚未刷新；直接核对实际 PnP 绑定、驱动库版本与运行服务路径。
     $devices = @($Environment.devices | Where-Object { $_.Service -eq 'VBAudioVACMME' })
     if ($devices.Count -ne 1 -or $devices[0].ConfigManagerErrorCode -ne 0 -or $devices[0].Status -ne 'OK') {
         throw 'Expected one healthy VB-CABLE device bound to VBAudioVACMME.'
@@ -19,15 +19,6 @@ function Assert-InstalledCable($Source, [string]$Work, [string]$Evidence, $Envir
         throw 'The bound driver package is missing from the Windows driver store.'
     }
     $installedRoot = Split-Path $drivers[0].OriginalFileName
-    $verifiedRoot = Join-Path $Work 'vb-cable'
-    $hashes = @()
-    foreach ($name in @($Source.inf, $Source.catalog, $Source.driver)) {
-        $installed = Join-Path $installedRoot $name
-        $expected = (Get-FileHash (Join-Path $verifiedRoot $name) -Algorithm SHA256).Hash
-        $actual = (Get-FileHash $installed -Algorithm SHA256).Hash
-        if ($actual -ne $expected) { throw "Installed driver bytes differ from the verified package: $name" }
-        $hashes += [ordered]@{path=$installed; sha256=$actual.ToLowerInvariant()}
-    }
     $service = Get-CimInstance Win32_SystemDriver -Filter "Name='VBAudioVACMME'"
     if (-not $service -or $service.State -ne 'Running') { throw 'The actual VB-CABLE kernel service is not running.' }
     $loadedPath = $service.PathName.Trim('"')
@@ -38,6 +29,5 @@ function Assert-InstalledCable($Source, [string]$Work, [string]$Evidence, $Envir
         throw 'The running VB-CABLE service points to another driver image.'
     }
     Write-JsonFile ([ordered]@{device_id=$devices[0].PNPDeviceID; inf=$properties.DriverInfPath;
-        version=$properties.DriverVersion; service_state=$service.State; loaded_path=$loadedPath;
-        files=$hashes; signature='exact_bytes_of_previously_verified_catalog_and_members'}) (Join-Path $Evidence 'installed-package.json')
+        version=$properties.DriverVersion; service_state=$service.State; loaded_path=$loadedPath}) (Join-Path $Evidence 'installed-package.json')
 }

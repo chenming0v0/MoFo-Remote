@@ -128,7 +128,7 @@ def model():
             elif kind == "openapi":
                 blob = b"openapi: 3.1.0\ninfo:\n  title: Fixture\n"
             elif kind == "portable":
-                entries = {"ChenovaOreachControl2.exe": pe(), "runtime/bin/server/jvm.dll": pe(), "app/oreach_engine.dll": pe(), "app/ChenovaOreachControl2.cfg": b"MainKt", "app/main.jar": b"jar"}
+                entries = {"ChenovaOreachControl.exe": pe(), "runtime/bin/server/jvm.dll": pe(), "app/oreach_engine.dll": pe(), "app/ChenovaOreachControl.cfg": b"MainKt", "app/main.jar": b"jar"}
             elif kind == "oreach-source":
                 entries = {"build.gradle.kts": b"plugins {}", "engine/Cargo.toml": manifest, "engine/Cargo.lock": lock}
             elif kind == "native-source":
@@ -230,7 +230,7 @@ def model():
                     route + ".log": ("".join(f"test {n} ... ok\n" for n in sorted(required)) +
                         f"test result: ok. {len(required)} passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n").encode(),
                     **{n: b"format fixture" for n in ("Cargo.seed.lock", "sources.tar.gz", "sources-sha256.json",
-                                                    "compile.log", "unit.log", "media-transport-control2.yml")}})
+                                                    "compile.log", "unit.log", "media-transport-control.yml")}})
                 if route == "tailnet":
                     entries["tailnet-media-consent.log"] = b"tailnet media evidence archived\n"
             for other in links:
@@ -550,8 +550,8 @@ class DeliveryTests(unittest.TestCase):
         record = self.folder(EXE) / "杂项" / "构建记录" / self.data["plan"]["version"]
         provenance = json.loads((record / "provenance.json").read_text(encoding="utf-8"))
         self.assertEqual(set(provenance["source_shas"]), {"root", "oreach", "ornova"})
-        self.assertTrue((record / "runs/root/control2/101/run.json").is_file())
-        self.assertTrue((record / "runs/oreach/windows-control2/203/run.json").is_file())
+        self.assertTrue((record / "runs/root/control/101/run.json").is_file())
+        self.assertTrue((record / "runs/oreach/windows-control/203/run.json").is_file())
         self.assertTrue((record / "releases/oreach/release.json").is_file())
         self.assertTrue((record / "releases/oreach/checksums/release-SHA256SUMS").is_file())
 
@@ -580,7 +580,7 @@ class DeliveryTests(unittest.TestCase):
 
     def test_partial_ci_omitted_from_manifest(self):
         self.data["runs"]["oreach", 201]["conclusion"] = "failure"
-        self.data["plan"]["repositories"]["oreach"]["workflows"].pop(".github/workflows/engine-control2.yml")
+        self.data["plan"]["repositories"]["oreach"]["workflows"].pop(".github/workflows/engine-control.yml")
         self.reject("必需 workflow")
 
     def test_each_required_workflow_cannot_be_omitted(self):
@@ -698,7 +698,7 @@ class DeliveryTests(unittest.TestCase):
 
     def test_duplicate_workflow_run(self):
         workflows = self.data["plan"]["repositories"]["oreach"]["workflows"]
-        workflows[".github/workflows/engine-control2.yml"] = dict(run_id=202, run_attempt=1)
+        workflows[".github/workflows/engine-control.yml"] = dict(run_id=202, run_attempt=1)
         self.reject("重复 run")
 
     def test_root_workflow_missing(self):
@@ -943,7 +943,7 @@ class DeliveryTests(unittest.TestCase):
         self.reject("Tailnet媒体证据原始SHA256清单不符")
 
     def test_example_is_not_a_release_plan(self):
-        example = policy.read_json(Path(__file__).parents[1] / "control2/release-plan.example.json")
+        example = policy.read_json(Path(__file__).parents[1] / "control/release-plan.example.json")
         with self.assertRaisesRegex(policy.DeliveryError, "尚未审核批准"):
             policy.validate_plan(example)
         example["approved"] = True
@@ -951,7 +951,7 @@ class DeliveryTests(unittest.TestCase):
             policy.validate_plan(example)
 
     def test_schema_matches_fixed_policy(self):
-        schema = policy.read_json(Path(__file__).parents[1] / "control2/release-plan.schema.json")
+        schema = policy.read_json(Path(__file__).parents[1] / "control/release-plan.schema.json")
         repos = schema["properties"]["repositories"]
         components = schema["properties"]["components"]
         self.assertEqual(set(repos["required"]), set(policy.REPOSITORIES))
@@ -988,7 +988,7 @@ class DeliveryTests(unittest.TestCase):
     def test_missing_build_record_source_is_rejected(self):
         self.ready()
         record = self.folder(EXE) / "杂项" / "构建记录" / self.data["plan"]["version"]
-        (record / "runs/oreach/windows-control2/203/run.json").unlink()
+        (record / "runs/oreach/windows-control/203/run.json").unlink()
         self.assertEqual(self.verify(), 1)
         self.assertIn("递归文件集合", self.output)
 

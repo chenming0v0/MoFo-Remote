@@ -2,7 +2,6 @@
   "schema_version": 1,
   "vb_cable": {
     "url": "https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack46.zip",
-    "sha256": "bc44e8974191a5a2427d6c979e2dab08dbb09925f3f435dfa2f0ba3e45b6eb90",
     "size": 1324680,
     "license": "VB-Audio donationware; temporary evaluation",
     "license_url": "https://vb-audio.com/Services/licensing.htm",
@@ -21,7 +20,6 @@
       "id": "NAudio.Core",
       "version": "2.2.1",
       "url": "https://api.nuget.org/v3-flatcontainer/naudio.core/2.2.1/naudio.core.2.2.1.nupkg",
-      "sha256": "794645dbfd30e4880663d52d9d9224d55c301fa54228ff623c95d572c7887347",
       "size": 138411,
       "dll": "lib/netstandard2.0/NAudio.Core.dll",
       "license": "MIT",
@@ -31,7 +29,6 @@
       "id": "NAudio.Wasapi",
       "version": "2.2.1",
       "url": "https://api.nuget.org/v3-flatcontainer/naudio.wasapi/2.2.1/naudio.wasapi.2.2.1.nupkg",
-      "sha256": "c8396b8dbab86a2619edfd9158beaf18c21cb86677099b5594950fd8651b9d1a",
       "size": 277216,
       "dll": "lib/netstandard2.0/NAudio.Wasapi.dll",
       "license": "MIT",

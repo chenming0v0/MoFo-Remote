@@ -46,7 +46,7 @@ def release_download(repo, version, name, directory):
     directory.mkdir(parents=True, exist_ok=True)
     gh("release", "download", version, "-R", repo, "--pattern", name, "--dir", str(directory))
 
-STAGE_PREFIX = ".control2-collector-stage-"
+STAGE_PREFIX = ".control-collector-stage-"
 STAGE_OWNER = "MoFo-Remote/scripts/collect_release.py"
 STAGE_MARKER = ".collector-owner.json"
 
@@ -113,7 +113,7 @@ def _check_artifact_destination(root, staged_root):
 
 def _check_evidence_destination(evidence, staged_evidence, output_parent):
     output_parent = Path(output_parent)
-    for path in (output_parent / ".local", output_parent / ".local" / "control2-delivery", evidence):
+    for path in (output_parent / ".local", output_parent / ".local" / "control-delivery", evidence):
         require(not is_reparse_point(path), f"根外 evidence 路径不能是 reparse point: {path}")
         if path.exists():
             require(path.is_dir(), f"根外 evidence 路径不是目录: {path}")
