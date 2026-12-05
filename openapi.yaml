@@ -4,8 +4,8 @@ jsonSchemaDialect: https://spec.openapis.org/oas/3.1/dialect/base
 info:
   title: Chenova-Onexus HTTP 控制面
   version: 0.1.0-control2.1
-  summary: CF 与 Rust 共享账号、设备和有限会话协调契约，官方 CF 另提供扫码登录。
-  description: 28 个共享操作涵盖账号、设备、会话、媒体租约、标准中继与可选打洞票据。5 个扫码登录操作由官方 CF Worker 提供。云端运行验收由各实现 CI 执行。只使用 HTTPS。CA 模式验证链、主机名和有效期；自签名模式核对已信任的证书指纹。JSON 使用 snake_case，Unix 秒，无填充 base64url。正文最多 16384 字节，拒绝重复键及未知字段；全部响应
+  summary: Rust Onexus 提供账号、扫码登录、设备注册和会话协调。
+  description: 账号、扫码登录、设备、会话、媒体租约、中继与打洞票据使用同一 Rust 服务。只使用 HTTPS。CA 模式验证链、主机名和有效期；自签名模式核对已信任的证书指纹。JSON 使用 snake_case，Unix 秒，无填充 base64url。正文最多 16384 字节，拒绝重复键及未知字段；全部响应
     no-store。账号与设备 Bearer 分离，并校验归属、参与者及撤销状态。HTTP 只协调身份公钥和候选；真正端到端握手由 Ornova 执行。admission_secret 只承担短时准入，不用于派生数据面加密密钥。
   license:
     name: AGPL-3.0-only
@@ -18,7 +18,7 @@ servers:
       default: localhost
       description: 域名或 IP，可含非默认 HTTPS 端口。
 x-contract-stage: implemented
-x-release-policy: 运行验收与打包由 CI 完成；发布须以两套实现的实际 CI 记录为依据。
+x-release-policy: Rust 服务提供构建产物，验收结果单独记录。
 x-local-media-observation:
   description: 客户端本地 media.snapshot 提供已认证远端显示屏与实时媒体接收统计；字段定义见 Chenova-Oreach/engine/media-api/schema/media-v1.schema.json。
   display: 可选 DisplayInfo，包含当前共享屏幕名称、像素尺寸、系统缩放和虚拟屏标记。
@@ -90,7 +90,7 @@ x-rate-limit-default:
   key: authenticated_principal_or_public_ip
   limit: 60
   window_seconds: 60
-  description: 建议初始阈值，可调低；CF 平台层近似限流之外，挑战/设备/会话硬配额由权威存储条件更新执行。
+  description: Rust 按真实连接地址和已认证身份限频，数据库事务执行挑战、设备和会话配额。
 security:
 - account_bearer: []
 tags:
@@ -118,7 +118,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       responses:
         '200':
@@ -140,7 +139,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       responses:
         '200':
@@ -163,7 +161,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: accounts
       requestBody:
@@ -209,7 +206,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: accounts
       requestBody:
@@ -252,7 +248,7 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
+      - rust_server
       x-capability: accounts
       requestBody:
         required: true
@@ -289,7 +285,7 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
+      - rust_server
       x-capability: accounts
       parameters:
       - $ref: '#/components/parameters/QrLoginRequestId'
@@ -326,7 +322,7 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
+      - rust_server
       x-capability: accounts
       parameters:
       - $ref: '#/components/parameters/QrLoginRequestId'
@@ -372,7 +368,7 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
+      - rust_server
       x-capability: accounts
       parameters:
       - $ref: '#/components/parameters/QrLoginRequestId'
@@ -414,7 +410,7 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
+      - rust_server
       x-capability: accounts
       parameters:
       - $ref: '#/components/parameters/QrLoginRequestId'
@@ -457,7 +453,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: accounts
       responses:
@@ -485,7 +480,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: accounts
       responses:
@@ -513,7 +507,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: devices
       requestBody:
@@ -564,7 +557,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: devices
       requestBody:
@@ -623,7 +615,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: devices
       parameters:
@@ -659,7 +650,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: devices
       parameters:
@@ -692,7 +682,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: devices
       parameters:
@@ -741,7 +730,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: devices
       parameters:
@@ -777,7 +765,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: base
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: devices
       parameters:
@@ -815,6 +802,28 @@ paths:
           $ref: '#/components/responses/Unavailable'
         default:
           $ref: '#/components/responses/Unexpected'
+  /v0/devices/{device_id}/assist_code:
+    post:
+      operationId: issue_assist_code
+      summary: 为本设备签发一次性协助验证码
+      description: 设备需在线并处于被控监听状态。新码替换旧码，有效期至监听窗口结束且最长 120 秒。设备令牌只可给本机签发。
+      tags: [devices]
+      security: [{device_bearer: []}]
+      parameters: [{$ref: '#/components/parameters/DeviceId'}]
+      x-implementation-status: implemented
+      x-implementations: [rust_server]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: false}
+      responses:
+        '200':
+          description: 本设备的单次协助资料
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AssistCode'}
+        default: {$ref: '#/components/responses/Unexpected'}
   /v0/mailbox:
     get:
       operationId: poll_mailbox
@@ -829,7 +838,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: signaling
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: signaling_mailbox
       parameters:
@@ -856,7 +864,7 @@ paths:
     post:
       operationId: create_session
       summary: 向本账号目标设备申请会话
-      description: 发起端使用设备令牌。target_device_id 与 target_device_code 必须二选一；设备 ID 仅允许同账号查找，短码支持跨账号。目标必须为另一台在线且接受连接的设备。同账号免配对密码，跨账号必须验证 pairing_password，错误凭据返回401。创建时直接 accepted 并返回准入材料、通知双方，无需目标确认。准入60秒，协调120秒；媒体初始双方租约120秒，绝对上限8小时。设备保留会话上限400，发起账号上限2000。权限从创建到终态固定；重试不生成新准入材料。
+      description: 发起设备使用设备令牌。同账号用 target_device_id，跨账号用 target_account 和设备当次签发的 verification_code。验证码在同一事务内消费一次，重复的幂等请求返回原会话。准入 60 秒，协调 120 秒，媒体初始租约 120 秒，绝对上限 8 小时。
       tags:
       - signaling
       security:
@@ -864,7 +872,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: signaling
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: signaling_mailbox
       parameters:
@@ -918,7 +925,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: signaling
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: signaling_mailbox
       parameters:
@@ -953,7 +959,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: signaling
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: signaling_mailbox
       parameters:
@@ -987,7 +992,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: signaling
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: signaling_mailbox
       parameters:
@@ -1042,7 +1046,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: signaling
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: signaling_mailbox
       parameters:
@@ -1098,7 +1101,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: signaling
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: signaling_mailbox
       parameters:
@@ -1160,8 +1162,8 @@ paths:
         指定的 UDP 服务，永不带中继权限。票据是 HMAC-SHA256 授权令牌，不含任何加密材料；实际打洞使用
         ornova/0.2 的标准 STUN Binding Indication 与 QUIC/TLS 认证。未配置独立 UDP 服务或签名密钥时返回
         503 PUNCH_UNAVAILABLE。按含 USERNAME、四字节填充和 FINGERPRINT 的完整 STUN Binding Request
-        不超过 576 字节选择可容纳的端点子集；返回的 udp_endpoints 与票内 eps 一致。CF 不接收、不转发任何 UDP。
-        当前产品客户端尚未接入携票探测，features.punch 保持 false；stun_endpoints 只公布普通无票 STUN 服务。
+        不超过 576 字节选择可容纳的端点子集；返回的 udp_endpoints 与票内 eps 一致。Rust UDP 监听器验票并返回源地址。
+        Rust 启用携票 UDP 监听后公布 features.punch；stun_endpoints 仅列普通 STUN 服务。
       tags:
       - transport
       security:
@@ -1169,7 +1171,7 @@ paths:
       x-implementation-status: implemented
       x-release-phase: optional
       x-implementations:
-      - cf_edge
+      - rust_server
       x-capability: punch
       parameters:
       - $ref: '#/components/parameters/SessionId'
@@ -1222,7 +1224,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: signaling
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: signaling_mailbox
       parameters:
@@ -1279,7 +1280,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: signaling
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: signaling_mailbox
       parameters:
@@ -1332,7 +1332,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: signaling
       x-implementations:
-      - cf_edge
       - rust_server
       x-capability: signaling_mailbox
       parameters:
@@ -1362,6 +1361,242 @@ paths:
           $ref: '#/components/responses/Unavailable'
         default:
           $ref: '#/components/responses/Unexpected'
+  /v0/sponsored_routes:
+    post:
+      operationId: sponsor_route
+      summary: 由发起设备在自己的线路实例创建限时资源
+      tags:
+      - relay
+      security:
+      - device_bearer: []
+      x-implementation-status: implemented
+      x-implementations:
+      - rust_server
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - permit
+              properties:
+                permit:
+                  $ref: '#/components/schemas/RoutePermit'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SponsoredRoute'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /v0/sponsored_routes/{route_id}:
+    put:
+      operationId: renew_sponsored_route
+      summary: 用同一主服务对当前会话的签名续租
+      tags:
+      - relay
+      security:
+      - device_bearer: []
+      x-implementation-status: implemented
+      x-implementations:
+      - rust_server
+      parameters:
+      - $ref: '#/components/parameters/RouteId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - permit
+              properties:
+                permit:
+                  $ref: '#/components/schemas/RoutePermit'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - active
+                properties:
+                  active:
+                    type: boolean
+        default:
+          $ref: '#/components/responses/Unexpected'
+    delete:
+      operationId: close_sponsored_route
+      summary: 关闭本次线路及双方分配
+      tags:
+      - relay
+      security:
+      - device_bearer: []
+      x-implementation-status: implemented
+      x-implementations:
+      - rust_server
+      parameters:
+      - $ref: '#/components/parameters/RouteId'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - active
+                properties:
+                  active:
+                    type: boolean
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /v0/sponsored_routes/{route_id}/challenge:
+    post:
+      operationId: get_route_challenge
+      summary: 领取本设备的线路签名挑战
+      tags:
+      - relay
+      security: []
+      x-implementation-status: implemented
+      x-implementations:
+      - rust_server
+      parameters:
+      - $ref: '#/components/parameters/RouteId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - device_id
+              properties:
+                device_id:
+                  $ref: '#/components/schemas/DeviceId'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RouteChallenge'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /v0/sponsored_routes/{route_id}/credentials:
+    post:
+      operationId: redeem_route_credentials
+      summary: 使用设备私钥证明领取本端标准 TURN 凭据
+      tags:
+      - relay
+      security: []
+      x-implementation-status: implemented
+      x-implementations:
+      - rust_server
+      parameters:
+      - $ref: '#/components/parameters/RouteId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - device_id
+              - nonce
+              - proof
+              properties:
+                device_id:
+                  $ref: '#/components/schemas/DeviceId'
+                nonce:
+                  $ref: '#/components/schemas/Nonce'
+                proof:
+                  type: string
+                  minLength: 86
+                  maxLength: 86
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SponsoredCredentials'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /v0/sessions/{session_id}/route:
+    put:
+      operationId: publish_route
+      summary: 按会话约定的角色发布线路资料
+      tags:
+      - relay
+      security:
+      - device_bearer: []
+      x-implementation-status: implemented
+      x-implementations:
+      - rust_server
+      parameters:
+      - $ref: '#/components/parameters/SessionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionRouteOffer'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - published
+                properties:
+                  published:
+                    type: boolean
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /v0/sessions/{session_id}/fallback:
+    post:
+      operationId: fallback_route
+      summary: 为已批准的协助会话切换到中继并更新握手上下文
+      tags:
+      - relay
+      security:
+      - device_bearer: []
+      x-implementation-status: implemented
+      x-implementations:
+      - rust_server
+      parameters:
+      - $ref: '#/components/parameters/SessionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        default:
+          $ref: '#/components/responses/Unexpected'
   /v0/relay/config:
     get:
       operationId: get_relay_config
@@ -1373,7 +1608,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: relay
       x-implementations:
-      - cf_edge
       - rust_server
       responses:
         '200':
@@ -1397,7 +1631,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: relay
       x-implementations:
-      - cf_edge
       - rust_server
       responses:
         '200':
@@ -1414,7 +1647,7 @@ paths:
     put:
       operationId: get_relay_credentials
       summary: 获取本端媒体会话TURN凭据
-      description: 仅明确批准且有69媒体租约的media_session参与设备可调用。账号403、非参与者404、pending/诊断/关闭/旧媒体无租约409、过期410。两端有效设备凭据必须存在。CF及未启用自建实例422 RELAY_UNAVAILABLE。同会话同设备返回同一随机TURN用户名/密码，更新新分配准入期限为min(now+60,session.expires_at)，不延长任何媒体租约、admission或候选窗口。正常长期运行依赖双方PUT session lease；新分配准入过期后，已建立分配仍可标准Refresh，但数据仅允许当前共同期限内使用。HTTP撤销、设备撤销、关闭、任一端期限结束会关闭实际分配；每包授权检查，正常250ms核对DB，存储失联最多2秒后停止转发。重启不保留TURN凭据/分配，端侧按原合同重新申请会话及授权。最多每设备2、账号20、实例128份凭据与实际分配。标准Allocate/Permission/ChannelBind/Refresh由客户端库执行；TURN不增加端到端媒体权限或替代QUIC/TLS与上游媒体安全。
+      description: 仅明确批准且有69媒体租约的media_session参与设备可调用。账号403、非参与者404、pending/诊断/关闭/旧媒体无租约409、过期410。两端有效设备凭据必须存在。未启用中继的实例422 RELAY_UNAVAILABLE。同会话同设备返回同一随机TURN用户名/密码，更新新分配准入期限为min(now+60,session.expires_at)，不延长任何媒体租约、admission或候选窗口。正常长期运行依赖双方PUT session lease；新分配准入过期后，已建立分配仍可标准Refresh，但数据仅允许当前共同期限内使用。HTTP撤销、设备撤销、关闭、任一端期限结束会关闭实际分配；每包授权检查，正常250ms核对DB，存储失联最多2秒后停止转发。重启不保留TURN凭据/分配，端侧按原合同重新申请会话及授权。最多每设备2、账号20、实例128份凭据与实际分配。标准Allocate/Permission/ChannelBind/Refresh由客户端库执行；TURN不增加端到端媒体权限或替代QUIC/TLS与上游媒体安全。
       tags:
       - relay
       security:
@@ -1422,7 +1655,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: relay
       x-implementations:
-      - cf_edge
       - rust_server
       responses:
         '200':
@@ -1462,7 +1694,7 @@ paths:
     delete:
       operationId: revoke_relay_credentials
       summary: 撤销本端中继凭据及实际分配
-      description: 参与设备撤销自己的该会话中继凭据与所有对应分配；重复返回revoked=true。不撤销对端中继或媒体会话本身，停止媒体须按69 DELETE lease或close。再次PUT仅在原媒体会话仍有效时可签发新凭据；旧凭据不恢复。CF或未启用实例422。
+      description: 参与设备撤销自己的该会话中继凭据与所有对应分配；重复返回revoked=true。不撤销对端中继或媒体会话本身，停止媒体须按69 DELETE lease或close。再次PUT仅在原媒体会话仍有效时可签发新凭据；旧凭据不恢复。未启用中继返回 422。
       tags:
       - relay
       security:
@@ -1470,7 +1702,6 @@ paths:
       x-implementation-status: implemented
       x-release-phase: relay
       x-implementations:
-      - cf_edge
       - rust_server
       responses:
         '200':
@@ -1514,6 +1745,12 @@ components:
       bearerFormat: opaque d1_ token
       description: 最长 30 天；绑定唯一 account_id/device_id。设备或账号撤销即时失效。
   parameters:
+    RouteId:
+      name: route_id
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/ObjectId'
     DeviceId:
       name: device_id
       in: path
@@ -1824,7 +2061,7 @@ components:
                 api_version: v0
                 contract_version: 0.1.0-control2.1
                 server_instance_id: 0123456789abcdef0123456789abcdef
-                implementation: cf_edge
+                implementation: rust_server
                 deployment_mode: public
                 registration_mode: closed
                 server_time: 1795910400
@@ -1968,7 +2205,6 @@ components:
                   lease_expires_at: 1795910400
                   created_at: 1795910400
                 device_token: d1_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8
-                pairing_password: Link-Pair.7xy
                 expires_at: 1798502400
     DeviceListResponse:
       description: 成功返回 DeviceList。
@@ -2496,20 +2732,140 @@ components:
       pattern: '^(?=[\s\S]*[A-Z])(?=[\s\S]*[a-z])(?=[\s\S]*[\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E])[\s\S]*$'
       examples:
       - Example-only-password-42
+    RoutePermitClaims:
+      type: object
+      additionalProperties: false
+      required:
+      - session_id
+      - sponsor
+      - guest_key
+      - audience
+      - expires_at
+      properties:
+        session_id:
+          $ref: '#/components/schemas/ObjectId'
+        sponsor:
+          $ref: '#/components/schemas/DeviceId'
+        guest_key:
+          $ref: '#/components/schemas/Nonce'
+        audience:
+          $ref: '#/components/schemas/ObjectId'
+        expires_at:
+          $ref: '#/components/schemas/Timestamp'
+    RoutePermit:
+      type: object
+      additionalProperties: false
+      required:
+      - claims
+      - issuer
+      - signature
+      properties:
+        claims:
+          $ref: '#/components/schemas/RoutePermitClaims'
+        issuer:
+          $ref: '#/components/schemas/Nonce'
+        signature:
+          type: string
+          minLength: 86
+          maxLength: 86
+    SponsoredRoute:
+      type: object
+      additionalProperties: false
+      required:
+      - route_id
+      - expires_at
+      properties:
+        route_id:
+          $ref: '#/components/schemas/ObjectId'
+        expires_at:
+          $ref: '#/components/schemas/Timestamp'
+    SponsoredRouteOffer:
+      type: object
+      additionalProperties: false
+      required:
+      - origin
+      - route_id
+      properties:
+        origin:
+          type: string
+          format: uri
+          maxLength: 512
+        route_id:
+          $ref: '#/components/schemas/ObjectId'
+        fingerprint:
+          type:
+          - string
+          - 'null'
+          pattern: ^[a-f0-9]{64}$
+        certificate_pem:
+          type:
+          - string
+          - 'null'
+          maxLength: 8192
+    TailcatRouteOffer:
+      type: object
+      additionalProperties: false
+      required:
+      - address
+      properties:
+        address:
+          type: string
+          pattern: ^tc[A-Za-z0-9_-]+$
+          minLength: 16
+          maxLength: 2048
+    SessionRouteOffer:
+      oneOf:
+      - $ref: '#/components/schemas/SponsoredRouteOffer'
+      - $ref: '#/components/schemas/TailcatRouteOffer'
+    RouteChallenge:
+      type: object
+      additionalProperties: false
+      required:
+      - route_id
+      - session_id
+      - sponsor
+      - guest
+      - nonce
+      - expires_at
+      properties:
+        route_id:
+          $ref: '#/components/schemas/ObjectId'
+        session_id:
+          $ref: '#/components/schemas/ObjectId'
+        sponsor:
+          $ref: '#/components/schemas/DeviceId'
+        guest:
+          $ref: '#/components/schemas/DeviceId'
+        nonce:
+          $ref: '#/components/schemas/Nonce'
+        expires_at:
+          $ref: '#/components/schemas/Timestamp'
+    SponsoredCredentials:
+      type: object
+      additionalProperties: false
+      required:
+      - credentials
+      - configuration
+      properties:
+        credentials:
+          $ref: '#/components/schemas/RelayCredentials'
+        configuration:
+          $ref: '#/components/schemas/RelayConfiguration'
+    AssistCode:
+      type: object
+      additionalProperties: false
+      required: [challenge_id, verification_code, expires_at]
+      properties:
+        challenge_id: {$ref: '#/components/schemas/ObjectId'}
+        verification_code: {$ref: '#/components/schemas/DeviceCode'}
+        expires_at: {$ref: '#/components/schemas/Timestamp'}
     DeviceCode:
       type: string
       description: 十位大写字母数字设备码，用于输入和查找；不替代公钥派生 device_id。
       pattern: '^[A-Z0-9]{10}$'
       minLength: 10
       maxLength: 10
-    PairingPassword:
-      type: string
-      description: 配对密码为 12–128 个 Unicode 字符，至少包含 ASCII 大写、小写字母和特殊字符（如 .、!）；按 UTF-8 原样处理，不 trim；禁止日志记录。
-      format: password
-      minLength: 12
-      maxLength: 128
-      pattern: '^(?=[\s\S]*[A-Z])(?=[\s\S]*[a-z])(?=[\s\S]*[\x21-\x2F\x3A-\x40\x5B-\x60\x7B-\x7E])[\s\S]*$'
-      examples:
+    examples:
       - Link-Pair.7xy
     DisplayName:
       type: string
@@ -2648,7 +3004,7 @@ components:
       minLength: 43
       maxLength: 43
       pattern: ^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$
-      description: 32 个随机字节的无填充 base64url。仅发起电脑持有，D1 只保存 SHA-256 摘要。
+      description: 32 个随机字节的无填充 base64url。仅发起电脑持有，服务端仅保存领取密钥摘要。
     QrLoginVerificationCode:
       type: string
       minLength: 6
@@ -2905,7 +3261,6 @@ components:
       required:
       - device
       - device_token
-      - pairing_password
       - expires_at
       properties:
         device:
@@ -2914,9 +3269,6 @@ components:
           type: string
           description: d1_ 加 32 字节随机 base64url；新发令牌即时替换本设备旧令牌。
           pattern: ^d1_[A-Za-z0-9_-]{43}$
-        pairing_password:
-          $ref: '#/components/schemas/PairingPassword'
-          description: 仅设备注册或恢复时返回的随机配对密码；服务器只保存强哈希。
         expires_at:
           $ref: '#/components/schemas/Timestamp'
       examples:
@@ -2934,7 +3286,6 @@ components:
           lease_expires_at: 1795910400
           created_at: 1795910400
         device_token: d1_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8
-        pairing_password: Link-Pair.7xy
         expires_at: 1798502400
     UpdateDeviceRequest:
       type: object
@@ -2944,12 +3295,8 @@ components:
       properties:
         display_name:
           $ref: '#/components/schemas/DisplayName'
-        pairing_password:
-          $ref: '#/components/schemas/PairingPassword'
-          description: 设置后立即替换旧配对密码；省略时保留旧配对密码。
       examples:
       - display_name: 家里的电脑
-        pairing_password: Link-Pair.7xy
     DeviceList:
       type: object
       additionalProperties: false
@@ -3023,7 +3370,7 @@ components:
       enum:
       - diagnostic_echo
       - media_session
-      description: 每个会话只绑定一种权限，创建后不可修改。diagnostic_echo 只允许诊断；media_session 需目标明确批准，端侧以同一 grant 执行 ornova/0.2 的业务授权。旧数据库记录迁移为 diagnostic_echo；新建请求必须显式填写。
+      description: 每个会话只绑定一种权限，创建后不可修改。diagnostic_echo 只允许诊断；media_session 按同账号身份或被控设备主动签发的验证码授权，端侧以同一 grant 执行 ornova/0.2 的业务授权。旧数据库记录迁移为 diagnostic_echo；新建请求必须显式填写。
       examples:
       - diagnostic_echo
       - media_session
@@ -3037,22 +3384,38 @@ components:
         target_device_id:
           $ref: '#/components/schemas/DeviceId'
           description: 同账号设备可使用列表中的公钥派生身份 ID。
-        target_device_code:
+        target_account:
+          $ref: '#/components/schemas/Username'
+        verification_code:
           $ref: '#/components/schemas/DeviceCode'
-          description: 跨账号连接时填写；同账号也可用短码。
-        pairing_password:
-          $ref: '#/components/schemas/PairingPassword'
-          description: 跨账号连接时必填；同账号设备不需要配对密码。
+        route_kind:
+          type: string
+          enum:
+          - sponsored
+          - tailcat
+        route_audience:
+          $ref: '#/components/schemas/ObjectId'
+        route_client_key:
+          type: string
+          pattern: ^nodekey:[a-f0-9]{64}$
         wire_version:
           $ref: '#/components/schemas/WireVersion'
         requested_grant:
           $ref: '#/components/schemas/SessionGrant'
+      oneOf:
+      - required: [target_device_id]
+        not:
+          anyOf: [{required: [target_account]}, {required: [verification_code]}]
+      - required: [target_account, verification_code]
+        not: {required: [target_device_id]}
+        properties:
+          requested_grant: {const: media_session}
       examples:
       - target_device_id: 0082c9b79ef62eda7ad1e1963557216b6047fed20d251bd1e47ec2731ace205b
         wire_version: ornova/0.2
         requested_grant: diagnostic_echo
-      - target_device_code: A20F31B7CC
-        pairing_password: Link-Pair.7xy
+      - target_account: partner
+        verification_code: 9CYR4P2N7X
         wire_version: ornova/0.2
         requested_grant: media_session
     SessionPeer:
@@ -3250,6 +3613,22 @@ components:
       - created_at
       - expires_at
       properties:
+        route_kind:
+          enum:
+          - sponsored
+          - tailcat
+        route_relay:
+          type: boolean
+        route_offer:
+          $ref: '#/components/schemas/SessionRouteOffer'
+        route_permit:
+          $ref: '#/components/schemas/RoutePermit'
+        route_client_key:
+          type: string
+          pattern: ^nodekey:[a-f0-9]{64}$
+        assist_challenge_id:
+          $ref: '#/components/schemas/ObjectId'
+          description: 本次验证码的标识，供目标设备核对自己发起的协助邀请。
         session_id:
           $ref: '#/components/schemas/ObjectId'
         initiator:
@@ -3297,7 +3676,7 @@ components:
           description: accepted快照返回的固定候选交换截止时间，批准时刻+120，续租不修改；旧库已批准记录使用原expires_at。
         media_lease:
           $ref: '#/components/schemas/MediaSessionLease'
-      description: 新会话经同账号身份或跨账号配对凭据验证后立即accepted，无需目标设备点击确认。历史pending会话最长60秒，仍可由目标设备批准或拒绝。诊断accepted固定120秒；新批准媒体初始双方租约120秒，经PUT lease共同续租，绝对上限8小时。admission仅在accepted且原60秒准入仍有效时返回；candidate_sets仅在accepted且coordination_expires_at未过期时返回，滤去过期候选。媒体租约可以长于协调窗口，不能因此重用旧准入建立新连接。终态省略admission/candidate_sets/media_lease/coordination_expires_at，记录保留300秒。accepted仅证明授权批准，不证明媒体连接成功。candidate_sets每个device_id必须属于本会话且不重复。requested_grant从创建到终态固定，快照/分页/邮箱一致；诊断不能升级媒体。客户端收到终态或设备撤销立即取消授权与连接；失联按最后确认expires_at停止。旧数据库记录不被自动延长，无media_lease的旧accepted媒体必须新建并批准才可续租。
+      description: 新会话经同账号身份或跨账号设备验证码验证后立即accepted，无需目标设备点击确认。历史pending会话最长60秒，仍可由目标设备批准或拒绝。诊断accepted固定120秒；新批准媒体初始双方租约120秒，经PUT lease共同续租，绝对上限8小时。admission仅在accepted且原60秒准入仍有效时返回；candidate_sets仅在accepted且coordination_expires_at未过期时返回，滤去过期候选。媒体租约可以长于协调窗口，不能因此重用旧准入建立新连接。终态省略admission/candidate_sets/media_lease/coordination_expires_at，记录保留300秒。accepted仅证明授权批准，不证明媒体连接成功。candidate_sets每个device_id必须属于本会话且不重复。requested_grant从创建到终态固定，快照/分页/邮箱一致；诊断不能升级媒体。客户端收到终态或设备撤销立即取消授权与连接；失联按最后确认expires_at停止。旧数据库记录不被自动延长，无media_lease的旧accepted媒体必须新建并批准才可续租。
       examples:
       - session_id: 1123456789abcdef0123456789abcdef
         initiator:
@@ -3819,7 +4198,6 @@ components:
         implementation:
           type: string
           enum:
-          - cf_edge
           - rust_server
         deployment_mode:
           type: string
@@ -3848,12 +4226,12 @@ components:
           maxItems: 4
         limits:
           $ref: '#/components/schemas/Limits'
-      description: 当前部署能力。CF relay 固定 false；HTTP 信令批准不证明端侧握手或媒体成功。
+      description: Rust 实例公布运行中的打洞与中继能力。
       examples:
       - api_version: v0
         contract_version: 0.1.0-control2.1
         server_instance_id: 0123456789abcdef0123456789abcdef
-        implementation: cf_edge
+        implementation: rust_server
         deployment_mode: public
         registration_mode: closed
         server_time: 1795910400
@@ -4101,7 +4479,7 @@ components:
         peer_policy: public_ipv4_only
         max_peer_udp_payload: 1452
         dont_fragment: false
-      description: 自建实例已成功绑定的标准TURN配置。分配默认600秒，可按标准Refresh续期，但所有数据包仍受媒体会话当前共同期限和撤销约束；凭据60秒内可建立新分配，已建立分配不因该准入窗口结束而断开。解封后peer UDP负载最大1452字节，包含完整QUIC UDP包；ChannelData最多1456字节，IPv4 Send Indication最多1496字节，Data Indication最多1488字节。监听及所有分配UDP socket均禁用IP分片；正式媒体在QUIC路径MTU确认容量。每设备双向合计令牌桶（突发容量为1秒速率），账号总速率为设备4倍；超额及私网/回环/链路本地/组播/保留目标直接丢弃。CF固定enabled=false且dont_fragment=false。旧Limits.relay_allocation_ttl_seconds固定60为预留合同值；标准TURN分配使用此处allocation_lifetime_seconds及协议响应。
+      description: 自建实例已成功绑定的标准TURN配置。分配默认600秒，可按标准Refresh续期，但所有数据包仍受媒体会话当前共同期限和撤销约束；凭据60秒内可建立新分配，已建立分配不因该准入窗口结束而断开。解封后peer UDP负载最大1452字节，包含完整QUIC UDP包；ChannelData最多1456字节，IPv4 Send Indication最多1496字节，Data Indication最多1488字节。监听及所有分配UDP socket均禁用IP分片；正式媒体在QUIC路径MTU确认容量。每设备双向合计令牌桶（突发容量为1秒速率），账号总速率为设备4倍；超额及私网/回环/链路本地/组播/保留目标直接丢弃。旧Limits.relay_allocation_ttl_seconds固定60为预留合同值；标准TURN分配使用此处allocation_lifetime_seconds及协议响应。
     RelayRegistryEntry:
       type: object
       additionalProperties: false
@@ -4162,7 +4540,7 @@ components:
       - verification: unverified
         notice: 未校验：条目不构成可信身份或可用性背书，请独立核对HTTPS证书与运营者。
         items: []
-      description: 运营者静态配置的公开声明；CF读取PUBLIC_CONFIG KV的relay_registry键。所有条目明确未校验，域名、TURN地址、账号、设备身份、可用性和运营者均未被本服务认证。消费方需用户选择并独立验证HTTPS证书/指纹，在所选自建实例独立登录和审批；不能把CF账号token发给条目地址，不能跨profile授予媒体权限。
+      description: 运营者静态配置的公开声明，来自 Rust 实例的 relay_registry 配置。所有条目明确未校验，域名、TURN地址、账号、设备身份、可用性和运营者均未被本服务认证。消费方需用户选择并独立验证HTTPS证书/指纹，在所选自建实例独立登录和审批；账号令牌只发送到签发实例，不能跨profile授予媒体权限。
     RelayCredentialRequest:
       type: object
       additionalProperties: false
