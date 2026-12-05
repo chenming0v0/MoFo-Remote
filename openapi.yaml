@@ -641,7 +641,7 @@ paths:
     get:
       operationId: get_device
       summary: 读取设备身份与在线状态
-      description: 仅本账号可见，公钥材料随身份返回；未知 ID 与他人 ID 都为 404。公钥用于显示/核对，不能静默覆盖客户端既有配对绑定；该接口不返回私网或公网坐标。
+      description: 仅本账号可见，公钥材料随身份返回；未知 ID 与他人 ID 都为 404。客户端验证公钥与设备 ID 的绑定；该接口不返回私网或公网坐标。
       tags:
       - devices
       security:
@@ -863,8 +863,8 @@ paths:
   /v0/sessions:
     post:
       operationId: create_session
-      summary: 向本账号目标设备申请会话
-      description: 发起设备使用设备令牌。同账号用 target_device_id，跨账号用 target_account 和设备当次签发的 verification_code。验证码在同一事务内消费一次，重复的幂等请求返回原会话。准入 60 秒，协调 120 秒，媒体初始租约 120 秒，绝对上限 8 小时。
+      summary: 向同账号设备或持有邀请的设备申请会话
+      description: 发起设备使用设备令牌。同账号用 target_device_id，跨账号用 target_username 和设备当次签发的 target_device_code。验证码在同一事务内消费一次，重复的幂等请求返回原会话。准入 60 秒，协调 120 秒，媒体初始租约 120 秒，绝对上限 8 小时。
       tags:
       - signaling
       security:
@@ -2193,7 +2193,7 @@ components:
               value:
                 device:
                   device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-                  device_code: 7A31C90F2D
+                  verification_code: 7A31C90F2D
                   display_name: 我的 Windows 电脑
                   platform: windows
                   identity_key:
@@ -2223,7 +2223,7 @@ components:
               value:
                 items:
                 - device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-                  device_code: 7A31C90F2D
+                  verification_code: 7A31C90F2D
                   display_name: 我的 Windows 电脑
                   platform: windows
                   identity_key:
@@ -2250,7 +2250,7 @@ components:
               summary: 格式示例
               value:
                 device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-                device_code: 7A31C90F2D
+                verification_code: 7A31C90F2D
                 display_name: 我的 Windows 电脑
                 platform: windows
                 identity_key:
@@ -2861,12 +2861,10 @@ components:
         expires_at: {$ref: '#/components/schemas/Timestamp'}
     DeviceCode:
       type: string
-      description: 十位大写字母数字设备码，用于输入和查找；不替代公钥派生 device_id。
+      description: 十位大写字母数字。协助时使用目标设备通过 assist_code 接口当次申请的验证码。
       pattern: '^[A-Z0-9]{10}$'
       minLength: 10
       maxLength: 10
-    examples:
-      - Link-Pair.7xy
     DisplayName:
       type: string
       description: 最多 64 个 Unicode 字符，且 UTF-8 编码最多 128 字节；字节限额由运行时校验。
@@ -3209,7 +3207,7 @@ components:
       additionalProperties: false
       required:
       - device_id
-      - device_code
+      - verification_code
       - display_name
       - platform
       - identity_key
@@ -3220,7 +3218,7 @@ components:
       properties:
         device_id:
           $ref: '#/components/schemas/DeviceId'
-        device_code:
+        verification_code:
           $ref: '#/components/schemas/DeviceCode'
         display_name:
           $ref: '#/components/schemas/DisplayName'
@@ -3241,10 +3239,10 @@ components:
           $ref: '#/components/schemas/Timestamp'
         created_at:
           $ref: '#/components/schemas/Timestamp'
-      description: 仅本账号可见；没有 IP、端口或候选地址字段。公钥不可原地更新；换钥创建新 device_id，端点重新确认配对信任。
+      description: 仅本账号可见；没有 IP、端口或候选地址字段。公钥不可原地更新；换钥创建新 device_id，端点按新身份重新验证连接。
       examples:
       - device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-        device_code: 7A31C90F2D
+        verification_code: 7A31C90F2D
         display_name: 我的 Windows 电脑
         platform: windows
         identity_key:
@@ -3274,7 +3272,7 @@ components:
       examples:
       - device:
           device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-          device_code: 7A31C90F2D
+          verification_code: 7A31C90F2D
           display_name: 我的 Windows 电脑
           platform: windows
           identity_key:
@@ -3313,7 +3311,7 @@ components:
       examples:
       - items:
         - device_id: ca2a880e5129a9206832f93908c5fee9af30dbd19085582791e907f4a5c36ea9
-          device_code: 7A31C90F2D
+          verification_code: 7A31C90F2D
           display_name: 我的 Windows 电脑
           platform: windows
           identity_key:
@@ -3384,9 +3382,9 @@ components:
         target_device_id:
           $ref: '#/components/schemas/DeviceId'
           description: 同账号设备可使用列表中的公钥派生身份 ID。
-        target_account:
+        target_username:
           $ref: '#/components/schemas/Username'
-        verification_code:
+        target_device_code:
           $ref: '#/components/schemas/DeviceCode'
         route_kind:
           type: string
@@ -3405,8 +3403,8 @@ components:
       oneOf:
       - required: [target_device_id]
         not:
-          anyOf: [{required: [target_account]}, {required: [verification_code]}]
-      - required: [target_account, verification_code]
+          anyOf: [{required: [target_username]}, {required: [target_device_code]}]
+      - required: [target_username, target_device_code]
         not: {required: [target_device_id]}
         properties:
           requested_grant: {const: media_session}
@@ -3414,8 +3412,8 @@ components:
       - target_device_id: 0082c9b79ef62eda7ad1e1963557216b6047fed20d251bd1e47ec2731ace205b
         wire_version: ornova/0.2
         requested_grant: diagnostic_echo
-      - target_account: partner
-        verification_code: 9CYR4P2N7X
+      - target_username: partner
+        target_device_code: 9CYR4P2N7X
         wire_version: ornova/0.2
         requested_grant: media_session
     SessionPeer:
@@ -3637,6 +3635,10 @@ components:
           $ref: '#/components/schemas/SessionPeer'
         wire_version:
           $ref: '#/components/schemas/WireVersion'
+        authorization_method:
+          type: string
+          enum: [account_device_code]
+          description: 服务器已核对目标用户名与当前设备验证码时返回。
         requested_grant:
           $ref: '#/components/schemas/SessionGrant'
         state:

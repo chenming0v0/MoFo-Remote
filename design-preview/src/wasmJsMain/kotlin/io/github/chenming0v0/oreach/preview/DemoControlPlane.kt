@@ -46,7 +46,7 @@ internal class DemoControlPlane(private val backend: DemoBackend, private val pl
         delay(80)
         val op = input.text("op")
         if (op == "register") {
-            input.fields(setOf("op", "source", "token", "display_name", "platform"))
+            input.fields(setOf("op", "source", "token", "display_name", "platform"), setOf("same_account_host"))
             val profile = source(input.obj("source"))
             backend.authorize(profile, input.text("token"))
             val local = LocalDevice(input.text("display_name"), input.text("platform")).checked()
@@ -60,7 +60,7 @@ internal class DemoControlPlane(private val backend: DemoBackend, private val pl
             "reject" -> setOf("session_id", "expected_revision", "idempotency_key")
             "close" -> setOf("session_id", "reason")
             "revoke" -> setOf("device_id")
-            "status", "sessions", "list", "stop_listening", "logout" -> emptySet()
+            "issue_assist_code", "status", "sessions", "list", "stop_listening", "logout" -> emptySet()
             else -> throw InputFailure("unsupported")
         }
         input.fields(setOf("op", "profile_id") + extra, when (op) { "list" -> setOf("cursor"); "accept" -> setOf("expected_grant"); else -> emptySet() })
@@ -72,6 +72,9 @@ internal class DemoControlPlane(private val backend: DemoBackend, private val pl
         }
         val registered = get(id)
         return when (op) {
+            "issue_assist_code" -> buildJsonObject {
+                put("verification_code", demoId().take(10).uppercase()); put("expires_at", demoSeconds() + 120)
+            }
             "status" -> registered.snapshot()
             "sessions" -> buildJsonObject { put("items", JsonArray(registered.sessions.snapshot())) }
             "list" -> devices.page(registered.profile, input.text("cursor"))
