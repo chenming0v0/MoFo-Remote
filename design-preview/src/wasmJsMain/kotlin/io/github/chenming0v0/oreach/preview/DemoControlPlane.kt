@@ -60,7 +60,7 @@ internal class DemoControlPlane(private val backend: DemoBackend, private val pl
             "reject" -> setOf("session_id", "expected_revision", "idempotency_key")
             "close" -> setOf("session_id", "reason")
             "revoke" -> setOf("device_id")
-            "status", "sessions", "list", "stop_listening", "logout" -> emptySet()
+            "issue_assist_code", "status", "sessions", "list", "stop_listening", "logout" -> emptySet()
             else -> throw InputFailure("unsupported")
         }
         input.fields(setOf("op", "profile_id") + extra, when (op) { "list" -> setOf("cursor"); "accept" -> setOf("expected_grant"); else -> emptySet() })
@@ -72,6 +72,9 @@ internal class DemoControlPlane(private val backend: DemoBackend, private val pl
         }
         val registered = get(id)
         return when (op) {
+            "issue_assist_code" -> buildJsonObject {
+                put("verification_code", demoId().take(10).uppercase()); put("expires_at", demoSeconds() + 120)
+            }
             "status" -> registered.snapshot()
             "sessions" -> buildJsonObject { put("items", JsonArray(registered.sessions.snapshot())) }
             "list" -> devices.page(registered.profile, input.text("cursor"))

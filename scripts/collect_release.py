@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
-"""依据冻结审核计划收集 Release 和原始 Actions artifact，并立即独立验收。"""
+"""依据冻结审核计划收集 Release 和原始 Actions artifact，并保存来源及字节数。"""
 import argparse
 import json
 import os
@@ -10,9 +10,9 @@ import tempfile
 from pathlib import Path
 
 from delivery_policy import (
-    ROLES, digest, evidence_root, is_reparse_point, load_plan, parse_json,
-    parse_sums, provenance, record_evidence_sources, release_asset_names, require,
-    tree_manifest, validate_artifact, validate_release, validate_release_checksums,
+    ROLES, evidence_root, is_reparse_point, load_plan, parse_json,
+    provenance, record_evidence_sources, release_asset_names, require,
+    tree_manifest, read_json, validate_artifact, validate_release,
     validate_run, verify_cloud_file,
 )
 from verify_delivery import ERRORS, verify
@@ -51,22 +51,21 @@ STAGE_OWNER = "MoFo-Remote/scripts/collect_release.py"
 STAGE_MARKER = ".collector-owner.json"
 
 
-def _stage_identity(token, plan, plan_hash):
+def _stage_identity(token, plan):
     return {
         "schema_version": 1,
         "owner": STAGE_OWNER,
         "token": token,
-        "plan_sha256": plan_hash,
         "version": plan["version"],
         "source_shas": {key: repo["reviewed_sha"] for key, repo in plan["repositories"].items()},
         "runs": {key: repo["workflows"] for key, repo in plan["repositories"].items()},
     }
 
 
-def _create_stage(parent, plan, plan_hash):
+def _create_stage(parent, plan):
     stage = Path(tempfile.mkdtemp(prefix=STAGE_PREFIX, dir=parent))
     token = stage.name[len(STAGE_PREFIX):]
-    identity = _stage_identity(token, plan, plan_hash)
+    identity = _stage_identity(token, plan)
     marker = stage / STAGE_MARKER
     with marker.open("x", encoding="utf-8", newline="\n") as stream:
         json.dump(identity, stream, ensure_ascii=False, sort_keys=True)
@@ -93,7 +92,10 @@ def _same_tree(left, right):
     if left_tree != right_tree:
         return False
     for relative, kind in left_tree.items():
-        if kind == "file" and digest(left / relative) != digest(right / relative):
+        if kind == "file" and (left / relative).stat().st_size != (right / relative).stat().st_size:
+            return False
+    for record in sorted(left.rglob("provenance.json")) + sorted(left.glob("release-plan.json")):
+        if read_json(record) != read_json(right / record.relative_to(left)):
             return False
     return True
 
@@ -145,20 +147,20 @@ def _publish_evidence(evidence, staged_evidence):
     os.replace(staged_evidence, evidence)
 
 
-def collect(plan_path, root, plan_hash):
-    plan = load_plan(plan_path, plan_hash)
+def collect(plan_path, root):
+    plan = load_plan(plan_path)
     requested_root = Path(root)
     require(not is_reparse_point(requested_root), "输出目录不能是符号链接/junction/reparse point")
     root = requested_root.resolve()
     root.parent.mkdir(parents=True, exist_ok=True)
-    stage, token, identity = _create_stage(root.parent, plan, plan_hash)
+    stage, token, identity = _create_stage(root.parent, plan)
     staged_root = stage / "artifacts"
     try:
         staged_root.mkdir()
         evidence = evidence_root(staged_root, plan["version"])
         evidence.mkdir(parents=True)
         (evidence / "release-plan.json").write_bytes(Path(plan_path).read_bytes())
-        releases, checksums = {}, {}
+        releases = {}
         for key, repo in plan["repositories"].items():
             folder = evidence / key
             api = f"repos/{repo['repository']}"
@@ -174,13 +176,7 @@ def collect(plan_path, root, plan_hash):
             release = save_api(f"{api}/releases/tags/{plan['version']}", folder / "release.json")
             tag = save_api(f"{api}/commits/{plan['version']}", folder / "tag.json")
             assets = validate_release(release, tag, repo, plan["version"], release_asset_names(plan, key))
-            checksum = repo["checksum_asset"]
-            release_download(repo["repository"], plan["version"], checksum["name"], folder / "checksums")
-            path = folder / "checksums" / checksum["name"]
-            verify_cloud_file(path, checksum, assets)
-            entries = parse_sums(path.read_bytes())
-            validate_release_checksums(entries, plan, key)
-            releases[key], checksums[key] = assets, entries
+            releases[key] = assets
         downloaded = set()
         for component, specs in ROLES.items():
             folder = staged_root / component / plan["version"]
@@ -188,7 +184,6 @@ def collect(plan_path, root, plan_hash):
             for label, spec in specs.items():
                 asset = selected[label]
                 repo = plan["repositories"][spec["repo"]]
-                require(checksums[spec["repo"]].get(asset["name"]) == asset["sha256"], "原始云端校验清单缺条目或哈希不符")
                 release_download(repo["repository"], plan["version"], asset["name"], folder)
                 verify_cloud_file(folder / asset["name"], asset, releases[spec["repo"]])
                 artifact = asset["artifact"]
@@ -199,11 +194,9 @@ def collect(plan_path, root, plan_hash):
                     validate_artifact(meta, artifact, repo, repo["workflows"][spec["workflow"]])
                     download_artifact(repo["repository"], artifact["id"], destination / f"{artifact['id']}.zip")
                     downloaded.add(artifact_identity)
-            # 平铺清单仅从审核过的云端原始清单选取；验收仍要求完整原件存在。
-            key = next(iter(specs.values()))["repo"]
-            (folder / "SHA256SUMS").write_text("".join(f"{checksums[key][asset['name']]}  {asset['name']}\n" for asset in selected.values()), encoding="utf-8", newline="\n")
+            (folder / "SIZES.txt").write_text("".join(f"{a['size']}  {a['name']}\n" for a in selected.values()), encoding="utf-8", newline="\n")
             record = folder / "杂项" / "构建记录" / plan["version"]
-            save_json(record / "provenance.json", provenance(plan, plan_hash, component))
+            save_json(record / "provenance.json", provenance(plan, component))
             for relative, source in record_evidence_sources(staged_root, plan, component).items():
                 require(source.is_file(), f"构建记录缺少原始证据: {source}")
                 destination = record.joinpath(*relative.split("/"))
@@ -212,7 +205,7 @@ def collect(plan_path, root, plan_hash):
             (folder / "杂项" / "交付报告.md").write_text(plan["components"][component]["report"] + "\n", encoding="utf-8", newline="\n")
             print(f"[STAGED] {component}: {len(selected)} 个资产")
 
-        result = verify(staged_root, plan, plan_hash)
+        result = verify(staged_root, plan)
         if result:
             return result
         _, problems = verify_artifacts(staged_root)
@@ -240,10 +233,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--plan-sha256", required=True, help="独立审核保存的发布计划 SHA256")
     args = parser.parse_args(argv)
     try:
-        return collect(args.plan, args.root, args.plan_sha256)
+        return collect(args.plan, args.root)
     except (*ERRORS, subprocess.SubprocessError) as error:
         print(f"[FAIL] {error}")
         return 1

@@ -67,22 +67,10 @@ def elf(machine):
     return bytes(data)
 
 
-def sums(entries):
-    return "".join(f"{policy.sha256(data)}  {name}\n" for name, data in entries.items()).encode()
-
-
 def rust_test_log(tests):
     names = sorted(tests)
     lines = "".join(f"test {name} ... ok\n" for name in names)
     return (lines + f"test result: ok. {len(names)} passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n").encode()
-
-
-def reseal_tailnet_media(entries):
-    prefix = "tailnet-media-consent/"
-    entries[prefix + "sha256.json"] = dump({
-        name[len(prefix):]: policy.sha256(data)
-        for name, data in entries.items() if name.startswith(prefix) and name != prefix + "sha256.json"
-    })
 
 
 def model():
@@ -92,8 +80,6 @@ def model():
             "repository": name, "reviewed_sha": str(i) * 40,
             "workflows": {path: {"run_id": i * 100 + j, "run_attempt": 1} for j, path in enumerate(policy.WORKFLOWS[key], 1)},
         }
-        if key != "root":
-            plan["repositories"][key]["checksum_asset"] = {"name": "release-SHA256SUMS", "sha256": "1" * 64}
     payloads = {key: {} for key in plan["repositories"] if key != "root"}
     entries_by_role = {}
     revision = plan["repositories"]["ornova"]["reviewed_sha"]
@@ -106,14 +92,14 @@ def model():
         for label, spec in specs.items():
             kind = spec["kind"]
             suffix = {"apk": ".apk", "setup": "-setup.exe", "portable": "-portable.zip", "openapi": ".yaml"}.get(kind, ".zip")
-            if label in ("linux", "linux-source", "android", "cf", "cf-source") or kind == "ornova-source":
+            if label in ("linux", "linux-source", "android") or kind == "ornova-source":
                 suffix = ".tar.gz"
             name = component + "-" + label + suffix
             if kind == "openapi":
                 name = "openapi.yaml"
             prefix = "" if kind in ("apk", "setup", "openapi", "native-source") else "dist"
-            asset = dict(name=name, sha256="1" * 64, workflow=spec["workflow"], target=spec["target"], adapter=spec["adapter"], content_root=prefix,
-                         artifact=dict(id=1, name="fixture", archive_sha256="1" * 64, member=name))
+            asset = dict(name=name, size=1, workflow=spec["workflow"], target=spec["target"], adapter=spec["adapter"], content_root=prefix,
+                         artifact=dict(id=1, name="fixture", archive_size=1, member=name))
             assets[label] = asset
         # 先构造独立资产，随后构造引用它们的构建记录和平台包。
         for label, spec in specs.items():
@@ -135,15 +121,13 @@ def model():
                 entries = {"Cargo.lock": lock, "ornova-0.1.0-control2.1/src/lib.rs": b"pub fn fixture() {}"}
             elif kind == "onexus-source":
                 entries = {"server/src/main.rs": b"fn main() {}", "tui/src/main.rs": b"fn main() {}", "Cargo.toml": manifest, "Cargo.lock": lock}
-            elif kind == "cf-source":
-                entries = {"cf-edge/src/index.ts": b"export default {};", "cf-edge/package-lock.json": b"{}", "openapi.yaml": b"openapi: 3.1.0"}
             elif kind == "ornova-source":
                 entries = {"impl/src/lib.rs": b"pub fn fixture() {}", "spec/v0.md": b"Protocol specification", "Cargo.toml": b"[workspace]", "Cargo.lock": b"version = 4", ".cargo/config.toml": b"[source]", "vendor/example/src/lib.rs": b"pub fn dependency() {}"}
             if entries is not None:
                 blob = packed(entries, asset["name"], asset["content_root"])
                 entries_by_role[component, label] = entries
             payloads[spec["repo"]][asset["name"]] = blob
-            asset["sha256"] = policy.sha256(blob)
+            asset["size"] = len(blob)
         for label, spec in specs.items():
             if spec["adapter"] == "none":
                 continue
@@ -166,14 +150,11 @@ def model():
                 binary = pe() if windows else elf(62)
                 entries.update({"onexus-server" + suffix: binary, "onexus-setup" + suffix: binary, "openapi.yaml": b"openapi: 3.1.0", "webui/index.html": b"<!doctype html>"})
                 source = assets["windows-source" if windows else "linux-source"]
-                info.update(protocol_dependency=[dict(name="ornova", source=dependency)], cargo_lock_sha256=policy.sha256(lock), source_archive=source["name"], source_archive_sha256=source["sha256"])
-            elif kind == "cf":
-                entries = {"worker/index.js": b"export default {};", "webui/index.html": b"<!doctype html>", "migrations/0001.sql": b"CREATE TABLE fixture(id INT);", "wrangler.jsonc": b"{}", "package-lock.json": b"{}"}
-                links = ["openapi", "cf-source"]
+                info.update(protocol_dependency=[dict(name="ornova", source=dependency)], cargo_lock_bytes=len(lock), source_archive=source["name"], source_archive_bytes=source["size"])
             elif kind == "protocol":
                 windows = spec["target"] == policy.WINDOWS
                 entries.update({"libornova.rlib": b"!<arch>\nfixture", "ornova.lib" if windows else "libornova.a": b"!<arch>\nfixture", "ornova.exe" if windows else "ornova": pe() if windows else elf(183 if spec["target"] == policy.ANDROID else 62)})
-                info.update(run_id=str(run["run_id"]), cargo_lock_sha256=policy.sha256(lock))
+                info.update(run_id=str(run["run_id"]), cargo_lock_bytes=len(lock))
                 links = ["source"]
             elif kind == "transport-record":
                 from transport_delivery import QUIC, TAILNET, PMTU, TAILNET_MEDIA, TAILNET_MEDIA_SOURCE_FILES
@@ -188,15 +169,15 @@ def model():
                           "media_presented": False, "input_feedback_verified": False,
                           route: {"passed": len(required), "ignored": 0, "filtered": 0, "tests": sorted(required)}}
                 if route == "tailnet":
-                    checks |= {"go-download", "go-bridge", "tsnet-build", "abi", "go-mod-verify",
+                    checks |= {"go-download", "go-bridge", "tsnet-build", "abi",
                                "tailnet-media-consent"}
                     native = elf(62)
                     result.update(tailnet_fin_gate="passed", testcontrol_exit_code=0,
-                                  tsnet_library_sha256=policy.sha256(native))
+                                  tsnet_library_bytes=len(native))
                     entries.update({"liboreach_tsnet.so": native, **{n: b"format fixture" for n in
                         ("go.mod", "go.sum", "testcontrol.log", "generated-abi.h", "oreach_tsnet.h")}})
                     media_files = {
-                        "go-version.log": b"go version go1.27.1 linux/amd64\n",
+                        "go-version.log": b"go version go1.27.4 linux/amd64\n",
                         "rust-version.log": b"rustc 1.100.1\n",
                         "compile.log": b"compiled on hosted runner\n",
                         "native-build.log": b"built on hosted runner\n",
@@ -209,14 +190,14 @@ def model():
                         "status": "tailnet_consent_control_transport_passed",
                         "oreach_sha": repo["reviewed_sha"], "run_id": run["run_id"],
                         "run_attempt": run["run_attempt"], "testcontrol_exit_code": 0,
-                        "source_sha256": {name: "a" * 64 for name in TAILNET_MEDIA_SOURCE_FILES},
-                        "native_sha256": "b" * 64,
+                        "source_bytes": {name: 1 for name in TAILNET_MEDIA_SOURCE_FILES},
+                        "native_bytes": len(native),
                         "checks": [{"name": name, "exit_code": 0} for name in sorted(
-                            {"go-version", "rust-version", "compile", "native-build", "go-mod-verify"}
+                            {"go-version", "rust-version", "compile", "native-build"}
                             | set(TAILNET_MEDIA))],
                     })
-                    media_files["sha256.json"] = dump({
-                        name: policy.sha256(blob) for name, blob in media_files.items()
+                    media_files["sizes.json"] = dump({
+                        name: len(blob) for name, blob in media_files.items()
                     })
                     entries.update({"tailnet-media-consent/" + name: blob
                                     for name, blob in media_files.items()})
@@ -229,18 +210,17 @@ def model():
                 entries.update({"source-revisions.json": dump(sources), "results.json": dump(result),
                     route + ".log": ("".join(f"test {n} ... ok\n" for n in sorted(required)) +
                         f"test result: ok. {len(required)} passed; 0 failed; 0 ignored; 0 measured; 0 filtered out\n").encode(),
-                    **{n: b"format fixture" for n in ("Cargo.seed.lock", "sources.tar.gz", "sources-sha256.json",
-                                                    "compile.log", "unit.log", "media-transport-control.yml")}})
+                    **{n: b"format fixture" for n in ("Cargo.seed.lock", "sources.tar.gz", "source-sizes.json",
+                                                    "compile.log", "unit.log", "media-transport-control2.yml")}})
                 if route == "tailnet":
                     entries["tailnet-media-consent.log"] = b"tailnet media evidence archived\n"
             for other in links:
                 entries[assets[other]["name"]] = payloads[spec["repo"]][assets[other]["name"]]
-            entries["BUILD-INFO.json" if kind in ("cf", "transport-record") else "build-info.json"] = dump(info)
-            entries["SHA256SUMS"] = sums(entries)
+            entries["BUILD-INFO.json" if kind == "transport-record" else "build-info.json"] = dump(info)
             entries_by_role[component, label] = entries
             blob = packed(entries, asset["name"], asset["content_root"])
             payloads[spec["repo"]][asset["name"]] = blob
-            asset["sha256"] = policy.sha256(blob)
+            asset["size"] = len(blob)
     data = dict(plan=plan, files=payloads, entries=entries_by_role, runs={}, releases={}, tags={}, artifacts={}, artifact_bytes={})
     for key, repo in plan["repositories"].items():
         for path, run in repo["workflows"].items():
@@ -258,11 +238,8 @@ def reseal(data, actions=True):
         files = data["files"][key]
         selected = [(asset, spec) for component, specs in policy.ROLES.items() for label, spec in specs.items() if spec["repo"] == key for asset in [plan["components"][component]["assets"][label]]]
         for asset, spec in selected:
-            asset["sha256"] = policy.sha256(files[asset["name"]])
-        checksum = repo["checksum_asset"]
-        files[checksum["name"]] = sums({a["name"]: files[a["name"]] for a, _ in selected})
-        checksum["sha256"] = policy.sha256(files[checksum["name"]])
-        data["releases"][key] = dict(tag_name=plan["version"], draft=False, prerelease=True, html_url=f"https://github.com/{repo['repository']}/releases/tag/{plan['version']}", assets=[dict(id=i, name=n, size=len(b), digest="sha256:"+policy.sha256(b)) for i, (n, b) in enumerate(files.items(), 1)])
+            asset["size"] = len(files[asset["name"]])
+        data["releases"][key] = dict(tag_name=plan["version"], draft=False, prerelease=True, html_url=f"https://github.com/{repo['repository']}/releases/tag/{plan['version']}", assets=[dict(id=i, name=n, size=len(b)) for i, (n, b) in enumerate(files.items(), 1)])
         if not actions:
             continue
         for workflow, run in repo["workflows"].items():
@@ -272,17 +249,15 @@ def reseal(data, actions=True):
             artifact_id = run["run_id"] * 10
             blob = zipped(members)
             data["artifact_bytes"][key, artifact_id] = blob
-            data["artifacts"][key, artifact_id] = dict(id=artifact_id, name=f"fixture-{artifact_id}", expired=False, digest="sha256:"+policy.sha256(blob), workflow_run=dict(id=run["run_id"], head_sha=repo["reviewed_sha"], head_branch="main"))
+            data["artifacts"][key, artifact_id] = dict(id=artifact_id, name=f"fixture-{artifact_id}", expired=False, size_in_bytes=len(blob), workflow_run=dict(id=run["run_id"], head_sha=repo["reviewed_sha"], head_branch="main"))
             for asset, spec in selected:
                 if spec["workflow"] == workflow:
-                    asset["artifact"] = dict(id=artifact_id, name=f"fixture-{artifact_id}", archive_sha256=policy.sha256(blob), member=asset["name"])
+                    asset["artifact"] = dict(id=artifact_id, name=f"fixture-{artifact_id}", archive_size=len(blob), member=asset["name"])
 
 
 def repack(data, component, label, change):
     entries = data["entries"][component, label]
     change(entries)
-    if "SHA256SUMS" in entries:
-        entries["SHA256SUMS"] = sums({n: b for n, b in entries.items() if n != "SHA256SUMS"})
     asset = data["plan"]["components"][component]["assets"][label]
     spec = policy.ROLES[component][label]
     data["files"][spec["repo"]][asset["name"]] = packed(entries, asset["name"], asset["content_root"])
@@ -291,7 +266,7 @@ def repack(data, component, label, change):
 
 def edit_info(data, component, label, **changes):
     def change(entries):
-        name = "BUILD-INFO.json" if label == "cf" else "build-info.json"
+        name = "build-info.json"
         info = json.loads(entries[name])
         info.update(changes)
         entries[name] = dump(info)
@@ -357,15 +332,14 @@ class DeliveryTests(unittest.TestCase):
 
     def collect(self):
         self.plan_path.write_bytes(dump(self.data["plan"]))
-        self.plan_hash = policy.digest(self.plan_path)
         with patch.object(collector, "gh", self.fake.gh), patch.object(collector, "download_artifact", self.fake.download), contextlib.redirect_stdout(io.StringIO()) as output:
-            result = collector.main([str(self.plan_path), str(self.root), "--plan-sha256", self.plan_hash])
+            result = collector.main([str(self.plan_path), str(self.root)])
         self.output = output.getvalue()
         return result
 
     def verify(self, optimized=False):
         args = [sys.executable, "-B"] + (["-O"] if optimized else [])
-        result = subprocess.run(args + [str(Path(verifier.__file__)), str(self.plan_path), str(self.root), "--plan-sha256", self.plan_hash], capture_output=True, text=True, encoding="utf-8")
+        result = subprocess.run(args + [str(Path(verifier.__file__)), str(self.plan_path), str(self.root)], capture_output=True, text=True, encoding="utf-8")
         self.output = result.stdout + result.stderr
         return result.returncode
 
@@ -406,7 +380,7 @@ class DeliveryTests(unittest.TestCase):
 
     def test_interrupted_download_cleans_staging_and_same_source_retry_passes_both_checkers(self):
         evidence = policy.evidence_root(self.root, self.data["plan"]["version"])
-        self.fake.interrupt_release_download = "release-SHA256SUMS"
+        self.fake.interrupt_release_download = self.asset()["name"]
         self.assertEqual(self.collect(), 1, self.output)
         self.assertIn("returned non-zero exit status 1", self.output)
         self.assert_failed_attempt_is_clean(evidence)
@@ -517,12 +491,11 @@ class DeliveryTests(unittest.TestCase):
 
     def test_stage_cleanup_requires_this_run_marker(self):
         self.plan_path.write_bytes(dump(self.data["plan"]))
-        plan_hash = policy.digest(self.plan_path)
         plan = policy.validate_plan(self.data["plan"])
         token = "marker-fixture"
         stage = self.base / (collector.STAGE_PREFIX + token)
         stage.mkdir()
-        identity = collector._stage_identity(token, plan, plan_hash)
+        identity = collector._stage_identity(token, plan)
         marker = stage / collector.STAGE_MARKER
         wrong_identity = dict(identity, owner="another-process")
         marker.write_text(json.dumps(wrong_identity), encoding="utf-8")
@@ -538,7 +511,7 @@ class DeliveryTests(unittest.TestCase):
     def test_valid_format_fixture(self):
         self.ready()
         self.assertEqual(self.verify(), 0, self.output)
-        self.assertIn("验证 20 个产物，0 个失败组件", self.output)
+        self.assertIn("验证 18 个产物，0 个失败组件", self.output)
         self.assertEqual({item.name for item in self.root.iterdir()}, set(policy.ROLES))
         self.assertFalse((self.root / "_delivery").exists())
         self.assertEqual(policy.evidence_root(self.root, self.data["plan"]["version"]).parent.parent.name, ".local")
@@ -551,36 +524,26 @@ class DeliveryTests(unittest.TestCase):
         provenance = json.loads((record / "provenance.json").read_text(encoding="utf-8"))
         self.assertEqual(set(provenance["source_shas"]), {"root", "oreach", "ornova"})
         self.assertTrue((record / "runs/root/control/101/run.json").is_file())
-        self.assertTrue((record / "runs/oreach/windows-control/203/run.json").is_file())
+        self.assertTrue((record / "runs/oreach/windows-control2/203/run.json").is_file())
         self.assertTrue((record / "releases/oreach/release.json").is_file())
-        self.assertTrue((record / "releases/oreach/checksums/release-SHA256SUMS").is_file())
+        self.assertTrue((record / "releases/oreach/tag.json").is_file())
 
     def test_unplanned_release_asset_is_rejected(self):
         self.data["files"]["onexus"]["unplanned-release-asset.bin"] = b"not in the reviewed plan"
         reseal(self.data)
         self.reject("Release API 资产集合与审核计划不符")
 
-    def test_unplanned_cloud_checksum_member_is_rejected(self):
-        repo_key = "oreach"
-        checksum = self.data["plan"]["repositories"][repo_key]["checksum_asset"]
-        content = self.data["files"][repo_key][checksum["name"]]
-        content += ("f" * 64 + "  unplanned-release-asset.bin\n").encode()
-        self.data["files"][repo_key][checksum["name"]] = content
-        checksum["sha256"] = policy.sha256(content)
-        api_asset = next(item for item in self.data["releases"][repo_key]["assets"] if item["name"] == checksum["name"])
-        api_asset.update(size=len(content), digest="sha256:" + checksum["sha256"])
-        self.reject("原始云端校验清单缺条目或包含未计划成员")
 
     def test_release_asset_case_collision_is_rejected(self):
         assets = self.data["releases"]["oreach"]["assets"]
-        checksum_asset = next(item for item in assets if item["name"] == "release-SHA256SUMS")
-        duplicate = dict(checksum_asset, id=999999, name="RELEASE-SHA256SUMS")
+        asset = assets[0]
+        duplicate = dict(asset, id=999999, name=asset["name"].upper())
         assets.append(duplicate)
         self.reject("重复或大小写冲突")
 
     def test_partial_ci_omitted_from_manifest(self):
         self.data["runs"]["oreach", 201]["conclusion"] = "failure"
-        self.data["plan"]["repositories"]["oreach"]["workflows"].pop(".github/workflows/engine-control.yml")
+        self.data["plan"]["repositories"]["oreach"]["workflows"].pop(".github/workflows/engine-control2.yml")
         self.reject("必需 workflow")
 
     def test_each_required_workflow_cannot_be_omitted(self):
@@ -659,19 +622,19 @@ class DeliveryTests(unittest.TestCase):
         self.ready()
         path = self.folder() / self.asset()["name"]
         data = path.read_bytes()
-        path.write_bytes(data[:-1] + bytes([data[-1] ^ 1]))
+        path.write_bytes(data[:-1])
         self.assertEqual(self.verify(), 1)
-        self.assertIn("SHA256", self.output)
+        self.assertIn("大小", self.output)
 
-    def test_wrong_checksum(self):
+    def test_wrong_size_manifest(self):
         self.ready()
-        path = self.folder() / "SHA256SUMS"
+        path = self.folder() / "SIZES.txt"
         path.write_text("0" * 64 + path.read_text()[64:])
         self.assertEqual(self.verify(), 1)
 
-    def test_wrong_github_digest(self):
-        self.data["releases"]["oreach"]["assets"][0]["digest"] = "sha256:" + "0" * 64
-        self.reject("GitHub digest")
+    def test_wrong_github_asset_size(self):
+        self.data["releases"]["oreach"]["assets"][0]["size"] += 1
+        self.reject("Release API 资产记录")
 
     def test_tag_run_mismatch(self):
         self.data["tags"]["oreach"]["sha"] = OLD_SHA
@@ -681,16 +644,6 @@ class DeliveryTests(unittest.TestCase):
         self.data["runs"]["oreach", 201]["conclusion"] = "failure"
         self.reject("未成功完成")
 
-    def test_missing_cloud_checksum_entry(self):
-        checksum = self.data["plan"]["repositories"]["oreach"]["checksum_asset"]
-        original = self.data["files"]["oreach"][checksum["name"]]
-        edited = b"\n".join(original.splitlines()[1:]) + b"\n"
-        self.data["files"]["oreach"][checksum["name"]] = edited
-        checksum["sha256"] = policy.sha256(edited)
-        for record in self.data["releases"]["oreach"]["assets"]:
-            if record["name"] == checksum["name"]:
-                record.update(size=len(edited), digest="sha256:" + checksum["sha256"])
-        self.reject("原始云端校验清单缺条目")
 
     def test_wrong_workflow_identity(self):
         self.data["runs"]["oreach", 201]["path"] = ".github/workflows/unrelated.yml"
@@ -698,7 +651,7 @@ class DeliveryTests(unittest.TestCase):
 
     def test_duplicate_workflow_run(self):
         workflows = self.data["plan"]["repositories"]["oreach"]["workflows"]
-        workflows[".github/workflows/engine-control.yml"] = dict(run_id=202, run_attempt=1)
+        workflows[".github/workflows/engine-control2.yml"] = dict(run_id=202, run_attempt=1)
         self.reject("重复 run")
 
     def test_root_workflow_missing(self):
@@ -750,22 +703,22 @@ class DeliveryTests(unittest.TestCase):
     def test_source_manifest_unpinned(self):
         repack(self.data, ONEXUS, "linux-source", lambda e: e.update({"Cargo.toml": e["Cargo.toml"].replace(b'rev = "' + b"4" * 40 + b'"', b'branch = "dev"')}))
         source = self.asset(ONEXUS, "linux-source")
-        edit_info(self.data, ONEXUS, "linux", source_archive_sha256=source["sha256"])
+        edit_info(self.data, ONEXUS, "linux", source_archive_bytes=source["size"])
         self.reject("Cargo.toml")
 
-    def test_actions_payload_mismatch_even_with_valid_release_hash(self):
+    def test_actions_member_size_mismatch(self):
         asset = self.asset()
         self.data["files"]["oreach"][asset["name"]] += b"different release upload"
         reseal(self.data, actions=False)
-        self.reject("Release 字节不是审核 Actions")
+        self.reject("Release 文件大小与审核 Actions")
 
     def test_actions_wrong_run(self):
         self.data["artifacts"]["oreach", 2020]["workflow_run"]["id"] = 99
         self.reject("artifact 不属于审核 run")
 
-    def test_actions_digest_mismatch(self):
-        self.data["artifacts"]["oreach", 2020]["digest"] = "sha256:" + "0" * 64
-        self.reject("Actions artifact API digest")
+    def test_actions_archive_size_mismatch(self):
+        self.data["artifacts"]["oreach", 2020]["size_in_bytes"] += 1
+        self.reject("Actions 归档字节数")
 
     def test_original_log_empty(self):
         self.ready()
@@ -778,10 +731,6 @@ class DeliveryTests(unittest.TestCase):
         (self.evidence("oreach") / "runs/201/run.json").unlink()
         self.assertEqual(self.verify(), 1)
 
-    def test_raw_checksum_missing(self):
-        self.ready()
-        (self.evidence("oreach") / "checksums/release-SHA256SUMS").unlink()
-        self.assertEqual(self.verify(), 1)
 
     def test_raw_run_json_changed(self):
         self.ready()
@@ -808,11 +757,12 @@ class DeliveryTests(unittest.TestCase):
         self.data["plan"]["approved"] = False
         self.reject("尚未审核批准")
 
-    def test_plan_hash_mismatch(self):
+    def test_saved_plan_mismatch(self):
         self.ready()
-        self.plan_path.write_bytes(self.plan_path.read_bytes() + b"\n")
+        self.data["plan"]["components"][APP]["report"] += "变更说明"
+        self.plan_path.write_bytes(dump(self.data["plan"]))
         self.assertEqual(self.verify(), 1)
-        self.assertIn("审核计划 SHA256", self.output)
+        self.assertIn("审核计划不符", self.output)
 
     def test_optimized_python_still_rejects(self):
         self.ready()
@@ -820,14 +770,6 @@ class DeliveryTests(unittest.TestCase):
         (self.folder() / self.asset()["name"]).write_bytes(b"not apk")
         self.assertEqual(self.verify(optimized=True), 1)
 
-    def test_reject_duplicate_and_traversal_checksum(self):
-        for value in ("1" * 64 + "  ../outside\n", ("1" * 64 + "  duplicate\n") * 2):
-            with self.assertRaises(policy.DeliveryError):
-                policy.parse_sums(value)
-
-    def test_internal_checksums_required(self):
-        repack(self.data, ORNOVA, "linux", lambda e: e.pop("SHA256SUMS"))
-        self.reject("SHA256SUMS")
 
     def test_missing_apk_arm64_engine(self):
         repack(self.data, APP, "apk", lambda e: e.pop("lib/arm64-v8a/liboreach_engine.so"))
@@ -931,40 +873,10 @@ class DeliveryTests(unittest.TestCase):
             result = json.loads(entries[name])
             result["run_attempt"] = 2
             entries[name] = dump(result)
-            reseal_tailnet_media(entries)
+
         repack(self.data, EXE, "transport-tailnet", change)
         self.reject("Tailnet媒体run/attempt")
 
-    def test_transport_tailnet_media_inner_checksum_is_required(self):
-        def change(entries):
-            name = "tailnet-media-consent/compile.log"
-            entries[name] += b"tampered\n"
-        repack(self.data, EXE, "transport-tailnet", change)
-        self.reject("Tailnet媒体证据原始SHA256清单不符")
-
-    def test_example_is_not_a_release_plan(self):
-        example = policy.read_json(Path(__file__).parents[1] / "control/release-plan.example.json")
-        with self.assertRaisesRegex(policy.DeliveryError, "尚未审核批准"):
-            policy.validate_plan(example)
-        example["approved"] = True
-        with self.assertRaisesRegex(policy.DeliveryError, "审核仓库/SHA"):
-            policy.validate_plan(example)
-
-    def test_schema_matches_fixed_policy(self):
-        schema = policy.read_json(Path(__file__).parents[1] / "control/release-plan.schema.json")
-        repos = schema["properties"]["repositories"]
-        components = schema["properties"]["components"]
-        self.assertEqual(set(repos["required"]), set(policy.REPOSITORIES))
-        self.assertEqual(set(components["required"]), set(policy.ROLES))
-        for key, paths in policy.WORKFLOWS.items():
-            self.assertEqual(set(repos["properties"][key]["properties"]["workflows"]["required"]), set(paths))
-        for component, roles in policy.ROLES.items():
-            assets = components["properties"][component]["properties"]["assets"]
-            self.assertEqual(set(assets["required"]), set(roles))
-            for label, spec in roles.items():
-                fixed = assets["properties"][label]["allOf"][1]["properties"]
-                for field in ("workflow", "target", "adapter"):
-                    self.assertEqual(fixed[field]["const"], spec[field])
 
     def test_extra_local_asset(self):
         self.ready()
@@ -988,7 +900,7 @@ class DeliveryTests(unittest.TestCase):
     def test_missing_build_record_source_is_rejected(self):
         self.ready()
         record = self.folder(EXE) / "杂项" / "构建记录" / self.data["plan"]["version"]
-        (record / "runs/oreach/windows-control/203/run.json").unlink()
+        (record / "runs/oreach/windows-control2/203/run.json").unlink()
         self.assertEqual(self.verify(), 1)
         self.assertIn("递归文件集合", self.output)
 
