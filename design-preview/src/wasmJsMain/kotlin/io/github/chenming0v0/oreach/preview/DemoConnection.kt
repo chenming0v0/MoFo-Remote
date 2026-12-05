@@ -82,6 +82,22 @@ internal class DemoConnection(private val scenario: String, private val control:
         status = if (selected?.source == "tailscale") "transport_ready" else if (pending != null) "awaiting_approval" else "connecting"
         return state()
     }
+    fun assist(input: JsonObject): JsonObject {
+        input.fields(setOf("op", "profile_id", "target_username", "target_device_code"))
+        val profile = control.get(input.text("profile_id"))
+        requireDemo(input.text("target_username") == "demo_partner" && input.text("target_device_code") == "D3M0HELP42", "assistance_credentials")
+        clear(); profileId = profile.profile.id; peer = DemoFixtures.homeId; sessionId = demoId()
+        route = DemoRoute(buildJsonObject {
+            put("route_id", demoId()); put("target_device_id", peer); put("profile_id", profileId)
+            put("source", DemoFixtures.source(profile.profile)); put("path", "direct-quic")
+        }, profile.epoch)
+        deadline = demoSeconds() + 120; status = "media_authorized"
+        return state()
+    }
+    fun assistanceAuthorized(auth: io.github.chenming0v0.oreach.domain.MediaAuthorization) =
+        status == "media_authorized" && auth.sessionId == sessionId && auth.profileId == profileId &&
+        auth.routeId == route?.id && auth.peerDeviceId == peer && deadline > demoSeconds()
+
     fun controlResult(input: JsonObject, result: JsonObject) {
         val id = input.text("profile_id")
         when (input.text("op")) {
@@ -101,14 +117,18 @@ internal class DemoConnection(private val scenario: String, private val control:
     }
     fun state() = buildJsonObject {
         put("status", status)
-        if (status in setOf("connected", "transport_ready", "awaiting_approval", "connecting")) {
+        if (status in setOf("connected", "transport_ready", "awaiting_approval", "connecting", "media_authorized")) {
             route?.let { selected ->
                 put("route_id", selected.id); put("source", selected.source); put("path", selected.value.text("path"))
                 if (profileId.isNotEmpty()) put("profile_id", profileId)
             }
             if (profileId.isNotEmpty()) put("control_session_id", sessionId)
         }
-        if (status == "connected") {
+        if (status == "media_authorized") {
+            put("grant", "media_session"); put("role", "client"); put("generation", generation.toLong())
+            put("expires_at", deadline); put("media_ready", false)
+        }
+        if (status == "connected" || status == "media_authorized") {
             put("session_id", sessionId); put("peer_device_id", peer); put("peer_public_key", DemoFixtures.publicKey(peer))
             put("protocol", "ornova/0.2"); put("transport", "quic-v1")
         }

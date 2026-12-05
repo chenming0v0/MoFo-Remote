@@ -43,6 +43,6 @@ internal fun identity(id: String) = buildJsonObject {
     put("algorithm", "Ed25519"); put("public_key", DemoFixtures.publicKey(id)); put("fingerprint_sha256", DemoFixtures.fingerprint(id))
 }
 internal fun device(id: String, name: String, platform: String, online: Boolean, accepting: Boolean, expiry: Long) = buildJsonObject {
-    put("device_id", id); put("display_name", name); put("platform", platform); put("identity_key", identity(id))
+    put("verification_code", id.take(10).uppercase()); put("device_id", id); put("display_name", name); put("platform", platform); put("identity_key", identity(id))
     put("online", online); put("accepting_sessions", accepting); put("lease_expires_at", expiry); put("created_at", demoSeconds() - 86_400)
 }
