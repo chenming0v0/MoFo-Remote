@@ -75,13 +75,15 @@ def verify_tailnet_api(shared: Path, contract: dict):
         'put("user_confirmed", true)',
     ))
     require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/domain/TailnetApprovalStore.kt', (
-        'fun refresh()', 'fun listen(', 'fun requestApproval(', 'fun confirmApproval()',
+        'fun refresh()', 'fun listen(', 'fun approve(session: TailnetMediaSession)',
+        'requireCurrent(session)', 'connections.acceptTailnet(session)',
         'fun reject(', 'fun cancel(', 'put("op", "sessions")',
     ))
     require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/domain/ConnectionStore.kt', (
         'fun canApproveTailnet()', 'internal fun acceptTailnet(',
         'call("tailnet_media", buildJsonObject { put("op", "get")',
-        '(media ?: throw InputFailure("unsupported")).authorized(view.authorization())',
+        'handoffMedia(current, view.authorization())',
+        '(media ?: throw InputFailure("unsupported")).authorized(authorization)',
     ))
     require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/domain/RouteDiscovery.kt', (
         'put("requested_grant", purpose.wire)',
@@ -97,8 +99,8 @@ def verify_tailnet_api(shared: Path, contract: dict):
         'userConfirmed = true, expectedRouteId = selected.id',
     ))
     require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/ui/TailnetMediaPanel.kt', (
-        'store.listen(port)', 'store.refresh()', 'store.requestApproval(session)',
-        'store.reject(session)', 'store.confirmApproval()',
+        'store.listen(port)', 'store.refresh()', 'store.approve(session)',
+        'store.reject(session)',
     ))
 
 def verify_preview_adapter():

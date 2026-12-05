@@ -226,7 +226,7 @@ for (const size of sizes) {
       statistics: { frames_presented: 0, audio_frames_played: 0, last_presented_monotonic_us: null } });
     await assertApprovalLifecycle(page);
     scope = connectingDialog(page); await expect(scope).toHaveCount(1);
-    await expect(scope).toHaveAccessibleName(size.platform === 'android' ? /双方已批准 · 媒体准备中/ : /等待首帧呈现/);
+    await expect(scope).toHaveAccessibleName(size.platform === 'android' ? /正在准备远程画面/ : /等待首帧呈现/);
     await expect(failureDialog(page)).toHaveCount(0);
     await captureConfiguration(page, info, `${size.platform}-preconnect-approval-submitted-30`, scope);
     await choose(page, scope, '取消');

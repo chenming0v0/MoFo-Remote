@@ -3,6 +3,37 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.2.0-control2.1-beta.3] - 2026-12-05
+
+### Fixed
+- Windows 退出时自动回收远程会话，并在原生清理异常阻塞时结束进程。
+- 修复旧媒体授权重复回收与同一授权重复启动的问题，重连前释放上一轮会话。
+- 修正 Windows 采集进程的工作目录和媒体事件分页上限。媒体线路可以继续处理 RTSP 建流期间的 UDP 丢包和已结束的 TCP 连接。
+- 启动时初始化已配置的 Tailscale，恢复已有登录状态和设备发现。TCP 结束时保留已连接对端的地址，避免重连误报来源不符。同一次授权内可以恢复瞬时媒体 TCP 建连错误。
+- 远程协助由控制端发起，被控端核对请求方后接受一次。界面显示正在等待被控端接受或准备远程画面。
+
+### Changed
+- Android `versionCode` 提升到 4，可覆盖安装 Beta 2。
+
+## [0.2.0-control2.1-beta.2] - 2026-12-05
+
+### Changed
+- 重新构建 Android 与 Windows 试用包；Android `versionCode` 提升到 3，版本名保持 `0.2.0-control2.1`。
+- Oreach 子模块锁定 Beta 2 源码提交，包含 Windows 被控端自动选屏修复。
+
+### Notes
+- 超级屏仍为底层实验资产，本版本不提供会话切屏 UI。
+
+## [0.2.0-control2.1-beta.1] - 2026-12-04
+
+### Fixed
+- Windows 被控端连接时自动共享主显示器；找不到主显示器时回退到第一块活动显示器，不再要求用户先选择显示器。
+- 单显示器连接不再弹出无意义的共享显示器选择框。
+- 补齐 Oreach 子模块更新，使发布源码与已验证的 `dev` 提交一致。
+
+### Notes
+- 超级屏底层实验资产仍保留在工程内，本轮 beta 不将其作为可用功能。
+
 ## [Unreleased]
 
 ### Added
