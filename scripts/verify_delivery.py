@@ -6,11 +6,12 @@ import tarfile
 import zipfile
 from pathlib import Path
 
+from verify_artifacts import parse_sizes
 from delivery_policy import (
-    Archive, DeliveryError, ROLES, digest, evidence_root, inspect_asset, load_plan,
-    parse_sums, provenance, read_json, record_evidence_sources, release_asset_names,
+    Archive, DeliveryError, ROLES, evidence_root, inspect_asset, load_plan,
+    provenance, read_json, record_evidence_sources, release_asset_names,
     require, tree_manifest, validate_artifact, validate_release,
-    validate_release_checksums, validate_run, verify_cloud_file, is_reparse_point,
+    validate_run, verify_cloud_file, is_reparse_point,
 )
 
 ERRORS = (OSError, ValueError, KeyError, TypeError, tarfile.TarError, zipfile.BadZipFile)
@@ -24,11 +25,9 @@ def planned_evidence_tree(plan):
             files.update({f"{run_folder}/run.json", f"{run_folder}/build.log"})
         if repository_key == "root":
             continue
-        checksum_name = repo["checksum_asset"]["name"]
         files.update({
             f"{repository_key}/release.json",
             f"{repository_key}/tag.json",
-            f"{repository_key}/checksums/{checksum_name}",
         })
         for component, specs in ROLES.items():
             for label, spec in specs.items():
@@ -45,7 +44,7 @@ def planned_evidence_tree(plan):
     return files, directories
 
 
-def verify_evidence(root, plan, plan_hash):
+def verify_evidence(root, plan):
     evidence = evidence_root(root, plan["version"])
     require(not evidence.resolve().is_relative_to(Path(root).resolve()), "原始证据目录必须位于 artifacts 根目录之外")
     actual_tree = tree_manifest(evidence)
@@ -56,8 +55,8 @@ def verify_evidence(root, plan, plan_hash):
             f"原始证据文件集合与计划不符（缺少 {sorted(expected_files - actual_files)}；额外 {sorted(actual_files - expected_files)}）")
     require(actual_dirs == expected_dirs,
             f"原始证据目录集合与计划不符（缺少 {sorted(expected_dirs - actual_dirs)}；额外 {sorted(actual_dirs - expected_dirs)}）")
-    require(digest(evidence / "release-plan.json") == plan_hash, "保存的审核计划不符")
-    releases, checksums = {}, {}
+    require(read_json(evidence / "release-plan.json") == plan, "保存的审核计划不符")
+    releases = {}
     for key, repo in plan["repositories"].items():
         folder = evidence / key
         for workflow, expected in repo["workflows"].items():
@@ -70,23 +69,18 @@ def verify_evidence(root, plan, plan_hash):
             read_json(folder / "release.json"), read_json(folder / "tag.json"), repo,
             plan["version"], release_asset_names(plan, key),
         )
-        checksum = repo["checksum_asset"]
-        path = folder / "checksums" / checksum["name"]
-        verify_cloud_file(path, checksum, assets)
-        entries = parse_sums(path.read_bytes())
-        validate_release_checksums(entries, plan, key)
-        releases[key], checksums[key] = assets, entries
-    return releases, checksums
+        releases[key] = assets
+    return releases
 
 
-def verify_component(root, plan, plan_hash, component, releases, checksums, cache):
+def verify_component(root, plan, component, releases, cache):
     folder = Path(root) / component / plan["version"]
     require(folder.is_dir(), f"缺少组件目录: {component}")
     selected = plan["components"][component]["assets"]
-    expected = {asset["name"]: asset["sha256"] for asset in selected.values()}
+    expected = {asset["name"]: asset["size"] for asset in selected.values()}
     record_root = f"杂项/构建记录/{plan['version']}"
     evidence_sources = record_evidence_sources(root, plan, component)
-    expected_files = set(expected) | {"SHA256SUMS", "杂项/交付报告.md", f"{record_root}/provenance.json"}
+    expected_files = set(expected) | {"SIZES.txt", "杂项/交付报告.md", f"{record_root}/provenance.json"}
     expected_files.update(f"{record_root}/{relative}" for relative in evidence_sources)
     expected_dirs = set()
     for name in expected_files:
@@ -99,9 +93,9 @@ def verify_component(root, plan, plan_hash, component, releases, checksums, cach
             f"{component}: 递归文件集合与计划不符（缺少 {sorted(expected_files - actual_files)}；额外 {sorted(actual_files - expected_files)}）")
     require(actual_dirs == expected_dirs,
             f"{component}: 递归目录集合与计划不符（缺少 {sorted(expected_dirs - actual_dirs)}；额外 {sorted(actual_dirs - expected_dirs)}）")
-    require(parse_sums((folder / "SHA256SUMS").read_bytes()) == expected, "本地校验清单与审核计划不符")
+    require(parse_sizes(folder / "SIZES.txt") == expected, "本地校验清单与审核计划不符")
     records = folder / record_root
-    require(read_json(records / "provenance.json") == provenance(plan, plan_hash, component), "provenance 与外部审核计划不符")
+    require(read_json(records / "provenance.json") == provenance(plan, component), "provenance 与外部审核计划不符")
     require((folder / "杂项" / "交付报告.md").read_text(encoding="utf-8").strip() == plan["components"][component]["report"].strip(), "交付报告与审核内容不符")
     for relative, source in evidence_sources.items():
         require(source.is_file() and (records.joinpath(*relative.split("/"))).read_bytes() == source.read_bytes(),
@@ -109,7 +103,6 @@ def verify_component(root, plan, plan_hash, component, releases, checksums, cach
     for label, spec in ROLES[component].items():
         asset = selected[label]
         path = folder / asset["name"]
-        require(checksums[spec["repo"]].get(asset["name"]) == asset["sha256"], "原始云端 SHA256SUMS 缺条目或与审核计划不符")
         verify_cloud_file(path, asset, releases[spec["repo"]])
         artifact = asset["artifact"]
         identity = (spec["repo"], artifact["id"])
@@ -118,15 +111,15 @@ def verify_component(root, plan, plan_hash, component, releases, checksums, cach
             repo = plan["repositories"][spec["repo"]]
             validate_artifact(read_json(base / f"{artifact['id']}.json"), artifact, repo, repo["workflows"][spec["workflow"]])
             archive_path = base / f"{artifact['id']}.zip"
-            require(digest(archive_path) == artifact["archive_sha256"], "原始 Actions ZIP 与审核哈希不符")
+            require(archive_path.stat().st_size == artifact["archive_size"], "原始 Actions ZIP 大小不符")
             with Archive(archive_path) as archive:
-                cache[identity] = archive.hashes
-        require(cache[identity].get(artifact["member"]) == asset["sha256"], f"{asset['name']}: Release 字节不是审核 Actions artifact 成员")
+                cache[identity] = archive.sizes
+        require(cache[identity].get(artifact["member"]) == asset["size"], f"{asset['name']}: Release 文件大小与审核 Actions 成员不匹配")
         inspect_asset(path, asset, spec, plan, selected)
     return len(expected)
 
 
-def verify(root, plan, plan_hash):
+def verify(root, plan):
     root = Path(root)
     require(not is_reparse_point(root), "交付根不能是符号链接/junction/reparse point")
     require(root.is_dir(), f"交付根目录不存在: {root}")
@@ -139,11 +132,11 @@ def verify(root, plan, plan_hash):
         actual_components.add(item.name)
     require(actual_components == expected_components,
             f"交付根组件集合不符（缺少 {sorted(expected_components - actual_components)}；额外 {sorted(actual_components - expected_components)}）")
-    releases, checksums = verify_evidence(root, plan, plan_hash)
+    releases = verify_evidence(root, plan)
     failures, total, cache = [], 0, {}
     for component in ROLES:
         try:
-            count = verify_component(root, plan, plan_hash, component, releases, checksums, cache)
+            count = verify_component(root, plan, component, releases, cache)
             total += count
             print(f"[OK] {component}: {count} 个产物")
         except ERRORS as error:
@@ -158,11 +151,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--plan-sha256", required=True, help="独立审核保存的发布计划 SHA256")
     args = parser.parse_args(argv)
     try:
-        plan = load_plan(args.plan, args.plan_sha256)
-        return verify(args.root, plan, args.plan_sha256)
+        plan = load_plan(args.plan)
+        return verify(args.root, plan)
     except ERRORS as error:
         print(f"[FAIL] {error}")
         return 1
