@@ -199,7 +199,7 @@ paths:
     post:
       operationId: login
       summary: 创建账号会话
-      description: 用户名不存在与密码不匹配均返回 401 INVALID_CREDENTIALS。成功发放 24 小时账号令牌；不设 refresh token，过期重新登录。
+      description: 用户名不存在与密码不匹配均返回 401 INVALID_CREDENTIALS。账号访问令牌有效期为 24 小时。请求长期会话时额外签发刷新凭据，连续 90 天未续期即失效。
       tags:
       - auth
       security: []
@@ -208,6 +208,8 @@ paths:
       x-implementations:
       - rust_server
       x-capability: accounts
+      parameters:
+      - $ref: '#/components/parameters/PersistentSession'
       requestBody:
         required: true
         content:
@@ -225,6 +227,76 @@ paths:
           $ref: '#/components/responses/AccountSessionResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '413':
+          $ref: '#/components/responses/TooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMedia'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /v0/auth/refresh:
+    post:
+      operationId: refresh_account_session
+      summary: 续期账号会话
+      description: 持本次登录的刷新凭据领取新的 24 小时访问令牌，并将刷新有效期延至本次成功续期后 90 天。客户端继续保存原刷新凭据。服务端确认刷新凭据已失效或账号停用时返回 401。
+      tags:
+      - auth
+      security: []
+      x-implementation-status: implemented
+      x-release-phase: base
+      x-implementations:
+      - rust_server
+      x-capability: accounts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountRefreshRequest'
+      responses:
+        '200':
+          $ref: '#/components/responses/AccountSessionResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '413':
+          $ref: '#/components/responses/TooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMedia'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        default:
+          $ref: '#/components/responses/Unexpected'
+  /v0/auth/revoke:
+    post:
+      operationId: revoke_account_refresh
+      summary: 撤销长期账号会话
+      description: 持刷新凭据撤销本次登录及其访问令牌，访问令牌过期后仍可退出。重复撤销返回 204。
+      tags:
+      - auth
+      security: []
+      x-implementation-status: implemented
+      x-release-phase: base
+      x-implementations:
+      - rust_server
+      x-capability: accounts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountRefreshRequest'
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
         '400':
           $ref: '#/components/responses/BadRequest'
         '413':
@@ -361,7 +433,7 @@ paths:
     post:
       operationId: poll_qr_login
       summary: 等待批准并一次性领取账号会话
-      description: 电脑持创建时的私密凭据轮询，间隔至少 5 秒。领取时检查审批凭据、账号状态与账号会话配额，成功后原子消费并发放独立的 24 小时账号会话。已领取或过期返回 410，凭据不匹配返回 404，已取消或审批失效返回 409。领取响应丢失时重新生成二维码。
+      description: 电脑持创建时的私密凭据轮询，间隔至少 5 秒。领取时检查审批凭据、账号状态与账号会话配额，成功后原子消费并发放独立的 24 小时账号会话。领取方请求长期会话时同时签发刷新凭据。已领取或过期返回 410，凭据不匹配返回 404，已取消或审批失效返回 409。领取响应丢失时重新生成二维码。
       tags:
       - auth
       security: []
@@ -371,6 +443,7 @@ paths:
       - rust_server
       x-capability: accounts
       parameters:
+      - $ref: '#/components/parameters/PersistentSession'
       - $ref: '#/components/parameters/QrLoginRequestId'
       requestBody:
         required: true
@@ -445,7 +518,7 @@ paths:
     post:
       operationId: logout
       summary: 撤销当前账号会话
-      description: 仅撤销本账号 Bearer 会话；现有设备凭据继续有效。撤销后的旧令牌再次请求返回 401；本地清除令牌可幂等执行。
+      description: 撤销此 Bearer 所属的登录会话，包括同次登录的刷新凭据及访问令牌。其他登录和设备凭据继续有效。撤销后的旧令牌再次请求返回 401。
       tags:
       - auth
       security:
@@ -1745,6 +1818,13 @@ components:
       bearerFormat: opaque d1_ token
       description: 最长 30 天；绑定唯一 account_id/device_id。设备或账号撤销即时失效。
   parameters:
+    PersistentSession:
+      name: Prefer
+      in: header
+      description: 客户端用 persistent-session 请求长期会话。省略时只签发访问令牌。
+      schema:
+        type: string
+        const: persistent-session
     RouteId:
       name: route_id
       in: path
@@ -2962,6 +3042,18 @@ components:
       examples:
       - username: chenlin
         password: Example-only-password-42
+    AccountRefreshToken:
+      type: string
+      pattern: ^r1_[A-Za-z0-9_-]{43}$
+      description: 仅用于本次账号登录的续期与撤销，客户端加密保存，服务端保存摘要。
+    AccountRefreshRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - refresh_token
+      properties:
+        refresh_token:
+          $ref: '#/components/schemas/AccountRefreshToken'
     AccountSession:
       type: object
       additionalProperties: false
@@ -2973,8 +3065,11 @@ components:
       properties:
         access_token:
           type: string
-          description: 仅发放新会话时返回。客户端安全存储，服务端保存摘要。
+          description: 登录或续期成功时签发。客户端安全存储，服务端保存摘要。
           pattern: ^a1_[A-Za-z0-9_-]{43}$
+        refresh_token:
+          $ref: '#/components/schemas/AccountRefreshToken'
+          description: 请求长期会话的密码登录或扫码领取首次签发，后续续期沿用此凭据。
         token_type:
           type: string
           enum:
