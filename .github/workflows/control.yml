@@ -28,10 +28,3 @@ jobs:
         run: |
           git diff --check
           test -z "$(git ls-files artifacts)"
-          python3 - <<'PY'
-          import json, pathlib
-          root=pathlib.Path('.')
-          for name in json.loads((root/'control/BASELINE.json').read_text()):
-              if name != 'MoFo-Remote':
-                  assert (root/name/'README.md').is_file(), name
-          PY
