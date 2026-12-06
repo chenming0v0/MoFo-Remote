@@ -6,6 +6,7 @@
 - `Chenova-Oreach`：主应用，Windows 与 Android 二合一，既是控制端也是被控端。
 - `Chenova-Onexus`：后端，负责信令注册与打洞判定。
 - `Chenova-Ornova`：协议层，负责设备发现、授权、寻址与连接编排。
+- **CF 独立方案已废弃，不再维护。** 不再给 CF Worker 写功能、修问题或加 CI。后端只走两种形态：**CF 数据（D1）+ Rust 后端**，或者**纯 Rust 后端**。历史实现留在 `Chenova-Onexus` 的 `bak` 分支，只作归档。
 
 ## 接口文档
 
