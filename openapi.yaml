@@ -26,7 +26,11 @@ x-local-media-observation:
   sampling: 码率由字节与采样时间增量计算；视频 RTP 丢包在当前流内保留 1024 包乱序窗口后结算，包含 FEC 包；重新配置流时清空旧采样。
 x-local-tailnet-diagnostics:
   description: 客户端本地 tailnet_media 会话快照增加可选 diagnostics 对象；旧客户端可忽略，不改变 HTTP 控制面或授权字段。
-  fields: [end_reason, heartbeat_sent, heartbeat_received, heartbeat_acknowledged, last_heartbeat_age_ms, ack_age_ms, identity_age_ms, identity_timeouts]
+  fields: [end_reason, heartbeat_sent, heartbeat_received, heartbeat_acknowledged, last_heartbeat_age_ms, ack_age_ms, identity_age_ms, identity_timeouts, video]
+  video:
+    description: 两个转发方向的有效视频 UDP 包数按本端授权累计，终止时保存快照。full 表示队列满时丢弃的包数，expired 表示排队过期，send_dropped 表示无目的端或投递失败导致的丢包。
+    local_to_tailnet: [video_local_rx, video_ts_tx, video_tx_full, video_tx_expired, video_tx_send_dropped]
+    tailnet_to_local: [video_ts_rx, video_local_tx, video_rx_full, video_rx_expired, video_rx_send_dropped]
   timing: 时间差使用单调时钟，单位毫秒；终态固定在结束时。正常诊断每五秒采样，错误和终态立即记录。
   identity_retry: 已激活会话的身份快照查询超时可在上次成功复核起三秒内重试；失败不续期，明确身份变更立即撤销。
   logs: 远控事件存入 remote-session.log，系统事件存入 events.log；导出完整 ZIP 时携带 README.txt 说明。
