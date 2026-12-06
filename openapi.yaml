@@ -24,6 +24,10 @@ x-local-media-observation:
   display: 可选 DisplayInfo，包含当前共享屏幕名称、像素尺寸、系统缩放和虚拟屏标记。
   reception: 可选 ClientReceptionStatistics，包含视频尺寸、累计视频字节、单调采样时间、媒体控制通道 RTT 和视频 RTP 丢包率。
   sampling: 码率由字节与采样时间增量计算；视频 RTP 丢包在当前流内保留 1024 包乱序窗口后结算，包含 FEC 包；重新配置流时清空旧采样。
+x-local-media-cursor:
+  capability: 当前流的 statistics.reception.local_cursor 为 true 时，控制端可接管箭头显示。旧版 Windows 被控端沿用视频光标。
+  input: 本地 media.input 的 mouse_virtual 事件与 mouse_absolute 共用归一化坐标、reference_width 和 reference_height。移动、按下和抬起按输入队列顺序处理。
+  presentation: 虚拟光标由控制端随本地输入绘制。受控 Windows 主机只在此模式下从视频采集中排除系统箭头，相对输入、直接触摸及释放控制时恢复视频光标。
 x-local-media-bitrate:
   description: 控制端在设备详情或等待画面时可保存帧率和网络码率。启动媒体时使用双方核验后的最新偏好。视频已启动且正在等待首帧时，也可向支持实时调节的被控端下发码率。
   capability: 本地 media.bitrate.capability 查询当前授权会话的 live_bitrate 能力。
