@@ -905,13 +905,18 @@ paths:
           application/json:
             schema:
               oneOf:
-              - {type: object, additionalProperties: false}
+              - type: object
+                additionalProperties: false
+                properties:
+                  custom_code: {$ref: '#/components/schemas/CustomAssistCode'}
+                  custom_only: {type: boolean, description: 仅自定义码有效，忽略响应中的随机码}
+                  disable: {type: boolean, description: 撤销当前邀请}
               - type: object
                 additionalProperties: false
                 required: [target_assist_id, target_device_code]
                 properties:
                   target_assist_id: {type: string, pattern: '^[0-9]{9}$'}
-                  target_device_code: {$ref: '#/components/schemas/DeviceCode'}
+                  target_device_code: {$ref: '#/components/schemas/AssistCredential'}
       responses:
         '200':
           description: 空请求签发本设备协助资料，提交伙伴凭据时只验证，不消费验证码
@@ -920,6 +925,10 @@ paths:
               schema:
                 oneOf:
                 - {$ref: '#/components/schemas/AssistCode'}
+                - type: object
+                  additionalProperties: false
+                  required: [disabled]
+                  properties: {disabled: {const: true}}
                 - type: object
                   additionalProperties: false
                   required: [verified]
@@ -2959,6 +2968,14 @@ components:
           $ref: '#/components/schemas/RelayCredentials'
         configuration:
           $ref: '#/components/schemas/RelayConfiguration'
+    CustomAssistCode:
+      type: string
+      pattern: '^(?=.*[A-Za-z])(?=.*[0-9])[A-Za-z0-9]{8,16}$'
+      writeOnly: true
+    AssistCredential:
+      anyOf:
+      - {$ref: '#/components/schemas/DeviceCode'}
+      - {$ref: '#/components/schemas/CustomAssistCode'}
     AssistCode:
       type: object
       additionalProperties: false
@@ -3511,7 +3528,7 @@ components:
         target_username:
           $ref: '#/components/schemas/Username'
         target_device_code:
-          $ref: '#/components/schemas/DeviceCode'
+          $ref: '#/components/schemas/AssistCredential'
         route_kind:
           type: string
           enum:
