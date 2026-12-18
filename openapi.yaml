@@ -892,7 +892,7 @@ paths:
   /v0/devices/{device_id}/assist_code:
     post:
       operationId: issue_assist_code
-      summary: 为本设备签发一次性协助验证码
+      summary: 为本设备签发一次性协助验证码，或在选线前验证伙伴凭据
       description: 设备需在线并处于被控监听状态。新码替换旧码，有效期至监听窗口结束且最长 120 秒。设备令牌只可给本机签发。
       tags: [devices]
       security: [{device_bearer: []}]
@@ -903,13 +903,27 @@ paths:
         required: true
         content:
           application/json:
-            schema: {type: object, additionalProperties: false}
+            schema:
+              oneOf:
+              - {type: object, additionalProperties: false}
+              - type: object
+                additionalProperties: false
+                required: [target_assist_id, target_device_code]
+                properties:
+                  target_assist_id: {type: string, pattern: '^[0-9]{9}$'}
+                  target_device_code: {$ref: '#/components/schemas/DeviceCode'}
       responses:
         '200':
-          description: 本设备的单次协助资料
+          description: 空请求签发本设备协助资料，提交伙伴凭据时只验证，不消费验证码
           content:
             application/json:
-              schema: {$ref: '#/components/schemas/AssistCode'}
+              schema:
+                oneOf:
+                - {$ref: '#/components/schemas/AssistCode'}
+                - type: object
+                  additionalProperties: false
+                  required: [verified]
+                  properties: {verified: {const: true}}
         default: {$ref: '#/components/responses/Unexpected'}
   /v0/mailbox:
     get:
@@ -951,7 +965,7 @@ paths:
     post:
       operationId: create_session
       summary: 向同账号设备或持有邀请的设备申请会话
-      description: 发起设备使用设备令牌。同账号用 target_device_id，跨账号用 target_username 和设备当次签发的 target_device_code。验证码在同一事务内消费一次，重复的幂等请求返回原会话。准入 60 秒，协调 120 秒，媒体初始租约 120 秒，绝对上限 8 小时。
+      description: 发起设备使用设备令牌。同账号用 target_device_id，跨账号用九位 target_assist_id 和设备当次签发的 target_device_code，兼容旧客户端的 target_username。验证码在同一事务内消费一次，重复的幂等请求返回原会话。准入 60 秒，协调 120 秒，媒体初始租约 120 秒，绝对上限 8 小时。
       tags:
       - signaling
       security:
@@ -2950,6 +2964,7 @@ components:
       additionalProperties: false
       required: [challenge_id, verification_code, expires_at]
       properties:
+        assist_id: {type: string, pattern: '^[0-9]{9}$', description: 本服务内稳定的九位协助编号}
         challenge_id: {$ref: '#/components/schemas/ObjectId'}
         verification_code: {$ref: '#/components/schemas/DeviceCode'}
         expires_at: {$ref: '#/components/schemas/Timestamp'}
@@ -3327,6 +3342,7 @@ components:
       properties:
         device_id:
           $ref: '#/components/schemas/DeviceId'
+        assist_id: {type: string, pattern: '^[0-9]{9}$', description: 首次申请协助后可用}
         verification_code:
           $ref: '#/components/schemas/DeviceCode'
         display_name:
@@ -3491,6 +3507,7 @@ components:
         target_device_id:
           $ref: '#/components/schemas/DeviceId'
           description: 同账号设备可使用列表中的公钥派生身份 ID。
+        target_assist_id: {type: string, pattern: '^[0-9]{9}$'}
         target_username:
           $ref: '#/components/schemas/Username'
         target_device_code:
@@ -3512,9 +3529,15 @@ components:
       oneOf:
       - required: [target_device_id]
         not:
-          anyOf: [{required: [target_username]}, {required: [target_device_code]}]
+          anyOf: [{required: [target_username]}, {required: [target_assist_id]}, {required: [target_device_code]}]
+      - required: [target_assist_id, target_device_code]
+        not:
+          anyOf: [{required: [target_username]}, {required: [target_device_id]}]
+        properties:
+          requested_grant: {const: media_session}
       - required: [target_username, target_device_code]
-        not: {required: [target_device_id]}
+        not:
+          anyOf: [{required: [target_assist_id]}, {required: [target_device_id]}]
         properties:
           requested_grant: {const: media_session}
       examples:
