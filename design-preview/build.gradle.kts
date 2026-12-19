@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 @file:OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
 
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.targets.wasm.binaryen.BinaryenEnvSpec
 import org.jetbrains.kotlin.gradle.targets.wasm.binaryen.BinaryenPlugin
@@ -30,6 +31,25 @@ plugins.withType<BinaryenPlugin> {
 
 apply(from = "collect-dependencies.gradle.kts")
 
+// 预览独立编译共享源码，使用同一份客户端版本配置。
+val generatePreviewVersion = tasks.register("generatePreviewVersion") {
+    val appProperties = layout.projectDirectory.file("../Chenova-Oreach/gradle.properties")
+    val outputDir = layout.buildDirectory.dir("generated/oreachVersion/commonMain/kotlin")
+    inputs.file(appProperties)
+    outputs.dir(outputDir)
+    doLast {
+        val properties = Properties()
+        appProperties.asFile.reader().use { properties.load(it) }
+        val versionName = properties.getProperty("oreach.versionName")
+        val source = outputDir.get().file("io/github/chenming0v0/oreach/domain/AppVersion.kt").asFile
+        source.parentFile.mkdirs()
+        source.writeText(
+            "package io.github.chenming0v0.oreach.domain\n\n" +
+                "const val APP_VERSION = \"$versionName\"\n"
+        )
+    }
+}
+
 kotlin {
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
@@ -44,6 +64,7 @@ kotlin {
         commonMain {
             // 直接编译正式应用全部共享源码，不复制 UI、不使用源码排除或重写。
             kotlin.srcDir("../Chenova-Oreach/app/src/commonMain/kotlin")
+            kotlin.srcDir(generatePreviewVersion)
             resources.srcDir("../Chenova-Oreach/app/src/commonMain/resources")
             dependencies {
                 implementation(compose.runtime)

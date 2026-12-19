@@ -66,7 +66,7 @@ def stage():
     shared = WORKSPACE / 'Chenova-Oreach/app/src/commonMain'
     paths = files_under(shared) + files_under(WORKSPACE / 'Chenova-Oreach/app/src/commonTest')
     paths += [WORKSPACE / 'Chenova-Oreach/LICENSE', WORKSPACE / 'Chenova-Oreach/gradle/libs.versions.toml',
-              WORKSPACE / '.github/workflows/prototype-control.yml']
+              WORKSPACE / 'Chenova-Oreach/gradle.properties', WORKSPACE / '.github/workflows/prototype-control.yml']
     paths += [p for p in files_under(ROOT) if not EXCLUDED.intersection(p.relative_to(ROOT).parts)]
     zip_files(WEB / 'sources.zip', paths, WORKSPACE)
     run_id = os.environ['GITHUB_RUN_ID']
