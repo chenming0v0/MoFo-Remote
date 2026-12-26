@@ -29,12 +29,12 @@
 | `self-only` / `stale-identity` | 仅家庭有效 / 官方验证失败后从置顶回退家庭 |
 | `devices-empty` / `empty` | 账号有效但设备空 / 无自建配置，官方仍可登录 |
 | `account-error` / `account-recovery` | 登录持续失败 / 第一次失败、用户重新提交后成功 |
-| `password-visibility` | 两profile各有合成密码，主动显示、隐藏、切换身份与离页清理 |
+| `password-visibility` | 两个账号各有合成密码，切换身份和重开面板均不展示已保存密码 |
 | `tailscale-only` / `tailnet-media` | TS初态未登录；Auth Key请求产生演示身份，远控申请保持等待伙伴批准，用户可取消 |
 | `tailnet-media-expired` | 明确发起申请后12秒过期；不产生首帧 |
-| `preconnect-approval` | 独立演示验收：真实按钮逐次批准，合成720p30能力拒绝120偏好，失败页恢复默认后重新选线、连接与批准；最终等待首帧且confirmed为空 |
+| `preconnect-approval` | 独立演示验收：真实按钮逐次批准，合成720p30能力拒绝120偏好，返回设备页恢复默认后重新连接与批准；最终等待首帧且confirmed为空 |
 
-适配器只识别官方、家庭和工作室的 `.preview.example.invalid` 来源。未知服务器配置可保存，网络请求明确不可用。TS浏览器授权只返回演示HTTPS URL，保持未登录；Auth Key只使用合成值。令牌、密码、邀请码和批准密钥从DTO/日志脱敏，密码显示期间关闭自动截图、trace及录像。
+适配器只识别官方、家庭和工作室的 `.preview.example.invalid` 来源。未知服务器配置可保存，网络请求明确不可用。TS浏览器授权只返回演示HTTPS URL，保持未登录；Auth Key只使用合成值。令牌、密码、邀请码和批准密钥从DTO/日志脱敏，敏感输入流程关闭自动截图、trace 及录像。
 
 真实设备选择进入 `Discover`；返回的不透明 `route_id`、目标及 `requested_grant=media_session` 原样进入连接请求，并检查 `user_confirmed=true`。Tailnet使用TCP 46980、30秒候选有效期；服务器fixture对媒体请求明确返回unsupported，不模拟服务已提供媒体。媒体快照恒为零帧、零音频、空事件流，`real_media_evidence=false`。原生窗口动作返回明确的浏览器演示不可用结果。
 
@@ -63,12 +63,12 @@ preflight核对UI基础提交祖先、clean gitlink、全部commonMain文件逐�
 
 `preconnect-approval` 的批准栏仅在该命名场景出现，页面持续显示演示身份。每次申请通过真实Canvas按钮调用现有伙伴决定，保存默认值不重连，重连后仍须第二次批准。截图增加 `.preconnect.json`，记录两次session/generation、能力拒绝、旧submitted120、释放与新submitted30的只读轨迹；媒体快照始终零帧、零音频、confirmed为空。
 
-此基线的正式Oreach在释放后保留旧媒体错误，两端模型会把它锁定到新连接弹窗。新增浏览器断言和 `DemoPreconnectApprovalTest` 保留这一失败，修复需由主集成修改正式错误生命周期并更新gitlink；精确片段见391报告。完整验收须在修复后的同一根SHA执行编译、Kotlin回归、全部Playwright和截图门禁。静态解析或门禁mock通过不代表实际UI通过。
+名下设备在详情页点击画面后自动选择可用线路。测试核对目标、线路标识和是否明确发起连接。过期候选须在用户再次点击后重新查询。批准超时和能力拒绝分开记录，下一次连接等待首帧时检查两份状态快照中的旧媒体错误已清除。
 
 - 设备、协助、服务器、我的四场景：390×844、844×390、1440×900、960×640；深浅色 × 未登录/双身份，共64组应用/参考/差异图。
 - 图集：深浅色各13页，完整覆盖73个Glyph及Android遮罩；图片入口：两平台×两主题，共4张。
 - 登录空值、错误恢复、真实注册参数、profile退出隔离、自建输入/指纹/返回、TS授权/取消/Auth Key、三服务器与TS共存。
-- 候选目标和来源绑定、route_id确认、过期禁止拨号、Control/View申请取消、批准过期零帧、协助按指定账号查伙伴、密码显隐与清理、正式引导跨弹窗、Wasm窗口动作不可用。
+- 候选目标和来源绑定、route_id确认、过期禁止拨号、Control/View申请取消、批准过期零帧、协助按指定账号查伙伴、已保存密码不展示与身份隔离、正式引导跨弹窗、Wasm窗口动作不可用。
 
 所有应用点击/滚轮/键盘输入由浏览器真实派发，并核对Canvas命中、语义几何、输入焦点和遮蔽结果。设备控制入口按实际画面卡几何定位；桌面标题栏图标按源码顺序和唯一几何核对。普通业务用例通过真实“跳过”按钮关闭桌面首次引导，`guide=fresh`专项保留步骤。没有直接调用Compose语义动作或写入业务状态。
 

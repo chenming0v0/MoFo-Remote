@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { test, expect } from './evidence.mjs';
 import { boot, sizes, clickAction, clickSemantic } from './interactions.mjs';
-import { openDevice, openRoute, loginTailnet, callsFor, lastCall } from './flows.mjs';
-import { routeDialog } from './semantic-locators.mjs';
-import { defaultLabel, failureDialog, option, choose, openSettings, closeSettings,
-  configurationCalls, configurationState, preference, noConnection, selectTailnet,
-  setBudgetDraft, reachable, captureConfiguration, peerApprovalLabel, connectingDialog,
+import { openDevice, connectDevice, cancelConnection, loginTailnet, callsFor, lastCall } from './flows.mjs';
+import { readFinalState } from './final-state.mjs';
+import { defaultLabel, connectionScreen, option, choose, openSettings, closeSettings,
+  configurationCalls, configurationState, preference, noConnection,
+  setBudgetDraft, reachable, captureConfiguration, peerApprovalLabel,
   pendingPeer, approvePeer, assertApprovalLifecycle } from './preconnect-helpers.mjs';
 
 test.use({ trace: 'off', video: 'off', screenshot: 'off' });
@@ -91,32 +91,31 @@ for (const size of sizes) {
     let scope = await openSettings(page);
     await choose(page, scope, '120 帧');
     await preference(page, scope, { revision: 1, fps: 120 });
-    await closeSettings(page, scope); await openRoute(page); scope = await selectTailnet(page);
-    await choose(page, scope, '连接');
+    await closeSettings(page, scope);
+    await connectDevice(page);
     await expect.poll(() => callsFor(page, 'tailnet_media', 'get').then(c => c.some(e => e.response?.state === 'expired')),
       { timeout: 30_000 }).toBe(true);
-    scope = failureDialog(page);
-    await expect(scope).toHaveCount(1);
+    scope = await connectionScreen(page, true);
     expect((await configurationState(page)).next).toMatchObject({ revision: 1, fps: 120 });
     expect(await configurationState(page)).toMatchObject({ submitted: null, confirmed: null, attempt: null });
     await captureConfiguration(page, info, `${size.platform}-preconnect-approval-expired`, scope);
-    await choose(page, scope, '关闭');
-    await expect(scope).toHaveCount(0);
+    await choose(page, scope, '返回设备');
+    await expect(option(page, page, '画质设置')).toBeAttached();
     scope = await openSettings(page);
     await preference(page, scope, { revision: 1, fps: 120 });
     await choose(page, scope, defaultLabel);
     await preference(page, scope, { revision: 2, width: 1280, height: 720, fps: 30, bitrate_kbps: 8000, quality_preset: '高清' });
     await noConnection(page, 1);
     await captureConfiguration(page, info, `${size.platform}-preconnect-default-restored`, scope);
-    await closeSettings(page, scope); await openRoute(page); scope = await selectTailnet(page);
+    await closeSettings(page, scope);
     await noConnection(page, 1);
-    await choose(page, scope, '连接');
+    await connectDevice(page);
     await expect.poll(() => callsFor(page, 'connect').then(c => c.length)).toBe(2);
     expect((await lastCall(page, 'connect')).request).toMatchObject({ user_confirmed: true, target_device_id: 'demo-tailnet-peer', requested_grant: 'media_session' });
     await noConnection(page, 2);
-    const pending = page.getByRole('button', { name: /^正在连接(?=\s|$)/ }).last();
+    const pending = await connectionScreen(page);
     await captureConfiguration(page, info, `${size.platform}-preconnect-explicit-reconnect`, pending);
-    await choose(page, pending, '取消');
+    await cancelConnection(page);
   });
 
   test(`${size.platform} C05 更换设备隔离画质偏好并重新声明能力未知`, async ({ page }, info) => {
@@ -131,7 +130,7 @@ for (const size of sizes) {
     for (const fps of [30, 60, 90, 120, 144]) await expect(option(page, scope, `${fps} 帧`)).toBeEnabled();
     const state = await preference(page, scope, { revision: 0, fps: 30 }, 'default');
     expect(state.next).toMatchObject({ revision: 1, fps: 120 });
-    await closeSettings(page, scope); await openRoute(page); scope = routeDialog(page);
+    await closeSettings(page, scope); scope = page.locator('#app');
     expect((await lastCall(page, 'routes')).request.target_device_id).toBe('476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7');
     expect((await configurationState(page)).capability.modes).toEqual([]);
     expect(await configurationCalls(page, 'save_started')).toHaveLength(1);
@@ -145,16 +144,17 @@ for (const size of [
   { name: 'landscape', platform: 'android', width: 844, height: 390 },
   { name: 'compact', platform: 'windows', width: 960, height: 640 },
 ]) for (const theme of ['Dark', 'Light']) {
-  test(`${size.name} ${theme} C05 连接前画质弹窗与线路按钮可达`, async ({ page }, info) => {
+  test(`${size.name} ${theme} C05 连接前画质弹窗与设备连接入口可达`, async ({ page }, info) => {
     await boot(page, size, 'success', theme); await openDevice(page);
     let scope = await openSettings(page);
     await choose(page, scope, '120 帧'); await preference(page, scope, { revision: 1, fps: 120 });
     await expect(option(page, scope, '原画')).toBeEnabled();
     await reachable(page, scope, defaultLabel); await reachable(page, scope, '完成');
     await captureConfiguration(page, info, `${size.name}-${theme}-preconnect-expanded`, scope);
-    await closeSettings(page, scope); await openRoute(page); scope = routeDialog(page);
+    await closeSettings(page, scope); scope = page.locator('#app');
     await expect(option(page, scope, '120 帧')).toHaveCount(0);
-    await reachable(page, scope, '连接'); await reachable(page, scope, '取消');
+    await reachable(page, scope, '画质设置');
+    await reachable(page, scope, size.platform === 'android' ? '连接' : '进入桌面');
     await noConnection(page);
     await captureConfiguration(page, info, `${size.name}-${theme}-preconnect-collapsed`, scope);
   });
@@ -169,12 +169,12 @@ for (const size of sizes) {
     let scope = await openSettings(page);
     await choose(page, scope, '120 帧');
     await preference(page, scope, { revision: 1, fps: 120, bitrate_kbps: 8000 });
-    await closeSettings(page, scope); await openRoute(page); scope = await selectTailnet(page);
-    await noConnection(page); await choose(page, scope, '连接');
+    await closeSettings(page, scope);
+    await noConnection(page); await connectDevice(page);
     const firstId = await pendingPeer(page, 1);
     await noConnection(page, 1);
     expect(await configurationState(page)).toMatchObject({ phase: 'Idle', submitted: null, attempt: null, confirmed: null });
-    await captureConfiguration(page, info, `${size.platform}-preconnect-approval-first-pending`, connectingDialog(page));
+    await captureConfiguration(page, info, `${size.platform}-preconnect-approval-first-pending`, await connectionScreen(page));
     const first = await approvePeer(page, firstId, 1);
     await expect.poll(() => configurationCalls(page, 'rejected').then(c => c.length)).toBe(1);
     const rejected = (await configurationCalls(page, 'rejected'))[0];
@@ -183,13 +183,15 @@ for (const size of sizes) {
     expect(rejected.response.reason).toBe('双方尚未确认 1280×720@120 可用');
     expect(rejected.response.state.capability.modes.map(mode => [mode.role, mode.fps])).toEqual([['Host', 30], ['Client', 30]]);
     await expect.poll(() => configurationState(page).then(s => s.phase)).toBe('Closed');
-    scope = failureDialog(page);
-    await expect(scope).toHaveCount(1);
-    await expect(scope).toHaveAccessibleName(/当前引擎尚未实现这项能力。/);
+    // 拒绝发生在授权交接后。以真实媒体错误和回收记录核对，兼容串流页已随授权回收退出。
+    await expect.poll(async () => (await readFinalState(page)).states.map(s => s.media_error_code)).toEqual(['unsupported', 'unsupported']);
     expect((await configurationState(page)).next).toMatchObject({ revision: 1, fps: 120 });
+    await expect(option(page, page, '返回设备').or(option(page, page, '画质设置'))).toHaveCount(1);
+    const showFailure = await option(page, page, '返回设备').count() === 1;
+    scope = showFailure ? await connectionScreen(page, true) : page.locator('#app');
+    if (showFailure) await expect(scope.getByText('当前引擎尚未实现这项能力。', { exact: true })).toBeAttached();
     await captureConfiguration(page, info, `${size.platform}-preconnect-approval-rejected-120`, scope);
-    await choose(page, scope, '关闭');
-    await expect(scope).toHaveCount(0);
+    if (showFailure) await choose(page, scope, '返回设备');
     scope = await openSettings(page);
     await preference(page, scope, { revision: 1, fps: 120 });
     await choose(page, scope, defaultLabel);
@@ -199,9 +201,9 @@ for (const size of sizes) {
     expect(await callsFor(page, 'preview.tailnet_peer')).toHaveLength(1);
     expect(await callsFor(page, 'preview.media_platform', 'start')).toHaveLength(0);
     await captureConfiguration(page, info, `${size.platform}-preconnect-approval-default-restored`, scope);
-    await closeSettings(page, scope); await openRoute(page); scope = await selectTailnet(page);
+    await closeSettings(page, scope);
     expect(await callsFor(page, 'connect')).toHaveLength(1);
-    await choose(page, scope, '连接');
+    await connectDevice(page);
     const secondId = await pendingPeer(page, 2);
     expect(secondId).not.toBe(firstId);
     // 等待两次实际查询仍不得沿用第一次批准，旧冻结值也不能提前变成30。
@@ -211,7 +213,7 @@ for (const size of sizes) {
     expect(await callsFor(page, 'preview.media_platform', 'start')).toHaveLength(0);
     expect(await configurationCalls(page, 'begin')).toHaveLength(1);
     expect(await configurationState(page)).toEqual(restored);
-    await captureConfiguration(page, info, `${size.platform}-preconnect-approval-second-pending`, connectingDialog(page));
+    await captureConfiguration(page, info, `${size.platform}-preconnect-approval-second-pending`, await connectionScreen(page));
     const second = await approvePeer(page, secondId, 2);
     expect(second.generation).toBeGreaterThan(first.generation);
     await expect.poll(() => configurationState(page).then(s => s.phase)).toBe('Submitted');
@@ -222,11 +224,12 @@ for (const size of sizes) {
       phase: 'waiting_for_frame', context: { session_id: secondId, generation: second.generation },
       statistics: { frames_presented: 0, audio_frames_played: 0, last_presented_monotonic_us: null } });
     await assertApprovalLifecycle(page);
-    scope = connectingDialog(page); await expect(scope).toHaveCount(1);
-    await expect(scope).toHaveAccessibleName(/准备远程画面/);
-    await expect(failureDialog(page)).toHaveCount(0);
+    scope = await connectionScreen(page);
+    await expect(scope.getByText('等待第一帧画面', { exact: true })).toBeAttached();
+    await expect(scope.getByText('连接失败', { exact: true })).toHaveCount(0);
+    await expect.poll(async () => (await readFinalState(page)).states.map(s => s.media_error_code)).toEqual([null, null]);
     await captureConfiguration(page, info, `${size.platform}-preconnect-approval-submitted-30`, scope);
-    await choose(page, scope, '取消');
+    await cancelConnection(page);
     await expect.poll(() => configurationState(page).then(s => s.phase)).toBe('Closed');
     expect((await callsFor(page, 'preview.media_platform', 'release')).map(c => c.request.session_id)).toEqual([firstId, secondId]);
     await expect(option(page, page, peerApprovalLabel)).toBeDisabled();

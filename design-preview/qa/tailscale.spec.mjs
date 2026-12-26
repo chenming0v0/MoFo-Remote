@@ -13,14 +13,18 @@ for (const size of sizes) {
     expect(pending.response).toMatchObject({ logged_in: false, backend_state: 'NeedsLogin', login_url: 'https://login.preview.example.invalid/demo-only' });
     await expect(dialogPanel(page, '等待授权')).toBeAttached();
     await capture(page, info, `${size.platform}-tailscale-login-url`);
-    await clickAction(page, '取消');
+    await clickAction(page, '关闭');
+    await expect(dialogPanel(page, '等待授权')).toHaveCount(0);
     expect(await callsFor(page, 'tailnet_media', 'accept')).toEqual([]);
     expect(await callsFor(page, 'preview.media_platform', 'start')).toEqual([]);
   });
   test(`${size.platform} C03 TS登录退出不混入服务器注册`, async ({ page }, info) => {
     await boot(page, size, 'tailscale-only'); await loginTailnet(page);
     expect(await callsFor(page, 'control_plane', 'register')).toEqual([]);
-    expect(await callsFor(page, 'tailnet_media', 'listen')).toEqual([]);
+    const listening = await lastCall(page, 'tailnet_media', 'listen');
+    expect(listening).toMatchObject({ request: { same_account_only: true }, response: { listening: true, source: 'tailscale' } });
+    expect((await lastCall(page, 'tailnet_media', 'sessions')).response.sessions).toEqual([]);
+    expect(await callsFor(page, 'preview.media_platform', 'start')).toEqual([]);
     expect(await callsFor(page, 'tailnet_media', 'accept')).toEqual([]);
     await capture(page, info, `${size.platform}-tailscale-only`);
     await clickAction(page, 'Tailscale'); await clickAction(page, '退出登录', true);

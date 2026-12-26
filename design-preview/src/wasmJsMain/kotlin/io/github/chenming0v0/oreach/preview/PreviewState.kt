@@ -59,6 +59,7 @@ internal fun previewState(snapshot: UiSnapshot, slot: Int) = buildJsonObject {
     put("direct_udp", connection.info?.capabilities?.get("direct_udp") == true)
     put("connection_busy", connection.busy)
     put("connection_error_code", connection.notice?.code)
+    put("media_error_code", snapshot.media.notice?.code)
     put("routes_busy", connection.routesBusy)
     put("route_error_code", connection.routeNotice?.code)
     put("route_target", connection.routeTarget)

@@ -84,11 +84,8 @@ export async function assertScenarioPage(page, scene) {
     const empty = page.getByText('还没有可控设备', { exact: true });
     await expect(empty).toHaveCount(expected.devices.length ? 0 : 1);
     result.empty_devices = expected.devices.length === 0;
-    if (result.empty_devices) {
-      const signedIn = expected.profiles.length > 0;
-      await expect(control(page, signedIn ? '刷新设备' : '去登录')).toHaveCount(1);
-      if (signedIn) await expect(control(page, '去登录')).toHaveCount(0);
-    }
+    // 身份及注册状态由上面的两个正式快照分别校验，空设备卡片共用登录入口。
+    if (result.empty_devices) await expect(control(page, '去登录')).toHaveCount(1);
     for (const name of [...new Set(expected.devices.map(d => d.name))]) {
       // 桌面侧栏也显示设备名，正文副本位于语义顺序末尾；数量按 profile 保留。
       const count = expected.devices.filter(d => d.name === name).length;

@@ -3,8 +3,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import fs from 'node:fs';
-import { RecordedLocator } from './semantic-locators.test.mjs';
-import { control, dialogPanel, semanticText, accountPasswordToggle } from './semantic-locators.mjs';
+import { RecordedLocator, recordedPanel } from './semantic-locators.test.mjs';
+import { control, semanticText } from './semantic-locators.mjs';
 
 if (process.env.GITHUB_ACTIONS !== 'true') throw new Error('弹窗语义回归仅在 GitHub 云端执行');
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/semantics-46746428828.json', import.meta.url), 'utf8'));
@@ -15,7 +15,7 @@ for (const item of fixture.cases) test(`修复后云端语义 ${item.name}`, () 
     assert.equal(control(page, label).selected.length, count, label);
   }
   if (item.dialog) {
-    const panel = dialogPanel(page, item.dialog.title);
+    const panel = recordedPanel(page, item.dialog.title);
     assert.equal(panel.selected.length, 1);
     for (const [label, count] of Object.entries(item.dialog.controls)) {
       const selected = control(page, label, panel).selected;
@@ -29,7 +29,9 @@ for (const item of fixture.cases) test(`修复后云端语义 ${item.name}`, () 
   }
   if (item.password_toggle) {
     assert.equal(page.getByRole('button', { name: /^$/ }).selected.length, 2);
-    assert.equal(accountPasswordToggle(page).selected.length, 1);
-    assert.ok(dialogPanel(page, '我的账号').contains(dialogPanel(page, '我的账号').selected[0], accountPasswordToggle(page).selected[0]));
+    const panel = recordedPanel(page, '我的账号');
+    const toggle = panel.getByRole('button', { name: /^$/ });
+    assert.equal(toggle.selected.length, 1);
+    assert.ok(panel.contains(panel.selected[0], toggle.selected[0]));
   }
 });

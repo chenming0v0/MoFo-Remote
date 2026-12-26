@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// 只读取浏览器 DOM；Compose 的 boundsInRoot 已经裁剪，离屏节点会变成全零矩形。
+// 新版 Compose 保留离屏节点的内容坐标，旧版语义快照用零矩形表示裁剪。
 export function inspectGeometry(element) {
   const rect = node => {
     const { x, y, width, height } = node.getBoundingClientRect();
@@ -23,7 +23,7 @@ export function inspectGeometry(element) {
   };
   const ancestors = [];
   for (let node = element.parentElement; node && node !== root; node = node.parentElement) ancestors.push(node);
-  // Compose 的滚动由 Canvas 分派；DOM 的 scrollHeight 不是滚动范围。
+  // Compose 由 Canvas 分派滚动，DOM 的高度和裁剪区域用于定位滚轮落点。
   // 双列优先使用真实区域语义；旧 trace 则以最近可见祖先的横向范围定位所属列。
   const scope = ancestors.find(node => ['高级诊断区域', '连接状态区域'].includes(node.getAttribute('aria-label')));
   const anchor = [scope, ...ancestors].find(node => node && positive(rect(node)));
@@ -43,7 +43,9 @@ export function inspectGeometry(element) {
   const visibleLeaves = node => [...node.querySelectorAll('div')]
     .filter(child => !child.querySelector('div') && inColumn(child));
   // 只有37/42px露出的卡片仍提供列信息，但滚轮应落在更高的可见正文上。
-  const region = ancestors.find(node => rect(node).height >= Math.min(160, viewport.height / 3) && visibleLeaves(node).length)
+  const scroller = ancestors.find(node => ['scroll', 'auto'].includes(getComputedStyle(node).overflowY) &&
+    node.scrollHeight > node.clientHeight && positive(rect(node)));
+  const region = scroller || ancestors.find(node => rect(node).height >= Math.min(160, viewport.height / 3) && visibleLeaves(node).length)
     || ancestors.find(node => positive(rect(node)) && visibleLeaves(node).length);
   if (!region) throw new Error('目标所在区域没有可见语义项');
   const regionBox = intersect(rect(region), { x: band.x, y: 0, width: band.width, height: viewport.height });
@@ -78,7 +80,11 @@ export function inspectGeometry(element) {
   const after = leaves.filter(node => !element.contains(node) && Boolean(element.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING));
   // 零面积使用同一区域内可见节点顺序；部分裁剪时按滚动区域的上下边缘判向。
   let direction = before.length && !after.length ? 1 : after.length && !before.length ? -1 : 0;
-  if (positive(visible)) {
+  if (scroller && positive(box) && !positive(visible)) {
+    // 整张卡片可能已在视口外，滚轮落在实际滚动容器内，避开底栏。
+    if (box.y >= regionBox.y + regionBox.height) direction = 1;
+    if (box.y + box.height <= regionBox.y) direction = -1;
+  } else if (positive(visible)) {
     const nearTop = visible.y <= regionBox.y + 1;
     const nearBottom = visible.y + visible.height >= regionBox.y + regionBox.height - 1;
     // 目标本身也可能是裁剪边界；不能用裁剪矩形顶部误判底部只露出的控件。

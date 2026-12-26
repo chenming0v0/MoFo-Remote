@@ -3,10 +3,9 @@ import fs from 'node:fs/promises';
 import { expect, record, settleSemantics } from './evidence.mjs';
 import { capture, clickAction, clickSemantic, reveal, dtoCalls } from './interactions.mjs';
 import { callsFor, assertZeroMedia } from './flows.mjs';
-import { control, namePattern, dialogPanel, routeDialog } from './semantic-locators.mjs';
+import { control, dialogPanel } from './semantic-locators.mjs';
 
 export const defaultLabel = '恢复默认';
-export const failureDialog = page => page.getByRole('button', { name: namePattern('连接失败') }).last();
 export const option = (page, scope, label) => control(page, label, scope);
 export async function choose(page, scope, label) {
   const target = option(page, scope, label);
@@ -52,11 +51,12 @@ export async function noConnection(page, count = 0) {
   expect(await callsFor(page, 'preview.tailnet_peer')).toEqual([]);
   assertZeroMedia(await dtoCalls(page));
 }
-export async function selectTailnet(page) {
-  const scope = routeDialog(page);
-  await choose(page, scope, '演示 Tailnet 工作站-mofo');
-  await expect(option(page, scope, '连接')).toBeEnabled();
-  return scope;
+// 自有设备进入串流页，批准前与等待首帧时均可取消。
+export async function connectionScreen(page, failed = false) {
+  const screen = page.locator('#app');
+  await expect(screen.getByText(failed ? '连接失败' : /^正在连接 /, { exact: true })).toBeAttached();
+  await expect(control(page, failed ? '返回设备' : '取消连接')).toBeEnabled();
+  return screen;
 }
 
 // 在正式滑块上按下并拖动，松手前只更新草稿，两端允许拖出轨道触发边界钳制。
@@ -105,7 +105,6 @@ export async function captureConfiguration(page, info, name, scope) {
 }
 
 export const peerApprovalLabel = '演示伙伴：批准本次申请';
-export const connectingDialog = page => page.getByRole('button', { name: namePattern('正在连接') }).last();
 export async function pendingPeer(page, connectionCount) {
   await expect.poll(() => callsFor(page, 'connect').then(c => c.length)).toBe(connectionCount);
   const connected = (await callsFor(page, 'connect')).at(-1);

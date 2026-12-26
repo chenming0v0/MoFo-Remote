@@ -47,10 +47,12 @@ for (const size of sizes) {
 
   test(`${size.platform} C04 双身份退出按profile隔离`, async ({ page }, info) => {
     await boot(page, size, 'success'); await navigate(page, '服务器');
-    await clickAction(page, '演示家庭服务器'); await clickAction(page, '退出登录', true);
+    await clickAction(page, '演示家庭服务器');
+    await clickDialogAction(page, '演示家庭服务器', '其他操作');
+    await clickDialogAction(page, '演示家庭服务器', '退出登录', true);
     await expect.poll(() => callsFor(page, 'control_plane', 'logout').then(c => c.at(-1)?.request.profile_id)).toBe('1');
     expect((await callsFor(page, 'control_plane', 'logout')).map(c => c.request.profile_id)).toEqual(['1']);
-    await clickAction(page, '关闭'); await navigate(page, '我的设备');
+    await clickDialogAction(page, '演示家庭服务器', '关闭'); await navigate(page, '我的设备');
     await expect(control(page, '演示家庭主机')).toHaveCount(0);
     await expect(control(page, '演示工作站').last()).toBeAttached();
     await capture(page, info, `${size.platform}-identity-isolation`);
@@ -59,12 +61,17 @@ for (const size of sizes) {
   test(`${size.platform} C03 自建表单输入错误修复与返回`, async ({ page }, info) => {
     await boot(page, size, 'empty'); await navigate(page, '服务器');
     await clickSemantic(page, control(page, '添加服务器').last());
-    await useForm(page, '添加服务器', size.platform === 'android' ? ['服务器名称', '服务器地址', '证书指纹（SHA-256）', '证书 PEM（可选）'] : ['服务器地址', '证书指纹（SHA-256）', '证书 PEM（自签证书可选）']);
+    const basic = ['服务器地址', '证书指纹（SHA-256）'];
+    await useForm(page, '添加服务器', basic);
+    await clickDialogAction(page, '添加服务器', '高级选项');
+    const advanced = size.platform === 'android' ? ['服务器名称', '证书 PEM（可选）'] : ['证书 PEM（自签证书可选）'];
+    await useForm(page, '添加服务器', [...basic, ...advanced]);
     await clickAction(page, '下一步');
     expect(await callsFor(page, 'backend')).toEqual([]);
     if (size.platform === 'android') await enterText(page, '服务器名称', '演示新增服务器');
     await enterText(page, '服务器地址', 'http://unsafe.preview.example.invalid');
     await clickAction(page, '下一步');
+    await expect(semanticText(dialogPanel(page, '添加服务器'), '请填写有效')).toBeAttached();
     await expect(dialogPanel(page, '核对证书指纹')).toHaveCount(0);
     await enterText(page, '服务器地址', 'https://new.preview.example.invalid');
     await enterText(page, '证书指纹（SHA-256）', 'A1'.repeat(32));

@@ -240,7 +240,7 @@
       "scenario": "success"
     },
     {
-      "title": "phone Dark C05 连接前画质弹窗与线路按钮可达",
+      "title": "phone Dark C05 连接前画质弹窗与设备连接入口可达",
       "viewport": {
         "name": "phone",
         "platform": "android",
@@ -255,7 +255,7 @@
       "scenario": "success"
     },
     {
-      "title": "phone Light C05 连接前画质弹窗与线路按钮可达",
+      "title": "phone Light C05 连接前画质弹窗与设备连接入口可达",
       "viewport": {
         "name": "phone",
         "platform": "android",
@@ -270,7 +270,7 @@
       "scenario": "success"
     },
     {
-      "title": "landscape Dark C05 连接前画质弹窗与线路按钮可达",
+      "title": "landscape Dark C05 连接前画质弹窗与设备连接入口可达",
       "viewport": {
         "name": "landscape",
         "platform": "android",
@@ -285,7 +285,7 @@
       "scenario": "success"
     },
     {
-      "title": "landscape Light C05 连接前画质弹窗与线路按钮可达",
+      "title": "landscape Light C05 连接前画质弹窗与设备连接入口可达",
       "viewport": {
         "name": "landscape",
         "platform": "android",
@@ -300,7 +300,7 @@
       "scenario": "success"
     },
     {
-      "title": "compact Dark C05 连接前画质弹窗与线路按钮可达",
+      "title": "compact Dark C05 连接前画质弹窗与设备连接入口可达",
       "viewport": {
         "name": "compact",
         "platform": "windows",
@@ -315,7 +315,7 @@
       "scenario": "success"
     },
     {
-      "title": "compact Light C05 连接前画质弹窗与线路按钮可达",
+      "title": "compact Light C05 连接前画质弹窗与设备连接入口可达",
       "viewport": {
         "name": "compact",
         "platform": "windows",
@@ -367,7 +367,7 @@
   "browser_coverage_limits": [
     "原批准过期场景完整保留；新增preconnect-approval通过真实Canvas按钮两次显式批准，能力声明为合成720p30。",
     "新增两端路径检查submitted120保留到完整回收后再次批准触发begin；随后仅Submitted/等待首帧，confirmed=null、frames/audio=0。",
-    "当前精确Oreach gitlink保留旧媒体notice，两端新连接模型会锁定旧失败；新增实际UI与Kotlin断言保留该失败，主集成修复片段见391报告。",
+    "核对两端媒体错误，120 帧被拒绝并释放后保留诊断，新连接等待首帧时清除旧错误。",
     "更换目标用例验证未知能力与偏好保存；已有能力不沿用由正式投影Kotlin测试覆盖。",
     "所有浏览器、Kotlin编译与实际截图仍须同SHA云端执行；Python静态/内存/mock不作为通过证据。"
   ]

@@ -101,6 +101,17 @@ test('边缘仅13px的按钮继续滚动，完整51px按钮可真实点击', () 
   target.parentElement.box = { x: 265, y: 500, width: 565, height: 400 };
   target.box = { x: 289, y: 600, width: 517, height: 51 };
   assert.equal(inspectGeometry(target).ready, true);
+  // 现行 Compose 对已离屏的控件保留非零坐标，不能依赖其前后兄弟是否可见。
+  const scroller = target.parentElement;
+  scroller.clientHeight = 400; scroller.scrollHeight = 1000;
+  globalThis.getComputedStyle = node => ({ overflowY: node === scroller ? 'auto' : 'visible', pointerEvents: 'none' });
+  target.box.y = 970;
+  const below = inspectGeometry(target);
+  assert.equal(below.ready, false);
+  assert.equal(below.scroll.direction, 1);
+  assert.equal(below.scroll.point.y, 700);
+  target.box.y = 400;
+  assert.equal(inspectGeometry(target).scroll.direction, -1);
 });
 
 test('整列离屏时用后续页面区块向上定位，不读取另一列顺序', () => {

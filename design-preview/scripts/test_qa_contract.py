@@ -100,7 +100,7 @@ class VerifyQARedactionTests(unittest.TestCase):
         self.assertIn("trace: 'off', video: 'off', screenshot: 'off'", config)
         interactions = (QA / 'interactions.mjs').read_text(encoding='utf-8')
         self.assertIn("['demo-only', 'auth-key'].join('-')", interactions)
-        self.assertIn('await expect.poll(async () => (await backing.inputValue()) === value,', interactions)
+        self.assertIn('await expect.poll(async () => (await backing.textContent()) === value,', interactions)
         self.assertIn('await expect.poll(async () => (await field(page, label).textContent()) === hidden,', interactions)
         package_source = (ROOT / 'scripts/package_preview.py').read_text(encoding='utf-8')
         self.assertIn('scripts/test_verify_qa.py', package_source)
@@ -131,7 +131,9 @@ class VerifyQARedactionTests(unittest.TestCase):
         source = (QA / 'control-plane.spec.mjs').read_text(encoding='utf-8')
         for token in ("'demo-official'", "reason_code === 'unsupported'", 'route_id: route.route_id',
                       "target_device_id: 'demo-tailnet-peer'", "requested_grant: 'media_session'",
-                      'user_confirmed: true', 'real_media_evidence: false', 'toBeDisabled()'):
+                      'user_confirmed: true', 'real_media_evidence: false',
+                      "expect(await callsFor(page, 'connect')).toEqual([])", 'expect(fresh.route_id).not.toBe(before.route_id)',
+                      "page.getByText('连接失败', { exact: true })"):
             self.assertIn(token, source)
 
 
