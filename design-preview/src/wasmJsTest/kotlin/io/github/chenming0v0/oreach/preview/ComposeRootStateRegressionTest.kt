@@ -100,8 +100,7 @@ class ComposeRootStateRegressionTest {
     private fun ComposeUiTest.assertDeviceRow(platform: String, name: String) {
         if (platform == "windows") {
             // 正文行合并了名称与在线状态，侧栏只有名称，用在线文本排除侧栏副本。
-            onNode(hasClickAction() and hasText(name, substring = true) and hasText("在线", substring = true),
-                useUnmergedTree = true).assertExists()
+            onNode(hasClickAction() and hasText(name) and hasText("在线")).assertExists()
         } else onNodeWithText(name).assertExists()
     }
 
