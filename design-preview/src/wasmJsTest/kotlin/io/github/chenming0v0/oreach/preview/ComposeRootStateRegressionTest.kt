@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
 import io.github.chenming0v0.oreach.domain.LocalDevice
@@ -75,7 +74,7 @@ class ComposeRootStateRegressionTest {
             val slots = observation.slots()
             assertEquals(listOf(0, 1), slots, "正式根必须有独立的收集槽和页面模型槽")
             assertTrue(engine.officialAccount.requested)
-            assertDeviceRow(platform, "演示家庭主机")
+            assertDeviceRow("演示家庭主机")
             onNodeWithText("演示工作站").assertDoesNotExist()
             onNodeWithText("还没有可控设备").assertDoesNotExist()
 
@@ -87,8 +86,8 @@ class ComposeRootStateRegressionTest {
                 initialized = true, busy = false)
             awaitStage(platform, "官方账号与初始化", second, observation)
             assertEquals(slots, observation.slots(), "第二轮必须更新同一对槽位，不能重建根掩盖停滞")
-            assertDeviceRow(platform, "演示家庭主机")
-            assertDeviceRow(platform, "演示工作站")
+            assertDeviceRow("演示家庭主机")
+            assertDeviceRow("演示工作站")
             onNodeWithText("还没有可控设备").assertDoesNotExist()
         } finally {
             observation.dispose()
@@ -96,7 +95,7 @@ class ComposeRootStateRegressionTest {
         }
     }
 
-    private fun ComposeUiTest.assertDeviceRow(platform: String, name: String) {
+    private fun ComposeUiTest.assertDeviceRow(name: String) {
         // 桌面正文和侧栏共用设备名称，页面卡片的几何与可见性由页面验收覆盖。
         onNodeWithText(name).assertExists()
     }
