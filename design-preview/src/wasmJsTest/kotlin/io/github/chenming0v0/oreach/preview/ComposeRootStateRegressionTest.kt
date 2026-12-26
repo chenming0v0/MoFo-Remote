@@ -72,7 +72,7 @@ class ComposeRootStateRegressionTest {
                 engine.officialAccount.requested
             }
             val first = RootStateStage(listOf(DemoFixtures.selfHosted.id), 2, initialized = false, busy = true)
-            awaitStage(platform, "家庭账号", first, observation)
+            awaitStage(platform, "家庭账号", observation) { first }
             val slots = observation.slots()
             assertEquals(listOf(0, 1), slots, "正式根必须有独立的收集槽和页面模型槽")
             assertTrue(engine.officialAccount.requested)
@@ -83,10 +83,11 @@ class ComposeRootStateRegressionTest {
             // 只释放引擎响应；不点击、重新 setContent 或直接修改页面模型。
             engine.officialAccount.release()
             engine.tailscale.release()
-            // 正式根会在可滚动列表初始化时自动加载官方第二页。
-            val second = RootStateStage(listOf(DemoFixtures.official.id, DemoFixtures.selfHosted.id), 5,
-                initialized = true, busy = false)
-            awaitStage(platform, "官方账号与初始化", second, observation)
+            // 列表到达底部时才请求官方第二页，按引擎收到的请求独立核对两个状态槽。
+            awaitStage(platform, "官方账号与初始化", observation) {
+                RootStateStage(listOf(DemoFixtures.official.id, DemoFixtures.selfHosted.id),
+                    deviceCount = if (engine.officialNextPageRequested) 5 else 4, initialized = true, busy = false)
+            }
             assertEquals(slots, observation.slots(), "第二轮必须更新同一对槽位，不能重建根掩盖停滞")
             assertDeviceRow(platform, "演示家庭主机")
             assertDeviceRow(platform, "演示工作站")
@@ -105,13 +106,13 @@ class ComposeRootStateRegressionTest {
     }
 
     private suspend fun ComposeUiTest.awaitStage(platform: String, label: String,
-        stage: RootStateStage, observation: RootStateObservation,
+        observation: RootStateObservation, stage: () -> RootStateStage,
     ) {
         awaitRootCondition("$platform：$label 已进入运行态收集槽", observation) {
-            observation.states.any(stage::matches)
+            observation.states.any(stage()::matches)
         }
         awaitRootCondition("$platform：$label 继续传播到正式页面模型槽", observation) {
-            observation.states.size == 2 && observation.states.all(stage::matches)
+            observation.states.size == 2 && observation.states.all(stage()::matches)
         }
     }
 
