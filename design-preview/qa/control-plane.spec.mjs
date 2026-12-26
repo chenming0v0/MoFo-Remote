@@ -21,13 +21,13 @@ for (const size of sizes) {
 
   test(`${size.platform} C05 Tailnet选线绑定目标、route_id和明确确认`, async ({ page }, info) => {
     await boot(page, size, 'tailscale-only'); await loginTailnet(page);
-    await openDevice(page, '演示 Tailnet 工作站'); await openRoute(page);
+    await openDevice(page, '演示 Tailnet 工作站-mofo'); await openRoute(page);
     const discovery = await lastCall(page, 'routes');
     expect(discovery.request).toMatchObject({ target_device_id: 'demo-tailnet-peer', requested_grant: 'media_session', include_tailscale: true, tailscale_port: 46980, tailscale_network: 'tcp' });
     const route = discovery.response.routes.find(r => r.available && r.source === 'tailscale');
     expect(route).toBeTruthy(); expect(route.expires_at - discovery.response.generated_at).toBe(30_000);
     expect(route.latency).toMatchObject({ target: 'device', measurement_state: 'unmeasured', rtt_ms: null });
-    await clickSemantic(page, control(page, '演示 Tailnet 工作站').last());
+    await clickSemantic(page, control(page, '演示 Tailnet 工作站-mofo').last());
     expect(await callsFor(page, 'connect')).toEqual([]);
     await capture(page, info, `${size.platform}-route-selected`);
     await clickAction(page, '连接', true);
@@ -43,9 +43,9 @@ for (const size of sizes) {
 
   test(`${size.platform} C05 过期线路拒选且不自动换线`, async ({ page }, info) => {
     await boot(page, size, 'tailscale-only'); await loginTailnet(page);
-    await openDevice(page, '演示 Tailnet 工作站'); await openRoute(page);
+    await openDevice(page, '演示 Tailnet 工作站-mofo'); await openRoute(page);
     const before = (await lastCall(page, 'routes')).response.routes.find(r => r.available);
-    await clickSemantic(page, control(page, '演示 Tailnet 工作站').last());
+    await clickSemantic(page, control(page, '演示 Tailnet 工作站-mofo').last());
     // TTL 本身是被测协议；此等待不会制造成功状态。
     await page.waitForTimeout(31_000);
     await expect(control(page, '连接')).toBeDisabled();

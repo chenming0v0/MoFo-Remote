@@ -171,7 +171,7 @@ export async function enterText(page, label, value) {
   await expect.poll(() => backing.evaluate(el => [el.selectionStart, el.selectionEnd]))
     .toEqual([0, previousLength]);
   await page.keyboard.insertText(value);
-  const masked = ['密码', '账号密码', 'Auth Key', '访问密钥'].includes(label);
+  const masked = ['密码', '账号密码', '设备验证码', 'Auth Key', '访问密钥'].includes(label);
   if (masked) {
     // 只比较布尔结果，避免断言失败时把输入凭据写入 Playwright 报告。
     await expect.poll(async () => (await backing.inputValue()) === value,

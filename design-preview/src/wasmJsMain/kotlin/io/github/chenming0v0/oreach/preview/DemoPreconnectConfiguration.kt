@@ -55,7 +55,7 @@ internal class DemoPreconnectConfiguration(
                 StreamModeEvidence(StreamMode(1280, 720, 30), "prototype_demo", role,
                     StreamModeEvidenceLevel.DeviceDeclared, "prototype_demo:preconnect-720p30", demoMillis())
             },
-            canConfigureNextStart = true, bitrateSource = "prototype_demo:2–20 Mbps",
+            canConfigureNextStart = true, bitrateSource = "prototype_demo:2–500 Mbps",
             reason = "演示声明仅含 720p30；没有真实媒体证据",
         )
         check(owner.capabilities(attempt.key, capability))

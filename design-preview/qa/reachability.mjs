@@ -6,17 +6,20 @@ import { dialogPanel } from './semantic-locators.mjs';
 // 在原三联截图完成后检查首屏以下的操作，不改变参考图与应用图的拍摄状态。
 export async function verifyMatrixReachability(page, size, scenario, scene) {
   let target, title;
-  if (size.platform === 'android' && scene === 'assist') {
-    target = '查看协助请求'; title = '协助请求';
-    await clickAction(page, target);
+  if (scene === 'assist' && (size.platform === 'android' || size.name === 'compact')) {
+    const phone = size.platform === 'android';
+    if (scenario === 'success') {
+      await useForm(page, '远控伙伴设备', ['伙伴的设备 ID']);
+      await enterText(page, '伙伴的设备 ID', '123456789');
+      target = phone ? '开始远控' : '连接';
+      title = '选择伙伴所在的服务器';
+    } else {
+      target = phone ? '登录后开始远控' : '登录后连接';
+      title = '登录';
+    }
+    await clickAction(page, target, true);
   } else if (size.name === 'landscape' && scene === 'devices' && scenario === 'signed-out') {
     target = '去登录'; title = '登录';
-    await clickAction(page, target);
-  } else if (size.name === 'compact' && scene === 'assist') {
-    await useForm(page, '伙伴的设备 ID', ['伙伴的设备 ID']);
-    await enterText(page, '伙伴的设备 ID', '476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7');
-    target = scenario === 'success' ? '连接' : '登录后连接';
-    title = scenario === 'success' ? '查找伙伴设备' : '登录';
     await clickAction(page, target);
   } else return;
   const panel = dialogPanel(page, title);

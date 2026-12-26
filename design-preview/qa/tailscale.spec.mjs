@@ -26,7 +26,7 @@ for (const size of sizes) {
     await clickAction(page, 'Tailscale'); await clickAction(page, '退出登录', true);
     expect((await lastCall(page, 'tailscale', 'logout')).response.logged_in).toBe(false);
     await navigate(page, '我的设备');
-    await expect(control(page, '演示 Tailnet 工作站')).toHaveCount(0);
+    await expect(control(page, '演示 Tailnet 工作站-mofo')).toHaveCount(0);
     await capture(page, info, `${size.platform}-tailscale-logout`);
   });
   test(`${size.platform} C04 三服务器与TS身份同时存在`, async ({ page }, info) => {
@@ -35,7 +35,7 @@ for (const size of sizes) {
     expect([...new Set(list.map(c => c.request.profile_id))].sort()).toEqual(['1', '2', 'demo-official']);
     expect((await lastCall(page, 'tailscale', 'login_auth_key')).response.display_name).toBe('Tailnet 演示账号');
     await navigate(page, '我的设备');
-    await expect(control(page, '演示 Tailnet 工作站').first()).toBeAttached();
+    await expect(control(page, '演示 Tailnet 工作站-mofo').first()).toBeAttached();
     await capture(page, info, `${size.platform}-multi-identity-tailnet`);
     assertZeroMedia(await dtoCalls(page));
   });

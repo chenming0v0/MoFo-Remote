@@ -83,9 +83,11 @@ internal class DemoConnection(private val scenario: String, private val control:
         return state()
     }
     fun assist(input: JsonObject): JsonObject {
-        input.fields(setOf("op", "profile_id", "target_username", "target_device_code"), setOf("route_profile_id", "idempotency_key"))
+        input.fields(setOf("op", "profile_id", "expected_identity", "target_assist_id", "target_device_code", "idempotency_key"),
+            setOf("route_profile_id"))
         val profile = control.get(input.text("profile_id"))
-        requireDemo(input.text("target_username") == "demo_partner" && input.text("target_device_code") == "D3M0HELP42", "assistance_credentials")
+        requireDemo(input.text("target_assist_id") == DemoFixtures.assistId &&
+            input.text("target_device_code") == "D3M0HELP42", "assistance_credentials")
         clear(); profileId = profile.profile.id; peer = DemoFixtures.homeId; sessionId = demoId()
         route = DemoRoute(buildJsonObject {
             put("route_id", demoId()); put("target_device_id", peer); put("profile_id", profileId)

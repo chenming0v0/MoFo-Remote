@@ -17,17 +17,21 @@ class DemoPreconnectConfigurationTest {
         MediaRole.Client, 1u, 2000)
     private fun fixture(scenario: String = "success") = DemoPreconnectConfiguration(scenario) { _, _ -> }
 
-    @Test fun actualOwnerSavesBudgetEndpointsAndRejectsOutOfRangeAndOriginalQuality() = runTest {
+    @Test fun actualOwnerSavesBudgetEndpointsAndOriginalQualityAndRejectsInvalidBudgets() = runTest {
         val port = fixture()
-        for (bitrate in listOf(2000, 14000, 20000)) {
+        for (bitrate in listOf(2000, 14000, 500000)) {
             val value = port.streamConfiguration.value.nextPreference.copy(bitrateKbps = bitrate, qualityPreset = null)
             assertIs<StreamChangeResult.SavedForNextStart>(port.saveNextStart(value))
             assertEquals(bitrate, port.streamConfiguration.value.nextPreference.bitrateKbps)
         }
+        val original = port.streamConfiguration.value.nextPreference.copy(bitrateKbps = 30000, qualityPreset = "原画")
+        assertIs<StreamChangeResult.SavedForNextStart>(port.saveNextStart(original))
         val before = port.streamConfiguration.value
+        assertEquals("原画", before.nextPreference.qualityPreset)
         for (value in listOf(
-            before.nextPreference.copy(bitrateKbps = 1999), before.nextPreference.copy(bitrateKbps = 20001),
-            before.nextPreference.copy(bitrateKbps = 30000, qualityPreset = "原画"),
+            before.nextPreference.copy(bitrateKbps = 1999, qualityPreset = null),
+            before.nextPreference.copy(bitrateKbps = 500001, qualityPreset = null),
+            before.nextPreference.copy(bitrateKbps = 14000, qualityPreset = "原画"),
         )) assertIs<StreamChangeResult.Unsupported>(port.saveNextStart(value))
         assertEquals(before, port.streamConfiguration.value)
     }

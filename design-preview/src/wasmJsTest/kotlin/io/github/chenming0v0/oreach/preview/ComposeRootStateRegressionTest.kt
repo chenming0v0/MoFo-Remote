@@ -5,6 +5,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -82,7 +84,7 @@ class ComposeRootStateRegressionTest {
             // 只释放引擎响应；不点击、重新 setContent 或直接修改页面模型。
             engine.officialAccount.release()
             engine.tailscale.release()
-            val second = RootStateStage(listOf(DemoFixtures.official.id, DemoFixtures.selfHosted.id), 4,
+            val second = RootStateStage(listOf(DemoFixtures.official.id, DemoFixtures.selfHosted.id), 5,
                 initialized = true, busy = false)
             awaitStage(platform, "官方账号与初始化", second, observation)
             assertEquals(slots, observation.slots(), "第二轮必须更新同一对槽位，不能重建根掩盖停滞")
@@ -96,9 +98,11 @@ class ComposeRootStateRegressionTest {
     }
 
     private fun ComposeUiTest.assertDeviceRow(platform: String, name: String) {
-        // 桌面侧栏也显示设备名；在线文字只属于正式设备行的合并语义。
-        val device = hasText(name)
-        onNode(if (platform == "windows") device and hasText("在线") else device).assertExists()
+        if (platform == "windows") {
+            // 桌面侧栏也有设备名，按同一可点击行内的名称和在线文字定位。
+            onNode(hasClickAction() and hasAnyDescendant(hasText(name)) and hasAnyDescendant(hasText("在线")),
+                useUnmergedTree = true).assertExists()
+        } else onNodeWithText(name).assertExists()
     }
 
     private suspend fun ComposeUiTest.awaitStage(platform: String, label: String,
