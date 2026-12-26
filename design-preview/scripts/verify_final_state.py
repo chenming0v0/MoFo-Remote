@@ -11,9 +11,11 @@ BUSINESS_MATRIX = {f'{platform}-{scenario}-{scene}': scene for platform in ('and
                    for scenario in MATRIX_SCENARIOS for scene in SCENES}
 
 
-def expected_state(scenario):
+def expected_state(scenario, next_page=False):
     profiles = [] if scenario in FIXTURE['unsigned_scenarios'] else FIXTURE['profile_scenarios'].get(scenario, FIXTURE['default_profiles'])
     devices = [] if scenario in FIXTURE['empty_device_scenarios'] else [d for d in FIXTURE['devices'] if d['profile_id'] in profiles]
+    if next_page and any(d['profile_id'] == FIXTURE['official_next_page']['profile_id'] for d in devices):
+        devices.append(FIXTURE['official_next_page'])
     return profiles, devices
 
 
@@ -35,7 +37,7 @@ def verify_observation(observation, platform, scenario):
 
 def verify_initial_state(observation, platform, scenario):
     verify_observation(observation, platform, scenario)
-    profiles, devices = expected_state(scenario)
+    profiles, devices = expected_state(scenario, observation.get('official_next_page'))
     for state in observation['states']:
         assert state['account_loaded'] is True and state['account_busy'] is False, '账号刷新尚未完成'
         assert state['engine_ready'] is True and state['tailscale_initialized'] is True
@@ -78,7 +80,7 @@ def verify_page_state(data, scene, reference=None):
     verify_initial_state(data['final_state'], platform, scenario)
     page = data['page_state']
     assert page['scene'] == scene and page['root'] == data['root'], '页面身份不一致'
-    _, devices = expected_state(scenario)
+    _, devices = expected_state(scenario, data['final_state'].get('official_next_page'))
     if scene == 'devices':
         assert page['empty_devices'] == (len(devices) == 0)
         assert Counter(c['name'] for c in page['device_cards']) == Counter(d['name'] for d in devices), '页面设备卡片缺失'
@@ -91,4 +93,6 @@ def verify_page_state(data, scene, reference=None):
     if reference is not None:
         assert (reference['scenario'], reference['platform'], reference['scene']) == (scenario, platform, scene)
         assert reference['available_route_count'] == 0
-        assert device_signature(reference['devices']) == device_signature(devices), '参考夹具与正式场景不一致'
+        # 静态参考只展示第一页，正式列表还需核对上方已加载的分页设备。
+        _, first_page = expected_state(scenario)
+        assert device_signature(reference['devices']) == device_signature(first_page), '参考夹具与正式场景不一致'

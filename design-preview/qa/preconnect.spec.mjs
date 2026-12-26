@@ -1,21 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { test, expect } from './evidence.mjs';
-import { boot, sizes, clickSemantic } from './interactions.mjs';
+import { boot, sizes, clickAction, clickSemantic } from './interactions.mjs';
 import { openDevice, openRoute, loginTailnet, callsFor, lastCall } from './flows.mjs';
 import { routeDialog } from './semantic-locators.mjs';
-import { configurationLabel, defaultLabel, failureDialog, option, choose, expandConfiguration,
-  configurationCalls, configurationState, preference, noConnection, refreshRoute,
+import { defaultLabel, failureDialog, option, choose, openSettings, closeSettings,
+  configurationCalls, configurationState, preference, noConnection, selectTailnet,
   setBudgetDraft, reachable, captureConfiguration, peerApprovalLabel, connectingDialog,
   pendingPeer, approvePeer, assertApprovalLifecycle } from './preconnect-helpers.mjs';
 
 test.use({ trace: 'off', video: 'off', screenshot: 'off' });
 for (const size of sizes) {
   test(`${size.platform} C05 连接前保存120帧偏好与14000kbps`, async ({ page }, info) => {
-    await boot(page, size, 'success'); await openDevice(page); await openRoute(page);
-    const scope = routeDialog(page);
+    await boot(page, size, 'success'); await openDevice(page);
+    const scope = await openSettings(page);
     await preference(page, scope, { revision: 0, fps: 30, bitrate_kbps: 8000 });
-    await expandConfiguration(page, scope);
-    await expect(option(page, scope, '原画')).toBeDisabled();
+    await expect(option(page, scope, '原画')).toBeEnabled();
     await choose(page, scope, '120 帧');
     const high = await preference(page, scope, { revision: 1, fps: 120, bitrate_kbps: 8000 });
     expect(high).toMatchObject({ phase: 'Idle', submitted: null, confirmed: null, attempt: null });
@@ -28,27 +27,24 @@ for (const size of sizes) {
     await captureConfiguration(page, info, `${size.platform}-preconnect-14000-saved`, scope);
   });
 
-  test(`${size.platform} C05 自定义2到20Mbps只在保存后写入`, async ({ page }, info) => {
-    await boot(page, size, 'success'); await openDevice(page); await openRoute(page);
-    const scope = routeDialog(page);
-    await expandConfiguration(page, scope); await choose(page, scope, '自定义码率');
-    for (const [index, mbps] of [2, 14, 20].entries()) {
-      const before = await configurationState(page);
+  test(`${size.platform} C05 自定义2到500Mbps只在松手后写入`, async ({ page }, info) => {
+    await boot(page, size, 'success'); await openDevice(page);
+    const scope = await openSettings(page);
+    await choose(page, scope, '自定义码率');
+    for (const [index, mbps] of [2, 14, 20, 500].entries()) {
       await setBudgetDraft(page, scope, mbps);
-      expect(await configurationState(page)).toEqual(before);
-      await choose(page, scope, '保存码率');
       await preference(page, scope, { revision: index + 1, fps: 30, bitrate_kbps: mbps * 1000, quality_preset: null });
       if (mbps === 2) await captureConfiguration(page, info, `${size.platform}-preconnect-budget-2`, scope);
       if (mbps === 20) await captureConfiguration(page, info, `${size.platform}-preconnect-budget-20`, scope);
     }
-    expect((await configurationCalls(page, 'save_result')).map(c => c.request.value.bitrate_kbps)).toEqual([2000, 14000, 20000]);
+    expect((await configurationCalls(page, 'save_result')).map(c => c.request.value.bitrate_kbps)).toEqual([2000, 14000, 20000, 500000]);
     await noConnection(page);
   });
 
   test(`${size.platform} C05 revision冲突重读后须再次显式保存`, async ({ page }, info) => {
-    await boot(page, size, 'preconnect-conflict'); await openDevice(page); await openRoute(page);
-    const scope = routeDialog(page);
-    await expandConfiguration(page, scope); await choose(page, scope, '120 帧');
+    await boot(page, size, 'preconnect-conflict'); await openDevice(page);
+    const scope = await openSettings(page);
+    await choose(page, scope, '120 帧');
     await expect(scope.getByText('配置已更新，请重新选择', { exact: true })).toBeAttached();
     await preference(page, scope, { revision: 1, fps: 60 });
     const failed = (await configurationCalls(page, 'save_result')).at(-1);
@@ -66,14 +62,14 @@ for (const size of sizes) {
     await captureConfiguration(page, info, `${size.platform}-preconnect-conflict-reselected`, scope);
   });
 
-  test(`${size.platform} C05 保存期间连接禁用且不提前更新偏好`, async ({ page }, info) => {
+  test(`${size.platform} C05 保存期间禁止重复操作且不提前更新偏好`, async ({ page }, info) => {
     await boot(page, size, 'preconnect-saving'); await loginTailnet(page);
-    await openDevice(page, '演示 Tailnet 工作站'); await openRoute(page);
-    const scope = routeDialog(page);
-    await expandConfiguration(page, scope); await refreshRoute(page, scope, size.platform);
+    await openDevice(page, '演示 Tailnet 工作站-mofo');
+    const scope = await openSettings(page);
     await choose(page, scope, '120 帧');
-    await expect(scope.getByText('正在保存下次连接偏好…', { exact: true })).toBeAttached();
-    await expect(option(page, scope, '连接')).toBeDisabled();
+    await expect(scope.getByText('正在保存…', { exact: true })).toBeAttached();
+    await expect(option(page, scope, '完成')).toBeDisabled();
+    await expect(option(page, scope, defaultLabel)).toBeDisabled();
     await expect(option(page, scope, '120 帧')).toBeDisabled();
     await preference(page, scope, { revision: 0, fps: 30 });
     // 对禁用项仍派发真实鼠标输入，重复请求必须被组件阻止。
@@ -84,35 +80,35 @@ for (const size of sizes) {
     expect(await configurationCalls(page, 'save_result')).toHaveLength(0);
     await expect.poll(() => configurationCalls(page, 'save_result').then(c => c.length), { timeout: 30_000 }).toBe(1);
     await preference(page, scope, { revision: 1, fps: 120 });
-    // 保存耗时可能跨过既有30秒候选有效期；由用户刷新取得新线路。
-    await refreshRoute(page, scope, size.platform);
+    await expect(option(page, scope, '完成')).toBeEnabled();
     await noConnection(page);
     await captureConfiguration(page, info, `${size.platform}-preconnect-save-complete`, scope);
   });
 
-  test(`${size.platform} C05 批准过期失败页恢复默认后显式重新连接`, async ({ page }, info) => {
+  test(`${size.platform} C05 批准过期后从设备页恢复默认并显式重新连接`, async ({ page }, info) => {
     await boot(page, size, 'tailnet-media-expired'); await loginTailnet(page);
-    await openDevice(page, '演示 Tailnet 工作站'); await openRoute(page);
-    let scope = routeDialog(page);
-    await expandConfiguration(page, scope); await choose(page, scope, '120 帧');
+    await openDevice(page, '演示 Tailnet 工作站-mofo');
+    let scope = await openSettings(page);
+    await choose(page, scope, '120 帧');
     await preference(page, scope, { revision: 1, fps: 120 });
-    await refreshRoute(page, scope, size.platform); await choose(page, scope, '连接');
+    await closeSettings(page, scope); await openRoute(page); scope = await selectTailnet(page);
+    await choose(page, scope, '连接');
     await expect.poll(() => callsFor(page, 'tailnet_media', 'get').then(c => c.some(e => e.response?.state === 'expired')),
       { timeout: 30_000 }).toBe(true);
     scope = failureDialog(page);
     await expect(scope).toHaveCount(1);
-    await preference(page, scope, { revision: 1, fps: 120 });
+    expect((await configurationState(page)).next).toMatchObject({ revision: 1, fps: 120 });
     expect(await configurationState(page)).toMatchObject({ submitted: null, confirmed: null, attempt: null });
     await captureConfiguration(page, info, `${size.platform}-preconnect-approval-expired`, scope);
+    await choose(page, scope, '关闭');
+    await expect(scope).toHaveCount(0);
+    scope = await openSettings(page);
+    await preference(page, scope, { revision: 1, fps: 120 });
     await choose(page, scope, defaultLabel);
     await preference(page, scope, { revision: 2, width: 1280, height: 720, fps: 30, bitrate_kbps: 8000, quality_preset: '高清' });
     await noConnection(page, 1);
     await captureConfiguration(page, info, `${size.platform}-preconnect-default-restored`, scope);
-    await choose(page, scope, size.platform === 'android' ? '重新选线' : '切换线路');
-    scope = routeDialog(page);
-    await expect(scope).toHaveCount(1);
-    await preference(page, scope, { revision: 2, fps: 30, bitrate_kbps: 8000 });
-    await refreshRoute(page, scope, size.platform);
+    await closeSettings(page, scope); await openRoute(page); scope = await selectTailnet(page);
     await noConnection(page, 1);
     await choose(page, scope, '连接');
     await expect.poll(() => callsFor(page, 'connect').then(c => c.length)).toBe(2);
@@ -123,17 +119,19 @@ for (const size of sizes) {
     await choose(page, pending, '取消');
   });
 
-  test(`${size.platform} C05 更换设备保留偏好并重新声明能力未知`, async ({ page }, info) => {
-    await boot(page, size, 'success'); await openDevice(page); await openRoute(page);
-    let scope = routeDialog(page);
-    await expandConfiguration(page, scope); await choose(page, scope, '120 帧');
+  test(`${size.platform} C05 更换设备隔离画质偏好并重新声明能力未知`, async ({ page }, info) => {
+    await boot(page, size, 'success'); await openDevice(page);
+    let scope = await openSettings(page);
+    await choose(page, scope, '120 帧');
     await preference(page, scope, { revision: 1, fps: 120 });
-    await choose(page, scope, '取消'); await openDevice(page, '演示家庭主机'); await openRoute(page);
-    scope = routeDialog(page);
-    await expandConfiguration(page, scope);
-    await expect(scope.getByText('这是下次连接的偏好，连接时核验双方能力。', { exact: true })).toBeAttached();
+    await closeSettings(page, scope);
+    if (size.platform === 'android') await clickAction(page, '返回');
+    await openDevice(page, '演示家庭主机');
+    scope = await openSettings(page);
     for (const fps of [30, 60, 90, 120, 144]) await expect(option(page, scope, `${fps} 帧`)).toBeEnabled();
-    await preference(page, scope, { revision: 1, fps: 120 });
+    const state = await preference(page, scope, { revision: 0, fps: 30 }, 'default');
+    expect(state.next).toMatchObject({ revision: 1, fps: 120 });
+    await closeSettings(page, scope); await openRoute(page); scope = routeDialog(page);
     expect((await lastCall(page, 'routes')).request.target_device_id).toBe('476c61dc468c3f6b16c8cfec500dc06c2edd42aaa2aca0353e7abab129a478c7');
     expect((await configurationState(page)).capability.modes).toEqual([]);
     expect(await configurationCalls(page, 'save_started')).toHaveLength(1);
@@ -147,15 +145,14 @@ for (const size of [
   { name: 'landscape', platform: 'android', width: 844, height: 390 },
   { name: 'compact', platform: 'windows', width: 960, height: 640 },
 ]) for (const theme of ['Dark', 'Light']) {
-  test(`${size.name} ${theme} C05 连接前设置展开收起与按钮可达`, async ({ page }, info) => {
-    await boot(page, size, 'success', theme); await openDevice(page); await openRoute(page);
-    const scope = routeDialog(page);
-    await expandConfiguration(page, scope);
+  test(`${size.name} ${theme} C05 连接前画质弹窗与线路按钮可达`, async ({ page }, info) => {
+    await boot(page, size, 'success', theme); await openDevice(page);
+    let scope = await openSettings(page);
     await choose(page, scope, '120 帧'); await preference(page, scope, { revision: 1, fps: 120 });
-    await expect(option(page, scope, '原画')).toBeDisabled();
-    await reachable(page, scope, defaultLabel); await reachable(page, scope, '连接');
+    await expect(option(page, scope, '原画')).toBeEnabled();
+    await reachable(page, scope, defaultLabel); await reachable(page, scope, '完成');
     await captureConfiguration(page, info, `${size.name}-${theme}-preconnect-expanded`, scope);
-    await choose(page, scope, configurationLabel);
+    await closeSettings(page, scope); await openRoute(page); scope = routeDialog(page);
     await expect(option(page, scope, '120 帧')).toHaveCount(0);
     await reachable(page, scope, '连接'); await reachable(page, scope, '取消');
     await noConnection(page);
@@ -168,12 +165,11 @@ for (const size of sizes) {
     await boot(page, size, 'preconnect-approval');
     await expect(page.getByText('演示验收 · 连接前伙伴批准', { exact: true })).toBeAttached();
     await expect(option(page, page, peerApprovalLabel)).toBeDisabled();
-    await loginTailnet(page); await openDevice(page, '演示 Tailnet 工作站'); await openRoute(page);
-    let scope = routeDialog(page);
-    await expandConfiguration(page, scope); await choose(page, scope, '120 帧');
+    await loginTailnet(page); await openDevice(page, '演示 Tailnet 工作站-mofo');
+    let scope = await openSettings(page);
+    await choose(page, scope, '120 帧');
     await preference(page, scope, { revision: 1, fps: 120, bitrate_kbps: 8000 });
-    // 收起草稿区域后显式刷新并选线，保留完整的连接确认动作。
-    await choose(page, scope, configurationLabel); await refreshRoute(page, scope, size.platform);
+    await closeSettings(page, scope); await openRoute(page); scope = await selectTailnet(page);
     await noConnection(page); await choose(page, scope, '连接');
     const firstId = await pendingPeer(page, 1);
     await noConnection(page, 1);
@@ -190,8 +186,12 @@ for (const size of sizes) {
     scope = failureDialog(page);
     await expect(scope).toHaveCount(1);
     await expect(scope).toHaveAccessibleName(/当前引擎尚未实现这项能力。/);
-    await preference(page, scope, { revision: 1, fps: 120 });
+    expect((await configurationState(page)).next).toMatchObject({ revision: 1, fps: 120 });
     await captureConfiguration(page, info, `${size.platform}-preconnect-approval-rejected-120`, scope);
+    await choose(page, scope, '关闭');
+    await expect(scope).toHaveCount(0);
+    scope = await openSettings(page);
+    await preference(page, scope, { revision: 1, fps: 120 });
     await choose(page, scope, defaultLabel);
     const restored = await preference(page, scope, { revision: 2, width: 1280, height: 720, fps: 30, bitrate_kbps: 8000, quality_preset: '高清' });
     expect(restored).toMatchObject({ phase: 'Closed', submitted: { fps: 120 }, attempt: rejected.response.state.attempt, confirmed: null });
@@ -199,10 +199,7 @@ for (const size of sizes) {
     expect(await callsFor(page, 'preview.tailnet_peer')).toHaveLength(1);
     expect(await callsFor(page, 'preview.media_platform', 'start')).toHaveLength(0);
     await captureConfiguration(page, info, `${size.platform}-preconnect-approval-default-restored`, scope);
-    await choose(page, scope, size.platform === 'android' ? '重新选线' : '切换线路');
-    scope = routeDialog(page); await expect(scope).toHaveCount(1);
-    await preference(page, scope, { revision: 2, fps: 30, bitrate_kbps: 8000 });
-    await refreshRoute(page, scope, size.platform);
+    await closeSettings(page, scope); await openRoute(page); scope = await selectTailnet(page);
     expect(await callsFor(page, 'connect')).toHaveLength(1);
     await choose(page, scope, '连接');
     const secondId = await pendingPeer(page, 2);
@@ -226,7 +223,7 @@ for (const size of sizes) {
       statistics: { frames_presented: 0, audio_frames_played: 0, last_presented_monotonic_us: null } });
     await assertApprovalLifecycle(page);
     scope = connectingDialog(page); await expect(scope).toHaveCount(1);
-    await expect(scope).toHaveAccessibleName(size.platform === 'android' ? /正在准备远程画面/ : /等待首帧呈现/);
+    await expect(scope).toHaveAccessibleName(/准备远程画面/);
     await expect(failureDialog(page)).toHaveCount(0);
     await captureConfiguration(page, info, `${size.platform}-preconnect-approval-submitted-30`, scope);
     await choose(page, scope, '取消');

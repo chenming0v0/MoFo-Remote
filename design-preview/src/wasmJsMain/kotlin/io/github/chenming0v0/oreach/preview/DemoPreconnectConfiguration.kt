@@ -32,15 +32,15 @@ internal class DemoPreconnectConfiguration(
         }
         val first = firstSave
         firstSave = false
-        record("save_started", value)
+        record("save_started", value, key = key)
         if (first && scenario == "preconnect-saving") delay(20_000)
         if (first && scenario == "preconnect-conflict") {
             // 模拟另一个合法写入者抢先保存；旧 revision 由正式 owner 拒绝。
             val current = streamConfiguration.value
             val competing = current.preferenceFor(key ?: current.activeDeviceKey).copy(fps = 60)
-            record("competing_save", competing, persist(competing))
+            record("competing_save", competing, persist(competing), key)
         }
-        return persist(value).also { record("save_result", value, it) }
+        return persist(value).also { record("save_result", value, it, key) }
     }
 
     override suspend fun changeCurrent(target: MediaTarget, value: StreamPreference): StreamChangeResult =
@@ -78,12 +78,12 @@ internal class DemoPreconnectConfiguration(
         record("closed")
     }
 
-    private fun record(op: String, value: StreamPreference? = null, result: StreamChangeResult? = null) {
+    private fun record(op: String, value: StreamPreference? = null, result: StreamChangeResult? = null, key: String? = null) {
         publish(buildJsonObject {
             put("op", op); put("fixture", scenario)
             value?.let { put("value", preconnectPreference(it)) }
         }, buildJsonObject {
-            put("state", preconnectConfiguration(streamConfiguration.value))
+            put("state", preconnectConfiguration(streamConfiguration.value, key))
             result?.let { put("result", when (it) {
                 is StreamChangeResult.SavedForNextStart -> "saved"
                 is StreamChangeResult.Failed -> "failed"

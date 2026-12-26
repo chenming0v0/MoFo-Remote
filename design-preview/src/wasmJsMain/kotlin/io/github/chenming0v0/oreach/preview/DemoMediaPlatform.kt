@@ -71,7 +71,7 @@ internal class DemoMediaPlatform(
         requireDemo(input.number("schema_version") == 1L)
         if (operation == "media.events") {
             input.fields(setOf("schema_version", "after_seq", "max"))
-            requireDemo(input.number("after_seq") == 0L && input.number("max") == 128L)
+            requireDemo(input.number("after_seq") == 0L && input.number("max") == 64L)
             return buildJsonObject {
                 put("schema_version", 1); put("next_after_seq", 0); put("latest_seq", 0)
                 put("gap", false); put("events", JsonArray(emptyList()))

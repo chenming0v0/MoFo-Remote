@@ -4,18 +4,27 @@ import { expect, record } from './evidence.mjs';
 import { control, semanticText } from './semantic-locators.mjs';
 
 const fixture = JSON.parse(await fs.readFile(new URL('./fixtures/final-state.json', import.meta.url), 'utf8'));
-export function expectedState(scenario) {
+export function expectedState(scenario, nextPage = false) {
   const profiles = fixture.unsigned_scenarios.includes(scenario) ? [] : fixture.profile_scenarios[scenario] || fixture.default_profiles;
   const devices = fixture.empty_device_scenarios.includes(scenario) ? [] : fixture.devices.filter(d => profiles.includes(d.profile_id));
+  if (nextPage && devices.some(d => d.profile_id === fixture.official_next_page.profile_id)) devices.push(fixture.official_next_page);
   return { profiles, devices, display: profiles[0] || null };
 }
 export const deviceSignature = devices => devices.map(d => `${d.profile_id}:${d.id}:${d.online}`).sort();
 export async function readFinalState(page) {
-  return JSON.parse(await page.locator('body').getAttribute('data-preview-state') || 'null');
+  return page.locator('body').evaluate(body => {
+    const state = JSON.parse(body.dataset.previewState || 'null');
+    if (!state) return null;
+    // 用成功的分页响应独立推导预期数量，两个状态槽及页面卡片仍须逐项匹配。
+    const calls = JSON.parse(body.dataset.demoCalls || '[]');
+    state.official_next_page = calls.some(c => c.operation === 'control_plane' && c.request.op === 'list' &&
+      c.request.profile_id === 'demo-official' && c.request.cursor === 'demo page/2+' && c.response?.items?.length === 1);
+    return state;
+  });
 }
 
 function assertFinalState(observation, scenario, platform) {
-  const expected = expectedState(scenario);
+  const expected = expectedState(scenario, observation?.official_next_page);
   expect(observation, '缺少正式 Compose 状态观测').toMatchObject({ schema_version: 1, source: 'compose-snapshot-apply',
     evidence_kind: 'prototype_demo', demo: true, real_media_evidence: false, scenario, platform,
     root: platform === 'android' ? 'PhoneApp' : 'DesktopRoot' });
@@ -69,7 +78,7 @@ export async function waitForFinalState(page) {
 export async function assertScenarioPage(page, scene) {
   const observation = await waitForFinalState(page);
   const { scenario, platform } = observation;
-  const expected = expectedState(scenario);
+  const expected = expectedState(scenario, observation?.official_next_page);
   const result = { scene, root: observation.root, device_cards: [], empty_devices: false, empty_routes: false };
   if (scene === 'devices') {
     const empty = page.getByText('还没有可控设备', { exact: true });

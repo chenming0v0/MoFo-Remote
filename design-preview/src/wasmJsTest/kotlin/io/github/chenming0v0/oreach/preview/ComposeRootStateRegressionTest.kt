@@ -84,7 +84,8 @@ class ComposeRootStateRegressionTest {
             // 只释放引擎响应；不点击、重新 setContent 或直接修改页面模型。
             engine.officialAccount.release()
             engine.tailscale.release()
-            val second = RootStateStage(listOf(DemoFixtures.official.id, DemoFixtures.selfHosted.id), 5,
+            // 根状态回归只核对首屏账号刷新结果，分页由页面验收单独核对。
+            val second = RootStateStage(listOf(DemoFixtures.official.id, DemoFixtures.selfHosted.id), 4,
                 initialized = true, busy = false)
             awaitStage(platform, "官方账号与初始化", second, observation)
             assertEquals(slots, observation.slots(), "第二轮必须更新同一对槽位，不能重建根掩盖停滞")

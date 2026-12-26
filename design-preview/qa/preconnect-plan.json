@@ -86,7 +86,7 @@
       "scenario": "success"
     },
     {
-      "title": "windows C05 自定义2到20Mbps只在保存后写入",
+      "title": "windows C05 自定义2到500Mbps只在松手后写入",
       "viewport": {
         "platform": "windows",
         "width": 1440,
@@ -114,7 +114,7 @@
       "scenario": "preconnect-conflict"
     },
     {
-      "title": "windows C05 保存期间连接禁用且不提前更新偏好",
+      "title": "windows C05 保存期间禁止重复操作且不提前更新偏好",
       "viewport": {
         "platform": "windows",
         "width": 1440,
@@ -128,7 +128,7 @@
       "scenario": "preconnect-saving"
     },
     {
-      "title": "windows C05 批准过期失败页恢复默认后显式重新连接",
+      "title": "windows C05 批准过期后从设备页恢复默认并显式重新连接",
       "viewport": {
         "platform": "windows",
         "width": 1440,
@@ -143,7 +143,7 @@
       "scenario": "tailnet-media-expired"
     },
     {
-      "title": "windows C05 更换设备保留偏好并重新声明能力未知",
+      "title": "windows C05 更换设备隔离画质偏好并重新声明能力未知",
       "viewport": {
         "platform": "windows",
         "width": 1440,
@@ -170,7 +170,7 @@
       "scenario": "success"
     },
     {
-      "title": "android C05 自定义2到20Mbps只在保存后写入",
+      "title": "android C05 自定义2到500Mbps只在松手后写入",
       "viewport": {
         "platform": "android",
         "width": 390,
@@ -198,7 +198,7 @@
       "scenario": "preconnect-conflict"
     },
     {
-      "title": "android C05 保存期间连接禁用且不提前更新偏好",
+      "title": "android C05 保存期间禁止重复操作且不提前更新偏好",
       "viewport": {
         "platform": "android",
         "width": 390,
@@ -212,7 +212,7 @@
       "scenario": "preconnect-saving"
     },
     {
-      "title": "android C05 批准过期失败页恢复默认后显式重新连接",
+      "title": "android C05 批准过期后从设备页恢复默认并显式重新连接",
       "viewport": {
         "platform": "android",
         "width": 390,
@@ -227,7 +227,7 @@
       "scenario": "tailnet-media-expired"
     },
     {
-      "title": "android C05 更换设备保留偏好并重新声明能力未知",
+      "title": "android C05 更换设备隔离画质偏好并重新声明能力未知",
       "viewport": {
         "platform": "android",
         "width": 390,
@@ -240,7 +240,7 @@
       "scenario": "success"
     },
     {
-      "title": "phone Dark C05 连接前设置展开收起与按钮可达",
+      "title": "phone Dark C05 连接前画质弹窗与线路按钮可达",
       "viewport": {
         "name": "phone",
         "platform": "android",
@@ -255,7 +255,7 @@
       "scenario": "success"
     },
     {
-      "title": "phone Light C05 连接前设置展开收起与按钮可达",
+      "title": "phone Light C05 连接前画质弹窗与线路按钮可达",
       "viewport": {
         "name": "phone",
         "platform": "android",
@@ -270,7 +270,7 @@
       "scenario": "success"
     },
     {
-      "title": "landscape Dark C05 连接前设置展开收起与按钮可达",
+      "title": "landscape Dark C05 连接前画质弹窗与线路按钮可达",
       "viewport": {
         "name": "landscape",
         "platform": "android",
@@ -285,7 +285,7 @@
       "scenario": "success"
     },
     {
-      "title": "landscape Light C05 连接前设置展开收起与按钮可达",
+      "title": "landscape Light C05 连接前画质弹窗与线路按钮可达",
       "viewport": {
         "name": "landscape",
         "platform": "android",
@@ -300,7 +300,7 @@
       "scenario": "success"
     },
     {
-      "title": "compact Dark C05 连接前设置展开收起与按钮可达",
+      "title": "compact Dark C05 连接前画质弹窗与线路按钮可达",
       "viewport": {
         "name": "compact",
         "platform": "windows",
@@ -315,7 +315,7 @@
       "scenario": "success"
     },
     {
-      "title": "compact Light C05 连接前设置展开收起与按钮可达",
+      "title": "compact Light C05 连接前画质弹窗与线路按钮可达",
       "viewport": {
         "name": "compact",
         "platform": "windows",

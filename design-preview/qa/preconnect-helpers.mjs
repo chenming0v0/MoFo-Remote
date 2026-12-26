@@ -1,13 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import fs from 'node:fs/promises';
 import { expect, record, settleSemantics } from './evidence.mjs';
-import { capture, clickSemantic, reveal, dtoCalls } from './interactions.mjs';
+import { capture, clickAction, clickSemantic, reveal, dtoCalls } from './interactions.mjs';
 import { callsFor, assertZeroMedia } from './flows.mjs';
-import { control, namePattern, routeDialog } from './semantic-locators.mjs';
-import { inspectGeometry } from './geometry.mjs';
+import { control, namePattern, dialogPanel, routeDialog } from './semantic-locators.mjs';
 
-export const configurationLabel = '画质设置 · 下次连接';
-export const defaultLabel = '恢复默认：720p · 30 帧 · 8 Mbps';
+export const defaultLabel = '恢复默认';
 export const failureDialog = page => page.getByRole('button', { name: namePattern('连接失败') }).last();
 export const option = (page, scope, label) => control(page, label, scope);
 export async function choose(page, scope, label) {
@@ -16,9 +14,16 @@ export async function choose(page, scope, label) {
   await expect(target).toBeEnabled();
   await clickSemantic(page, target);
 }
-export async function expandConfiguration(page, scope = routeDialog(page)) {
-  await choose(page, scope, configurationLabel);
+export async function openSettings(page) {
+  await clickAction(page, '画质设置');
+  const scope = dialogPanel(page, '画质设置');
   await expect(option(page, scope, '120 帧')).toHaveCount(1);
+  return scope;
+}
+export async function closeSettings(page, scope) {
+  await expect(option(page, scope, '完成')).toBeEnabled();
+  await choose(page, scope, '完成');
+  await expect(scope).toHaveCount(0);
 }
 export const configurationCalls = (page, op) => callsFor(page, 'preview.stream_configuration', op);
 export async function configurationState(page) {
@@ -27,11 +32,16 @@ export async function configurationState(page) {
   for (const call of calls) expect(call).toMatchObject({ evidence_kind: 'prototype_demo', demo: true, real_media_evidence: false });
   return calls.at(-1).response.state;
 }
-export async function preference(page, scope, value) {
-  await expect.poll(() => configurationState(page).then(s => s.next)).toMatchObject(value);
+export async function preference(page, scope, value, field = 'next') {
+  await expect.poll(() => configurationState(page).then(s => s[field])).toMatchObject(value);
   const state = await configurationState(page);
-  await expect(option(page, scope, configurationLabel)).toHaveAccessibleName(
-    new RegExp(`当前偏好：720p · ${state.next.fps} 帧 · ${state.next.bitrate_kbps / 1000} Mbps`));
+  const selected = state[field];
+  await expect(option(page, scope, `${selected.fps} 帧`)).toHaveAttribute('aria-selected', 'true');
+  if (selected.quality_preset === null) {
+    await expect(scope.getByRole('slider')).toHaveAttribute('aria-valuenow', String(selected.bitrate_kbps / 1000));
+  } else {
+    await expect(option(page, scope, selected.quality_preset)).toHaveAttribute('aria-selected', 'true');
+  }
   expect(state.confirmed).toBeNull();
   return state;
 }
@@ -42,40 +52,34 @@ export async function noConnection(page, count = 0) {
   expect(await callsFor(page, 'preview.tailnet_peer')).toEqual([]);
   assertZeroMedia(await dtoCalls(page));
 }
-export async function refreshRoute(page, scope, platform) {
-  await choose(page, scope, platform === 'android' ? '重新查询' : '刷新');
-  await settleSemantics(page);
-  await choose(page, scope, '演示 Tailnet 工作站');
+export async function selectTailnet(page) {
+  const scope = routeDialog(page);
+  await choose(page, scope, '演示 Tailnet 工作站-mofo');
   await expect(option(page, scope, '连接')).toBeEnabled();
+  return scope;
 }
 
-// OreachSlider 没有 slider 语义。依据 Controls.kt 的28dp轨道和相邻8dp间距，
-// 从本次真实标签/按钮几何求中心；只读DOM，再用鼠标命中Canvas，不写草稿或业务状态。
+// 在正式滑块上按下并拖动，松手前只更新草稿，两端允许拖出轨道触发边界钳制。
 export async function setBudgetDraft(page, scope, mbps) {
-  expect([2, 14, 20]).toContain(mbps);
-  const save = option(page, scope, '保存码率');
-  await reveal(page, save);
-  const label = scope.getByText(/^自定义偏好：\d+ Mbps$/, { exact: true });
-  await reveal(page, label);
-  const geometry = await save.evaluate(inspectGeometry);
-  expect(geometry.ready, '保存按钮与滑块须同时可达').toBe(true);
-  const text = await label.boundingBox();
+  const slider = scope.getByRole('slider');
+  const geometry = await reveal(page, slider);
+  await expect(slider).toHaveAttribute('aria-valuemin', '2');
+  await expect(slider).toHaveAttribute('aria-valuemax', '500');
   const box = geometry.target.box;
-  const gap = box.y - (text.y + text.height);
-  expect(gap, '相邻间距与28dp轨道发生变化，应重核实际控件几何').toBeGreaterThanOrEqual(42);
-  expect(gap).toBeLessThanOrEqual(46);
-  const point = { x: box.x + Math.max(1, Math.min(box.width - 1, box.width * (mbps - 2) / 18)),
-    y: text.y + text.height + gap / 2 };
-  const canvasHit = await page.evaluate(({ x, y }) => {
-    let hit = document.elementFromPoint(x, y);
-    while (hit?.shadowRoot) hit = hit.shadowRoot.elementFromPoint(x, y);
-    return hit?.tagName === 'CANVAS';
-  }, point);
-  expect(canvasHit).toBe(true);
-  await record(page, 'preconnect-slider-pointer', { mbps, point, canvasHit, label: text, save: box, gap });
-  await page.mouse.click(point.x, point.y);
+  const x = box.x + box.width * (mbps - 2) / 498;
+  const y = geometry.point.y;
+  const before = await configurationState(page);
+  await record(page, 'preconnect-slider-pointer', { mbps, x, y, geometry });
+  await page.mouse.move(geometry.point.x, y);
+  await page.mouse.down();
+  try {
+    await page.mouse.move(x, y, { steps: 3 });
+    await expect(scope.getByText(`码率：${mbps} Mbps`, { exact: true })).toBeAttached();
+    expect(await configurationState(page)).toEqual(before);
+  } finally {
+    await page.mouse.up();
+  }
   await settleSemantics(page);
-  await expect(label).toHaveText(`自定义偏好：${mbps} Mbps`);
 }
 export async function reachable(page, scope, label) {
   const geometry = await reveal(page, option(page, scope, label));
