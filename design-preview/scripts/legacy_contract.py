@@ -74,13 +74,14 @@ def verify_tailnet_api(shared: Path, contract: dict):
         'put("expected_grant", SessionPurpose.RemoteControl.wire)',
         'put("user_confirmed", true)',
     ))
-    require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/domain/TailnetApprovalStore.kt', (
-        'fun refresh()', 'fun listen(', 'fun approve(session: TailnetMediaSession)',
-        'requireCurrent(session)', 'connections.acceptTailnet(session)',
-        'fun reject(', 'fun cancel(', 'put("op", "sessions")',
+    # 上面的文件清单描述历史快照，当前同账号接入由监听服务与运行时负责。
+    require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/domain/TailnetHostStore.kt', (
+        'suspend fun synchronize(', 'if (!loggedIn)', 'if (!hostAvailable) return',
+        '"op":"listen","same_account_only":true', '"op":"sessions"',
+        'readTailnetMediaSession(', 'it.text("source") != "tailscale"',
     ))
     require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/domain/ConnectionStore.kt', (
-        'fun canApproveTailnet()', 'internal fun acceptTailnet(',
+        'internal fun joinSameAccountTailnet(', 'attachTailnet(session, automatic = true)',
         'call("tailnet_media", buildJsonObject { put("op", "get")',
         'handoffMedia(current, view.authorization())',
         '(media ?: throw InputFailure("unsupported")).authorized(authorization)',
@@ -98,9 +99,10 @@ def verify_tailnet_api(shared: Path, contract: dict):
         'store.discoverRoutes(draft.targetDeviceId, port = draft.tailnetMediaPort, purpose = SessionPurpose.RemoteControl)',
         'userConfirmed = true, expectedRouteId = selected.id',
     ))
-    require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/ui/TailnetMediaPanel.kt', (
-        'store.listen(port)', 'store.refresh()', 'store.approve(session)',
-        'store.reject(session)',
+    require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/ui/integration/UiRuntime.kt', (
+        'tailnetHost.synchronize(tunnels.state.value.ready, media.available(MediaRole.Host))',
+        'tunnels.state.value.ready && tailnetHost.state.listening', 'it.canDecide(now)',
+        'connections.joinSameAccountTailnet(session)',
     ))
 
 def verify_preview_adapter():
@@ -114,7 +116,7 @@ def verify_preview_adapter():
         'DemoEnginePort.kt': (
             '"tailnet_media" -> tailnet.request(input)',
             '"media.snapshot", "media.events", "media.stop" -> mediaPlatform.request(operation, input)',
-            'internal val mediaPlatform = DemoMediaPlatform(tailnet, DemoPreconnectConfiguration(scenario))',
+            'internal val mediaPlatform = DemoMediaPlatform(tailnet, DemoPreconnectConfiguration(scenario), connection::assistanceAuthorized)',
         ),
         'DemoRoutes.kt': (
             'grant == "media_session" && input.text("tailscale_network") != "tcp"',
@@ -189,13 +191,14 @@ def verify_password_display(shared: Path, contract: dict):
         'repository.password(profile)',
         'identity.source == IdentitySource.Tailscale -> PasswordDisplayResult.NoPassword',
     ))
+    require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/domain/AccountSession.kt', (
+        'fun issued(', 'response["account"] as? JsonObject', 'account.requiredText("account_id")',
+        'account.requiredText("username")', 'response.requiredText("token_type") != "Bearer"',
+        'response.integer("expires_at")', 'expiry <= now', 'response.requiredText("access_token")',
+    ))
     login_order = [
-        store.index('val token = response.requiredText("access_token")'),
-        store.index('response.requiredText("token_type")'),
-        store.index('response.integer("expires_at")'),
-        store.index('val account = response["account"] as? JsonObject'),
-        store.index('account.requiredText("username")'),
-        store.index('account.requiredText("account_id")'),
+        store.index('val session = AccountSession.issued(response, loginTime / 1000, loginTime)'),
+        store.index('val identity = requireNotNull(session.identity(profile))'),
         store.index('repository.savePassword(profile, password)'),
     ]
     assert login_order == sorted(login_order), '账号响应完整校验前不得保存密码'
@@ -203,13 +206,11 @@ def verify_password_display(shared: Path, contract: dict):
         'data class Saved(val value: String)', 'override fun toString(): String = "Saved([redacted])"',
         'object NotSaved', 'object NoPassword',
     ))
-    require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/ui/MineScreen.kt', (
-        'Hint("密码默认隐藏；点击后查看已保存状态。")',
-        'Hint("Tailscale 身份无密码凭据。")',
-        'PasswordDisplayResult.NotSaved',
-        'Action(if (passwordVisibility.isRevealed) "隐藏密码" else "显示密码"',
-        'accounts.loadDisplayedPassword(displayed.id, account.passwordDisplayRevision)',
-        'passwordVisibility = passwordVisibility.hide()',
+    require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/ui/integration/UiPasswordState.kt', (
+        'var revealed by mutableStateOf(false)', 'fun reveal()', 'accounts.state.value.displayIdentity ?: return',
+        'accounts.loadDisplayedPassword(identity.id, revision)', 'if (request == ticket && revealed)',
+        'revealed = false; result = null', 'account.displayIdentity?.id, account.passwordDisplayRevision',
+        'onDispose { state.hide() }',
     ))
     require_tokens(shared, 'kotlin/io/github/chenming0v0/oreach/ui/PasswordVisibilityState.kt', (
         'fun hide() = copy(isRevealed = false, result = null)',
