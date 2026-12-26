@@ -10,7 +10,9 @@ SUBMODULE = 'Chenova-Oreach'
 TARGETS = tuple(f'{SUBMODULE}/app/src/commonMain/kotlin/io/github/chenming0v0/oreach/ui/{name}'
                 for name in ('phone/PhoneShell.kt', 'desktop/DesktopApp.kt'))
 CURRENT = b'val snapshot = runtime.state.collectAsState().value'
-OLD = b'val snapshot by runtime.state.collectAsState()'
+# 根组件配置弹窗时也会读取 snapshot.hostProtected，恢复委托写法仍会触发重组。
+# 保持流收集活跃，只让同一运行时的页面始终使用首次组合的快照。
+FROZEN = b'val snapshot = runtime.state.collectAsState().let { collected -> remember(runtime) { collected.value } }'
 
 
 def git(root, *args):
@@ -45,7 +47,7 @@ def prepare(root, work, evidence):
     provenance(work, expected)
     for name in TARGETS:
         raw = (work / name).read_bytes()
-        require(raw.count(CURRENT) == 1 and OLD not in raw, f'快照声明不符合修复基线：{name}')
+        require(raw.count(CURRENT) == 1 and FROZEN not in raw, f'快照声明不符合修复基线：{name}')
         target = evidence / 'originals' / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
@@ -68,9 +70,9 @@ def mutate(work, evidence):
         original = evidence / 'originals' / name
         raw = original.read_bytes()
         require((work / name).read_bytes() == raw, f'变异前源码已偏离正向来源：{name}')
-        require(raw.count(CURRENT) == 1 and OLD not in raw, f'变异匹配不唯一：{name}')
-        (work / name).write_bytes(raw.replace(CURRENT, OLD, 1))
-        records[name] = {'from': CURRENT.decode(), 'to': OLD.decode()}
+        require(raw.count(CURRENT) == 1 and FROZEN not in raw, f'变异匹配不唯一：{name}')
+        (work / name).write_bytes(raw.replace(CURRENT, FROZEN, 1))
+        records[name] = {'from': CURRENT.decode(), 'to': FROZEN.decode()}
     # 改动范围以 Git 视角核对：根仓保持干净，共享子模块只许变两处声明。
     require(not git(work, 'status', '--porcelain', '--untracked-files=no', '--ignore-submodules=all'), '变异触及根仓')
     changed = set(git(work / SUBMODULE, 'diff', '--name-only').splitlines())

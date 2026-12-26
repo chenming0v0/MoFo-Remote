@@ -219,8 +219,9 @@ class RestorationTests(unittest.TestCase):
                 for p in root.rglob('*') if p.is_file()}
 
     def execute(self, work, evidence, phase):
-        declaration = source.OLD if phase == 'negative' else source.CURRENT
-        self.assertTrue(all(declaration in (work / name).read_bytes() for name in source.TARGETS))
+        declaration = source.FROZEN if phase == 'negative' else source.CURRENT
+        for name in source.TARGETS:
+            self.assertEqual((work / name).read_bytes(), self.original[name].replace(source.CURRENT, declaration))
         write_round(evidence / phase, phase == 'negative')
         return verify_phase(evidence / phase, phase, 1 if phase == 'negative' else 0)
 
@@ -263,7 +264,7 @@ class RestorationTests(unittest.TestCase):
     def test_partial_mutation_exception_restores(self):
         real_write = Path.write_bytes
         def fail_second(path, data):
-            if path == self.work / source.TARGETS[1] and source.OLD in data:
+            if path == self.work / source.TARGETS[1] and source.FROZEN in data:
                 raise OSError('second write failed')
             return real_write(path, data)
         with patch.object(Path, 'write_bytes', fail_second), self.assertRaisesRegex(OSError, 'second write'):
