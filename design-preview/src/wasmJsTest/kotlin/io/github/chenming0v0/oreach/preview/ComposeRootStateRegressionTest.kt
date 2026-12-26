@@ -3,8 +3,10 @@ package io.github.chenming0v0.oreach.preview
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -78,7 +80,12 @@ class ComposeRootStateRegressionTest {
             val slots = observation.slots()
             assertEquals(listOf(0, 1), slots, "正式根必须有独立的收集槽和页面模型槽")
             assertTrue(engine.officialAccount.requested)
-            awaitDeviceRows(platform, observation, "演示家庭主机")
+            val home = hasText("演示家庭主机")
+            val station = hasText("演示工作站")
+            val homeRow = if (platform == "windows") {
+                home and hasClickAction() and hasAnyDescendant(hasContentDescription("设备详情"))
+            } else home
+            awaitNodes("$platform：家庭主机列表行", observation, homeRow)
             onNodeWithText("演示工作站").assertDoesNotExist()
             onNodeWithText("还没有可控设备").assertDoesNotExist()
 
@@ -91,7 +98,15 @@ class ComposeRootStateRegressionTest {
                     deviceCount = if (engine.officialNextPageRequested) 5 else 4, initialized = true, busy = false)
             }
             assertEquals(slots, observation.slots(), "第二轮必须更新同一对槽位，不能重建根掩盖停滞")
-            awaitDeviceRows(platform, observation, "演示家庭主机", "演示工作站")
+            if (platform == "windows") {
+                // 桌面初始化后自动打开首台在线设备，原列表中的两台主机仍可从侧栏选择。
+                awaitNodes("桌面：工作站详情与侧栏设备", observation,
+                    home and hasClickAction(), station and hasClickAction(),
+                    station and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading),
+                    hasContentDescription("进入桌面") and hasClickAction())
+            } else {
+                awaitNodes("手机：两台设备的列表行", observation, home, station)
+            }
             onNodeWithText("还没有可控设备").assertDoesNotExist()
         } finally {
             observation.dispose()
@@ -99,18 +114,10 @@ class ComposeRootStateRegressionTest {
         }
     }
 
-    private suspend fun ComposeUiTest.awaitDeviceRows(platform: String, observation: RootStateObservation,
-        vararg names: String,
-    ) {
-        // 页面模型先于布局更新。桌面正文行有独立的设备详情按钮，侧栏同名条目没有。
-        val rows = names.map { name ->
-            val device = hasText(name)
-            if (platform == "windows") device and hasClickAction() and
-                hasAnyDescendant(hasContentDescription("设备详情")) else device
-        }
-        awaitRootCondition("$platform：设备正文行 ${names.joinToString()}", observation) {
-            rows.all { onAllNodes(it).fetchSemanticsNodes().size == 1 }
-        }
+    private suspend fun ComposeUiTest.awaitNodes(description: String, observation: RootStateObservation,
+        vararg nodes: SemanticsMatcher,
+    ) = awaitRootCondition(description, observation) {
+        nodes.all { onAllNodes(it).fetchSemanticsNodes().size == 1 }
     }
 
     private suspend fun ComposeUiTest.awaitStage(platform: String, label: String,
