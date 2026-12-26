@@ -5,7 +5,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -76,7 +78,7 @@ class ComposeRootStateRegressionTest {
             val slots = observation.slots()
             assertEquals(listOf(0, 1), slots, "正式根必须有独立的收集槽和页面模型槽")
             assertTrue(engine.officialAccount.requested)
-            assertDeviceRow(platform, "演示家庭主机")
+            awaitDeviceRows(platform, observation, "演示家庭主机")
             onNodeWithText("演示工作站").assertDoesNotExist()
             onNodeWithText("还没有可控设备").assertDoesNotExist()
 
@@ -89,8 +91,7 @@ class ComposeRootStateRegressionTest {
                     deviceCount = if (engine.officialNextPageRequested) 5 else 4, initialized = true, busy = false)
             }
             assertEquals(slots, observation.slots(), "第二轮必须更新同一对槽位，不能重建根掩盖停滞")
-            assertDeviceRow(platform, "演示家庭主机")
-            assertDeviceRow(platform, "演示工作站")
+            awaitDeviceRows(platform, observation, "演示家庭主机", "演示工作站")
             onNodeWithText("还没有可控设备").assertDoesNotExist()
         } finally {
             observation.dispose()
@@ -98,11 +99,18 @@ class ComposeRootStateRegressionTest {
         }
     }
 
-    private fun ComposeUiTest.assertDeviceRow(platform: String, name: String) {
-        if (platform == "windows") {
-            // 正文行合并了名称与在线状态，侧栏只有名称，用在线文本排除侧栏副本。
-            onNode(hasClickAction() and hasText(name) and hasText("在线")).assertExists()
-        } else onNodeWithText(name).assertExists()
+    private suspend fun ComposeUiTest.awaitDeviceRows(platform: String, observation: RootStateObservation,
+        vararg names: String,
+    ) {
+        // 页面模型先于布局更新。桌面正文行有独立的设备详情按钮，侧栏同名条目没有。
+        val rows = names.map { name ->
+            val device = hasText(name)
+            if (platform == "windows") device and hasClickAction() and
+                hasAnyDescendant(hasContentDescription("设备详情")) else device
+        }
+        awaitRootCondition("$platform：设备正文行 ${names.joinToString()}", observation) {
+            rows.all { onAllNodes(it).fetchSemanticsNodes().size == 1 }
+        }
     }
 
     private suspend fun ComposeUiTest.awaitStage(platform: String, label: String,
