@@ -1,6 +1,6 @@
 # GitHub 托管 Windows 音频验收
 
-入口是 `.github/workflows/cloud-windows-audio-control.yml`，只允许 `chenming0v0/MoFo-Remote` 的 `dev` 在 GitHub 托管 `windows-2022` x64 VM 运行。独占 workflow/脚本路径推送到 `dev` 后自动验收，也提供 `workflow_dispatch`。PowerShell、C# 和 Python 运行入口都检查 `GITHUB_ACTIONS=true`、`RUNNER_ENVIRONMENT=github-hosted`、仓库/分支/运行身份。不要在本机设置这些变量模拟云端，也不要在本机安装、探测、播放或构建。
+入口是 `.github/workflows/cloud-windows-audio-control.yml`，只允许 `chenming0v0/MoFo-Remote` 的 `dev` 在 GitHub 托管 `windows-2022` x64 VM 运行。`scripts/cloud_audio/` 下的脚本推送到 `dev` 后自动验收，也提供 `workflow_dispatch`。PowerShell、C# 和 Python 运行入口都检查 `GITHUB_ACTIONS=true`、`RUNNER_ENVIRONMENT=github-hosted`、仓库/分支/运行身份。不要在本机设置这些变量模拟云端，也不要在本机安装、探测、播放或构建。
 
 ## 通过条件
 

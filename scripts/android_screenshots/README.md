@@ -8,12 +8,23 @@
 - 本地已有 `ghcr.io/cirruslabs/android-sdk:36` 镜像，以及 Android SDK 下的 `system-images/android-35/google_apis/x86_64/system.img` 和同目录配套文件。脚本依次读取 `ANDROID_HOME`、`ANDROID_SDK_ROOT`，也可传 `--sdk "SDK 根目录"`。
 - 使用包含 `lib/x86_64/liboreach_engine.so` 和配套 x86_64 原生库的 APK，支持正式和 `.debug` 包名。仅含 ARM64 的发布包会被提前拒绝。Beta 8 的 ARM64 库在这台模拟器上转译时会触发 `SIGILL`。
 
+## 获取云端截图包
+
+在 [客户端构建](https://github.com/chenming0v0/Chenova-Oreach/actions/workflows/build.yml) 选择 `dev` 与“截图包”或“全部”。从运行页下载 `oreach-android-版本-x86_64-debug` 并解压。也可以使用 GitHub CLI，第一条命令返回运行链接，第二条在构建完成后执行。
+
+```sh
+gh workflow run build.yml -R chenming0v0/Chenova-Oreach --ref dev -f target=截图包
+gh run download <运行编号> -R chenming0v0/Chenova-Oreach -p 'oreach-android-*-x86_64-debug' -D .local/android-screenshots/packages
+```
+
+界面、引擎、采集、解码和隧道均由同一提交构建。记录运行编号和提交号，使用解压出的 APK 路径采集。
+
 ## 采集
 
 将本次要检查的 x86_64 APK 放在任意本地路径。建议用 `--source` 注明界面和原生库各自的版本，方便复核时区分不同构建。
 
 ```sh
-python scripts/android_screenshots/capture.py ".local/android-screenshots/packages/oreach-x86_64-debug.apk" --source "本地 x86_64 调试构建"
+python scripts/android_screenshots/capture.py ".local/android-screenshots/packages/oreach-x86_64-debug.apk" --source "Oreach 云端运行编号和提交号"
 ```
 
 默认 `--orientation both` 采集 10 张。传 `--orientation portrait` 或 `--orientation landscape` 可单独采集一个方向。系统密度固定为 480 dpi，竖屏为 1170 × 2532 像素（390 × 844 dp），横屏交换宽高。截图保留系统栏和应用默认主题。

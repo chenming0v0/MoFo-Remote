@@ -39,6 +39,19 @@ Rust 编写的协调后端，**自带一键部署 TUI**。负责信令注册、�
 
 依赖方向：`Oreach` 与 `Onexus` 都构建在 `Ornova` 之上。
 
+## 云端测试和构建
+
+在对应仓库选择 `dev`，进入一次运行后可从页面底部的 Artifacts 下载产物。测试和发行构建独立运行。向相应子仓库推送 `v*` 标签，会在该仓库生成发行文件。
+
+| 仓库 | 01 · 自动化测试 | 02 · 构建产物 |
+| --- | --- | --- |
+| 总仓 | [工作区与双端界面](https://github.com/chenming0v0/MoFo-Remote/actions/workflows/ci.yml) | 界面预览和根状态对比随测试上传 |
+| 客户端 | [界面、引擎、串流和隧道](https://github.com/chenming0v0/Chenova-Oreach/actions/workflows/ci.yml) | [Android 签名包、Windows 便携包与安装器、截图包](https://github.com/chenming0v0/Chenova-Oreach/actions/workflows/build.yml) |
+| 后端 | [服务端、部署和网络](https://github.com/chenming0v0/Chenova-Onexus/actions/workflows/ci.yml) | [Linux、Windows 和 Docker 离线镜像](https://github.com/chenming0v0/Chenova-Onexus/actions/workflows/build.yml) |
+| 协议 | [跨平台传输与 TURN](https://github.com/chenming0v0/Chenova-Ornova/actions/workflows/ci.yml) | [三平台协议库、诊断工具和离线源码](https://github.com/chenming0v0/Chenova-Ornova/actions/workflows/build.yml) |
+
+对比 Android 界面时，在客户端构建中选择“截图包”或“全部”，下载 x86_64 调试 APK，按[本机 Docker 截图说明](scripts/android_screenshots/README.md)采集横竖屏原图。安装器截图由 GitHub 托管的 Windows 运行器生成。
+
 ## 远程协助架构
 
 A 发起协助，B 提供被控设备。两人分别登录同一个主账号服务，只有 A 需要预先配置自建线路。主账号服务和线路服务器可以部署在不同机器上。

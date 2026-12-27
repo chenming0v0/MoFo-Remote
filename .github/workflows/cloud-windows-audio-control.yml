@@ -1,10 +1,9 @@
-name: Control cloud Windows audio
+name: 专项 · Windows 音频
 
 on:
   push:
     branches: [dev]
     paths:
-      - '.github/workflows/cloud-windows-audio-control.yml'
       - 'scripts/cloud_audio/**'
   workflow_dispatch:
 
@@ -17,13 +16,14 @@ concurrency:
 
 jobs:
   audio-environment:
+    name: WASAPI 音频采集
     runs-on: windows-2022
     timeout-minutes: 20
     defaults:
       run:
         shell: pwsh
     steps:
-      - name: Require authorized hosted dev environment
+      - name: 核对云端运行环境和开发分支
         run: |
           if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or
               $env:RUNNER_OS -ne 'Windows' -or $env:GITHUB_REF -ne 'refs/heads/dev' -or
@@ -35,10 +35,10 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           submodules: false
-      - name: Real WASAPI audio acceptance
+      - name: 运行 WASAPI 音频验收
         timeout-minutes: 15
         run: ./scripts/cloud_audio/Invoke-Acceptance.ps1
-      - name: Upload audio evidence on success or failure
+      - name: 保存采集结果与诊断日志
         if: ${{ always() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

@@ -40,7 +40,7 @@
 
 ## 云端执行与来源绑定
 
-主集成方先提交并合入UI工作树，更新主仓Oreach gitlink，再统一推送/调度 `prototype-control.yml`。旧gitlink会被preflight拒绝，不能作为新根通过证据。本任务不推送、不调度CI。
+总仓库的 [01 · 自动化测试](../.github/workflows/ci.yml) 从当前提交检出 Oreach。更新客户端子模块指针、预览代码或工作流都会触发双端界面预览。手动运行可重新生成预览和根状态对比记录。
 
 依赖继续取仓库版本目录，Node22.14.0、JDK21、Gradle9.7.0；无源文件排除。Compose资源包固定为 `io.github.chenming0v0.oreach.resources`，customDirectory指向正式资源。全部业务测试由 `wasmJsBrowserTest` 在云端 Chromium 执行；共享 Compose/Skiko 模块需要浏览器 Wasm 加载环境，Node 仅负责构建和测试工具编排。Karma 与 Playwright 使用同一锁定浏览器路径 `CHROME_BIN`。
 

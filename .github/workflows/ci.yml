@@ -1,0 +1,231 @@
+name: 01 · 自动化测试
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  branch-policy:
+    name: 分支规则
+    runs-on: ubuntu-24.04
+    steps:
+      - name: 核对主分支合并来源
+        if: github.event_name == 'pull_request'
+        env:
+          HEAD_BRANCH: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+        run: test "$HEAD_BRANCH" = dev && test "$HEAD_REPO" = "$REPO"
+  workspace:
+    name: 工作区与子模块
+    runs-on: ubuntu-24.04
+    outputs:
+      preview: ${{ steps.changes.outputs.preview }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 确定是否需要界面回归
+        id: changes
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          preview=true
+          if [[ "$GITHUB_EVENT_NAME" == push ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            if git diff --quiet "$BEFORE" "$GITHUB_SHA" -- Chenova-Oreach design-preview .gitmodules .github/workflows/ci.yml; then
+              preview=false
+            fi
+          fi
+          echo "preview=$preview" >> "$GITHUB_OUTPUT"
+      - name: 核对补丁与受版本控制的文件
+        run: |
+          git diff --check
+          test -z "$(git ls-files artifacts)"
+  prototype:
+    name: 双端界面预览与浏览器回归
+    needs: [branch-policy, workspace]
+    if: needs.workspace.outputs.preview == 'true'
+    concurrency:
+      group: workspace-preview-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: design-preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+          cache: npm
+          cache-dependency-path: design-preview/qa/package-lock.json
+      - name: 核对 Node 和 npm 版本
+        run: |
+          test "$(node --version)" = 'v22.14.0'
+          node --version
+          npm --version
+      - name: 回归交互区域与滚动定位
+        run: node --test qa/geometry.test.mjs
+      - name: 核对共享源码与构建配置
+        run: |
+          python3 -B scripts/preflight.py --require-clean-source
+          python3 -B scripts/static_qa.py
+          python3 -B -m unittest discover -s scripts -p 'test_*.py'
+      - name: 准备中文字体
+        run: python3 -B scripts/prepare.py
+      - name: 安装固定版本 Chromium
+        working-directory: design-preview/qa
+        run: |
+          npm ci --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium
+          node --input-type=module -e "import { chromium } from '@playwright/test'; console.log('CHROME_BIN=' + chromium.executablePath());" >> "$GITHUB_ENV"
+      - name: 编译共享界面并在 Chromium 运行测试
+        run: |
+          test -x "$CHROME_BIN"
+          mkdir -p build/diagnostics
+          bash ./gradlew --no-daemon --stacktrace wasmJsBrowserDistribution wasmJsBrowserTest collectPreviewDependencies 2>&1 | tee build/diagnostics/gradle.log
+      - name: 整理源码与许可证
+        run: python3 -B scripts/package_preview.py stage
+      - name: 验收双端四种尺寸、资源和原型参考
+        working-directory: design-preview/qa
+        run: npm test
+      - name: 打包界面预览
+        run: python3 -B scripts/package_preview.py finish
+      - name: 上传界面预览
+        uses: actions/upload-artifact@v4
+        with:
+          name: oreach-prototype-control-${{ github.sha }}
+          path: design-preview/dist/
+          if-no-files-found: error
+          retention-days: 30
+          include-hidden-files: true
+      - name: 收集失败记录
+        if: failure()
+        run: |
+          mkdir -p build/diagnostics
+          python3 - <<'PY'
+          import json, os, pathlib
+          pathlib.Path('build/diagnostics/failure.json').write_text(json.dumps({
+              'commit': os.environ.get('GITHUB_SHA'), 'run': os.environ.get('GITHUB_RUN_ID'),
+              'run_attempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
+              'status': '构建或验收失败，请查看 Actions 日志与附带报告。'
+          }, ensure_ascii=False, indent=2), encoding='utf-8')
+          PY
+      - name: 上传失败记录
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oreach-prototype-failure-${{ github.sha }}
+          path: |
+            design-preview/build/diagnostics/
+            design-preview/build/reports/
+            design-preview/build/test-results/
+            design-preview/build/dist/wasmJs/productionExecutable/BUILD-INFO.json
+            design-preview/qa/test-results/
+            design-preview/qa/playwright-report/
+          if-no-files-found: error
+          retention-days: 14
+          include-hidden-files: true
+
+  contrast:
+    name: 双端根状态回归
+    needs: workspace
+    if: needs.workspace.outputs.preview == 'true' && (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: 记录运行环境
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          base = pathlib.Path(os.environ['RUNNER_TEMP']) / ('root-state-regression-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT'])
+          target = base / 'evidence'
+          target.mkdir(parents=True)
+          with open(os.environ['GITHUB_ENV'], 'a') as env:
+              env.write(f'WORK={base / "work"}\nEVIDENCE={target}\n')
+          keys = ['GITHUB_SHA', 'GITHUB_REPOSITORY', 'GITHUB_REF', 'GITHUB_RUN_ID',
+                  'GITHUB_RUN_ATTEMPT', 'GITHUB_WORKFLOW_REF', 'GITHUB_WORKFLOW_SHA']
+          (target / 'run.json').write_text(json.dumps({k: os.environ.get(k) for k in keys}, indent=2) + '\n')
+          PY
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          submodules: false
+          persist-credentials: false
+      - name: 检出指定版本的客户端
+        run: git submodule update --init -- Chenova-Oreach
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.10'
+      - name: 运行状态回归夹具
+        run: python3 -B -m unittest discover -s design-preview/scripts -p 'test_root_state_regression.py' -v
+      - name: 准备独立源码副本
+        id: isolate
+        run: >-
+          python3 -B design-preview/scripts/root_state_regression.py prepare
+          --root "$GITHUB_WORKSPACE" --work "$WORK" --evidence "$EVIDENCE"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: 核对来源并准备字体
+        working-directory: ${{ env.WORK }}/design-preview
+        run: |
+          java --version 2>&1 | tee "$EVIDENCE/java-version.txt"
+          node --version | tee "$EVIDENCE/node-version.txt"
+          python3 -B scripts/preflight.py --require-clean-source 2>&1 | tee "$EVIDENCE/preflight.log"
+          python3 -B scripts/prepare.py 2>&1 | tee "$EVIDENCE/prepare.log"
+      - name: 为两轮测试安装 Chromium
+        timeout-minutes: 15
+        working-directory: ${{ env.WORK }}/design-preview/qa
+        run: |
+          test "$(node --version)" = 'v22.14.0'
+          npm ci --no-audit --no-fund 2>&1 | tee "$EVIDENCE/npm-ci.log"
+          node --input-type=module <<'JS' | tee "$EVIDENCE/browser-pin.json"
+          import fs from 'node:fs';
+          const pkg = JSON.parse(fs.readFileSync('node_modules/playwright-core/package.json'));
+          const browser = JSON.parse(fs.readFileSync('node_modules/playwright-core/browsers.json')).browsers.find(x => x.name === 'chromium');
+          if (pkg.version !== '1.58.2' || browser.revision !== '1208' || browser.browserVersion !== '145.0.7632.6') throw new Error('Chromium pin mismatch');
+          console.log(JSON.stringify({playwright: pkg.version, ...browser}, null, 2));
+          JS
+          npx --no-install playwright install --with-deps chromium 2>&1 | tee "$EVIDENCE/chromium-install.log"
+          node --input-type=module -e "import { chromium } from '@playwright/test'; console.log('CHROME_BIN=' + chromium.executablePath());" >> "$GITHUB_ENV"
+      - name: 对比正常状态和冻结快照
+        timeout-minutes: 45
+        run: |
+          test -x "$CHROME_BIN"
+          "$CHROME_BIN" --version | tee "$EVIDENCE/chromium-version.txt"
+          python3 -B design-preview/scripts/root_state_regression.py run --work "$WORK" --evidence "$EVIDENCE"
+      - name: 恢复源码并查看 Git 差异
+        if: always() && steps.isolate.outcome == 'success'
+        run: python3 -B design-preview/scripts/root_state_regression.py restore --work "$WORK" --evidence "$EVIDENCE"
+      - name: 保存对比结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: root-state-regression-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE }}/
+          if-no-files-found: error
+          retention-days: 14
