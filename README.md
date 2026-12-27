@@ -41,15 +41,9 @@ Rust 编写的协调后端，**自带一键部署 TUI**。负责信令注册、�
 
 使用 WiX Burn 和 .NET 8 WPF 将 Oreach 的 Windows 便携目录打包为安装程序，支持为当前用户或所有用户安装。客户端构建时调用固定版本的安装器，超仓的子模块指向同一版本。
 
-### [Chenova-Prototype](https://github.com/chenming0v0/Chenova-Prototype) · HTML 交互原型
+### [Chenova-Prototype](https://github.com/chenming0v0/Chenova-Prototype) · 客户端 HTML 原型
 
-直接打开 `Chenova-Prototype/index.html` 即可离线评审手机和 Windows 界面。评审面板还提供下载中心、安装程序、简版向导和图标预览。已有超仓检出可单独拉取原型。
-
-```sh
-git submodule update --init -- Chenova-Prototype
-```
-
-需要查看客户端实际界面代码编译出的站点时，请使用 [Compose 共源预览](design-preview/README.md)。
+打开 `Chenova-Prototype/index.html` 即可离线评审手机和 Windows 界面。查看从客户端源码编译的界面请使用 [Compose 共源预览](design-preview/README.md)。
 
 ## 云端测试和构建
 
