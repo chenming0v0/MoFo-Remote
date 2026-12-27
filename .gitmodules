@@ -10,3 +10,6 @@
 [submodule "Chenova-Installer"]
 	path = Chenova-Installer
 	url = ../Chenova-Installer
+[submodule "Chenova-Prototype"]
+	path = Chenova-Prototype
+	url = ../Chenova-Prototype

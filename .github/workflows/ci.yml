@@ -3,7 +3,7 @@ run-name: 总仓 · ${{ inputs.mode || (github.event_name == 'pull_request' && '
 on:
   push:
     branches: [dev]
-    paths: [.gitmodules, Chenova-Oreach, Chenova-Onexus, Chenova-Ornova, Chenova-Installer, .github/workflows/ci.yml]
+    paths: [.gitmodules, Chenova-Oreach, Chenova-Onexus, Chenova-Ornova, Chenova-Installer, Chenova-Prototype, .github/workflows/ci.yml]
   pull_request:
     branches: [main]
   workflow_dispatch:

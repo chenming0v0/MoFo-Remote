@@ -2,11 +2,12 @@
 
 ## 结构
 
-- 本仓库是超仓，下挂四个子模块。`Chenova-Oreach` 和 `Chenova-Onexus` 都依赖 `Chenova-Ornova`。
+- 本仓库是超仓，下挂五个子模块。`Chenova-Oreach` 和 `Chenova-Onexus` 都依赖 `Chenova-Ornova`。
 - `Chenova-Oreach`：主应用，Windows 与 Android 二合一，既是控制端也是被控端。
 - `Chenova-Onexus`：后端，负责信令注册与打洞判定。
 - `Chenova-Ornova`：协议层，负责设备发现、授权、寻址与连接编排。
 - `Chenova-Installer` 是 Windows 原生安装器。更新 Oreach 的安装器版本时，同步超仓的安装器子模块指针，使其与 `Chenova-Oreach/.github/workflows/build.yml` 引用的提交一致。
+- `Chenova-Prototype` 维护离线 HTML 原型，入口为 `Chenova-Prototype/index.html`。`design-preview/` 负责从 Oreach 源码编译预览，`Chenova-Installer/parity/` 保存原生安装器的截图对照基准。
 - **CF 独立方案已废弃，不再维护。** 不再给 CF Worker 写功能、修问题或加 CI。后端只走两种形态：**CF 数据（D1）+ Rust 后端**，或者**纯 Rust 后端**。历史实现留在 `Chenova-Onexus` 的 `bak` 分支，只作归档。
 
 ## 接口文档

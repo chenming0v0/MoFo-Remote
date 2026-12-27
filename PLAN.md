@@ -19,7 +19,7 @@
 
 ## 0. 仓库形态
 
-本仓库通过 Git 子模块管理四个独立的 GitHub 仓库。
+本仓库通过 Git 子模块管理五个独立的 GitHub 仓库。
 
 ```
 MoFo-Remote/                     # 大仓库
@@ -34,6 +34,11 @@ MoFo-Remote/                     # 大仓库
 │   ├── server/                  #   一键全家桶：Rust 单二进制（账号+信令+打洞+中继+风控，VPS 单实例）
 │   ├── webui/                   #   可选的管理 Web UI（Rust 内嵌提供服务）
 │   └── tui/                     #   一键部署 TUI（针对全家桶：粘贴命令 → 两项凭证）
+│
+├── Chenova-Prototype/           # HTML 交互原型
+│   ├── index.html               # 手机与桌面客户端评审入口
+│   ├── installer/               # 下载中心、完整安装程序和简版向导
+│   └── icons/                   # 服务器图标与预览页
 │
 ├── Chenova-Installer/           # Windows 原生安装器（WiX Burn + WPF）
 │   ├── action.yml               # 接收 Oreach 便携目录并生成安装程序
@@ -81,7 +86,7 @@ MoFo-Remote/                     # 大仓库
 ### M0 — 骨架（当前）
 - [x] 立意、README、PLAN
 - [x] 上游源码就位（.temp/，不入库）
-- [x] 建立 Oreach、Onexus、Ornova 和 Installer 四个子项目，并以 Git 子模块绑定各自的 GitHub 仓库
+- [x] 以 Git 子模块绑定 Oreach、Onexus、Ornova、Installer 和 Prototype 五个子项目
 - [ ] Oreach/app Compose Multiplatform 工程初始化（common / android / desktop 三 target，接入 miuix）
 - [ ] Oreach/engine Rust crate + UniFFI 骨架
 - [ ] Ornova、Onexus Cargo workspace 初始化
