@@ -1,6 +1,6 @@
 # GitHub 托管 Windows 音频验收
 
-入口是 `.github/workflows/ci.yml`，只允许 `chenming0v0/MoFo-Remote` 的 `dev` 在 GitHub 托管 `windows-2022` x64 VM 运行。总仓自动化测试只在 `scripts/cloud_audio/` 下的非文档文件推送到 `dev` 后调用音频专项，也支持手动运行。PowerShell、C# 和 Python 运行入口都检查 `GITHUB_ACTIONS=true`、`RUNNER_ENVIRONMENT=github-hosted`、仓库/分支/运行身份。不要在本机设置这些变量模拟云端，也不要在本机安装、探测、播放或构建。
+这组脚本保留为按需的 Windows 音频验收工具。当前日常 CI 不再自动调用它，避免安装驱动和真实音频回录阻塞普通提交。PowerShell、C# 和 Python 运行入口都检查 `GITHUB_ACTIONS=true`、`RUNNER_ENVIRONMENT=github-hosted`、仓库/分支/运行身份。不要在本机设置这些变量模拟云端，也不要在本机安装、探测、播放或构建。
 
 ## 通过条件
 
@@ -14,13 +14,9 @@
 
 ## 启动
 
-手动运行音频专项可用以下命令。
+脚本入口由维护者在授权的 Windows 云端环境按需调用。
 
-```bash
-gh workflow run ci.yml --repo chenming0v0/MoFo-Remote --ref dev -f mode=桌面音频
-```
-
-若返回 workflow 不存在/不可 dispatch，使用上述 push 首跑；随后可通过 `gh run rerun RUN_ID --repo chenming0v0/MoFo-Remote` 重试该提交。完整追踪和下载命令见任务 81 完成报告。
+当前总仓工作流没有音频验收入口。
 
 ## 证据
 

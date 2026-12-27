@@ -2,7 +2,7 @@
 import { defineConfig } from '@playwright/test';
 if (process.env.GITHUB_ACTIONS !== 'true') throw new Error('原型浏览器验收只允许在 GitHub Actions 执行');
 export default defineConfig({
-  // 八台云端机器各生成两组对照图，浏览器只执行页面定位和截图。
+  // 需要时由维护者单独运行，浏览器只执行页面定位和截图。
   testDir: '.', testMatch: 'visual.spec.mjs', timeout: 120_000,
   expect: { timeout: 20_000 }, workers: 2, fullyParallel: true, retries: 0,
   reporter: 'list',

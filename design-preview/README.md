@@ -38,14 +38,13 @@
 
 真实设备选择进入 `Discover`；返回的不透明 `route_id`、目标及 `requested_grant=media_session` 原样进入连接请求，并检查 `user_confirmed=true`。Tailnet使用TCP 46980、30秒候选有效期；服务器fixture对媒体请求明确返回unsupported，不模拟服务已提供媒体。媒体快照恒为零帧、零音频、空事件流，`real_media_evidence=false`。原生窗口动作返回明确的浏览器演示不可用结果。
 
-## 云端构建和对照图
+## 云端构建
 
-在总仓[自动化测试](https://github.com/chenming0v0/MoFo-Remote/actions/workflows/ci.yml)选择 `dev` 和需要的任务。普通推送只检查工作区和子模块，修改桌面音频脚本时另跑采集专项。
+在总仓[自动化测试](https://github.com/chenming0v0/MoFo-Remote/actions/workflows/ci.yml)选择 `dev` 和需要的任务。普通推送只检查工作区和子模块。快速预览按需编译站点。
 
 | 手动任务 | 云端工作 | 可下载附件 |
 | --- | --- | --- |
 | 快速预览 | 编译共享界面，整理参考页、许可证和对应源码 | `preview-site`，解压后根目录即为站点 |
-| 界面对照图 | 先上传同一份预览站点，再由八台机器各拍两组图 | `preview-site` 和 `preview-comparisons` |
 
 ```sh
 gh workflow run ci.yml -R chenming0v0/MoFo-Remote --ref dev -f mode=快速预览
