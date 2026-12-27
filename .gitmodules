@@ -7,3 +7,6 @@
 [submodule "Chenova-Ornova"]
 	path = Chenova-Ornova
 	url = ../Chenova-Ornova
+[submodule "Chenova-Installer"]
+	path = Chenova-Installer
+	url = ../Chenova-Installer

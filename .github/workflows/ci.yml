@@ -3,7 +3,7 @@ run-name: 总仓 · ${{ inputs.mode || (github.event_name == 'pull_request' && '
 on:
   push:
     branches: [dev]
-    paths: [.gitmodules, Chenova-Oreach, Chenova-Onexus, Chenova-Ornova, .github/workflows/ci.yml]
+    paths: [.gitmodules, Chenova-Oreach, Chenova-Onexus, Chenova-Ornova, Chenova-Installer, .github/workflows/ci.yml]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -34,7 +34,7 @@ jobs:
     name: 工作区与子模块
     runs-on: ubuntu-24.04
     steps:
-      - name: 检出工作区和三个子模块
+      - name: 检出工作区和全部子模块
         uses: actions/checkout@v4
         with:
           submodules: true
