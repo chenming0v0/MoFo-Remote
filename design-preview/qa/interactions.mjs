@@ -63,7 +63,7 @@ export async function backendEvents(page) {
 // 只用鼠标滚轮移动 Canvas；不改 DOM scrollTop，也不调用 Compose 的语义动作。
 export async function reveal(page, locator) {
   await expect(locator).toHaveCount(1);
-  await settleSemantics(page);
+  await settleSemantics(page, locator);
   let previous, unchanged = 0;
   for (let attempt = 0; attempt < 48; attempt++) {
     const geometry = await locator.evaluate(inspectGeometry);
@@ -79,7 +79,7 @@ export async function reveal(page, locator) {
     await record(page, 'wheel', { point, deltaY, region: geometry.scroll.region });
     await page.mouse.move(point.x, point.y);
     await page.mouse.wheel(0, deltaY);
-    await settleSemantics(page);
+    await settleSemantics(page, locator);
   }
   throw new Error(`48 次真实滚轮后仍未显示控件：${await locator.textContent()}`);
 }
@@ -91,7 +91,7 @@ export async function clickSemantic(page, locator, scroll = true, ready, waitEna
   if (scroll) geometry = await reveal(page, locator);
   else {
     await expect(locator).toHaveCount(1);
-    await settleSemantics(page);
+    await settleSemantics(page, locator);
     geometry = await locator.evaluate(inspectGeometry);
   }
   if (ready) await expect(ready).toHaveCount(1);
