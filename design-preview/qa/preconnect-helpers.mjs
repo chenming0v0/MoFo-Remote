@@ -37,7 +37,8 @@ export async function preference(page, scope, value, field = 'next') {
   const selected = state[field];
   await expect(option(page, scope, `${selected.fps} 帧`)).toHaveAttribute('aria-selected', 'true');
   if (selected.quality_preset === null) {
-    await expect(scope.getByRole('slider')).toHaveAttribute('aria-valuenow', String(selected.bitrate_kbps / 1000));
+    await expect.poll(async () => Number(await scope.getByRole('slider').getAttribute('aria-valuenow')))
+      .toBe(selected.bitrate_kbps / 1000);
   } else {
     await expect(option(page, scope, selected.quality_preset)).toHaveAttribute('aria-selected', 'true');
   }
@@ -63,8 +64,8 @@ export async function connectionScreen(page, failed = false) {
 export async function setBudgetDraft(page, scope, mbps) {
   const slider = scope.getByRole('slider');
   const geometry = await reveal(page, slider);
-  await expect(slider).toHaveAttribute('aria-valuemin', '2');
-  await expect(slider).toHaveAttribute('aria-valuemax', '500');
+  await expect(slider).toHaveAttribute('aria-valuemin', /^2(?:\.0+)?$/);
+  await expect(slider).toHaveAttribute('aria-valuemax', /^500(?:\.0+)?$/);
   const box = geometry.target.box;
   const x = box.x + box.width * (mbps - 2) / 498;
   const y = geometry.point.y;

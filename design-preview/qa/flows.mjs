@@ -33,6 +33,11 @@ export async function loginTailnet(page) {
   expect(login.response).toMatchObject({ logged_in: true, backend_state: 'Running' });
   await expect(dialogPanel(page, '登录 Tailscale')).toHaveCount(0);
   await expect(dialogPanel(page, '等待授权')).toHaveCount(0);
+  // 手机登录后自动打开详情页，关闭后底部导航才能接收点击。
+  if (await page.locator('body').getAttribute('data-preview-platform') === 'android') {
+    await clickDialogAction(page, 'Tailscale', '关闭');
+    await expect(dialogPanel(page, 'Tailscale')).toHaveCount(0);
+  }
 }
 export async function openDevice(page, name = '演示工作站') {
   await navigate(page, '我的设备');

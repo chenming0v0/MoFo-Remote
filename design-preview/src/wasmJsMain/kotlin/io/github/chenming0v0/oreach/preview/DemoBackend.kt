@@ -13,14 +13,15 @@ class DemoBackend(private val scenario: String) {
     private val accounts = DemoFixtures.signedIn(scenario).associate { it.id to DemoFixtures.username(it) }.toMutableMap()
 
     suspend fun request(input: JsonObject): JsonObject {
-        input.fields(setOf("url", "method", "path"), setOf("fingerprint", "certificate_pem", "token", "body"))
+        val path = input.text("path")
+        val required = if (path == "/v0/auth/login") setOf("persistent_session") else emptySet()
+        input.fields(setOf("url", "method", "path") + required, setOf("fingerprint", "certificate_pem", "token", "body"))
         val profile = DemoFixtures.profiles.firstOrNull { it.url == input.text("url") } ?: throw InputFailure("unavailable")
         requireDemo(input.text("fingerprint") == profile.fingerprint && input.text("certificate_pem") == profile.certificatePem, "fingerprint")
-        val path = input.text("path")
         try {
             val response = when (path) {
                 "/v0/auth/login" -> {
-                    requireDemo(input.text("method") == "POST")
+                    requireDemo(input.text("method") == "POST" && input.flag("persistent_session"))
                     if (scenario == "account-error" || (scenario == "account-recovery" && loginAttempts++ == 0)) throw InputFailure("invalid_credentials")
                     val body = input.obj("body")
                     body.fields(setOf("username", "password"))

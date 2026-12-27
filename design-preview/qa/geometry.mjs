@@ -92,7 +92,9 @@ export function inspectGeometry(element) {
   }
   const point = pointIn(visible);
   const interactive = ['button', 'textbox', 'radio'].includes(element.getAttribute('role'));
-  const enoughHeight = visible.height >= (interactive ? 24 : 9);
+  // 桌面弹窗中的文字按钮只有 20px 高。允许完整可见的短按钮，裁剪到边缘的仍需滚动。
+  const textButton = element.getAttribute('role') === 'button' && box.height >= 20 && visible.height === box.height;
+  const enoughHeight = textButton || visible.height >= (interactive ? 24 : 9);
   return { target: describe(element), ancestors: ancestors.map(describe), canvas: { box: canvasBox, width: canvas.width, height: canvas.height },
     viewport, clip, visible, point, ready: Boolean(point?.canvasHit && enoughHeight),
     scroll: { region: describe(region), scope: scope ? describe(scope) : null, band, bounds: regionBox,
