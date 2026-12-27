@@ -35,10 +35,8 @@ MoFo-Remote/                     # 大仓库
 │   ├── webui/                   #   可选的管理 Web UI（Rust 内嵌提供服务）
 │   └── tui/                     #   一键部署 TUI（针对全家桶：粘贴命令 → 两项凭证）
 │
-├── Chenova-Prototype/           # HTML 交互原型
-│   ├── index.html               # 手机与桌面客户端评审入口
-│   ├── installer/               # 下载中心、完整安装程序和简版向导
-│   └── icons/                   # 服务器图标与预览页
+├── Chenova-Prototype/           # 手机与 Windows 客户端 HTML 原型
+│   └── index.html               # 离线评审入口
 │
 ├── Chenova-Installer/           # Windows 原生安装器（WiX Burn + WPF）
 │   ├── action.yml               # 接收 Oreach 便携目录并生成安装程序
