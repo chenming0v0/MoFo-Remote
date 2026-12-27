@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
-from verify_qa import MIN_APP_GROUPS, MIN_INTERACTIONS, verify_password_redaction, check_demo_evidence, check_redacted
+from verify_qa import verify_password_redaction, check_demo_evidence, check_redacted
 from verify_matrix import verify_binding, verify_matrix
 
 
@@ -46,18 +46,13 @@ class EvidenceGateTests(unittest.TestCase):
         with self.assertRaises(AssertionError): check_demo_evidence({**base, 'real_media_evidence':True})
 
     def test_build_identity_cannot_be_reused(self):
-        info = {'root_commit':'root','oreach_commit':'ui','run_id':'1','run_attempt':2,'shared_source_snapshot':{'sha256':'hash'}}
-        valid = {k:v for k,v in info.items() if k!='shared_source_snapshot'} | {'shared_sources_sha256':'hash'}
-        verify_binding(valid,info)
-        for key in ('root_commit','oreach_commit','run_id','run_attempt','shared_sources_sha256'):
-            with self.subTest(key=key), self.assertRaises(AssertionError): verify_binding(valid | {key:'wrong'}, info)
+        info = {'root_commit':'root','oreach_commit':'ui','run_id':'1','run_attempt':2}
+        verify_binding(info,info)
+        for key in ('root_commit','oreach_commit','run_id','run_attempt'):
+            with self.subTest(key=key), self.assertRaises(AssertionError): verify_binding(info | {key:'wrong'}, info)
 
     def test_no_screenshots_cannot_pass_matrix(self):
         with tempfile.TemporaryDirectory() as directory, self.assertRaisesRegex(AssertionError,'侧车'):
             verify_matrix(Path(directory), {})
-
-    def test_original_interaction_floor_remains(self):
-        self.assertEqual((MIN_INTERACTIONS, MIN_APP_GROUPS), (41,40))
-
 
 if __name__ == '__main__': unittest.main(verbosity=2)

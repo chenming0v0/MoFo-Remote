@@ -33,7 +33,7 @@ class DemoPreconnectApprovalTest {
         try {
             binding.ready()
             binding.editor.saveFps(120)
-            binding.await("保存120偏好") { binding.config.nextPreference.fps == 120 && !binding.editor.busy }
+            binding.await("保存120偏好") { binding.editor.preference.fps == 120 && !binding.editor.busy }
             assertEquals(0, binding.connectCount()); assertTrue(binding.starts.isEmpty())
             binding.discover()
             binding.connect()

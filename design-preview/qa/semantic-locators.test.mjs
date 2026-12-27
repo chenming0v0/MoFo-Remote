@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import fs from 'node:fs';
-import { control, routeDialog, namePattern } from './semantic-locators.mjs';
+import { control, namePattern } from './semantic-locators.mjs';
 
 if (process.env.GITHUB_ACTIONS !== 'true') throw new Error('语义回归仅在 GitHub 云端执行');
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/semantics-46729564900.json', import.meta.url), 'utf8'));
@@ -32,13 +32,16 @@ export class RecordedLocator {
   last() { return new RecordedLocator(this.nodes, this.selected.slice(-1)); }
 }
 
+// 这两批历史录制来自旧版 Compose，面板和遮罩当时都是按钮。保留原树和当时的定位规则。
+export const recordedPanel = (page, title) => page.getByRole('button', { name: namePattern(title) }).last();
+
 for (const item of fixture.cases) test(`云端合并语义 ${item.name}：保留真实控件数量和弹层范围`, () => {
   const page = new RecordedLocator(item.nodes);
   for (const [label, count] of Object.entries(item.expected_controls)) {
     assert.equal(control(page, label).selected.length, count, label);
   }
   if (item.route_dialog) {
-    const dialog = routeDialog(page);
+    const dialog = recordedPanel(page, '远程控制 · 选择线路');
     assert.equal(dialog.selected.length, 1);
     const selected = control(page, '连接', dialog).selected;
     assert.equal(selected.length, 1);

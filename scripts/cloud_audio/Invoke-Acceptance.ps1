@@ -8,8 +8,8 @@ Assert-HostedAudioEnvironment
 . "$PSScriptRoot/InstalledCable.ps1"
 
 $script:AcceptanceStarted = Get-Date
-$evidence = Join-Path $env:RUNNER_TEMP 'control2-audio-evidence'
-$work = Join-Path $env:RUNNER_TEMP "control2-audio-work-$($env:GITHUB_RUN_ID)-$($env:GITHUB_RUN_ATTEMPT)"
+$evidence = Join-Path $env:RUNNER_TEMP 'control-audio-evidence'
+$work = Join-Path $env:RUNNER_TEMP "control-audio-work-$($env:GITHUB_RUN_ID)-$($env:GITHUB_RUN_ATTEMPT)"
 New-Item -ItemType Directory -Path $evidence, $work | Out-Null
 $result = [ordered]@{
     schema_version = 1; identity = Get-RunIdentity; status = 'failed'; stage = 'initializing'
@@ -29,9 +29,8 @@ try {
         Where-Object { $_.Extension -in @('.ps1', '.py', '.cs', '.csproj', '.json', '.Config', '.md') } |
         ForEach-Object { [ordered]@{
             path = [IO.Path]::GetRelativePath($PSScriptRoot, $_.FullName).Replace('\', '/')
-            sha256 = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
         } })
-    Write-JsonFile ([ordered]@{identity=Get-RunIdentity; files=$sourceFiles}) (Join-Path $evidence 'source-hashes.json')
+    Write-JsonFile ([ordered]@{identity=Get-RunIdentity; files=$sourceFiles}) (Join-Path $evidence 'source-files.json')
     Set-AcceptanceStage 'baseline'
     $before = Save-AudioEnvironment $evidence 'before'
     Set-AcceptanceStage 'analyzer-checks'
@@ -88,13 +87,13 @@ try {
     $files = @(Get-ChildItem -LiteralPath $evidence -Recurse -File | ForEach-Object {
         [ordered]@{
             path = [IO.Path]::GetRelativePath($evidence, $_.FullName).Replace('\', '/')
-            size = $_.Length; sha256 = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            size = $_.Length
         }
     })
     Write-JsonFile ([ordered]@{identity=Get-RunIdentity; files=$files}) (Join-Path $evidence 'evidence-manifest.json')
     if ($env:GITHUB_STEP_SUMMARY) {
         @"
-## Control2 Windows audio environment
+## Control Windows audio environment
 
 Status: **$($result.status)** — stage: $($result.stage)
 

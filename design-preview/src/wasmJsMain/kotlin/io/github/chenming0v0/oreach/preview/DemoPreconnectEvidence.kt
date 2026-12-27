@@ -14,9 +14,10 @@ internal fun preconnectPreference(value: StreamPreference) = buildJsonObject {
     put("fps", value.fps); put("bitrate_kbps", value.bitrateKbps); put("quality_preset", value.qualityPreset)
 }
 
-internal fun preconnectConfiguration(value: StreamConfigurationState) = buildJsonObject {
+internal fun preconnectConfiguration(value: StreamConfigurationState, key: String? = null) = buildJsonObject {
     put("evidence_kind", "prototype_demo"); put("real_media_evidence", false)
-    put("next", preconnectPreference(value.nextPreference))
+    put("next", preconnectPreference(value.preferenceFor(key)))
+    put("default", preconnectPreference(value.defaultPreference))
     put("submitted", value.submittedPreference?.let(::preconnectPreference) ?: JsonNull)
     // 当前 owner 没有真实回执输入；将来若扩展，先扩展本白名单再接受证据。
     check(value.confirmed == null)

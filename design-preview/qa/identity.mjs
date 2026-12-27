@@ -18,9 +18,7 @@ export const identityCard = control;
 export async function chooseIdentity(page, label) {
   await clickAction(page, '在「我的」页显示');
   await clickDialogAction(page, '「我的」页显示', label);
-  // 桌面选项提交成功后自行关闭；手机保留弹层，需点击确定返回账号面板。
-  const platform = await page.locator('body').getAttribute('data-preview-platform');
-  if (platform === 'android') await clickDialogAction(page, '「我的」页显示', '确定');
+  await clickDialogAction(page, '「我的」页显示', '确定');
   await expect(dialogPanel(page, '「我的」页显示')).toHaveCount(0);
   await expect(dialogPanel(page, '我的账号')).toBeAttached();
 }

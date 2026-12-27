@@ -12,18 +12,12 @@ function namedControls(scope, label) {
 }
 
 export function control(page, label, scope = page) {
-  // 弹层遮罩和面板也带 button 语义；同名子控件存在时，不把包装层作为点击目标。
+  // 同名子控件存在时，排除外层容器，保留实际点击目标。
   return namedControls(scope, label).filter({ hasNot: namedControls(page, label) });
 }
 
 export const semanticText = (scope, label) => scope.getByText(label, { exact: false });
 
 export function dialogPanel(page, title) {
-  // PrototypeModal 的遮罩在前、面板在后；完整标题限定实际前景面板。
-  return page.getByRole('button', { name: namePattern(title) }).last();
+  return page.getByRole('dialog', { name: title, exact: true });
 }
-
-export const routeDialog = (page, mode = '远程控制') => dialogPanel(page, `${mode} · 选择线路`);
-
-// 手机账号面板只有一个无名按钮，即密码显隐图标；背景扫码图标不在面板内。
-export const accountPasswordToggle = page => dialogPanel(page, '我的账号').getByRole('button', { name: /^$/ });

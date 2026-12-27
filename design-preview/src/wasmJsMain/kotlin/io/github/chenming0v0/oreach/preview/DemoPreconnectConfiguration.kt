@@ -20,17 +20,27 @@ internal class DemoPreconnectConfiguration(
 
     init { record("snapshot") }
 
-    override suspend fun saveNextStart(value: StreamPreference): StreamChangeResult {
+    override suspend fun saveNextStart(value: StreamPreference) = save(null, value)
+
+    override suspend fun saveDevicePreference(key: String, value: StreamPreference) = save(key, value)
+
+    private suspend fun save(key: String?, value: StreamPreference): StreamChangeResult {
+        suspend fun persist(preference: StreamPreference) = if (key == null) {
+            owner.saveNextStart(preference)
+        } else {
+            owner.saveDevicePreference(key, preference)
+        }
         val first = firstSave
         firstSave = false
-        record("save_started", value)
+        record("save_started", value, key = key)
         if (first && scenario == "preconnect-saving") delay(20_000)
         if (first && scenario == "preconnect-conflict") {
             // 模拟另一个合法写入者抢先保存；旧 revision 由正式 owner 拒绝。
-            val competing = streamConfiguration.value.nextPreference.copy(fps = 60)
-            record("competing_save", competing, owner.saveNextStart(competing))
+            val current = streamConfiguration.value
+            val competing = current.preferenceFor(key ?: current.activeDeviceKey).copy(fps = 60)
+            record("competing_save", competing, persist(competing), key)
         }
-        return owner.saveNextStart(value).also { record("save_result", value, it) }
+        return persist(value).also { record("save_result", value, it, key) }
     }
 
     override suspend fun changeCurrent(target: MediaTarget, value: StreamPreference): StreamChangeResult =
@@ -45,7 +55,7 @@ internal class DemoPreconnectConfiguration(
                 StreamModeEvidence(StreamMode(1280, 720, 30), "prototype_demo", role,
                     StreamModeEvidenceLevel.DeviceDeclared, "prototype_demo:preconnect-720p30", demoMillis())
             },
-            canConfigureNextStart = true, bitrateSource = "prototype_demo:2–20 Mbps",
+            canConfigureNextStart = true, bitrateSource = "prototype_demo:2–500 Mbps",
             reason = "演示声明仅含 720p30；没有真实媒体证据",
         )
         check(owner.capabilities(attempt.key, capability))
@@ -68,17 +78,18 @@ internal class DemoPreconnectConfiguration(
         record("closed")
     }
 
-    private fun record(op: String, value: StreamPreference? = null, result: StreamChangeResult? = null) {
+    private fun record(op: String, value: StreamPreference? = null, result: StreamChangeResult? = null, key: String? = null) {
         publish(buildJsonObject {
             put("op", op); put("fixture", scenario)
             value?.let { put("value", preconnectPreference(it)) }
         }, buildJsonObject {
-            put("state", preconnectConfiguration(streamConfiguration.value))
+            put("state", preconnectConfiguration(streamConfiguration.value, key))
             result?.let { put("result", when (it) {
                 is StreamChangeResult.SavedForNextStart -> "saved"
                 is StreamChangeResult.Failed -> "failed"
                 is StreamChangeResult.Unsupported -> "unsupported"
-                is StreamChangeResult.Current -> error("保存下次配置不能返回当前流切换结果")
+                StreamChangeResult.AppliedInPlace, is StreamChangeResult.Current ->
+                    error("保存下次配置不能返回当前流切换结果")
             }) }
             when (result) {
                 is StreamChangeResult.Failed -> put("reason", result.reason)

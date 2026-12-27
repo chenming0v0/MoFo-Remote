@@ -4,6 +4,7 @@ package io.github.chenming0v0.oreach.preview
 import io.github.chenming0v0.oreach.domain.InputFailure
 import io.github.chenming0v0.oreach.domain.MediaAuthorization
 import io.github.chenming0v0.oreach.domain.MediaAuthorizationSource
+import io.github.chenming0v0.oreach.domain.TAILNET_MEDIA_PORT
 import io.github.chenming0v0.oreach.domain.readTailnetMediaSession
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,7 +13,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
-/** 登录不监听、不批准；伙伴按钮只模拟远端决定，本机审批由正式UI调用accept。 */
+/** 同账号自动监听不会产生来访，伙伴按钮只影响本机主动发出的申请。 */
 internal class DemoTailnetMedia(private val tunnel: DemoTailscale, private val scenario: String) {
     private val entries = linkedMapOf<String, DemoTailnetSession>()
     private val node = "demo-node-${demoId()}"
@@ -23,9 +24,9 @@ internal class DemoTailnetMedia(private val tunnel: DemoTailscale, private val s
 
     fun request(input: JsonObject): JsonObject {
         val op = input.text("op")
-        input.fields(setOf("op") + when (op) {
+        if (op == "listen") input.fields(setOf("op"), setOf("port", "same_account_only"))
+        else input.fields(setOf("op") + when (op) {
             "sessions", "stop" -> emptySet()
-            "listen" -> setOf("port")
             "get", "cancel" -> setOf("session_id")
             "reject" -> setOf("session_id", "expected_revision", "expected_peer_id")
             "accept" -> setOf("session_id", "expected_revision", "expected_peer_id", "expected_grant", "user_confirmed")
@@ -40,12 +41,13 @@ internal class DemoTailnetMedia(private val tunnel: DemoTailscale, private val s
                 put("sessions", JsonArray(entries.values.filter { it.localGeneration == tunnel.generation }.map { it.view() }))
             }
             "listen" -> {
-                val port = input.number("port")?.takeIf { it in 1..65535 }?.toInt() ?: throw InputFailure("invalid_input")
+                val port = if ("port" !in input) TAILNET_MEDIA_PORT else
+                    input.number("port")?.takeIf { it in 1..65535 }?.toInt() ?: throw InputFailure("invalid_input")
                 requireDemo(listeningPort == null || listeningPort == port, "busy")
                 if (listeningPort == null) {
                     listeningPort = port
                     // 演示伙伴只在本机明确开启监听后发送一份待审申请。
-                    create("demo-host-route-${demoId()}", "host", "pending")
+                    if (!input.flag("same_account_only")) create("demo-host-route-${demoId()}", "host", "pending")
                 }
                 buildJsonObject {
                     put("source", "tailscale"); put("protocol", "oreach-tailnet-media/1")

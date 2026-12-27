@@ -3,8 +3,13 @@ package io.github.chenming0v0.oreach.preview
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -71,23 +76,37 @@ class ComposeRootStateRegressionTest {
                 engine.officialAccount.requested
             }
             val first = RootStateStage(listOf(DemoFixtures.selfHosted.id), 2, initialized = false, busy = true)
-            awaitStage(platform, "家庭账号", first, observation)
+            awaitStage(platform, "家庭账号", observation) { first }
             val slots = observation.slots()
             assertEquals(listOf(0, 1), slots, "正式根必须有独立的收集槽和页面模型槽")
             assertTrue(engine.officialAccount.requested)
-            assertDeviceRow(platform, "演示家庭主机")
+            val home = hasText("演示家庭主机")
+            val station = hasText("演示工作站")
+            val homeRow = if (platform == "windows") {
+                home and hasClickAction() and hasAnyDescendant(hasContentDescription("设备详情"))
+            } else home
+            awaitNodes("$platform：家庭主机列表行", observation, homeRow)
             onNodeWithText("演示工作站").assertDoesNotExist()
             onNodeWithText("还没有可控设备").assertDoesNotExist()
 
             // 只释放引擎响应；不点击、重新 setContent 或直接修改页面模型。
             engine.officialAccount.release()
             engine.tailscale.release()
-            val second = RootStateStage(listOf(DemoFixtures.official.id, DemoFixtures.selfHosted.id), 4,
-                initialized = true, busy = false)
-            awaitStage(platform, "官方账号与初始化", second, observation)
+            // 列表到达底部时才请求官方第二页，按引擎收到的请求独立核对两个状态槽。
+            awaitStage(platform, "官方账号与初始化", observation) {
+                RootStateStage(listOf(DemoFixtures.official.id, DemoFixtures.selfHosted.id),
+                    deviceCount = if (engine.officialNextPageRequested) 5 else 4, initialized = true, busy = false)
+            }
             assertEquals(slots, observation.slots(), "第二轮必须更新同一对槽位，不能重建根掩盖停滞")
-            assertDeviceRow(platform, "演示家庭主机")
-            assertDeviceRow(platform, "演示工作站")
+            if (platform == "windows") {
+                // 桌面初始化后自动打开首台在线设备，原列表中的两台主机仍可从侧栏选择。
+                awaitNodes("桌面：工作站详情与侧栏设备", observation,
+                    home and hasClickAction(), station and hasClickAction(),
+                    station and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading),
+                    hasContentDescription("进入桌面") and hasClickAction())
+            } else {
+                awaitNodes("手机：两台设备的列表行", observation, home, station)
+            }
             onNodeWithText("还没有可控设备").assertDoesNotExist()
         } finally {
             observation.dispose()
@@ -95,20 +114,20 @@ class ComposeRootStateRegressionTest {
         }
     }
 
-    private fun ComposeUiTest.assertDeviceRow(platform: String, name: String) {
-        // 桌面侧栏也显示设备名；在线文字只属于正式设备行的合并语义。
-        val device = hasText(name)
-        onNode(if (platform == "windows") device and hasText("在线") else device).assertExists()
+    private suspend fun ComposeUiTest.awaitNodes(description: String, observation: RootStateObservation,
+        vararg nodes: SemanticsMatcher,
+    ) = awaitRootCondition(description, observation) {
+        nodes.all { onAllNodes(it).fetchSemanticsNodes().size == 1 }
     }
 
     private suspend fun ComposeUiTest.awaitStage(platform: String, label: String,
-        stage: RootStateStage, observation: RootStateObservation,
+        observation: RootStateObservation, stage: () -> RootStateStage,
     ) {
         awaitRootCondition("$platform：$label 已进入运行态收集槽", observation) {
-            observation.states.any(stage::matches)
+            observation.states.any(stage()::matches)
         }
         awaitRootCondition("$platform：$label 继续传播到正式页面模型槽", observation) {
-            observation.states.size == 2 && observation.states.all(stage::matches)
+            observation.states.size == 2 && observation.states.all(stage()::matches)
         }
     }
 

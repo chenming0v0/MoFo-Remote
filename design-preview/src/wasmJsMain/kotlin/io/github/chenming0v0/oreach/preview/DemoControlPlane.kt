@@ -46,7 +46,7 @@ internal class DemoControlPlane(private val backend: DemoBackend, private val pl
         delay(80)
         val op = input.text("op")
         if (op == "register") {
-            input.fields(setOf("op", "source", "token", "display_name", "platform"))
+            input.fields(setOf("op", "source", "token", "display_name", "platform"), setOf("same_account_host"))
             val profile = source(input.obj("source"))
             backend.authorize(profile, input.text("token"))
             val local = LocalDevice(input.text("display_name"), input.text("platform")).checked()
@@ -60,10 +60,17 @@ internal class DemoControlPlane(private val backend: DemoBackend, private val pl
             "reject" -> setOf("session_id", "expected_revision", "idempotency_key")
             "close" -> setOf("session_id", "reason")
             "revoke" -> setOf("device_id")
+            "issue_assist_code" -> emptySet()
+            "verify_assist_code" -> setOf("expected_identity", "target_assist_id", "target_device_code")
             "status", "sessions", "list", "stop_listening", "logout" -> emptySet()
             else -> throw InputFailure("unsupported")
         }
-        input.fields(setOf("op", "profile_id") + extra, when (op) { "list" -> setOf("cursor"); "accept" -> setOf("expected_grant"); else -> emptySet() })
+        input.fields(setOf("op", "profile_id") + extra, when (op) {
+            "issue_assist_code" -> setOf("disable", "custom_code", "custom_only")
+            "list" -> setOf("cursor")
+            "accept" -> setOf("expected_grant")
+            else -> emptySet()
+        })
         val id = input.text("profile_id")
         if (op == "logout") {
             val removed = registrations.remove(id)
@@ -72,6 +79,20 @@ internal class DemoControlPlane(private val backend: DemoBackend, private val pl
         }
         val registered = get(id)
         return when (op) {
+            "issue_assist_code" -> if (input.flag("disable")) buildJsonObject {
+                put("disabled", true)
+            } else buildJsonObject {
+                val custom = input.text("custom_code").takeIf { it.isNotEmpty() }
+                val customOnly = input.flag("custom_only")
+                requireDemo(!customOnly || custom != null)
+                put("verification_code", "D3M0HELP42")
+                put("assist_id", DemoFixtures.assistId); put("expires_at", demoSeconds() + 120)
+            }
+            "verify_assist_code" -> {
+                requireDemo(input.text("target_assist_id") == DemoFixtures.assistId &&
+                    input.text("target_device_code") == "D3M0HELP42", "invalid_credentials")
+                buildJsonObject { put("verified", true) }
+            }
             "status" -> registered.snapshot()
             "sessions" -> buildJsonObject { put("items", JsonArray(registered.sessions.snapshot())) }
             "list" -> devices.page(registered.profile, input.text("cursor"))

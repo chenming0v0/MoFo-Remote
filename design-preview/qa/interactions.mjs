@@ -63,7 +63,7 @@ export async function backendEvents(page) {
 // 只用鼠标滚轮移动 Canvas；不改 DOM scrollTop，也不调用 Compose 的语义动作。
 export async function reveal(page, locator) {
   await expect(locator).toHaveCount(1);
-  await settleSemantics(page);
+  await settleSemantics(page, locator);
   let previous, unchanged = 0;
   for (let attempt = 0; attempt < 48; attempt++) {
     const geometry = await locator.evaluate(inspectGeometry);
@@ -79,7 +79,7 @@ export async function reveal(page, locator) {
     await record(page, 'wheel', { point, deltaY, region: geometry.scroll.region });
     await page.mouse.move(point.x, point.y);
     await page.mouse.wheel(0, deltaY);
-    await settleSemantics(page);
+    await settleSemantics(page, locator);
   }
   throw new Error(`48 次真实滚轮后仍未显示控件：${await locator.textContent()}`);
 }
@@ -91,7 +91,7 @@ export async function clickSemantic(page, locator, scroll = true, ready, waitEna
   if (scroll) geometry = await reveal(page, locator);
   else {
     await expect(locator).toHaveCount(1);
-    await settleSemantics(page);
+    await settleSemantics(page, locator);
     geometry = await locator.evaluate(inspectGeometry);
   }
   if (ready) await expect(ready).toHaveCount(1);
@@ -147,37 +147,44 @@ export async function navigate(page, label) {
 const forms = new WeakMap();
 export async function useForm(page, title, labels) {
   await expect(semanticText(page, title).first()).toBeAttached();
-  const boxes = page.getByRole('textbox').and(page.locator('div[contenteditable="true"]'));
+  // 验证码弹窗下方仍保留设备 ID 输入框，只检查前景表单。
+  const scope = title === '远控伙伴设备' ? page : dialogPanel(page, title);
+  const boxes = scope.getByRole('textbox').and(page.locator('div[contenteditable="true"]'));
   await expect(boxes).toHaveCount(labels.length);
-  forms.set(page, { title, labels });
+  forms.set(page, { title, labels, boxes });
 }
 export function field(page, label) {
   const form = forms.get(page);
   expect(form?.labels, '必须先核对当前正式表单及完整字段顺序').toContain(label);
-  return page.getByRole('textbox').and(page.locator('div[contenteditable="true"]')).nth(form.labels.indexOf(label));
+  return form.boxes.nth(form.labels.indexOf(label));
 }
 
 export async function enterText(page, label, value) {
   const form = forms.get(page);
   await expect(semanticText(page, form.title).first()).toBeAttached();
-  await expect(page.getByRole('textbox').and(page.locator('div[contenteditable="true"]'))).toHaveCount(form.labels.length);
+  await expect(form.boxes).toHaveCount(form.labels.length);
   await expect(field(page, label)).toHaveCount(1);
   await clickSemantic(page, field(page, label));
   const backing = page.locator('.compose-backing-field');
   await expect(backing).toHaveCount(1);
   await expect(backing).toBeFocused();
-  const previousLength = (await backing.inputValue()).length;
-  await page.keyboard.press('ControlOrMeta+A');
-  await expect.poll(() => backing.evaluate(el => [el.selectionStart, el.selectionEnd]))
-    .toEqual([0, previousLength]);
+  // Compose 的实际键盘输入节点是可编辑的 span 或 div，选区属于所在的文档或影子根。
+  await expect(backing).toHaveAttribute('contenteditable', 'true');
+  if (await backing.evaluate(el => el.textContent.length > 0)) {
+    await page.keyboard.press('ControlOrMeta+A');
+    await expect.poll(() => backing.evaluate(el => {
+      const selection = el.getRootNode().getSelection?.() ?? document.getSelection();
+      return selection?.toString() === el.textContent && el.contains(selection.anchorNode) && el.contains(selection.focusNode);
+    })).toBe(true);
+  }
   await page.keyboard.insertText(value);
-  const masked = ['密码', '账号密码', 'Auth Key', '访问密钥'].includes(label);
+  const masked = ['密码', '账号密码', '设备验证码', 'Auth Key', '访问密钥'].includes(label);
   if (masked) {
     // 只比较布尔结果，避免断言失败时把输入凭据写入 Playwright 报告。
-    await expect.poll(async () => (await backing.inputValue()) === value,
+    await expect.poll(async () => (await backing.textContent()) === value,
       { message: '敏感字段已接收完整输入' }).toBe(true);
   } else {
-    await expect(backing).toHaveValue(value);
+    await expect(backing).toHaveText(value);
   }
   // 密码语义返回遮蔽字符；布尔断言避免失败报告包含输入值。
   if (masked) {
@@ -227,7 +234,7 @@ export async function capture(page, testInfo, name, scene = null) {
     name, kind: 'app', platform: data.previewPlatform, scenario: data.previewScenario,
     theme: data.demoTheme, entry: data.previewEntry, root: data.previewRoot, viewport: size,
     url: page.url(), root_commit: build.root_commit, oreach_commit: build.oreach_commit,
-    shared_sources_sha256: build.shared_source_snapshot.sha256, run_id: build.run_id, run_attempt: build.run_attempt,
+    run_id: build.run_id, run_attempt: build.run_attempt,
     ...stateEvidence,
   }, null, 2));
   return png;

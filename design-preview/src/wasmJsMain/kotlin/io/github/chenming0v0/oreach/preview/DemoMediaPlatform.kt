@@ -20,6 +20,7 @@ import kotlinx.serialization.json.put
 internal class DemoMediaPlatform(
     private val tailnet: DemoTailnetMedia,
     override val streamConfigurationPort: DemoPreconnectConfiguration,
+    private val assistanceAuthorized: (MediaAuthorization) -> Boolean = { false },
 ) : MediaPlatformPort {
     private val mutable = MutableStateFlow(MediaPlatformState(
         clientAvailable = true, hostAvailable = true,
@@ -33,7 +34,8 @@ internal class DemoMediaPlatform(
     private var interrupted = false
 
     override suspend fun start(authorization: MediaAuthorization): String {
-        tailnet.requireAuthorized(authorization)
+        if (authorization.source == io.github.chenming0v0.oreach.domain.MediaAuthorizationSource.Tailscale) tailnet.requireAuthorized(authorization)
+        else requireDemo(assistanceAuthorized(authorization), "source_mismatch")
         requireDemo(this.authorization == null, "busy")
         this.authorization = authorization; mediaId = ++nextId; interrupted = false
         streamConfigurationPort.begin(authorization)
@@ -69,7 +71,7 @@ internal class DemoMediaPlatform(
         requireDemo(input.number("schema_version") == 1L)
         if (operation == "media.events") {
             input.fields(setOf("schema_version", "after_seq", "max"))
-            requireDemo(input.number("after_seq") == 0L && input.number("max") == 128L)
+            requireDemo(input.number("after_seq") == 0L && input.number("max") == 64L)
             return buildJsonObject {
                 put("schema_version", 1); put("next_after_seq", 0); put("latest_seq", 0)
                 put("gap", false); put("events", JsonArray(emptyList()))
@@ -102,7 +104,7 @@ internal class DemoMediaPlatform(
     private fun audit(op: String, auth: MediaAuthorization, result: JsonObject? = null) {
         publishCall("preview.media_platform", buildJsonObject {
             put("op", op); put("session_id", auth.sessionId); put("route_id", auth.routeId)
-            put("source", "tailscale"); put("profile_id", auth.profileId); put("peer_public_key", auth.peerPublicKey)
+            put("source", if (auth.tailnet != null) "tailscale" else "control_plane"); put("profile_id", auth.profileId); put("peer_public_key", auth.peerPublicKey)
             put("role", if (auth.role == MediaRole.Client) "client" else "host")
         }, result)
     }

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { deviceSurface } from './title-controls.mjs';
 import { expect } from './evidence.mjs';
-import { routeDialog, dialogPanel } from './semantic-locators.mjs';
+import { dialogPanel } from './semantic-locators.mjs';
 import { clickAction, clickDialogAction, navigate, enterText, dtoCalls, control, clickSemantic, useForm } from './interactions.mjs';
 
 export const password = ['SYNTHETIC', '127', 'LOGIN'].join('_');
@@ -33,16 +33,26 @@ export async function loginTailnet(page) {
   expect(login.response).toMatchObject({ logged_in: true, backend_state: 'Running' });
   await expect(dialogPanel(page, '登录 Tailscale')).toHaveCount(0);
   await expect(dialogPanel(page, '等待授权')).toHaveCount(0);
+  // 手机登录后自动打开详情页，关闭后底部导航才能接收点击。
+  if (await page.locator('body').getAttribute('data-preview-platform') === 'android') {
+    await clickDialogAction(page, 'Tailscale', '关闭');
+    await expect(dialogPanel(page, 'Tailscale')).toHaveCount(0);
+  }
 }
 export async function openDevice(page, name = '演示工作站') {
   await navigate(page, '我的设备');
   // 桌面侧栏与列表都有设备名，选列表的最后一个真实可点击节点。
   await clickSemantic(page, control(page, name).last());
 }
-export async function openRoute(page, mode = '远程控制') {
-  if (mode === '远程控制') await deviceSurface(page);
-  else await clickAction(page, mode);
-  await expect(routeDialog(page, mode)).toBeAttached();
+// 名下设备在详情页点击即可拨号。只有协助伙伴仍需先验证并在弹窗选线。
+export async function connectDevice(page, mode = '远程控制') {
+  if (mode === '远程控制') await clickSemantic(page, await deviceSurface(page));
+  else await clickAction(page, mode, true);
+}
+export async function cancelConnection(page) {
+  await clickAction(page, '取消连接', true);
+  await expect(control(page, '取消连接')).toHaveCount(0);
+  await expect(control(page, '画质设置')).toBeAttached();
 }
 export function assertZeroMedia(calls) {
   for (const call of calls) {

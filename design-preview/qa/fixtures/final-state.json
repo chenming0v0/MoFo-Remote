@@ -3,6 +3,7 @@
   "unsigned_scenarios": ["signed-out", "empty", "account-error", "account-recovery", "tailscale-only", "tailnet-media", "tailnet-media-expired"],
   "profile_scenarios": {"self-only": ["1"], "stale-identity": ["1"], "multi-identity": ["demo-official", "1", "2"]},
   "empty_device_scenarios": ["devices-empty"],
+  "official_next_page": {"profile_id": "demo-official", "id": "9f2ebcc30477b36d352d28f02e41d6a70005e99375b211a4616c13c08fa74e33", "name": "演示平板", "online": false, "platform": "android"},
   "devices": [
     {"profile_id": "demo-official", "id": "01065ac0f622c3a31da586dbf53494b86ba0164be87db947b0eb35e8710cebdd", "name": "演示工作站", "online": true, "platform": "windows"},
     {"profile_id": "demo-official", "id": "5ac72a73c8d2ce81ffc27bfdc724225d443bb3476c41b6fb1cc24fcce25b91a7", "name": "演示手机", "online": false, "platform": "android"},

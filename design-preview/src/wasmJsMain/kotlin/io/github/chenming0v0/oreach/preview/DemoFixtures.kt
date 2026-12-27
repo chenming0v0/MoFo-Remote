@@ -19,10 +19,12 @@ object DemoFixtures {
     const val androidId = "0034e62c3ace9ab46c33111d81535cadb8d9321c0cddc395827a04da5088defb"
     const val peerPublicKey = "BwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc"
     const val tsPeer = "demo-tailnet-peer"
-    const val tsName = "演示 Tailnet 工作站"
+    const val tsName = "演示 Tailnet 工作站-mofo"
     const val tsIdentity = "Tailnet 演示账号"
-    val syntheticOfficialPassword = "SYNTHETIC_127_" + "OFFICIAL"
-    val syntheticSelfHostedPassword = "SYNTHETIC_127_" + "SELF_HOSTED"
+    const val assistId = "123456789"
+    // 与浏览器夹具使用相同的分段格式，演示数据在运行时生成。
+    val syntheticOfficialPassword = listOf("SYNTHETIC", "127", "OFFICIAL").joinToString("_")
+    val syntheticSelfHostedPassword = listOf("SYNTHETIC", "127", "SELF_HOSTED").joinToString("_")
     const val invite = "ornova://demo-only/not-a-real-invitation"
     const val nextCursor = "demo page/2+"
 

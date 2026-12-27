@@ -35,6 +35,8 @@ internal class GatedRootEngine(platform: String) : EnginePort {
     val homeAccount = RootResponseGate()
     val officialAccount = RootResponseGate()
     val tailscale = RootResponseGate()
+    var officialNextPageRequested = false
+        private set
 
     override suspend fun request(operation: String, payload: String): String {
         val input = Json.parseToJsonElement(payload).jsonObject
@@ -45,6 +47,9 @@ internal class GatedRootEngine(platform: String) : EnginePort {
                 DemoFixtures.official.url -> officialAccount.awaitRelease()
             }
             operation == "tailscale" && input.text("op") == "initialize" -> tailscale.awaitRelease()
+            operation == "control_plane" && input.text("op") == "list" &&
+                input.text("profile_id") == DemoFixtures.official.id && input.text("cursor") == DemoFixtures.nextCursor ->
+                officialNextPageRequested = true
         }
         // 保留演示端口的实际异步响应，不让测试时钟跳过存储或设备租约。
         return withContext(Dispatchers.Default) { delegate.request(operation, payload) }

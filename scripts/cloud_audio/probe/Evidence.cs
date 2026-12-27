@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -32,10 +31,4 @@ internal static class Evidence
 
     internal static void Write(string directory, string name, object value) =>
         File.WriteAllText(Path.Combine(directory, name), JsonSerializer.Serialize(value, Json));
-
-    internal static string Hash(string path)
-    {
-        using var stream = File.OpenRead(path);
-        return Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant();
-    }
 }

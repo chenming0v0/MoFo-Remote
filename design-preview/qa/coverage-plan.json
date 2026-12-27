@@ -1,5 +1,5 @@
 {
-  "scope": "正式根的浏览器演示交互与共享业务测试；云端截图需人工逐场景审阅",
+  "scope": "业务场景参考清单。云端仅在手动选择界面对照图时运行 visual.spec.mjs。",
   "C01": {
     "browser": "preview.spec.mjs",
     "shared": "PreferencesAndLibraryTest",
@@ -46,14 +46,14 @@
     "external": "桌面DesktopGuideSeen仍为进程内状态，跨原生重启已读与完整会话引导待集成验收"
   },
   "C10": {
-    "browser": "visual.spec.mjs + assets.spec.mjs",
+    "browser": "visual.spec.mjs",
     "shared": "PrototypeAssetsTest",
     "external": "审阅差异图、动效录屏、125%/150%原生DPI；差异诊断没有像素通过阈值"
   },
   "C11": {
     "browser": "preview.spec.mjs + visual.spec.mjs",
     "shared": "UiContractTest",
-    "external": "主代理集成UI提交并更新gitlink后执行本工作流"
+    "external": "按需检查云端对照图"
   },
   "legacy_assertions": "qa/legacy保留旧测试原文及hash；有效域测试全部纳入commonTest，新UI缺少的诊断和批准入口不计浏览器通过，详见README"
 }

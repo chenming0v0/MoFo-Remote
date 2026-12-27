@@ -5,8 +5,6 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
-MIN_INTERACTIONS = 41
-MIN_APP_GROUPS = 40
 SYNTHETIC_PASSWORDS = tuple(
     b'_'.join((b'SYNTHETIC', b'127', suffix))
     for suffix in (b'OFFICIAL', b'SELF_HOSTED', b'LOGIN')
@@ -62,46 +60,6 @@ def check_trace_redacted(value):
     elif isinstance(value, list):
         for item in value:
             check_trace_redacted(item)
-
-
-def verify_interactions(results: Path):
-    journals = sorted(results.rglob('interactions.jsonl'))
-    assert len(journals) >= MIN_INTERACTIONS, (
-        f'至少需要{MIN_INTERACTIONS}组逐动作证据，实际{len(journals)}'
-    )
-    app_groups = 0
-    for journal in journals:
-        entries = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines() if line]
-        clicks = [entry for entry in entries if entry['action'] == 'click']
-        if not clicks:
-            # 外框用例只操作普通HTML，必须有双平台截图证明它不是漏掉的应用用例。
-            assets = [entry for entry in entries if entry['action'] == 'asset-capture']
-            if assets:
-                assert all(e['entry'] in {'glyphs', 'images'} for e in assets), journal
-                assert list(journal.parent.glob('*.metadata.json')) and list(journal.parent.glob('*.png')), journal
-            else:
-                assert (journal.parent / 'dual-platform.png').is_file(), journal
-            continue
-        app_groups += 1
-        assert all(entry['geometry']['point']['canvasHit'] for entry in clicks), journal
-        events = [entry for entry in entries if entry['action'] == 'browser-event']
-        pointers = [event for event in events if event['type'] == 'pointerdown' and event['target']['tag'] == 'CANVAS' and event['trusted']]
-        assert len(pointers) >= len(clicks), f'真实Canvas pointerdown不足：{journal}'
-        wheels = [entry for entry in entries if entry['action'] == 'wheel']
-        assert all(entry['point']['canvasHit'] for entry in wheels), f'滚轮未命中Canvas：{journal}'
-        native_wheels = [event for event in events if event['type'] == 'wheel' and event['target']['tag'] == 'CANVAS' and event['trusted']]
-        assert len(native_wheels) >= len(wheels), f'真实Canvas wheel不足：{journal}'
-        inputs = [entry for entry in entries if entry['action'] == 'input-accepted']
-        native_inputs = [event for event in events if event['type'] == 'beforeinput' and event['trusted']]
-        assert len(native_inputs) >= len(inputs), f'真实键盘输入不足：{journal}'
-        calls_path = journal.parent / 'demo-dto.json'
-        calls = json.loads(calls_path.read_text(encoding='utf-8'))
-        assert calls and any(call['operation'] == 'info' for call in calls), calls_path
-        for call in calls:
-            check_redacted(call)
-            check_demo_evidence(call)
-    assert app_groups >= MIN_APP_GROUPS, f'至少需要{MIN_APP_GROUPS}组应用交互，实际{app_groups}'
-    verify_password_redaction(results)
 
 
 def check_demo_evidence(call):

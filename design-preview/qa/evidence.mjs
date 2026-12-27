@@ -59,14 +59,21 @@ export const test = base.extend({
 });
 export { expect };
 
-// Compose 1.12.2 的语义同步最多防抖 1000ms，不能用输入前的旧 bbox 点布局变化后的控件。
-export async function settleSemantics(page) {
+// Compose 1.12.2 的语义同步最多防抖 1000ms。桌面服务器页会持续刷新，
+// 点击前只等目标位置稳定，换页和截图时观察根布局、标题和弹窗。
+export async function settleSemantics(page, target) {
   await page.waitForTimeout(1_000);
+  const scope = target ?? page.locator('#cmp_a11y_root, #cmp_a11y_root [role="heading"], #cmp_a11y_root [role="dialog"]');
   let previous, repeats = 0;
   await expect.poll(async () => {
-    const current = await page.locator('#cmp_a11y_root').evaluateAll(roots => roots.map(root => root.innerHTML).join('\n'));
-    repeats = current === previous ? repeats + 1 : 0;
+    const boxes = await scope.evaluateAll(nodes => nodes.map(node => {
+      const { x, y, width, height } = node.getBoundingClientRect();
+      return [node.getAttribute('role'), x, y, width, height];
+    }));
+    const current = JSON.stringify(boxes);
+    const present = target ? boxes.length === 1 : boxes.length > 0;
+    repeats = present && current === previous ? repeats + 1 : 0;
     previous = current;
     return repeats >= 2;
-  }, { timeout: 3_000, intervals: [100] }).toBe(true);
+  }, { timeout: 8_000, intervals: [100], message: '等待 Compose 语义布局稳定' }).toBe(true);
 }
