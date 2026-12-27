@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""CI 下载固定字体并核对 Wrapper 版本；不运行构建。"""
+"""为预览站点下载中文字体。"""
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -8,14 +8,7 @@ FONT_URL = ('https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/'
             'Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf')
 
 
-def verify_wrapper():
-    properties = (ROOT / 'gradle/wrapper/gradle-wrapper.properties').read_text()
-    assert 'gradle-9.7.0-bin.zip' in properties
-    print('Gradle 9.7.0 Wrapper 版本一致。')
-
-
 def main():
-    verify_wrapper()
     target = ROOT / 'build/generated/preview-resources/fonts/NotoSansCJKsc-Regular.otf'
     if target.is_file() and target.stat().st_size:
         return

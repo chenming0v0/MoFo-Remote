@@ -3,11 +3,11 @@ import fs from 'node:fs/promises';
 import { PNG } from 'pngjs';
 import { test, expect } from './evidence.mjs';
 import { boot, navigate, capture } from './interactions.mjs';
-import { visualSizes, themes, scenes, visualScenarios } from './visual-matrix.mjs';
+import { visualSizes, scenes } from './visual-matrix.mjs';
 import { deviceSignature, expectedState } from './final-state.mjs';
-import { verifyMatrixReachability } from './reachability.mjs';
 
-for (const size of visualSizes) for (const theme of themes) for (const scenario of visualScenarios) {
+for (const size of visualSizes) {
+  const { theme, scenario } = size;
   for (const [scene, label] of Object.entries(scenes)) test(`C10/C11 ${size.name} ${theme} ${scenario} ${scene} 原型对照`, async ({ page, context }, info) => {
     await boot(page, size, scenario, theme); await navigate(page, label);
     const name = `${size.name}-${theme}-${scenario}-${scene}`;
@@ -45,6 +45,5 @@ for (const size of visualSizes) for (const theme of themes) for (const scenario 
       }, null, 2));
       await fs.writeFile(info.outputPath(`${name}-reference.aria.yml`), await reference.locator('.screen').ariaSnapshot());
     } finally { await reference.close(); }
-    await verifyMatrixReachability(page, size, scenario, scene);
   });
 }

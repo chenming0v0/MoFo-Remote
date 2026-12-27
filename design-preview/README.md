@@ -1,6 +1,6 @@
 # 辰夕易达双平台共源预览
 
-预览直接编译 Oreach 的全部 `commonMain`、Compose 原图资源和 `commonTest`。`platform=android` 调用正式 `PhoneApp`，`platform=windows` 调用正式 `DesktopRoot`；账号、设备、线路、偏好和连接继续走同一 UiRuntime/store。演示响应仅由 EnginePort、SecretStore、MediaPlatformPort 适配器提供，外框及截图持续标明“演示”。
+预览直接编译 Oreach 的全部 `commonMain`和 Compose 原图资源。`platform=android` 调用正式 `PhoneApp`，`platform=windows` 调用正式 `DesktopRoot`；账号、设备、线路、偏好和连接继续走同一 UiRuntime/store。演示响应仅由 EnginePort、SecretStore、MediaPlatformPort 适配器提供，外框及截图持续标明“演示”。
 
 ## 入口与参数
 
@@ -38,47 +38,19 @@
 
 真实设备选择进入 `Discover`；返回的不透明 `route_id`、目标及 `requested_grant=media_session` 原样进入连接请求，并检查 `user_confirmed=true`。Tailnet使用TCP 46980、30秒候选有效期；服务器fixture对媒体请求明确返回unsupported，不模拟服务已提供媒体。媒体快照恒为零帧、零音频、空事件流，`real_media_evidence=false`。原生窗口动作返回明确的浏览器演示不可用结果。
 
-## 云端执行与来源绑定
+## 云端构建和对照图
 
-总仓[自动化测试](../.github/workflows/ci.yml) 的日常推送只核对工作区及子模块，修改音频脚本时另选桌面音频专项。预览由 GitHub 托管运行器手动构建。
+在总仓[自动化测试](https://github.com/chenming0v0/MoFo-Remote/actions/workflows/ci.yml)选择 `dev` 和需要的任务。普通推送只检查工作区和子模块，修改桌面音频脚本时另跑采集专项。
 
-| 选项 | 云端工作 | 下载内容 |
+| 手动任务 | 云端工作 | 可下载附件 |
 | --- | --- | --- |
-| 快速预览 | 编译共享界面并运行浏览器内的共享测试 | `preview-site` 内的 `dist/wasmJs/productionExecutable` 和测试报告 |
-| 完整预览 | 复用一次快速预览构建，将 168 项用例分给 8 台机器，每台最多 4 个进程 | 预览站点、源码、交互报告与截图对照包 |
-| 根状态对比 | 分别运行正式状态和冻结快照 | 独立状态报告 |
+| 快速预览 | 编译共享界面，整理参考页、许可证和对应源码 | `preview-site`，解压后根目录即为站点 |
+| 界面对照图 | 先上传同一份预览站点，再由八台机器各拍两组图 | `preview-site` 和 `preview-comparisons` |
 
 ```sh
 gh workflow run ci.yml -R chenming0v0/MoFo-Remote --ref dev -f mode=快速预览
 ```
 
-预览使用总仓记录的客户端提交、Node 22.14.0、JDK 21 和 Gradle 9.7.0。`wasmJsBrowserTest` 在 Chromium 中运行。完整预览合并各分片的交互和截图记录后核对命名截图、用例集与共享测试结果，快速预览不标注截图验收通过。
+截图覆盖设备、协助、服务器和我的四页。手机竖屏用深色登录态，横屏用浅色未登录态。桌面标准窗口用浅色登录态，紧凑窗口用深色未登录态。每组包含应用图、参考图、差异图和差异数据。像素差异由人工判断。分片失败时仍可下载站点和已生成的分片。
 
-## 用例与截图
-
-当前计划 **168项 Playwright用例**，精确每套数量及 **157张业务命名截图** 由 `qa/acceptance-manifest.json` 门禁约束；原64组三联图继续完整验收。连接前配置包含20项用户路径与46张命名截图，其中显式伙伴批准新增两端各1例、5张图，保留原166例/147图的集合与顺序；精确标题、视口和图名见 `qa/preconnect-plan.json`。C01–C11的浏览器、共享域和外部待验范围记录在 `qa/coverage-plan.json`。
-
-`preconnect-approval` 的批准栏仅在该命名场景出现，页面持续显示演示身份。每次申请通过真实Canvas按钮调用现有伙伴决定，保存默认值不重连，重连后仍须第二次批准。截图增加 `.preconnect.json`，记录两次session/generation、能力拒绝、旧submitted120、释放与新submitted30的只读轨迹；媒体快照始终零帧、零音频、confirmed为空。
-
-名下设备在详情页点击画面后自动选择可用线路。测试核对目标、线路标识和是否明确发起连接。过期候选须在用户再次点击后重新查询。批准超时和能力拒绝分开记录，下一次连接等待首帧时检查两份状态快照中的旧媒体错误已清除。
-
-- 设备、协助、服务器、我的四场景：390×844、844×390、1440×900、960×640；深浅色 × 未登录/双身份，共64组应用/参考/差异图。
-- 图集：深浅色各13页，完整覆盖73个Glyph及Android遮罩；图片入口：两平台×两主题，共4张。
-- 登录空值、错误恢复、真实注册参数、profile退出隔离、自建输入/指纹/返回、TS授权/取消/Auth Key、三服务器与TS共存。
-- 候选目标和来源绑定、route_id确认、过期禁止拨号、Control/View申请取消、批准过期零帧、协助按指定账号查伙伴、已保存密码不展示与身份隔离、正式引导跨弹窗、Wasm窗口动作不可用。
-
-所有应用点击/滚轮/键盘输入由浏览器真实派发，并核对Canvas命中、语义几何、输入焦点和遮蔽结果。设备控制入口按实际画面卡几何定位；桌面标题栏图标按源码顺序和唯一几何核对。普通业务用例通过真实“跳过”按钮关闭桌面首次引导，`guide=fresh`专项保留步骤。没有直接调用Compose语义动作或写入业务状态。
-
-每张应用截图附ARIA及metadata，包含尺寸、theme/platform/scenario/entry/root、主仓/Oreach SHA、共享摘要和run/attempt。对照JSON关联应用、参考及差异图，输出绝对RGB差异统计；始终 `pixel_pass=false`、`review-required`，由主集成方审图。颜色门禁仅用于拦截空白画布。
-
-`reference/prototype`保存原型index实际依赖的36份原文件（HTML、CSS、JS、PNG），逐字节hash在source-manifest。复制来源是用户指定的MoFo-Remote(3)。基地址、逻辑视口、数据适配在外层文件；原型文件内容保持原样。参考页与应用使用同一视口、主题、身份和设备场景，原型字体栈、自建身份名称规则及未实现功能文案的差异记入对照JSON。
-
-## 仍需外部验收的内容
-
-完整会话默认挂载已由UI任务252接入；本预览没有真实媒体或摄像头，不能证明120fps、首帧、音频、远端键鼠、扫码识别或原生窗口行为。View禁输入由共享UiContract/RemoteInput合同测试覆盖；浏览器目前验证View请求取消，不冒充已播放观看会话。横屏矩阵覆盖正式页面，横屏远控舞台需要真实授权/媒体夹具或原生云端环境。
-
-桌面引导仍使用进程内DesktopGuideSeen；跨重启已读需要UI所有者补接。手机已读与完整根按实际共享实现运行。DPI125%/150%、完整会话引导、动效录屏、四条协助转交/访问密钥分支及原生安全存储恢复留给对应集成验收。
-
-旧OreachApp的QA原文及摘要保留在 `qa/legacy`、`historical-shared-ui-contract.json`。普通场景直接使用正式两端根；显式伙伴面板仅属于 `preconnect-approval` 独立验收场景。既有有效域逻辑仍运行全部commonTest，历史cloud-evidence文件仅为旧运行记录。
-
-成功制品包含站点ZIP、sources.zip、visual-qa.zip、shared-tests.zip和BUILD-INFO；失败上传构建日志、源码快照、测试报告及脱敏ARIA/DTO。没有自动截图或trace泄露密码显示态。所有ZIP保留隐藏文件。
+预览编译使用总仓固定的客户端提交、Node 22.14.0、JDK 21 和 Gradle 9.7.0。账号、授权、连接等业务场景脚本保留供排查，云端截图只运行 `visual.spec.mjs`。真实首帧、输入、声音和原生权限需要在对应平台验证。

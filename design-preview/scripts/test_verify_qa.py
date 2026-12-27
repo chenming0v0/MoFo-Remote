@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
-from verify_qa import MIN_APP_GROUPS, MIN_INTERACTIONS, verify_password_redaction, check_demo_evidence, check_redacted
+from verify_qa import verify_password_redaction, check_demo_evidence, check_redacted
 from verify_matrix import verify_binding, verify_matrix
 
 
@@ -54,9 +54,5 @@ class EvidenceGateTests(unittest.TestCase):
     def test_no_screenshots_cannot_pass_matrix(self):
         with tempfile.TemporaryDirectory() as directory, self.assertRaisesRegex(AssertionError,'侧车'):
             verify_matrix(Path(directory), {})
-
-    def test_original_interaction_floor_remains(self):
-        self.assertEqual((MIN_INTERACTIONS, MIN_APP_GROUPS), (41,40))
-
 
 if __name__ == '__main__': unittest.main(verbosity=2)

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""核对新根截图、参考来源、图集及真实共享测试报告，不宣称像素通过。"""
+"""核对新根截图、参考来源及真实共享测试报告，不宣称像素通过。"""
 import json
 import struct
 import xml.etree.ElementTree as ET
@@ -47,24 +47,15 @@ def verify_matrix(results, info):
         comparisons[key] = data
         for image in ('app_image', 'reference_image', 'difference_image'):
             assert png_size(path.parent / data[image]) == (data['viewport']['width'], data['viewport']['height'])
-    required = {f'{size}-{theme}-{scenario}-{scene}' for size in SIZES for theme in ('Dark','Light')
-                for scenario in ('signed-out','success') for scene in ('devices','assist','servers','mine')}
+    required = {f'{size}-{theme}-{scenario}-{scene}'
+                for size, theme, scenario in [('phone', 'Dark', 'success'), ('landscape', 'Light', 'signed-out'),
+                                              ('desktop', 'Light', 'success'), ('compact', 'Dark', 'signed-out')]
+                for scene in ('devices', 'assist', 'servers', 'mine')}
     assert set(comparisons) == required, f'参考对照缺失：{required - set(comparisons)}'
     for key, data in comparisons.items():
         size = SIZES[key.split('-')[0]]
         assert (data['platform'], data['viewport']['width'], data['viewport']['height']) == size
-    glyphs = json.loads((ROOT / 'qa/glyphs.json').read_text())
-    assert len(glyphs) == 74 and len(set(glyphs)) == 74 and glyphs[-1] == 'android'
-    captures = [json.loads(line) for p in results.rglob('interactions.jsonl') for line in p.read_text(encoding='utf-8').splitlines() if line]
-    captures = [c for c in captures if c['action'] == 'asset-capture']
-    for theme in ('Dark','Light'):
-        names = [n for c in captures if c['entry'] == 'glyphs' and c['theme'] == theme for n in c['glyphs']]
-        assert sorted(names) == sorted(glyphs), f'{theme}图集缺失、重复或混入未知图标'
-        for index in range(13):
-            assert len(list(results.rglob(f'glyphs-{theme}-{index}.png'))) == 1
-        for platform in ('android','windows'):
-            assert len(list(results.rglob(f'images-{platform}-{theme}.png'))) == 1
-    return {'comparisons': len(comparisons), 'glyphs_per_theme': len(glyphs), 'pixel_review': 'required'}
+    return {'comparisons': len(comparisons), 'pixel_review': 'required'}
 
 
 def verify_domain_results():

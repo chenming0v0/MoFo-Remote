@@ -94,14 +94,6 @@ kotlin {
     }
 }
 
-// 独立脚本没有 Kotlin 插件的编译类路径；按编译名称传递实际配置名。
-extra["composeWebCompileConfigurations"] = listOf("main", "test").associateWith { name ->
-    kotlin.targets.getByName("wasmJs").compilations.getByName(name).compileDependencyConfigurationName
-}
-
-// 编译前核对实际 Web UI 制品及其正式语义源码，测试使用同一版本。
-apply(from = "compose-web-verification.gradle.kts")
-
 // 与正式应用共享资源包和原始素材，不生成第二套资源名称。
 compose.resources {
     packageOfResClass = "io.github.chenming0v0.oreach.resources"

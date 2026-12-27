@@ -45,13 +45,13 @@ Rust 编写的协调后端，**自带一键部署 TUI**。负责信令注册、�
 
 | 仓库 | 01 · 自动化测试 | 02 · 构建产物 |
 | --- | --- | --- |
-| 总仓 | [工作区与双端界面](https://github.com/chenming0v0/MoFo-Remote/actions/workflows/ci.yml) | 手动选择快速预览、完整预览或根状态对比 |
+| 总仓 | [工作区与双端界面](https://github.com/chenming0v0/MoFo-Remote/actions/workflows/ci.yml) | 手动选择快速预览、界面对照图或桌面音频 |
 | 客户端 | [界面、引擎、串流和隧道](https://github.com/chenming0v0/Chenova-Oreach/actions/workflows/ci.yml) | [Android 签名包、Windows 便携包与安装器、截图包](https://github.com/chenming0v0/Chenova-Oreach/actions/workflows/build.yml) |
 | 后端 | [服务端、部署和网络](https://github.com/chenming0v0/Chenova-Onexus/actions/workflows/ci.yml) | [Linux、Windows 和 Docker 离线镜像](https://github.com/chenming0v0/Chenova-Onexus/actions/workflows/build.yml) |
 | 协议 | [跨平台传输与 TURN](https://github.com/chenming0v0/Chenova-Ornova/actions/workflows/ci.yml) | [三平台协议库、诊断工具和离线源码](https://github.com/chenming0v0/Chenova-Ornova/actions/workflows/build.yml) |
 | 安装项目 | 手动生成安装器界面对照图 | [用已发布的便携包制作安装器](https://github.com/chenming0v0/Chenova-Installer/actions/workflows/build.yml) |
 
-日常推送不跑整套交互与截图。需要查看界面时先用[快速预览](design-preview/README.md)，需要完整图集时再选择八台云端机器并行执行的完整预览。
+日常推送只检查工作区、子模块和涉及改动的专项。手动选择[快速预览](design-preview/README.md)可直接下载站点，选择“界面对照图”会在站点上传后用八台云端机器并行生成 16 组对照图。
 
 对比 Android 界面时，在客户端构建中选择“截图包”或“全部”，下载 x86_64 调试 APK，按[本机 Docker 截图说明](scripts/android_screenshots/README.md)采集横竖屏原图。安装器截图在独立安装项目中手动生成。
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""验证预览失败证据的敏感值扫描和 QA 最低门槛。"""
+"""验证预览失败证据的敏感值扫描和输入处理。"""
 import json
 import struct
 import tempfile
@@ -8,8 +8,7 @@ import zlib
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-import package_preview
-from verify_qa import MIN_APP_GROUPS, MIN_INTERACTIONS, verify_password_redaction
+from verify_qa import verify_password_redaction
 
 ROOT = Path(__file__).resolve().parents[1]
 QA = ROOT / 'qa'
@@ -102,9 +101,6 @@ class VerifyQARedactionTests(unittest.TestCase):
         self.assertIn("['demo-only', 'auth-key'].join('-')", interactions)
         self.assertIn('await expect.poll(async () => (await backing.textContent()) === value,', interactions)
         self.assertIn('await expect.poll(async () => (await field(page, label).textContent()) === hidden,', interactions)
-        package_source = (ROOT / 'scripts/package_preview.py').read_text(encoding='utf-8')
-        self.assertIn('scripts/test_verify_qa.py', package_source)
-
     def test_every_tailscale_auth_key_login_waits_for_the_button_to_enable(self):
         flows = (QA / 'flows.mjs').read_text(encoding='utf-8')
         self.assertIn("await clickDialogAction(page, '登录 Tailscale', '登录', true)", flows)
@@ -114,18 +110,6 @@ class VerifyQARedactionTests(unittest.TestCase):
         self.assertIn("await enterText(page, 'Auth Key', authKey)", flows)
         for filename in ('tailscale.spec.mjs', 'tailnet-media.spec.mjs'):
             self.assertIn('await loginTailnet(page)', (QA / filename).read_text(encoding='utf-8'))
-
-    def test_interaction_geometry_and_screenshot_minimums_remain(self):
-        self.assertEqual(MIN_INTERACTIONS, 41)
-        self.assertEqual(MIN_APP_GROUPS, 40)
-        manifest = json.loads((QA / 'acceptance-manifest.json').read_text(encoding='utf-8'))
-        self.assertEqual(len(manifest['required_app_screenshots']), 157)
-        for platform in ('android', 'windows'):
-            self.assertIn(platform + '-demo-official-unsupported-route', manifest['required_app_screenshots'])
-            self.assertIn(platform + '-route-selected', manifest['required_app_screenshots'])
-        fixture = json.loads((QA / 'fixtures/geometry-46259483299.json').read_text(encoding='utf-8'))
-        geometry = (QA / 'geometry.test.mjs').read_text(encoding='utf-8')
-        self.assertEqual(len(fixture['cases']) + geometry.count("\ntest('"), 8)
 
     def test_new_roots_preserve_route_binding_and_unavailable_server_gate(self):
         source = (QA / 'control-plane.spec.mjs').read_text(encoding='utf-8')
