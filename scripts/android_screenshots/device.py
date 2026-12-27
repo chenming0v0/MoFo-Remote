@@ -118,23 +118,25 @@ def wait_screen(package, label, marker=None):
     raise TimeoutError(f'未找到{label}页面的{marker or "导航按钮"}')
 
 
-def plan(modes):
+def plan(modes, shard=1, shards=1):
+    steps = []
     for mode in modes:
         for key, label, marker in PAGES:
             markers = LANDSCAPE.get(key, (marker,)) if mode == 'landscape' else (marker,)
             for index, text in enumerate(markers):
                 name = f'{mode}-{key}' + ('-scrolled' if index else '')
-                yield {'file': name + '.png', 'label': label, 'marker': text, 'orientation': mode,
-                       'action': 'swipe' if index else 'tap'}
+                steps.append({'file': name + '.png', 'label': label, 'marker': text, 'orientation': mode,
+                              'action': 'swipe' if index else 'tap'})
+    return (step for index, step in enumerate(steps) if index % shards == shard - 1)
 
 
 def capture(package, step):
     label, mode = step['label'], step['orientation']
-    if step['action'] == 'tap':
-        tab, _ = wait_screen(package, label)
-        coords = center(tab)
-        tap(tab)
-    else:
+    tab, _ = wait_screen(package, label)
+    coords = center(tab)
+    tap(tab)
+    if step['action'] == 'swipe':
+        time.sleep(0.7)
         # 只在横屏内容区上滑，起点避开底部导航。
         coords = (1266, 790, 1266, 145)
         shell('input', 'swipe', *map(str, coords), '230')
@@ -155,12 +157,14 @@ def capture(package, step):
 def save_report(report):
     (OUT / 'manifest.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
-
-def main(orientation, batch, apk, image, source):
+def main(orientation, batch, apk, image, source, shard='1', shards='1'):
+    shard, shards = int(shard), int(shards)
+    if not 1 <= shard <= shards:
+        raise ValueError('截图分片编号超出范围')
     modes = list(SIZES) if orientation == 'both' else [orientation]
     report = {'batch': batch, 'apk': apk, 'apk_bytes': APK.stat().st_size, 'source': source, 'image': image,
-              'android_image': SYSTEM, 'scenario': 'signed-out', 'density': 480,
-              'planned': list(plan(modes)), 'screens': [], 'complete': False}
+              'android_image': SYSTEM, 'scenario': 'signed-out', 'density': 480, 'shard': shard, 'shards': shards,
+              'planned': list(plan(modes, shard, shards)), 'screens': [], 'complete': False}
     save_report(report)
     try:
         print('正在启动无窗口 Android 15 模拟器')

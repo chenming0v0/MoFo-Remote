@@ -19,6 +19,12 @@ gh run download <运行编号> -R chenming0v0/Chenova-Oreach -p 'oreach-android-
 
 界面、引擎、采集、解码和隧道均由同一提交构建。记录运行编号和提交号，使用解压出的 APK 路径采集。
 
+## 云端自动截图
+
+总仓的 [Android 自动截图工作流](../../.github/workflows/android-screenshots.yml) 在 `dev` 更新客户端指针或截图脚本时自动运行，也可以手动启动。工作流只构建一次 x86_64 调试 APK，然后准备一份 Android 35 x86_64 系统镜像，最后用 8 台 `ubuntu-24.04` runner 并行采集 10 张截图。每台机器上传自己的清单和诊断日志，汇总 job 会生成一个完整的 `index.html` 截图包。
+
+APK 按 Oreach 子模块提交号缓存，系统镜像单独缓存。缓存命中时截图阶段通常可在三分钟左右完成，第一次构建 APK 或云端排队时长会增加总耗时。
+
 ## 采集
 
 将本次要检查的 x86_64 APK 放在任意本地路径。建议用 `--source` 注明界面和原生库各自的版本，方便复核时区分不同构建。

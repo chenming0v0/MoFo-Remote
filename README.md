@@ -59,7 +59,7 @@ Rust 编写的协调后端，**自带一键部署 TUI**。负责信令注册、�
 
 总仓只在 `dev` 的子模块指针、`.gitmodules` 或工作流变动时检出工作区。子仓在 `dev` 运行日常测试，合入 `main` 时只核对来源分支。手动选择[快速预览](design-preview/README.md)可直接下载站点。
 
-对比 Android 界面时，在客户端构建中选择“截图包”或“全部”，下载 x86_64 调试 APK，按[本机 Docker 截图说明](scripts/android_screenshots/README.md)采集横竖屏原图。安装器截图在独立安装项目中手动生成。
+对比 Android 界面时，在客户端构建中选择“截图包”或“全部”，下载 x86_64 调试 APK，按[本机 Docker 截图说明](scripts/android_screenshots/README.md)采集横竖屏原图。也可以使用[Android 自动截图工作流](.github/workflows/android-screenshots.yml)在云端并行生成截图包。安装器截图在独立安装项目中手动生成。
 
 ## 远程协助架构
 
