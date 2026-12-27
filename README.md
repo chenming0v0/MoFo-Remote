@@ -26,7 +26,7 @@ MoFo 这个名字的由来，懂的人自然懂——献给那些把「远程」
 
 ## 项目组成
 
-本仓库是大工作区，下辖三个子项目（均含在 AGPL 承诺之内）：
+本仓库通过 Git 子模块管理四个独立的开源项目，均遵循 AGPL 承诺。
 
 ### Chenova-Oreach · 辰夕易达（主应用）
 你直接使用的部分：**Windows exe 与 Android app 二合一**。单应用同时是控制端与被控端——缝合 Moonlight（客户端流媒体/解码/输入）与 Sunshine（主机采集/编码）二次修改，UI 全部使用 miuix 构建。支持 Windows ↔ Windows、Windows ↔ Android、Android ↔ Android，以及手机作副屏。
@@ -35,9 +35,11 @@ MoFo 这个名字的由来，懂的人自然懂——献给那些把「远程」
 Rust 编写的协调后端，**自带一键部署 TUI**。负责信令注册、打洞判定，自建部署时默认开启中继。使用方式：装上软件 → 打开 TUI → 粘贴命令回车 → 复制两项凭证回填客户端，即可走你自己的服务器。
 
 ### Chenova-Ornova · 辰转星（协议）
-连接协调层：基于标准 STUN、QUIC v1 / TLS 1.3 实现寻址、授权和加密业务通路，复用 Quinn / rustls，不自行设计密码握手。上面两个项目共同依赖。
+`Oreach` 与 `Onexus` 共同依赖 `Ornova`。它基于标准 STUN、QUIC v1 / TLS 1.3 实现寻址、授权和加密业务通路，复用 Quinn / rustls，不自行设计密码握手。
 
-依赖方向：`Oreach` 与 `Onexus` 都构建在 `Ornova` 之上。
+### [Chenova-Installer](https://github.com/chenming0v0/Chenova-Installer) · Windows 原生安装器
+
+使用 WiX Burn 和 .NET 8 WPF 将 Oreach 的 Windows 便携目录打包为安装程序，支持为当前用户或所有用户安装。客户端构建时调用固定版本的安装器，超仓的子模块指向同一版本。
 
 ## 云端测试和构建
 
