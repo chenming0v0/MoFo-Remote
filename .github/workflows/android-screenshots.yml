@@ -30,13 +30,21 @@ jobs:
       RUST_TARGET: x86_64-linux-android
       OFFICIAL_ORIGIN: ${{ vars.OREACH_OFFICIAL_ORIGIN || 'https://p2p.chenl.ing' }}
     steps:
-      - name: 检出超仓和客户端
-        uses: actions/checkout@v4
-        with:
-          submodules: true
-          fetch-depth: 0
-          filter: blob:none
-          persist-credentials: false
+      - name: 检出客户端提交
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=$(git ls-tree HEAD Chenova-Oreach | awk '{print $3}')
+          test -n "$expected"
+          git clone --filter=blob:none --no-checkout --depth=1 --branch dev \
+            https://github.com/chenming0v0/Chenova-Oreach Chenova-Oreach
+          if git -C Chenova-Oreach fetch --depth=1 origin "$expected"; then
+            git -C Chenova-Oreach checkout --detach "$expected"
+          else
+            echo "::warning::超仓指向的 Oreach 提交 $expected 不在远程，改用 Oreach/dev"
+            git -C Chenova-Oreach fetch --depth=1 origin dev
+            git -C Chenova-Oreach checkout --detach origin/dev
+          fi
 
       - name: 定位客户端提交
         id: oreach
@@ -216,6 +224,8 @@ jobs:
       - name: 准备 Android SDK
         if: steps.image-cache.outputs.cache-hit != 'true'
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: 下载 Android 35 x86_64 系统镜像
         if: steps.image-cache.outputs.cache-hit != 'true'
