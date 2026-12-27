@@ -1,5 +1,5 @@
 {
-  "scope": "业务场景参考清单。云端仅在手动选择界面对照图时运行 visual.spec.mjs。",
+  "scope": "业务场景参考清单。历史截图覆盖清单，当前自动化工作流不再运行界面对照图矩阵。",
   "C01": {
     "browser": "preview.spec.mjs",
     "shared": "PreferencesAndLibraryTest",
