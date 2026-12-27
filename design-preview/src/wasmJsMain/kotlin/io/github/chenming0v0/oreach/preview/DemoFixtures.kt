@@ -22,8 +22,9 @@ object DemoFixtures {
     const val tsName = "演示 Tailnet 工作站-mofo"
     const val tsIdentity = "Tailnet 演示账号"
     const val assistId = "123456789"
-    val syntheticOfficialPassword = "SYNTHETIC_127_" + "OFFICIAL"
-    val syntheticSelfHostedPassword = "SYNTHETIC_127_" + "SELF_HOSTED"
+    // 与浏览器夹具使用相同的分段格式，演示数据在运行时生成。
+    val syntheticOfficialPassword = listOf("SYNTHETIC", "127", "OFFICIAL").joinToString("_")
+    val syntheticSelfHostedPassword = listOf("SYNTHETIC", "127", "SELF_HOSTED").joinToString("_")
     const val invite = "ornova://demo-only/not-a-real-invitation"
     const val nextCursor = "demo page/2+"
 

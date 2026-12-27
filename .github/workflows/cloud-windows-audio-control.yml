@@ -1,10 +1,7 @@
-name: 专项 · Windows 音频
+name: 专项 · 桌面音频
 
 on:
-  push:
-    branches: [dev]
-    paths:
-      - 'scripts/cloud_audio/**'
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -16,7 +13,7 @@ concurrency:
 
 jobs:
   audio-environment:
-    name: WASAPI 音频采集
+    name: 系统音频采集
     runs-on: windows-2022
     timeout-minutes: 20
     defaults:
@@ -35,7 +32,7 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           submodules: false
-      - name: 运行 WASAPI 音频验收
+      - name: 运行系统音频验收
         timeout-minutes: 15
         run: ./scripts/cloud_audio/Invoke-Acceptance.ps1
       - name: 保存采集结果与诊断日志

@@ -40,22 +40,19 @@
 
 ## 云端执行与来源绑定
 
-总仓库的 [01 · 自动化测试](../.github/workflows/ci.yml) 从当前提交检出 Oreach。更新客户端子模块指针、预览代码或工作流都会触发双端界面预览。手动运行可重新生成预览和根状态对比记录。
+总仓[自动化测试](../.github/workflows/ci.yml) 的日常推送只核对工作区及子模块，修改音频脚本时另选桌面音频专项。预览由 GitHub 托管运行器手动构建。
 
-依赖继续取仓库版本目录，Node22.14.0、JDK21、Gradle9.7.0；无源文件排除。Compose资源包固定为 `io.github.chenming0v0.oreach.resources`，customDirectory指向正式资源。全部业务测试由 `wasmJsBrowserTest` 在云端 Chromium 执行；共享 Compose/Skiko 模块需要浏览器 Wasm 加载环境，Node 仅负责构建和测试工具编排。Karma 与 Playwright 使用同一锁定浏览器路径 `CHROME_BIN`。
+| 选项 | 云端工作 | 下载内容 |
+| --- | --- | --- |
+| 快速预览 | 编译共享界面并运行浏览器内的共享测试 | `preview-site` 内的 `dist/wasmJs/productionExecutable` 和测试报告 |
+| 完整预览 | 复用一次快速预览构建，将 168 项用例分给 8 台机器，每台最多 4 个进程 | 预览站点、源码、交互报告与截图对照包 |
+| 根状态对比 | 分别运行正式状态和冻结快照 | 独立状态报告 |
 
-```bash
-python3 -B scripts/preflight.py --require-clean-source
-python3 -B scripts/prepare.py
-(cd qa && npm ci --no-audit --no-fund && npx --no-install playwright install --with-deps chromium)
-export CHROME_BIN="$(cd qa && node --input-type=module -e "import { chromium } from '@playwright/test'; console.log(chromium.executablePath());")"
-bash ./gradlew --no-daemon --stacktrace wasmJsBrowserDistribution wasmJsBrowserTest collectPreviewDependencies
-python3 -B scripts/package_preview.py stage
-(cd qa && npm test)
-python3 -B scripts/package_preview.py finish
+```sh
+gh workflow run ci.yml -R chenming0v0/MoFo-Remote --ref dev -f mode=快速预览
 ```
 
-preflight核对UI基础提交祖先、clean gitlink、全部commonMain文件逐字节与Git一致。构建前后记录全树SHA-256，BUILD-INFO绑定主仓SHA、Oreach SHA、run/attempt、源码ZIP、资源及参考素材。finish再次核对源码和实际共享测试XML。没有运行/截图不能生成通过制品。
+预览使用总仓记录的客户端提交、Node 22.14.0、JDK 21 和 Gradle 9.7.0。`wasmJsBrowserTest` 在 Chromium 中运行。完整预览合并各分片的交互和截图记录后核对命名截图、用例集与共享测试结果，快速预览不标注截图验收通过。
 
 ## 用例与截图
 

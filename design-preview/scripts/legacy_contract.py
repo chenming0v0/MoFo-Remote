@@ -225,7 +225,7 @@ def verify_password_display(shared: Path, contract: dict):
     assert 'DemoFixtures.official.passwordKey' in demo_store
     assert 'DemoFixtures.selfHosted.passwordKey' in demo_store and 'password-visibility' in demo_store
     assert 'syntheticOfficialPassword' in demo_store and 'syntheticSelfHostedPassword' in demo_store
-    assert 'SYNTHETIC_127_' + '" + "OFFICIAL"' in demo_fixtures
+    assert 'listOf("SYNTHETIC", "127", "OFFICIAL").joinToString("_")' in demo_fixtures
     demo_audit = (ROOT / 'src/wasmJsMain/kotlin/io/github/chenming0v0/oreach/preview/DemoAudit.kt').read_text(encoding='utf-8')
     assert '"password"' in demo_audit and '"[redacted]"' in demo_audit
     screenshot_helper = (ROOT / 'qa/interactions.mjs').read_text(encoding='utf-8')

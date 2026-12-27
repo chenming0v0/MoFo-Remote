@@ -103,7 +103,8 @@ def finish():
     verify_interactions(ROOT / 'qa/test-results')
     screenshots = sorted((ROOT / 'qa/test-results').rglob('*.png'))
     info = json.loads((WEB / 'BUILD-INFO.json').read_text())
-    assert info['run_id'] == os.environ['GITHUB_RUN_ID'] and info['run_attempt'] == int(os.environ['GITHUB_RUN_ATTEMPT']), 'stage/finish运行来源不一致'
+    # 重跑失败分片时保留首次编译的站点及其来源，截图侧车仍逐一核对站点版本。
+    assert info['run_id'] == os.environ['GITHUB_RUN_ID'] and info['root_commit'] == git('rev-parse', 'HEAD'), '预览站点与当前运行来源不一致'
     matrix = verify_matrix(ROOT / 'qa/test-results', info)
     domain = verify_domain_results()
     verify_clean_tree(WORKSPACE / 'Chenova-Oreach')
