@@ -241,8 +241,12 @@ jobs:
         run: |
           set -eu
           mkdir -p "$GITHUB_WORKSPACE/android-sdk-cache"
+          set +o pipefail
           yes | sdkmanager --sdk_root="$GITHUB_WORKSPACE/android-sdk-cache" \
             'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64'
+          sdk_status=${PIPESTATUS[1]}
+          set -o pipefail
+          test "$sdk_status" -eq 0
           test -f "$GITHUB_WORKSPACE/android-sdk-cache/system-images/android-35/google_apis/x86_64/system.img"
 
       - name: 保存系统镜像缓存
