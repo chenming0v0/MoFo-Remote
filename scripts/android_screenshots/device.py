@@ -99,8 +99,8 @@ def tap(node):
     shell('input', 'tap', str(x), str(y))
 
 
-def wait_screen(package, label, marker=None):
-    deadline = time.monotonic() + 40
+def wait_screen(package, label, marker=None, timeout=40):
+    deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         nodes = read_screen(package)
         if not nodes and not shell('pidof', package, '||', 'true'):
@@ -132,16 +132,25 @@ def plan(modes, shard=1, shards=1):
 
 def capture(package, step):
     label, mode = step['label'], step['orientation']
-    tab, _ = wait_screen(package, label)
-    coords = center(tab)
-    tap(tab)
-    if step['action'] == 'swipe':
-        time.sleep(0.7)
-        # 只在横屏内容区上滑，起点避开底部导航。
-        coords = (1266, 790, 1266, 145)
-        shell('input', 'swipe', *map(str, coords), '230')
-    time.sleep(0.7)
-    nav, evidence = wait_screen(package, label, step['marker'])
+    deadline = time.monotonic() + 50
+    coords = nav = evidence = None
+    while time.monotonic() < deadline:
+        tab, _ = wait_screen(package, label, timeout=15)
+        coords = center(tab)
+        tap(tab)
+        if step['action'] == 'swipe':
+            time.sleep(0.8)
+            # 只在横屏内容区上滑，起点避开底部导航。
+            coords = (1266, 790, 1266, 145)
+            shell('input', 'swipe', *map(str, coords), '230')
+        time.sleep(0.8)
+        try:
+            nav, evidence = wait_screen(package, label, step['marker'], timeout=8)
+            break
+        except TimeoutError:
+            continue
+    if nav is None or not evidence:
+        raise TimeoutError(f'未找到{label}页面的{step["marker"] or "导航按钮"}')
     png = adb('exec-out', 'screencap', '-p')
     size = struct.unpack('>II', png[16:24])
     if not png.startswith(b'\x89PNG\r\n\x1a\n') or size != SIZES[mode] or png[-8:-4] != b'IEND':
