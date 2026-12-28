@@ -188,8 +188,13 @@ def main(orientation, batch, apk, image, source, shard='1', shards='1'):
         for step in report['planned']:
             if step['orientation'] != current:
                 current = step['orientation']
-                shell('wm', 'user-rotation', 'lock', '1' if current == 'landscape' else '0')
-                time.sleep(1)
+                rot_deadline = time.monotonic() + 20
+                while time.monotonic() < rot_deadline:
+                    shell('wm', 'user-rotation', 'lock', '1' if current == 'landscape' else '0')
+                    time.sleep(0.8)
+                    probe = adb('exec-out', 'screencap', '-p')
+                    if len(probe) >= 24 and struct.unpack('>II', probe[16:24]) == SIZES[current]:
+                        break
             report['screens'].append(capture(package, step))
             save_report(report)
         report['complete'] = True
