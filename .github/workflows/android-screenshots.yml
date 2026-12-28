@@ -30,6 +30,14 @@ jobs:
       RUST_TARGET: x86_64-linux-android
       OFFICIAL_ORIGIN: ${{ vars.OREACH_OFFICIAL_ORIGIN || 'https://p2p.chenl.ing' }}
     steps:
+      - name: 检出超仓和客户端
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
       - name: 检出客户端提交
         shell: bash
         run: |
