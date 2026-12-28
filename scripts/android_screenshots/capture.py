@@ -48,6 +48,8 @@ def main():
     batch = datetime.now().strftime('%Y%m%d-%H%M%S-') + uuid.uuid4().hex[:8]
     output = args.out.resolve() / batch
     output.mkdir(parents=True)
+    if os.name != 'nt':
+        output.chmod(0o777)
     print(f'截图目录 {output}', flush=True)
     name = 'oreach-shots-' + batch
     cmd = ['docker', 'run', '--rm', '--init', '--name', name, '--pull=never',
