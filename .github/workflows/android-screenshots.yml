@@ -1,0 +1,366 @@
+name: 03 · Android 自动截图
+run-name: Android 截图 · ${{ github.ref_name }}
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - Chenova-Oreach
+      - scripts/android_screenshots/**
+      - .github/workflows/android-screenshots.yml
+      - .gitmodules
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 截图来源说明
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: 编译 x86_64 调试 APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ANDROID_ABI: x86_64
+      RUST_TARGET: x86_64-linux-android
+      OFFICIAL_ORIGIN: ${{ vars.OREACH_OFFICIAL_ORIGIN || 'https://p2p.chenl.ing' }}
+    steps:
+      - name: 检出超仓和客户端
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - name: 检出客户端提交
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=$(git ls-tree HEAD Chenova-Oreach | awk '{print $3}')
+          test -n "$expected"
+          git clone --filter=blob:none --no-checkout --depth=1 --branch dev \
+            https://github.com/chenming0v0/Chenova-Oreach Chenova-Oreach
+          if git -C Chenova-Oreach fetch --depth=1 origin "$expected"; then
+            git -C Chenova-Oreach checkout --detach "$expected"
+          else
+            echo "::warning::超仓指向的 Oreach 提交 $expected 不在远程，改用 Oreach/dev"
+            git -C Chenova-Oreach fetch --depth=1 origin dev
+            git -C Chenova-Oreach checkout --detach origin/dev
+          fi
+
+      - name: 定位客户端提交
+        id: oreach
+        shell: bash
+        run: echo "sha=$(git -C Chenova-Oreach rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: 恢复 APK 缓存
+        id: apk-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: Chenova-Oreach/dist
+          key: oreach-android-screenshot-apk-v1-${{ steps.oreach.outputs.sha }}
+
+      - name: 定位原生媒体输入的最近变更
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        id: media-revision
+        working-directory: Chenova-Oreach
+        shell: bash
+        run: |
+          revision=$(git log -1 --format=%H -- \
+            engine/client/android engine/host/android engine/native/include engine/media-client \
+            engine/host/{session-certificate.patch,video-protection.patch,video_protection.h} \
+            third_party/media scripts/release_media/beta_{native,package}.py \
+            scripts/media/{android,android_host_dependencies.py,cmake_sources.py,native_dependencies.py} \
+            scripts/media/{windows_sunshine.py,windows_dependencies.py,msys_tools.py,source_lock.py} \
+            ':!**/*.md')
+          test -n "$revision"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+
+      - name: 恢复原生媒体库
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        id: media-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            Chenova-Oreach/build/beta-platform/liboreach_android_media.so
+            Chenova-Oreach/build/beta-platform/liboreach_media_client.so
+            Chenova-Oreach/build/beta-platform/liboreach_android_host.so
+            Chenova-Oreach/build/beta-platform/libc++_shared.so
+          key: oreach-android-media-${{ env.ANDROID_ABI }}-${{ steps.media-revision.outputs.revision }}
+
+      - name: 准备 Go
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: Chenova-Oreach/engine/native/tsnet/go.sum
+
+      - name: 准备 Java
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: 准备 Android SDK
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: 准备 Gradle
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.7.0'
+          cache-read-only: ${{ github.ref_name != 'main' && github.ref_name != 'dev' }}
+
+      - name: 准备 Android SDK 和 Rust 工具链
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        working-directory: Chenova-Oreach
+        shell: bash
+        run: |
+          sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
+          rustup toolchain install 1.100.1 --profile minimal --target "$RUST_TARGET"
+          echo "VERSION=$(sed -n 's/^oreach.versionName=//p' gradle.properties)" >> "$GITHUB_ENV"
+          echo "NDK_BIN=$ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin" >> "$GITHUB_ENV"
+
+      - name: 恢复 Rust 缓存
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: Chenova-Oreach/engine
+          key: android-x86_64
+
+      - name: 构建采集端和协议客户端
+        if: steps.apk-cache.outputs.cache-hit != 'true' && steps.media-cache.outputs.cache-hit != 'true'
+        working-directory: Chenova-Oreach
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/release_media/beta_package.py sources
+          tar --zstd -xf build/beta-inputs/media-sources.tar.zst -C build/beta-inputs media-sources/upstream media-sources/prepared
+          python3 scripts/release_media/beta_native.py android
+
+      - name: 编译隧道并装配 Android 媒体库
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        working-directory: Chenova-Oreach
+        env:
+          MEDIA_CACHE_HIT: ${{ steps.media-cache.outputs.cache-hit }}
+          MEDIA_REVISION: ${{ steps.media-revision.outputs.revision }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd engine/native/tsnet
+          export CC="$NDK_BIN/${RUST_TARGET}24-clang"
+          export CGO_ENABLED=1 GOOS=android GOARCH=amd64
+          export GOFLAGS='-mod=readonly -tags=ts_omit_logtail' TS_NO_LOGS_NO_SUPPORT=true
+          python ci/go.py build -trimpath -buildvcs=false -buildmode=c-shared \
+            -ldflags='-extldflags=-Wl,-z,max-page-size=16384,-z,common-page-size=16384,-soname,liboreach_tsnet.so' \
+            -o "$GITHUB_WORKSPACE/Chenova-Oreach/build/beta-platform/liboreach_tsnet.so" .
+          cd "$GITHUB_WORKSPACE/Chenova-Oreach"
+          python3 scripts/release_media/beta_package.py android
+
+      - name: 编译引擎并生成 Kotlin 绑定
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        working-directory: Chenova-Oreach/engine
+        env:
+          CARGO_PROFILE_RELEASE_STRIP: none
+        shell: bash
+        run: |
+          set -euo pipefail
+          target_key="${RUST_TARGET//-/_}"
+          export "CARGO_TARGET_${target_key^^}_LINKER=$NDK_BIN/${RUST_TARGET}24-clang"
+          export "CARGO_TARGET_${target_key^^}_RUSTFLAGS=-C link-arg=-Wl,-z,max-page-size=16384 -C link-arg=-Wl,-z,common-page-size=16384 -C link-arg=-Wl,-soname,liboreach_engine.so"
+          export "CC_$target_key=$NDK_BIN/${RUST_TARGET}24-clang" "CXX_$target_key=$NDK_BIN/${RUST_TARGET}24-clang++" "AR_$target_key=$NDK_BIN/llvm-ar"
+          export OREACH_ANDROID_HOST_LIB_DIR="$GITHUB_WORKSPACE/Chenova-Oreach/androidApp/build/generated/jniLibs/$ANDROID_ABI"
+          cargo +1.100.1 build --locked --release --target "$RUST_TARGET" -p oreach-ffi --lib
+          lib="target/$RUST_TARGET/release/liboreach_engine.so"
+          cargo +1.100.1 run --locked -p oreach-bindgen -- generate "$lib" \
+            --language kotlin --config ffi/uniffi-android.toml \
+            --out-dir "$GITHUB_WORKSPACE/Chenova-Oreach/androidApp/build/generated/uniffi/kotlin" --no-format
+          install -D -m 644 "$lib" "$OREACH_ANDROID_HOST_LIB_DIR/liboreach_engine.so"
+          "$NDK_BIN/llvm-strip" --strip-unneeded "$OREACH_ANDROID_HOST_LIB_DIR/liboreach_engine.so"
+
+      - name: 构建 x86_64 调试 APK
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        working-directory: Chenova-Oreach
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle --no-daemon --dependency-verification=off -I scripts/release_media/android.init.gradle \
+            -PandroidAbis=x86_64 "-PoreachOfficialOrigin=$OFFICIAL_ORIGIN" \
+            "-PoreachDiagnosticBuild=$GITHUB_SHA" :androidApp:assembleDebug -x :androidApp:verifyNativeInputs
+          install -D -m 644 androidApp/build/outputs/apk/debug/androidApp-debug.apk \
+            "dist/Chenova-Oreach-v${VERSION}-android-x86_64-debug.apk"
+
+      - name: 保存 APK 缓存
+        if: steps.apk-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: Chenova-Oreach/dist
+          key: oreach-android-screenshot-apk-v1-${{ steps.oreach.outputs.sha }}
+
+      - name: 上传 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: oreach-android-x86_64-debug
+          path: Chenova-Oreach/dist/*.apk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  prepare-system-image:
+    name: 准备 Android 35 系统镜像
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: 恢复系统镜像缓存
+        id: image-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: android-sdk-cache/system-images/android-35/google_apis/x86_64
+          key: android-system-image-api35-google-x86_64-v1
+
+      - name: 准备 Android SDK
+        if: steps.image-cache.outputs.cache-hit != 'true'
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: 下载 Android 35 x86_64 系统镜像
+        if: steps.image-cache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p "$GITHUB_WORKSPACE/android-sdk-cache"
+          set +o pipefail
+          yes | sdkmanager --sdk_root="$GITHUB_WORKSPACE/android-sdk-cache" \
+            'platform-tools' 'emulator' 'system-images;android-35;google_apis;x86_64'
+          sdk_status=${PIPESTATUS[1]}
+          set -o pipefail
+          test "$sdk_status" -eq 0
+          test -f "$GITHUB_WORKSPACE/android-sdk-cache/system-images/android-35/google_apis/x86_64/system.img"
+
+      - name: 保存系统镜像缓存
+        if: steps.image-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: android-sdk-cache/system-images/android-35/google_apis/x86_64
+          key: android-system-image-api35-google-x86_64-v1
+
+  capture:
+    name: 截图分片 ${{ matrix.shard }}/8
+    needs: [build-apk, prepare-system-image]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - name: 检出截图脚本
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/android_screenshots
+          sparse-checkout-cone-mode: true
+
+      - name: 下载 APK
+        uses: actions/download-artifact@v4
+        with:
+          name: oreach-android-x86_64-debug
+          path: apk
+
+      - name: 恢复系统镜像
+        uses: actions/cache/restore@v4
+        with:
+          path: android-sdk-cache/system-images/android-35/google_apis/x86_64
+          key: android-system-image-api35-google-x86_64-v1
+
+      - name: 检查输入文件
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=$(find apk -type f -name '*.apk' -print -quit)
+          test -n "$APK"
+          test -f android-sdk-cache/system-images/android-35/google_apis/x86_64/system.img
+          echo "APK=$APK" >> "$GITHUB_ENV"
+
+      - name: 准备截图容器
+        run: docker pull ghcr.io/cirruslabs/android-sdk:36
+
+      - name: 采集当前分片
+        env:
+          SCREENSHOT_SOURCE: ${{ inputs.source || format('{0}@{1}', github.repository, github.sha) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B scripts/android_screenshots/capture.py "$APK" \
+            --sdk "$GITHUB_WORKSPACE/android-sdk-cache" \
+            --out "$RUNNER_TEMP/android-screenshots" \
+            --orientation both \
+            --shard "${{ matrix.shard }}" \
+            --shards 8 \
+            --timeout 240 \
+            --source "$SCREENSHOT_SOURCE"
+
+      - name: 保存分片截图和诊断
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-screenshots-${{ matrix.shard }}
+          path: ${{ runner.temp }}/android-screenshots/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 7
+
+  merge:
+    name: 汇总截图包
+    needs: capture
+    if: needs.capture.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: 检出截图脚本
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/android_screenshots
+          sparse-checkout-cone-mode: true
+
+      - name: 下载全部分片
+        uses: actions/download-artifact@v4
+        with:
+          pattern: android-screenshots-*
+          path: shard-artifacts
+
+      - name: 合并截图和页面索引
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t batches < <(find shard-artifacts -type f -name manifest.json -printf '%h\n' | sort)
+          test "${#batches[@]}" -eq 8
+          python3 -B scripts/android_screenshots/merge.py \
+            --out merged/android-screenshots \
+            --orientation both \
+            "${batches[@]}"
+
+      - name: 上传完整截图包
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-screenshots-${{ github.sha }}
+          path: merged/android-screenshots/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

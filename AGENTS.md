@@ -41,6 +41,7 @@
 ## 本机
 
 - 不在本机安装任何 `.msi` 程序。
+- Android 应用截图默认在本机 Docker 内运行无窗口安卓模拟器。用 `python scripts/android_screenshots/capture.py <APK路径>` 自动采集，操作说明见 `scripts/android_screenshots/README.md`。按批次保存原图和页面状态，网页预览与原生 APK 截图分开记录。
 
 ## 测试
 

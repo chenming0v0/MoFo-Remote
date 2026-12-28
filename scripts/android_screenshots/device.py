@@ -22,7 +22,7 @@ PAGES = [
 ]
 # 横屏设备卡和协助表单超出首屏。保留首屏，再上滑验证下方正文。
 LANDSCAPE = {
-    'devices': ('可控设备', '还没有可控设备'),
+    'devices': ('还没有可控设备', '去登录'),
     'assist': ('登录后，同账号设备可直接连接本机。', '登录后开始远控'),
 }
 SIZES = {'portrait': (1170, 2532), 'landscape': (2532, 1170)}
@@ -99,8 +99,8 @@ def tap(node):
     shell('input', 'tap', str(x), str(y))
 
 
-def wait_screen(package, label, marker=None):
-    deadline = time.monotonic() + 40
+def wait_screen(package, label, marker=None, timeout=40):
+    deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         nodes = read_screen(package)
         if not nodes and not shell('pidof', package, '||', 'true'):
@@ -118,28 +118,39 @@ def wait_screen(package, label, marker=None):
     raise TimeoutError(f'未找到{label}页面的{marker or "导航按钮"}')
 
 
-def plan(modes):
+def plan(modes, shard=1, shards=1):
+    steps = []
     for mode in modes:
         for key, label, marker in PAGES:
             markers = LANDSCAPE.get(key, (marker,)) if mode == 'landscape' else (marker,)
             for index, text in enumerate(markers):
                 name = f'{mode}-{key}' + ('-scrolled' if index else '')
-                yield {'file': name + '.png', 'label': label, 'marker': text, 'orientation': mode,
-                       'action': 'swipe' if index else 'tap'}
+                steps.append({'file': name + '.png', 'label': label, 'marker': text, 'orientation': mode,
+                              'action': 'swipe' if index else 'tap'})
+    return (step for index, step in enumerate(steps) if index % shards == shard - 1)
 
 
 def capture(package, step):
     label, mode = step['label'], step['orientation']
-    if step['action'] == 'tap':
-        tab, _ = wait_screen(package, label)
+    deadline = time.monotonic() + 50
+    coords = nav = evidence = None
+    while time.monotonic() < deadline:
+        tab, _ = wait_screen(package, label, timeout=15)
         coords = center(tab)
         tap(tab)
-    else:
-        # 只在横屏内容区上滑，起点避开底部导航。
-        coords = (1266, 790, 1266, 145)
-        shell('input', 'swipe', *map(str, coords), '230')
-    time.sleep(0.7)
-    nav, evidence = wait_screen(package, label, step['marker'])
+        if step['action'] == 'swipe':
+            time.sleep(0.8)
+            # 只在横屏内容区上滑，起点避开底部导航。
+            coords = (1266, 790, 1266, 145)
+            shell('input', 'swipe', *map(str, coords), '230')
+        time.sleep(0.8)
+        try:
+            nav, evidence = wait_screen(package, label, step['marker'], timeout=8)
+            break
+        except TimeoutError:
+            continue
+    if nav is None or not evidence:
+        raise TimeoutError(f'未找到{label}页面的{step["marker"] or "导航按钮"}')
     png = adb('exec-out', 'screencap', '-p')
     size = struct.unpack('>II', png[16:24])
     if not png.startswith(b'\x89PNG\r\n\x1a\n') or size != SIZES[mode] or png[-8:-4] != b'IEND':
@@ -155,12 +166,14 @@ def capture(package, step):
 def save_report(report):
     (OUT / 'manifest.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
-
-def main(orientation, batch, apk, image, source):
+def main(orientation, batch, apk, image, source, shard='1', shards='1'):
+    shard, shards = int(shard), int(shards)
+    if not 1 <= shard <= shards:
+        raise ValueError('截图分片编号超出范围')
     modes = list(SIZES) if orientation == 'both' else [orientation]
     report = {'batch': batch, 'apk': apk, 'apk_bytes': APK.stat().st_size, 'source': source, 'image': image,
-              'android_image': SYSTEM, 'scenario': 'signed-out', 'density': 480,
-              'planned': list(plan(modes)), 'screens': [], 'complete': False}
+              'android_image': SYSTEM, 'scenario': 'signed-out', 'density': 480, 'shard': shard, 'shards': shards,
+              'planned': list(plan(modes, shard, shards)), 'screens': [], 'complete': False}
     save_report(report)
     try:
         print('正在启动无窗口 Android 15 模拟器')
@@ -175,8 +188,13 @@ def main(orientation, batch, apk, image, source):
         for step in report['planned']:
             if step['orientation'] != current:
                 current = step['orientation']
-                shell('wm', 'user-rotation', 'lock', '1' if current == 'landscape' else '0')
-                time.sleep(1)
+                rot_deadline = time.monotonic() + 20
+                while time.monotonic() < rot_deadline:
+                    shell('wm', 'user-rotation', 'lock', '1' if current == 'landscape' else '0')
+                    time.sleep(0.8)
+                    probe = adb('exec-out', 'screencap', '-p')
+                    if len(probe) >= 24 and struct.unpack('>II', probe[16:24]) == SIZES[current]:
+                        break
             report['screens'].append(capture(package, step))
             save_report(report)
         report['complete'] = True
