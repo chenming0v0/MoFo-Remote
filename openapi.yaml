@@ -213,7 +213,7 @@ paths:
     post:
       operationId: login
       summary: 创建账号会话
-      description: 用户名不存在与密码不匹配均返回 401 INVALID_CREDENTIALS。账号访问令牌有效期为 24 小时。请求长期会话时额外签发刷新凭据，连续 90 天未续期即失效。
+      description: 用户名不存在与密码不匹配均返回 401 INVALID_CREDENTIALS。账号访问令牌有效期为 12 小时，同时签发 30 天刷新凭据，连续 30 天未续期即失效。
       tags:
       - auth
       security: []
@@ -257,7 +257,7 @@ paths:
     post:
       operationId: refresh_account_session
       summary: 续期账号会话
-      description: 持本次登录的刷新凭据领取新的 24 小时访问令牌，并将刷新有效期延至本次成功续期后 90 天。客户端继续保存原刷新凭据。服务端确认刷新凭据已失效或账号停用时返回 401。
+      description: 持本次登录的刷新凭据领取新的 12 小时访问令牌，并将刷新有效期延至本次成功续期后 30 天。客户端继续保存原刷新凭据。服务端确认刷新凭据已失效或账号停用时返回 401。
       tags:
       - auth
       security: []
@@ -447,7 +447,7 @@ paths:
     post:
       operationId: poll_qr_login
       summary: 等待批准并一次性领取账号会话
-      description: 电脑持创建时的私密凭据轮询，间隔至少 5 秒。领取时检查审批凭据、账号状态与账号会话配额，成功后原子消费并发放独立的 24 小时账号会话。领取方请求长期会话时同时签发刷新凭据。已领取或过期返回 410，凭据不匹配返回 404，已取消或审批失效返回 409。领取响应丢失时重新生成二维码。
+      description: 电脑持创建时的私密凭据轮询，间隔至少 5 秒。领取时检查审批凭据、账号状态与账号会话配额，成功后原子消费并发放独立的 12 小时账号访问令牌与 30 天刷新凭据。已领取或过期返回 410，凭据不匹配返回 404，已取消或审批失效返回 409。领取响应丢失时重新生成二维码。
       tags:
       - auth
       security: []
@@ -1848,7 +1848,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: opaque a1_ token
-      description: 24 小时账号会话，只允许账号与归属管理，不可冒充设备批准会话。
+      description: 12 小时账号会话，只允许账号与归属管理，不可冒充设备批准会话。
     device_bearer:
       type: http
       scheme: bearer
@@ -1858,7 +1858,7 @@ components:
     PersistentSession:
       name: Prefer
       in: header
-      description: 客户端用 persistent-session 请求长期会话。省略时只签发访问令牌。
+      description: 可选兼容头（persistent-session）；密码登录与扫码领取默认签发 30 天刷新凭据。
       schema:
         type: string
         const: persistent-session
@@ -2201,7 +2201,7 @@ components:
                   max_candidates_per_device: 8
                   max_pending_sessions_per_device: 10
                   max_mailbox_events_per_device: 128
-                  account_token_ttl_seconds: 86400
+                  account_token_ttl_seconds: 43200
                   device_token_ttl_seconds: 2592000
                   challenge_ttl_seconds: 60
                   lease_ttl_seconds: 90
@@ -3115,7 +3115,7 @@ components:
           pattern: ^a1_[A-Za-z0-9_-]{43}$
         refresh_token:
           $ref: '#/components/schemas/AccountRefreshToken'
-          description: 请求长期会话的密码登录或扫码领取首次签发，后续续期沿用此凭据。
+          description: 密码登录或扫码领取首次签发（有效期 30 天），后续续期沿用此凭据。
         token_type:
           type: string
           enum:
@@ -4149,7 +4149,7 @@ components:
           maximum: 128
         account_token_ttl_seconds:
           type: integer
-          const: 86400
+          const: 43200
           description: 本版固定生命周期参数；对象 expires_at 还受撤销及上级资源剩余寿命约束。
         device_token_ttl_seconds:
           type: integer
@@ -4231,7 +4231,7 @@ components:
         max_candidates_per_device: 8
         max_pending_sessions_per_device: 10
         max_mailbox_events_per_device: 128
-        account_token_ttl_seconds: 86400
+        account_token_ttl_seconds: 43200
         device_token_ttl_seconds: 2592000
         challenge_ttl_seconds: 60
         lease_ttl_seconds: 90
@@ -4405,7 +4405,7 @@ components:
           max_candidates_per_device: 8
           max_pending_sessions_per_device: 10
           max_mailbox_events_per_device: 128
-          account_token_ttl_seconds: 86400
+          account_token_ttl_seconds: 43200
           device_token_ttl_seconds: 2592000
           challenge_ttl_seconds: 60
           lease_ttl_seconds: 90
