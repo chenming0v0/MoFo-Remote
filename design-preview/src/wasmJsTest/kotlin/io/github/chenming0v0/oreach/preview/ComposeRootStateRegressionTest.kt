@@ -16,6 +16,8 @@ import androidx.compose.ui.test.v2.runComposeUiTest
 import io.github.chenming0v0.oreach.domain.LocalDevice
 import io.github.chenming0v0.oreach.ui.desktop.DesktopRoot
 import io.github.chenming0v0.oreach.ui.phone.PhoneApp
+import io.github.chenming0v0.oreach.ui.theme.LocalOreachType
+import io.github.chenming0v0.oreach.ui.theme.OreachType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.TestResult
@@ -54,9 +56,14 @@ class ComposeRootStateRegressionTest {
         val secrets = DemoSecretStore("Dark", "success")
         val local = LocalDevice("根状态回归本机", platform)
         val observation = RootStateObservation(platform)
+        // 状态回归的资源读取器只提供图片，固定使用平台字体以隔离异步字体加载。
+        val testType = OreachType()
         try {
             setContent {
-                CompositionLocalProvider(LocalResourceReader provides RootTestImages) {
+                CompositionLocalProvider(
+                    LocalResourceReader provides RootTestImages,
+                    LocalOreachType provides testType,
+                ) {
                     root(engine, secrets, local)
                 }
             }
